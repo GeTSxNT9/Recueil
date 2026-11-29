@@ -19556,9 +19556,9 @@
   "titulo": "Argentinas de Pulled Pork",
   "categoria": "Vértico",
   "volumen": 0,
-  "raciones": 20,
+  "raciones": 27,
   "racionesEstimadas": false,
-  "racionesCalculadas": false,
+  "racionesCalculadas": true,
   "fecha": "2026-11-20",
   "imagen": "img/argentinas-de-pulled-pork.jpg",
   "fuente": "VÉRTICO",
@@ -19580,34 +19580,35 @@
     "nombre": "Canela en rama"
    },
    {
-    "cantidad": 45,
-    "unidad": "g",
-    "nombre": "Pimiento choricero (carne)"
+    "cantidad": 3,
+    "unidad": "bote",
+    "nombre": "Pimiento choricero"
    },
    {
-    "cantidad": 6,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Comino molido"
    },
    {
-    "cantidad": 12,
-    "unidad": "g",
+    "cantidad": 2,
+    "unidad": "cda",
     "nombre": "Curry"
    },
    {
-    "cantidad": 4,
-    "unidad": "g",
+    "cantidad": 2,
+    "unidad": "cda",
     "nombre": "Orégano seco"
    },
    {
-    "cantidad": 12,
-    "unidad": "g",
+    "cantidad": 2,
+    "unidad": "cda",
     "nombre": "Pimentón dulce"
    },
    {
-    "cantidad": 30,
-    "unidad": "ml",
-    "nombre": "Aceite de oliva virgen extra"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de oliva virgen extra",
+    "texto": "según necesidad"
    },
    {
     "cantidad": 750,
@@ -19630,18 +19631,18 @@
     "grupo": "Ingredientes de la vinagreta y del relleno"
    },
    {
-    "cantidad": 150,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "ud",
     "nombre": "Pimiento tricolor"
    },
    {
-    "cantidad": 100,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "ud",
     "nombre": "Cebolla morada"
    },
    {
-    "cantidad": 200,
-    "unidad": "g",
+    "cantidad": 3,
+    "unidad": "ud",
     "nombre": "Tomate"
    },
    {
@@ -19651,19 +19652,21 @@
     "gusto": true
    },
    {
-    "cantidad": 30,
-    "unidad": "ml",
-    "nombre": "Aceite de oliva virgen extra"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de oliva virgen extra",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 60,
-    "unidad": "ml",
-    "nombre": "Zumo de lima"
+    "cantidad": 2,
+    "unidad": "ud",
+    "nombre": "Lima (zumo)"
    },
    {
-    "cantidad": 150,
-    "unidad": "g",
-    "nombre": "Queso cheddar rallado"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Queso cheddar rallado",
+    "texto": "según necesidad"
    },
    {
     "grupo": "Ingredientes del montaje"
@@ -19675,9 +19678,10 @@
     "texto": "según necesidad"
    },
    {
-    "cantidad": 100,
-    "unidad": "ml",
-    "nombre": "Salsa de mostaza y miel"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Salsa de mostaza y miel",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -19706,7 +19710,7 @@
   "volumen": 0,
   "raciones": 4,
   "racionesEstimadas": false,
-  "racionesCalculadas": false,
+  "racionesCalculadas": true,
   "fecha": "2026-11-20",
   "imagen": "img/argentinas-vegetarianas.jpg",
   "fuente": "VÉRTICO",
@@ -19718,23 +19722,23 @@
   ],
   "ingredientes": [
    {
-    "cantidad": 500,
-    "unidad": "g",
+    "cantidad": 4,
+    "unidad": "ud",
     "nombre": "Tomate"
    },
    {
-    "cantidad": 12,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Curry"
    },
    {
-    "cantidad": 3,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cdta",
     "nombre": "Comino molido"
    },
    {
-    "cantidad": 2,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Orégano seco"
    },
    {
@@ -19750,8 +19754,8 @@
     "gusto": true
    },
    {
-    "cantidad": 150,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "bola",
     "nombre": "Queso mozzarella fresco"
    },
    {
@@ -19770,8 +19774,8 @@
     "grupo": "Ingredientes del pesto"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "manojo",
     "nombre": "Albahaca fresca"
    },
    {
@@ -19826,56 +19830,59 @@
     "nombre": "Solomillo de ternera"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
-    "nombre": "Aceite de sésamo"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de sésamo",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
+    "cantidad": 2,
+    "unidad": "cda",
     "nombre": "Salsa de soja"
    },
    {
-    "cantidad": 1,
-    "unidad": "dientes",
-    "nombre": "Ajo"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Ajo",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 20,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Miel"
    },
    {
-    "cantidad": 10,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Semillas de sésamo tostado"
    },
    {
     "grupo": "Ingredientes de la salsa gochujang"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
+    "cantidad": 2,
+    "unidad": "cda",
     "nombre": "Gochujang"
    },
    {
-    "cantidad": 30,
-    "unidad": "ml",
-    "nombre": "Aceite de sésamo"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de sésamo",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Vinagre de arroz"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Vino de Jerez tipo Tío Pepe"
    },
    {
-    "cantidad": 15,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Azúcar moreno"
    },
    {
@@ -19897,13 +19904,13 @@
     "nombre": "Seta shiitake"
    },
    {
-    "cantidad": 100,
-    "unidad": "g",
+    "cantidad": 0.5,
+    "unidad": "ud",
     "nombre": "Cebolla"
    },
    {
-    "cantidad": 100,
-    "unidad": "g",
+    "cantidad": 0.5,
+    "unidad": "ud",
     "nombre": "Calabacín"
    },
    {
@@ -19917,9 +19924,10 @@
     "nombre": "Borraja"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
-    "nombre": "Aceite de oliva virgen extra"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de oliva virgen extra",
+    "texto": "según necesidad"
    },
    {
     "cantidad": 1,
@@ -19945,7 +19953,7 @@
   "volumen": 0,
   "raciones": 6,
   "racionesEstimadas": false,
-  "racionesCalculadas": false,
+  "racionesCalculadas": true,
   "fecha": "2026-11-20",
   "imagen": "img/bombones-de-mi-cuit-de-foie-gras.jpg",
   "fuente": "VÉRTICO",
@@ -20000,14 +20008,16 @@
     "grupo": "Ingredientes del emplatado y la decoración"
    },
    {
-    "cantidad": 100,
-    "unidad": "g",
-    "nombre": "Mermelada de melocotón de Calanda"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Mermelada de melocotón de Calanda",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 100,
-    "unidad": "ml",
-    "nombre": "Reducción de vino tinto Garnacha"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Reducción de vino tinto Garnacha",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -20039,7 +20049,7 @@
   "volumen": 0,
   "raciones": 6,
   "racionesEstimadas": false,
-  "racionesCalculadas": false,
+  "racionesCalculadas": true,
   "fecha": "2026-11-20",
   "imagen": "img/brownie-sorpresa.jpg",
   "fuente": "VÉRTICO",
@@ -20104,8 +20114,8 @@
     "nombre": "Azúcar"
    },
    {
-    "cantidad": 5,
-    "unidad": "ml",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Esencia de vainilla"
    },
    {
@@ -20114,19 +20124,22 @@
     "nombre": "Harina de trigo"
    },
    {
-    "cantidad": 3,
-    "unidad": "g",
-    "nombre": "Bicarbonato sódico"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Bicarbonato sódico",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 50,
-    "unidad": "g",
-    "nombre": "Pepitas de chocolate negro"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Pepitas de chocolate negro",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 40,
-    "unidad": "g",
-    "nombre": "Nueces peladas picadas"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Nueces peladas picadas",
+    "texto": "según necesidad"
    },
    {
     "grupo": "Ingredientes de la cobertura"
@@ -20147,9 +20160,10 @@
     "nombre": "Leche entera"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
-    "nombre": "Nueces picadas (para el topping)"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Nueces picadas (para el topping)",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
@@ -20169,9 +20183,9 @@
   "titulo": "Canastas de Cochinita Pibil",
   "categoria": "Vértico",
   "volumen": 0,
-  "raciones": 3,
+  "raciones": 27,
   "racionesEstimadas": false,
-  "racionesCalculadas": false,
+  "racionesCalculadas": true,
   "fecha": "2026-11-20",
   "imagen": "img/canastas-de-cochinita-pibil.jpg",
   "fuente": "VÉRTICO",
@@ -20197,34 +20211,35 @@
     "gusto": true
    },
    {
-    "cantidad": 15,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Pasta de achiote"
    },
    {
-    "cantidad": 6,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Comino molido"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Canela en polvo"
    },
    {
-    "cantidad": 2,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Orégano seco"
    },
    {
-    "cantidad": 100,
-    "unidad": "ml",
-    "nombre": "Zumo de limón"
+    "cantidad": 2,
+    "unidad": "ud",
+    "nombre": "Limón (zumo)"
    },
    {
-    "cantidad": 250,
-    "unidad": "ml",
-    "nombre": "Vino blanco seco"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Vino blanco seco",
+    "texto": "según necesidad"
    },
    {
     "grupo": "Ingredientes de la cebolla morada encurtida"
@@ -20242,7 +20257,7 @@
    {
     "cantidad": 300,
     "unidad": "ml",
-    "nombre": "Vinagre de manzana"
+    "nombre": "Vinagre"
    },
    {
     "cantidad": 300,
@@ -20258,9 +20273,10 @@
     "grupo": "Ingredientes de las canastas y la guarnición"
    },
    {
-    "cantidad": 3,
-    "unidad": "ud",
-    "nombre": "Plátano macho verde"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Plátano macho verde",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -20275,14 +20291,16 @@
     "gusto": true
    },
    {
-    "cantidad": 6,
-    "unidad": "ud",
-    "nombre": "Hoja de borraja"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Hoja de borraja",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 60,
-    "unidad": "ml",
-    "nombre": "Salsa LOU"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Salsa LOU",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
@@ -20328,8 +20346,8 @@
     "nombre": "Seta shiitake"
    },
    {
-    "cantidad": 60,
-    "unidad": "g",
+    "cantidad": 6,
+    "unidad": "trozos",
     "nombre": "Calabaza"
    },
    {
@@ -20343,8 +20361,8 @@
     "nombre": "Zanahoria baby"
    },
    {
-    "cantidad": 100,
-    "unidad": "g",
+    "cantidad": 0.5,
+    "unidad": "ud",
     "nombre": "Pepino baby"
    },
    {
@@ -20353,9 +20371,10 @@
     "nombre": "Tomate cherry"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
-    "nombre": "Granada (granos)"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Granada (granos)",
+    "texto": "según necesidad"
    },
    {
     "cantidad": 50,
@@ -20366,38 +20385,44 @@
     "grupo": "Ingredientes de la leche de tigre vegetariana"
    },
    {
-    "cantidad": 60,
-    "unidad": "ml",
-    "nombre": "Zumo de lima"
+    "cantidad": 30,
+    "unidad": "g",
+    "nombre": "Calabaza"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
+    "cantidad": 2,
+    "unidad": "ud",
+    "nombre": "Lima (zumo)"
+   },
+   {
+    "cantidad": 1,
+    "unidad": "rama",
     "nombre": "Cilantro fresco"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
-    "nombre": "Salsa de soja sin gluten"
+    "cantidad": 1,
+    "unidad": "cda",
+    "nombre": "Salsa de soja"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
-    "nombre": "Jengibre fresco rallado"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Jengibre fresco rallado",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Aceite de sésamo"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
+    "cantidad": 0.25,
+    "unidad": "ud",
     "nombre": "Pimiento verde"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
+    "cantidad": 0.25,
+    "unidad": "ud",
     "nombre": "Cebolla morada"
    },
    {
@@ -20476,24 +20501,28 @@
     "nombre": "Tomate cherry"
    },
    {
-    "cantidad": 50,
-    "unidad": "ml",
-    "nombre": "Aceite de oliva virgen extra"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de oliva virgen extra",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 25,
-    "unidad": "ml",
-    "nombre": "Vinagre de vino blanco"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Vinagre de vino blanco",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 25,
-    "unidad": "ml",
-    "nombre": "Vino blanco seco"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Vino blanco seco",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 1,
-    "unidad": "hoja",
-    "nombre": "Hoja de laurel"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Hoja de laurel",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -20520,7 +20549,7 @@
   "volumen": 0,
   "raciones": 5,
   "racionesEstimadas": false,
-  "racionesCalculadas": false,
+  "racionesCalculadas": true,
   "fecha": "2026-11-20",
   "imagen": "img/chupa-chups-de-pollo-en-crema-de-borraja.jpg",
   "fuente": "VÉRTICO",
@@ -20542,14 +20571,16 @@
     "nombre": "Cebolla"
    },
    {
-    "cantidad": 10,
-    "unidad": "g",
-    "nombre": "Cilantro fresco"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Cilantro fresco",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
-    "nombre": "Jengibre fresco"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Jengibre fresco",
+    "texto": "según necesidad"
    },
    {
     "cantidad": 400,
@@ -20558,7 +20589,7 @@
    },
    {
     "cantidad": 200,
-    "unidad": "ml",
+    "unidad": "g",
     "nombre": "Leche de coco"
    },
    {
@@ -20577,13 +20608,13 @@
     "grupo": "Ingredientes de la pasta Tikka Masala"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cdta",
     "nombre": "Semillas de cilantro"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cdta",
     "nombre": "Semillas de comino"
    },
    {
@@ -20597,23 +20628,23 @@
     "nombre": "Ajo"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cdta",
     "nombre": "Jengibre fresco rallado"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cdta",
     "nombre": "Pimentón ahumado"
    },
    {
-    "cantidad": 3,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cdta",
     "nombre": "Cayena molida"
    },
    {
-    "cantidad": 10,
-    "unidad": "g",
+    "cantidad": 2,
+    "unidad": "cdta",
     "nombre": "Garam masala"
    },
    {
@@ -20623,24 +20654,26 @@
     "gusto": true
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cdta",
     "nombre": "Coco rallado"
    },
    {
-    "cantidad": 10,
-    "unidad": "g",
+    "cantidad": 2,
+    "unidad": "cdta",
     "nombre": "Almendra picada (granillo)"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
-    "nombre": "Tomate frito concentrado"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Tomate frito concentrado",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 30,
-    "unidad": "ml",
-    "nombre": "Aceite de oliva virgen extra"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de oliva virgen extra",
+    "texto": "según necesidad"
    },
    {
     "grupo": "Ingredientes de la crema de borraja"
@@ -20651,9 +20684,10 @@
     "nombre": "Borraja fresca"
    },
    {
-    "cantidad": 60,
-    "unidad": "ml",
-    "nombre": "Nata líquida para cocinar 35 %"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Nata líquida para cocinar 35 %",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -20684,7 +20718,7 @@
   "titulo": "Churro-Gosi a 3 Chocolates",
   "categoria": "Vértico",
   "volumen": 0,
-  "raciones": 4,
+  "raciones": 1,
   "racionesEstimadas": false,
   "racionesCalculadas": false,
   "fecha": "2026-11-20",
@@ -20697,62 +20731,36 @@
   ],
   "ingredientes": [
    {
-    "cantidad": 250,
-    "unidad": "g",
-    "nombre": "Harina de trigo de fuerza"
-   },
-   {
-    "cantidad": 250,
-    "unidad": "ml",
-    "nombre": "Agua"
-   },
-   {
-    "cantidad": 15,
-    "unidad": "g",
-    "nombre": "Azúcar"
-   },
-   {
-    "cantidad": 5,
-    "unidad": "g",
-    "nombre": "Sal fina"
-   },
-   {
-    "cantidad": 1,
+    "cantidad": 4,
     "unidad": "ud",
-    "nombre": "Huevo"
+    "nombre": "Churro-gosi de distintos tamaños"
    },
    {
     "cantidad": null,
     "unidad": "",
-    "nombre": "Aceite de girasol para freír",
+    "nombre": "Chocolate con leche",
     "texto": "según necesidad"
    },
    {
-    "grupo": "Ingredientes de la trilogía de chocolates"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Chocolate blanco",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 100,
-    "unidad": "g",
-    "nombre": "Chocolate con leche"
-   },
-   {
-    "cantidad": 100,
-    "unidad": "g",
-    "nombre": "Chocolate blanco"
-   },
-   {
-    "cantidad": 100,
-    "unidad": "g",
-    "nombre": "Chocolate rubí"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Chocolate rubí",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
-   "Lleva a ebullición en un cazo el agua con el azúcar y la sal. Retira del fuego, añade la harina de golpe y remueve con energía con una cuchara de madera, hasta obtener una masa homogénea que se despegue de las paredes. Deja templar 5 minutos e incorpora el huevo batido hasta integrarlo por completo.",
-   "Forma 4 esferas de masa de tamaño decreciente, de la más grande a la más pequeña. Fríelas en abundante aceite a 170 °C de 4 a 5 minutos, hasta que estén infladas, doradas y cocidas por dentro. Escúrrelas sobre papel absorbente.",
-   "Ensarta los 4 churro-gosi en una brocheta o espada sujeta a un soporte de mesa, con la pieza más pequeña arriba y la más grande en la base.",
-   "Pon en el plato base metálico una capa de chocolate con leche fundido y encima otra de chocolate blanco. Sirve en mesa junto a una jarrita con el chocolate rubí caliente, para verterlo desde arriba y que discurra por toda la torre."
+   "Ensarta los 4 churro-gosi en el pincho de mesa, de mayor a menor: los más pequeños arriba y los más grandes abajo.",
+   "Pon en el plato plateado una capa de chocolate con leche y, encima, otra de chocolate blanco.",
+   "Sirve el chocolate rubí caliente en el mini cuenco de cristal.",
+   "Delante del cliente, vierte el chocolate rubí desde arriba para que baje por la torre de churro-gosi y la cubra por completo."
   ],
-  "notas": "Respeta el orden decreciente de tamaño al ensartar: así el hilo continuo de chocolate rubí baña todas las esferas."
+  "notas": "La ficha original de Vértico solo describe el montaje: no recoge ingredientes ni elaboración del churro-gosi. Respeta el orden decreciente de tamaño al ensartar, para que el chocolate rubí bañe todas las esferas."
  },
  {
   "id": "el-origen",
@@ -20794,9 +20802,10 @@
     "nombre": "Huevo de codorniz"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
-    "nombre": "Trufa negra de Teruel"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Trufa negra de Teruel",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -20820,24 +20829,28 @@
     "grupo": "Ingredientes de la salsa de shiitake"
    },
    {
-    "cantidad": 100,
-    "unidad": "g",
-    "nombre": "Seta shiitake"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Seta shiitake",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
-    "nombre": "Cebolla"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Cebolla",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
-    "nombre": "Aceite de oliva virgen extra"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de oliva virgen extra",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 30,
-    "unidad": "ml",
-    "nombre": "Vino blanco seco"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Vino blanco seco",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -20885,14 +20898,14 @@
     "nombre": "Secreto de cerdo Duroc"
    },
    {
-    "cantidad": 80,
-    "unidad": "ml",
-    "nombre": "Zumo de pomelo rosa"
+    "cantidad": 1,
+    "unidad": "ud",
+    "nombre": "Pomelo (zumo)"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
-    "nombre": "Mostaza Dijon suave"
+    "cantidad": 2,
+    "unidad": "cda",
+    "nombre": "Mostaza Dijon"
    },
    {
     "cantidad": 10,
@@ -20909,8 +20922,8 @@
     "grupo": "Ingredientes del puré de patata"
    },
    {
-    "cantidad": 300,
-    "unidad": "g",
+    "cantidad": 2,
+    "unidad": "ud",
     "nombre": "Patata"
    },
    {
@@ -20939,14 +20952,16 @@
     "nombre": "Helado artesano de tomate y albahaca"
    },
    {
-    "cantidad": 1,
-    "unidad": "rodaja",
-    "nombre": "Pomelo rosa"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Pomelo rosa",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 2,
-    "unidad": "g",
-    "nombre": "Menta fresca"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Menta fresca",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
@@ -20976,14 +20991,16 @@
   ],
   "ingredientes": [
    {
-    "cantidad": 125,
-    "unidad": "g",
-    "nombre": "Lomo de atún rojo"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Lomo de atún rojo",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 10,
-    "unidad": "ml",
-    "nombre": "Aceite de oliva virgen extra"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de oliva virgen extra",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -20992,32 +21009,37 @@
     "gusto": true
    },
    {
-    "cantidad": 1,
-    "unidad": "bola",
-    "nombre": "Helado de wasabi"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Helado de wasabi",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 40,
-    "unidad": "g",
-    "nombre": "Ensalada de alga wakame aliñada"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Ensalada de alga wakame aliñada",
+    "texto": "según necesidad"
    },
    {
     "grupo": "Ingredientes de la espuma de soja"
    },
    {
-    "cantidad": 100,
-    "unidad": "ml",
-    "nombre": "Salsa de soja reducida en sal"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Salsa de soja reducida en sal",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 50,
-    "unidad": "ml",
-    "nombre": "Zumo de naranja"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Zumo de naranja",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 2,
-    "unidad": "g",
-    "nombre": "Lecitina de soja en polvo"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Lecitina de soja en polvo",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
@@ -21033,9 +21055,9 @@
   "titulo": "Lasaña Trufada Anjali Mudra",
   "categoria": "Vértico",
   "volumen": 0,
-  "raciones": 12,
+  "raciones": 20,
   "racionesEstimadas": false,
-  "racionesCalculadas": false,
+  "racionesCalculadas": true,
   "fecha": "2026-11-20",
   "imagen": "img/lasana-trufada-anjali-mudra.jpg",
   "fuente": "VÉRTICO",
@@ -21071,9 +21093,10 @@
     "nombre": "Pimiento choricero (carne)"
    },
    {
-    "cantidad": 10,
-    "unidad": "g",
-    "nombre": "Pimentón dulce o picante"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Pimentón dulce o picante",
+    "texto": "según necesidad"
    },
    {
     "cantidad": 400,
@@ -21081,9 +21104,10 @@
     "nombre": "Cerveza negra"
    },
    {
-    "cantidad": 500,
-    "unidad": "ml",
-    "nombre": "Caldo concentrado de carne"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Caldo concentrado de carne",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -21160,19 +21184,22 @@
     "texto": "según necesidad"
    },
    {
-    "cantidad": 150,
-    "unidad": "g",
-    "nombre": "Queso Monterey Jack rallado"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Queso Monterey Jack rallado",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 1,
-    "unidad": "ud",
-    "nombre": "Papadum"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Papadum",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 5,
-    "unidad": "ud",
-    "nombre": "Lascas de trufa negra de Teruel"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Lascas de trufa negra de Teruel",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
@@ -21185,7 +21212,10 @@
    "Fríe el papadum en aceite muy caliente solo 5 segundos por lado y escúrrelo sobre papel absorbente.",
    "Retira el aro y emplata en un plato hondo de ala ancha. Cubre con bechamel trufada, coloca 5 lascas de trufa de Teruel e inserta el papadum en vertical. En sala, el camarero lo rompe delante del comensal."
   ],
-  "notas": "Para la versión de lasaña de azafrán, infusiona la leche con 10 hebras de azafrán en lugar del aroma de trufa. Prepara por separado las dos bechameles y etiquétalas para evitar confusiones en el pase."
+  "notas": "Para la versión de lasaña de azafrán, infusiona la leche con 10 hebras de azafrán en lugar del aroma de trufa. Prepara por separado las dos bechameles y etiquétalas para evitar confusiones en el pase.",
+  "imagenes": [
+   "img/lasana-trufada-anjali-mudra-2.jpg"
+  ]
  },
  {
   "id": "los-3-cabezudos",
@@ -21230,9 +21260,10 @@
     "nombre": "Mini cucurucho de barquillo"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
-    "nombre": "Galleta Lotus triturada"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Galleta Lotus triturada",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
@@ -21250,7 +21281,7 @@
   "volumen": 0,
   "raciones": 4,
   "racionesEstimadas": false,
-  "racionesCalculadas": false,
+  "racionesCalculadas": true,
   "fecha": "2026-11-20",
   "imagen": "img/manitas-viajeras.jpg",
   "fuente": "VÉRTICO",
@@ -21311,6 +21342,43 @@
     "texto": "según necesidad"
    },
    {
+    "grupo": "Ingredientes del masala de almendras"
+   },
+   {
+    "cantidad": 100,
+    "unidad": "g",
+    "nombre": "Almendra molida"
+   },
+   {
+    "cantidad": 2,
+    "unidad": "dientes",
+    "nombre": "Ajo"
+   },
+   {
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Jengibre fresco",
+    "texto": "según necesidad"
+   },
+   {
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Comino",
+    "gusto": true
+   },
+   {
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Pimentón dulce y picante",
+    "gusto": true
+   },
+   {
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Agua",
+    "texto": "según necesidad"
+   },
+   {
     "grupo": "Ingredientes del ternasco korma"
    },
    {
@@ -21319,29 +21387,34 @@
     "nombre": "Pierna de ternasco de Aragón deshuesada"
    },
    {
-    "cantidad": 30,
-    "unidad": "ml",
-    "nombre": "Aceite de oliva virgen extra"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de oliva virgen extra",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 4,
-    "unidad": "vainas",
-    "nombre": "Cardamomo"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Cardamomo",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 1,
-    "unidad": "hoja",
-    "nombre": "Hoja de laurel"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Hoja de laurel",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 2,
-    "unidad": "ud",
-    "nombre": "Clavo"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Clavo",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 1,
-    "unidad": "rama",
-    "nombre": "Canela en rama"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Canela en rama",
+    "texto": "según necesidad"
    },
    {
     "cantidad": 1,
@@ -21349,14 +21422,9 @@
     "nombre": "Cebolla"
    },
    {
-    "cantidad": 100,
-    "unidad": "g",
-    "nombre": "Masala de almendras (almendra molida, ajo, jengibre, comino, pimentón y agua)"
-   },
-   {
-    "cantidad": 250,
-    "unidad": "g",
-    "nombre": "Yogur natural sin azucarar"
+    "cantidad": 2,
+    "unidad": "ud",
+    "nombre": "Yogur natural"
    },
    {
     "cantidad": 300,
@@ -21364,37 +21432,43 @@
     "nombre": "Nata para cocinar"
    },
    {
-    "cantidad": 40,
-    "unidad": "g",
-    "nombre": "Pasas de Corinto"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Pasas de Corinto",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
-    "nombre": "Almendra en granillo"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Almendra en granillo",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 15,
-    "unidad": "g",
-    "nombre": "Garam masala casero"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Garam masala casero",
+    "texto": "según necesidad"
    },
    {
     "grupo": "Ingredientes de la gelatina de flambeado"
    },
    {
-    "cantidad": 200,
-    "unidad": "ml",
-    "nombre": "Caldo de cocción de las manitas desgrasado"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Caldo de cocción de las manitas desgrasado",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 50,
-    "unidad": "g",
-    "nombre": "Salsa de tomate"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Salsa de tomate",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
-    "nombre": "Pimentón ahumado picante"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Pimentón ahumado picante",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
@@ -21416,7 +21490,7 @@
   "volumen": 0,
   "raciones": 8,
   "racionesEstimadas": false,
-  "racionesCalculadas": false,
+  "racionesCalculadas": true,
   "fecha": "2026-11-20",
   "imagen": "img/nigiri-de-kimchi.jpg",
   "fuente": "VÉRTICO",
@@ -21433,19 +21507,22 @@
     "nombre": "Trucha pirenaica fresca"
    },
    {
-    "cantidad": 100,
-    "unidad": "ml",
-    "nombre": "Vino blanco seco"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Vino blanco seco",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 50,
-    "unidad": "ml",
-    "nombre": "Zumo de limón"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Zumo de limón",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 1,
-    "unidad": "ud",
-    "nombre": "Corteza de naranja"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Corteza de naranja",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -21492,24 +21569,28 @@
     "grupo": "Ingredientes de la mayonesa de chile y el empanado"
    },
    {
-    "cantidad": 150,
-    "unidad": "ml",
-    "nombre": "Huevo pasteurizado"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Huevo pasteurizado",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 4,
-    "unidad": "ud",
-    "nombre": "Chile fresco"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Chile fresco",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
-    "nombre": "Vinagre de vino"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Vinagre de vino",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 500,
-    "unidad": "ml",
-    "nombre": "Aceite de girasol"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de girasol",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -21536,9 +21617,10 @@
     "texto": "según necesidad"
    },
    {
-    "cantidad": 50,
-    "unidad": "g",
-    "nombre": "Cebolla frita crujiente"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Cebolla frita crujiente",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
@@ -21556,7 +21638,7 @@
   "titulo": "Perla de Tiramisú",
   "categoria": "Vértico",
   "volumen": 0,
-  "raciones": 4,
+  "raciones": 1,
   "racionesEstimadas": false,
   "racionesCalculadas": false,
   "fecha": "2026-11-20",
@@ -21571,69 +21653,49 @@
   ],
   "ingredientes": [
    {
-    "cantidad": 250,
-    "unidad": "g",
-    "nombre": "Queso mascarpone"
+    "cantidad": 1,
+    "unidad": "ud",
+    "nombre": "Perla de tiramisú"
    },
    {
-    "cantidad": 150,
-    "unidad": "ml",
-    "nombre": "Nata para montar 35 %"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Mermelada casera de melocotón de Calanda",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 60,
-    "unidad": "g",
-    "nombre": "Azúcar glas"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Gelatina de café",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 5,
-    "unidad": "ml",
-    "nombre": "Extracto de vainilla"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Galleta Lotus triturada",
+    "texto": "según necesidad"
    },
    {
-    "grupo": "Ingredientes de la gelatina de café y los acompañamientos"
-   },
-   {
-    "cantidad": 100,
-    "unidad": "ml",
-    "nombre": "Café expreso"
-   },
-   {
-    "cantidad": 2,
-    "unidad": "g",
-    "nombre": "Hoja de gelatina neutra"
-   },
-   {
-    "cantidad": 100,
-    "unidad": "g",
-    "nombre": "Mermelada de melocotón de Calanda"
-   },
-   {
-    "cantidad": 50,
-    "unidad": "g",
-    "nombre": "Galleta Lotus triturada"
-   },
-   {
-    "cantidad": 20,
-    "unidad": "g",
-    "nombre": "Pistacho picado"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Pistacho picado",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
-   "Bate el mascarpone con el azúcar glas y la vainilla hasta suavizarlo. Monta la nata a punto de nieve e incorpórala con movimientos envolventes.",
-   "Rellena moldes semiesféricos de silicona, acopla dos mitades para formar una esfera y congela 4 horas a -18 °C.",
-   "Hidrata la gelatina en agua fría y disuélvela en el café expreso caliente. Viértela en un recipiente plano hasta 1 cm de grosor y déjala cuajar en frío. Córtala en cubos regulares.",
-   "En un plato plano cuadrado blanco, traza una V con la galleta Lotus y el pistacho, ayudándote de una plantilla.",
-   "Coloca la perla en una esquina, dispón gotas de mermelada de tamaño decreciente y los cubos de gelatina de café en un lateral."
+   "Traza una V sobre un plato plano cuadrado blanco con la galleta Lotus triturada y el pistacho picado, ayudándote de una plantilla o un molde.",
+   "Coloca la perla de tiramisú en una esquina del plato.",
+   "Dispón la mermelada de melocotón de Calanda en gotas esféricas de tamaño decreciente.",
+   "Añade los cubos de gelatina de café en un lateral."
   ],
-  "notas": "Dibuja la V de galleta con una regla o una espátula de repostería para que el trazo quede geométrico."
+  "notas": "La ficha original de Vértico solo describe la presentación: no recoge ingredientes ni elaboración de la perla. Es una perla individual, aunque se puede compartir. Dibuja la V con una regla o una espátula de repostería para que el trazo quede geométrico."
  },
  {
   "id": "saam-de-panceta-iberica",
   "titulo": "Saam de Panceta Ibérica - (Panceta en hoja de lechuga)",
   "categoria": "Vértico",
   "volumen": 0,
-  "raciones": 3,
+  "raciones": 1,
   "racionesEstimadas": false,
   "racionesCalculadas": false,
   "fecha": "2026-11-20",
@@ -21646,14 +21708,16 @@
   ],
   "ingredientes": [
    {
-    "cantidad": 600,
-    "unidad": "g",
-    "nombre": "Panceta de cerdo ibérico en trozo ancho"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Panceta de cerdo ibérico en trozo ancho",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 100,
-    "unidad": "ml",
-    "nombre": "Salsa Char Siu casera sin gluten"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Salsa Char Siu casera sin gluten",
+    "texto": "según necesidad"
    },
    {
     "grupo": "Ingredientes de la base y el servicio"
@@ -21664,14 +21728,16 @@
     "nombre": "Hoja de cogollo de lechuga"
    },
    {
-    "cantidad": 1,
-    "unidad": "bola",
-    "nombre": "Helado de cebolla de Fuentes caramelizada"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Helado de cebolla de Fuentes caramelizada",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 60,
-    "unidad": "ml",
-    "nombre": "Mahonesa de kimchi"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Mahonesa de kimchi",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -21715,26 +21781,27 @@
     "gusto": true
    },
    {
-    "cantidad": 1,
-    "unidad": "ml",
-    "nombre": "Gel flambeador aroma de tomillo"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Gel flambeador aroma de tomillo",
+    "texto": "según necesidad"
    },
    {
     "grupo": "Ingredientes de la fritada de verduras"
    },
    {
-    "cantidad": 100,
-    "unidad": "g",
+    "cantidad": 0.5,
+    "unidad": "ud",
     "nombre": "Calabacín"
    },
    {
-    "cantidad": 100,
-    "unidad": "g",
+    "cantidad": 0.5,
+    "unidad": "ud",
     "nombre": "Cebolla"
    },
    {
-    "cantidad": 80,
-    "unidad": "g",
+    "cantidad": 0.5,
+    "unidad": "ud",
     "nombre": "Pimiento rojo"
    },
    {
@@ -21748,9 +21815,10 @@
     "nombre": "Tomate maduro"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
-    "nombre": "Aceite de oliva virgen extra"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de oliva virgen extra",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -21767,19 +21835,20 @@
     "nombre": "Seta shiitake"
    },
    {
-    "cantidad": 20,
-    "unidad": "g",
+    "cantidad": 0.5,
+    "unidad": "ud",
     "nombre": "Cebolla"
    },
    {
-    "cantidad": 50,
-    "unidad": "ml",
+    "cantidad": 0.5,
+    "unidad": "vaso",
     "nombre": "Vino blanco seco"
    },
    {
-    "cantidad": 10,
-    "unidad": "ml",
-    "nombre": "Aceite de oliva virgen extra"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Aceite de oliva virgen extra",
+    "texto": "según necesidad"
    }
   ],
   "pasos": [
@@ -21814,13 +21883,14 @@
     "nombre": "Longaniza de Graus fresca"
    },
    {
-    "cantidad": 1,
-    "unidad": "ud",
-    "nombre": "Cebolla de Fuentes"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Cebolla de Fuentes",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 20,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cda",
     "nombre": "Miel"
    },
    {
@@ -21842,9 +21912,10 @@
     "texto": "según necesidad"
    },
    {
-    "cantidad": 60,
-    "unidad": "g",
-    "nombre": "Almendra picada (granillo) cruda"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Almendra picada (granillo) cruda",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -21861,9 +21932,10 @@
     "nombre": "Tomate pera maduro"
    },
    {
-    "cantidad": 2,
-    "unidad": "ud",
-    "nombre": "Cebolla"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Cebolla",
+    "texto": "según necesidad"
    },
    {
     "cantidad": 3,
@@ -21871,8 +21943,8 @@
     "nombre": "Ajo"
    },
    {
-    "cantidad": 5,
-    "unidad": "g",
+    "cantidad": 1,
+    "unidad": "cdta",
     "nombre": "Chile chipotle en pasta"
    },
    {
@@ -21901,9 +21973,10 @@
     "nombre": "Cilantro"
    },
    {
-    "cantidad": 10,
-    "unidad": "g",
-    "nombre": "Cebolla"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Cebolla",
+    "texto": "según necesidad"
    },
    {
     "cantidad": 0.5,
@@ -22016,9 +22089,10 @@
     "gusto": true
    },
    {
-    "cantidad": 200,
-    "unidad": "ml",
-    "nombre": "Fumet de pescado y gamba"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Fumet de pescado y gamba",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -22035,14 +22109,16 @@
     "nombre": "Gamba roja grande"
    },
    {
-    "cantidad": 15,
-    "unidad": "ml",
-    "nombre": "Vino blanco"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Vino blanco",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 4,
-    "unidad": "ud",
-    "nombre": "Lima (zumo)"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Lima (zumo)",
+    "texto": "según necesidad"
    },
    {
     "cantidad": null,
@@ -22063,19 +22139,22 @@
     "gusto": true
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
-    "nombre": "Cebolla morada"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Cebolla morada",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
-    "nombre": "Pepino"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Pepino",
+    "texto": "según necesidad"
    },
    {
-    "cantidad": 30,
-    "unidad": "g",
-    "nombre": "Mango maduro"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Mango maduro",
+    "texto": "según necesidad"
    },
    {
     "grupo": "Ingredientes del guacamole"
@@ -22091,9 +22170,10 @@
     "nombre": "Cilantro"
    },
    {
-    "cantidad": 10,
-    "unidad": "g",
-    "nombre": "Cebolla"
+    "cantidad": null,
+    "unidad": "",
+    "nombre": "Cebolla",
+    "texto": "según necesidad"
    },
    {
     "cantidad": 0.5,

@@ -140,3 +140,6 @@ main{max-width:1180px;margin:0 auto;padding:0 1.25rem 6rem}
 
 .sec h3{line-height:1.55;text-align:center}
 .sec h3::before,.sec h3::after{flex:none}
+
+.grande .foto{aspect-ratio:auto;height:auto;max-height:78vh}
+.foto{object-position:center 45%}
