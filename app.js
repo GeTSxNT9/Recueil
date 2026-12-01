@@ -10,6 +10,7 @@ let recetas = [], selVol = new Set(), selCat = new Set(), selEtq = new Set(), bu
 let orden = leer('orden', 'volumen'), vista = leer('vista', 'rejilla');
 // IDs permitidos: únicamente los que llegan en el catálogo oficial.
 const idsCatalogoBase = new Set();
+let cargaCatalogoCompleta = Promise.resolve();
 function esRecetaExistente(r) {
   return !!r && r.id != null && idsCatalogoBase.has(String(r.id));
 }
@@ -122,16 +123,45 @@ async function guardarRecetaLocal(r, previo) {
   // Actualizar memoria únicamente después de confirmar toda la transacción.
   recetas[indice] = copiaNueva;
 }
+async function calcularSHA256(texto) {
+  if (!globalThis.crypto?.subtle || !globalThis.TextEncoder) return null;
+  const bytes = new TextEncoder().encode(texto);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function clonarDato(valor) {
+  return JSON.parse(JSON.stringify(valor));
+}
 async function exportarJSON() {
   try {
-    // La exportación es una copia de seguridad; nunca modifica IndexedDB ni el catálogo.
-    const copia = {
-      schemaVersion: 1,
+    await cargaCatalogoCompleta;
+    if (!recetas.length || !idsCatalogoBase.size) {
+      throw new Error('El catálogo todavía no está disponible. Espera a que aparezcan las recetas e inténtalo de nuevo.');
+    }
+    // Se leen las tres tiendas antes de exportar: nunca se genera una copia parcial silenciosamente.
+    const [locales, historial, compra] = await Promise.all([
+      dbAll('recetas'), dbAll('historial'), dbAll('compra')
+    ]);
+    const mapa = new Map(recetas.map(r => [String(r.id), clonarDato(r)]));
+    for (const local of locales) {
+      if (!local || local.id == null || !idsCatalogoBase.has(String(local.id))) continue;
+      const base = mapa.get(String(local.id));
+      if (!base || typeof local.titulo !== 'string') continue;
+      mapa.set(String(local.id), { ...base, ...clonarDato(local), id: base.id });
+    }
+    const contenido = {
+      schemaVersion: 2,
       exportedAt: new Date().toISOString(),
-      recetas: JSON.parse(JSON.stringify(recetas)),
-      historial: await dbAll('historial'),
-      compra: await dbAll('compra')
+      catalogoCount: idsCatalogoBase.size,
+      recetas: [...mapa.values()],
+      historial,
+      compra
     };
+    const contenidoTexto = JSON.stringify(contenido);
+    const digest = await calcularSHA256(contenidoTexto);
+    const copia = digest
+      ? { ...contenido, integrity: { algorithm: 'SHA-256', digest } }
+      : { ...contenido, integrity: { algorithm: 'unavailable', digest: null } };
     const blob = new Blob([JSON.stringify(copia, null, 2)], {
       type: 'application/json;charset=utf-8'
     });
@@ -142,10 +172,11 @@ async function exportarJSON() {
     document.body.append(enlace);
     enlace.click();
     enlace.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    if (!digest) alert('Copia exportada. Este navegador no permite calcular SHA-256, por lo que la copia no incluye una huella criptográfica.');
   } catch (error) {
     console.error('Recueil: no se pudo crear la copia de seguridad.', error);
-    alert('No se pudo exportar la copia de seguridad: ' + (error?.message || error));
+    alert('No se pudo exportar la copia de seguridad completa: ' + (error?.message || error));
   }
 }
 
@@ -389,16 +420,13 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ---------- Inicio ---------- */
-Promise.all([
+cargaCatalogoCompleta = Promise.all([
   fetch('recipes.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status + ' en recipes.json'); return r.json(); }),
   fetch('volumes.json').then(r => r.ok ? r.json() : []).catch(() => [])
-]).then(([data, vols]) => {
+]).then(async ([data, vols]) => {
   if (!Array.isArray(data)) throw new Error('recipes.json no contiene una lista de recetas válida.');
   const nombres = {};
   (Array.isArray(vols) ? vols : []).forEach(v => { if (v && v.n != null) nombres[v.n] = v.nombre; });
-
-  // El catálogo remoto es la fuente principal y se pinta sin esperar a IndexedDB.
-  // Un fallo del almacenamiento local nunca debe dejar vacíos el catálogo y los filtros.
   data.forEach(r => {
     if (r && typeof r.volumen === 'number') {
       r.volumen = String(r.volumen).padStart(2, '0') + (nombres[r.volumen] ? '. ' + nombres[r.volumen] : '');
@@ -407,38 +435,40 @@ Promise.all([
   idsCatalogoBase.clear();
   data.forEach(r => { if (r && r.id != null) idsCatalogoBase.add(String(r.id)); });
   recetas = data.slice();
+  // El catálogo base aparece de inmediato, aunque IndexedDB tarde o no esté disponible.
   pintarFiltros();
   pintarPanel();
   pintarRejilla();
   ruta();
-
-  // Incorporar únicamente cambios locales pertenecientes al catálogo original.
-  dbAll('recetas').then(locales => {
-    if (!Array.isArray(locales) || !locales.length) return;
-    const mapa = new Map(data.map(r => [String(r.id), r]));
-    locales.forEach(local => {
-      if (!local || local.id == null || !idsCatalogoBase.has(String(local.id))) return;
-      const base = mapa.get(String(local.id));
-      if (!base) return;
-      if (typeof local.titulo !== 'string') return;
-      if (Object.prototype.hasOwnProperty.call(base, 'ingredientes') &&
-          Array.isArray(local.ingredientes) !== Array.isArray(base.ingredientes)) return;
-      if (Object.prototype.hasOwnProperty.call(base, 'pasos') &&
-          Array.isArray(local.pasos) !== Array.isArray(base.pasos)) return;
-      mapa.set(String(local.id), { ...base, ...local, id: base.id });
-    });
-    recetas = [...mapa.values()];
-    pintarFiltros();
-    pintarPanel();
-    pintarRejilla();
-    ruta();
-  }).catch(error => {
+  try {
+    const locales = await dbAll('recetas');
+    if (Array.isArray(locales) && locales.length) {
+      const mapa = new Map(data.map(r => [String(r.id), r]));
+      locales.forEach(local => {
+        if (!local || local.id == null || !idsCatalogoBase.has(String(local.id))) return;
+        const base = mapa.get(String(local.id));
+        if (!base || typeof local.titulo !== 'string') return;
+        if (Object.prototype.hasOwnProperty.call(base, 'ingredientes') && !Array.isArray(local.ingredientes)) return;
+        if (Object.prototype.hasOwnProperty.call(base, 'pasos') && !Array.isArray(local.pasos)) return;
+        mapa.set(String(local.id), { ...base, ...local, id: base.id });
+      });
+      recetas = [...mapa.values()];
+      pintarFiltros();
+      pintarPanel();
+      pintarRejilla();
+      ruta();
+    }
+  } catch (error) {
     console.warn('Recueil: no se pudieron leer los cambios locales; se mantiene el catálogo remoto.', error);
-  });
+  }
 }).catch(e => {
-  $('#vacio').hidden = false;
-  $('#vacio').textContent = 'No se pudieron mostrar las recetas (' + e.message + '). Comprueba la conexión o vuelve a cargar la aplicación.';
+  const vacio = $('#vacio');
+  vacio.hidden = false;
+  vacio.textContent = 'No se pudieron mostrar las recetas (' + e.message + '). Comprueba la conexión o vuelve a cargar la aplicación.';
+  throw e;
 });
+// Evita rechazos no gestionados cuando el fallo de carga ya se ha mostrado en pantalla.
+cargaCatalogoCompleta.catch(() => {});
 
 /* ---------- Protección permanente de la colección ---------- */
 // Recueil es un catálogo cerrado: la interfaz no puede crear ni eliminar recetas.
@@ -483,7 +513,31 @@ function editarReceta(r) {
   const renderSteps=()=>{stepBox.innerHTML=pasos.map((v,i)=>{const isGroup=v&&typeof v==='object';const value=isGroup?(v.grupo??''):String(v??'');return `<article class="editor-item editor-step" data-index="${i}" data-group="${isGroup}"><div class="editor-item-head"><b>${isGroup?'Grupo':'Paso'} ${i+1}</b><div><button type="button" data-up="step" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="step" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="step" data-index="${i}" aria-label="Eliminar">×</button></div></div><label class="editor-field editor-wide">${isGroup?'Nombre del grupo':'Instrucción'}${isGroup?`<input data-step-value value="${esc(value)}">`:`<textarea data-step-value rows="2">${esc(value)}</textarea>`}</label></article>`;}).join('')||'<p class="editor-empty">Todavía no hay pasos.</p>';};
   const renderSources=()=>{srcBox.innerHTML=fuentes.map((v,i)=>{const obj=v&&typeof v==='object';const x=obj?v:{};return `<article class="editor-item editor-source" data-index="${i}" data-object="${obj}"><div class="editor-item-head"><b>Fuente ${i+1}</b><button type="button" data-remove="source" data-index="${i}" aria-label="Eliminar">×</button></div>${obj?`<div class="editor-grid">${['tipo','titulo','autor','url','libro','pagina','capitulo','procedencia','notas'].map(k=>`<label class="editor-field">${({tipo:'Tipo',titulo:'Título',autor:'Autor',url:'URL',libro:'Libro',pagina:'Página',capitulo:'Capítulo',procedencia:'Procedencia',notas:'Notas'})[k]}<input data-source-field="${k}" value="${esc(x[k]??'')}"></label>`).join('')}</div>`:`<label class="editor-field editor-wide">Referencia<input data-source-text value="${esc(String(v??''))}"></label>`}</article>`;}).join('')||'<p class="editor-empty">No hay fuentes adicionales.</p>';};
   renderIngredients();renderSteps();renderSources();
-  const close=()=>overlay.remove();overlay.querySelectorAll('[data-editor-close]').forEach(b=>b.onclick=close);overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+  const focoAnterior = document.activeElement;
+  let editorModificado = false;
+  const close = (forzar = false) => {
+    if (editorModificado && !forzar && !confirm('Hay cambios sin guardar. ¿Cerrar el editor y descartarlos?')) return;
+    overlay.remove();
+    document.body.classList.remove('editor-abierto');
+    if (focoAnterior && typeof focoAnterior.focus === 'function') focoAnterior.focus();
+  };
+  document.body.classList.add('editor-abierto');
+  form.addEventListener('input', () => { editorModificado = true; });
+  overlay.addEventListener('click', e => {
+    if (e.target.closest('[data-add-ingredient],[data-add-ingredient-group],[data-add-step],[data-add-group],[data-add-source],[data-remove],[data-up],[data-down]')) editorModificado = true;
+  }, true);
+  overlay.querySelectorAll('[data-editor-close]').forEach(b => b.onclick = () => close());
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  overlay.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const focusables = [...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  form.querySelector('[name="titulo"]')?.focus();
   overlay.querySelector('[data-add-ingredient]').onclick=()=>{ingredientes.push({nombre:'',cantidad:null,unidad:''});renderIngredients();};
   overlay.querySelector('[data-add-ingredient-group]').onclick=()=>{ingredientes.push({grupo:'Nuevo grupo'});renderIngredients();};
   overlay.querySelector('[data-add-step]').onclick=()=>{pasos.push('');renderSteps();};
@@ -504,7 +558,7 @@ function editarReceta(r) {
       if(nuevo.raciones!==null&&nuevo.raciones<0)throw new Error('Las raciones no pueden ser negativas.');
       nuevo.fechaActualizacion=new Date().toISOString();
       const save=overlay.querySelector('.editor-save');save.disabled=true;save.textContent='Guardando…';
-      await guardarRecetaLocal(nuevo,copia);close();pintarFiltros();pintarRejilla();location.hash=copia.id;
+      await guardarRecetaLocal(nuevo,copia);editorModificado=false;close(true);pintarFiltros();pintarRejilla();location.hash=copia.id;
     }catch(err){alert('No se han guardado los cambios: '+err.message);const save=overlay.querySelector('.editor-save');save.disabled=false;save.textContent='Guardar cambios';}
   };
 }
@@ -610,40 +664,176 @@ async function mostrarCompra(){
 
 
 /* ---------- Copias de seguridad e historial recuperable ---------- */
-async function importarJSON(e){
-  const file=e.target.files?.[0]; e.target.value=''; if(!file)return;
-  try{
-    const parsed=JSON.parse(await file.text());
-    const backup=Array.isArray(parsed)?{recetas:parsed}:parsed;
-    const entrantes=backup?.recetas;
-    if(!Array.isArray(entrantes)||!entrantes.every(r=>r&&typeof r==='object'&&r.id!=null&&typeof r.titulo==='string')) throw new Error('El archivo no parece una copia válida de Recueil.');
-    const ids=new Set();for(const r of entrantes){const id=String(r.id);if(ids.has(id))throw new Error('El archivo contiene identificadores repetidos: '+id);ids.add(id);}
-    const actuales=new Map(recetas.map(r=>[String(r.id),r]));
-    const nuevas=entrantes.filter(r=>!actuales.has(String(r.id)));
-    // La app no crea recetas: los IDs ausentes se informan y se omiten incluso al importar copias.
-    const iguales=entrantes.filter(r=>actuales.has(String(r.id))&&JSON.stringify(actuales.get(String(r.id)))===JSON.stringify(r));
-    const conflictos=entrantes.filter(r=>actuales.has(String(r.id))&&JSON.stringify(actuales.get(String(r.id)))!==JSON.stringify(r));
-    const aceptar=confirm(`Copia analizada:\n${nuevas.length} recetas nuevas.\n${iguales.length} ya idénticas.\n${conflictos.length} con el mismo ID pero contenido diferente.\n\nNo se crearán recetas nuevas. Los IDs ausentes y los conflictos se omitirán para proteger los datos locales. ¿Continuar?`);if(!aceptar)return;
-    // No se añaden recetas nuevas desde la interfaz. Solo se recuperan historial y compra.
-    let h=0,c=0,hOmitidas=0,cOmitidos=0;
-    if(Array.isArray(backup.historial)){
-      for(const v of backup.historial){
-        const id=v?.id==null?'':String(v.id);
-        if(v?.key && id && idsCatalogoBase.has(id) && v.receta &&
-           String(v.receta.id)===id && typeof v.fecha==='string'){
-          await dbPut('historial',v);h++;
-        } else hOmitidas++;
-      }
+function hashSimple(texto) {
+  let h = 2166136261;
+  for (let i = 0; i < texto.length; i++) {
+    h ^= texto.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+function esRecetaImportable(r, base) {
+  if (!r || typeof r !== 'object' || Array.isArray(r) || r.id == null ||
+      String(r.id) !== String(base.id) || typeof r.titulo !== 'string' || !r.titulo.trim()) return false;
+  if (Object.prototype.hasOwnProperty.call(base, 'volumen') && typeof r.volumen !== 'string') return false;
+  if (Object.prototype.hasOwnProperty.call(base, 'categoria') && typeof r.categoria !== 'string') return false;
+  if (Object.prototype.hasOwnProperty.call(base, 'ingredientes') && !Array.isArray(r.ingredientes)) return false;
+  if (Object.prototype.hasOwnProperty.call(base, 'pasos') && !Array.isArray(r.pasos)) return false;
+  if (Object.prototype.hasOwnProperty.call(base, 'fuentes') && !Array.isArray(r.fuentes)) return false;
+  if (Object.prototype.hasOwnProperty.call(r, 'etiquetas') && !Array.isArray(r.etiquetas)) return false;
+  if (Object.prototype.hasOwnProperty.call(r, 'alergenos') && !Array.isArray(r.alergenos)) return false;
+  if (Object.prototype.hasOwnProperty.call(r, 'imagenes') && !Array.isArray(r.imagenes)) return false;
+  if (Object.prototype.hasOwnProperty.call(r, 'notas') && typeof r.notas !== 'string' && !Array.isArray(r.notas)) return false;
+  if (r.ingredientes && r.ingredientes.some(i => i == null || (typeof i === 'object' && Array.isArray(i)) || (typeof i !== 'object' && typeof i !== 'string'))) return false;
+  if (r.pasos && r.pasos.some(p => p == null || (typeof p === 'object' && Array.isArray(p)) || (typeof p !== 'object' && typeof p !== 'string'))) return false;
+  if (Object.prototype.hasOwnProperty.call(r, 'imagen') && typeof r.imagen !== 'string') return false;
+  if (Object.prototype.hasOwnProperty.call(r, 'raciones') && r.raciones != null && (!Number.isFinite(Number(r.raciones)) || Number(r.raciones) < 0)) return false;
+  return true;
+}
+async function importarJSON(e) {
+  const file = e.target.files?.[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    await cargaCatalogoCompleta;
+    if (file.size > 50 * 1024 * 1024) throw new Error('El archivo supera el límite de 50 MB.');
+    const parsed = JSON.parse(await file.text());
+    const backup = parsed;
+    const entrantes = backup?.recetas;
+    if (!backup || Array.isArray(backup) || !Array.isArray(entrantes) || !entrantes.length ||
+        (backup.schemaVersion != null && ![1, 2].includes(Number(backup.schemaVersion))) ||
+        !entrantes.every(r => r && typeof r === 'object' && !Array.isArray(r) && r.id != null && typeof r.titulo === 'string')) {
+      throw new Error('El archivo no parece una copia de seguridad válida de Recueil. No importes directamente recipes.json; utiliza una copia generada desde la aplicación.');
     }
-    if(Array.isArray(backup.compra)){
-      for(const item of backup.compra){
-        if(item?.id && typeof item.nombre==='string' && item.nombre.trim()){
-          await dbPut('compra',item);c++;
-        } else cOmitidos++;
-      }
+    if (backup.integrity?.algorithm === 'SHA-256') {
+      if (!backup.integrity.digest || !globalThis.crypto?.subtle) throw new Error('No se puede verificar la integridad SHA-256 de esta copia en este navegador.');
+      const { integrity, ...contenido } = backup;
+      const digest = await calcularSHA256(JSON.stringify(contenido));
+      if (digest !== backup.integrity.digest) throw new Error('La huella SHA-256 no coincide. El archivo puede estar incompleto o modificado; no se ha importado nada.');
     }
-    pintarFiltros();pintarRejilla();alert(`Importación terminada.\nRecetas nuevas omitidas (la app no permite crearlas): ${nuevas.length}.\nConflictos omitidos: ${conflictos.length}.\nVersiones de historial importadas: ${h} (omitidas por no pertenecer al catálogo: ${hOmitidas}).\nProductos de compra importados: ${c} (inválidos: ${cOmitidos}).\nNo se ha creado, sobrescrito ni eliminado ninguna receta existente.`);
-  }catch(err){alert('No se pudo importar: '+err.message);}
+    const idsArchivo = new Set();
+    for (const r of entrantes) {
+      const id = String(r.id);
+      if (idsArchivo.has(id)) throw new Error('El archivo contiene identificadores repetidos: ' + id);
+      idsArchivo.add(id);
+    }
+    const bases = new Map(recetas.map(r => [String(r.id), r]));
+    const desconocidas = entrantes.filter(r => !idsCatalogoBase.has(String(r.id)));
+    const invalidas = entrantes.filter(r => {
+      const base = bases.get(String(r.id));
+      return !!base && !esRecetaImportable(r, base);
+    });
+    if (invalidas.length) throw new Error(`La copia contiene ${invalidas.length} recetas con estructuras no válidas. No se ha modificado ningún dato.`);
+    const actuales = new Map(recetas.map(r => [String(r.id), r]));
+    const cambios = entrantes.filter(r => {
+      const id = String(r.id);
+      return idsCatalogoBase.has(id) && actuales.has(id) && JSON.stringify(actuales.get(id)) !== JSON.stringify(r);
+    });
+    const iguales = entrantes.length - desconocidas.length - cambios.length;
+    const historialesEntrantes = Array.isArray(backup.historial) ? backup.historial.filter(v => {
+      const base = v?.id == null ? null : bases.get(String(v.id));
+      return !!(v?.key && base && v.receta && String(v.receta.id) === String(v.id) &&
+        typeof v.fecha === 'string' && esRecetaImportable(v.receta, base));
+    }) : [];
+    const comprasEntrantes = Array.isArray(backup.compra) ? backup.compra.filter(item =>
+      item?.id != null && typeof item.nombre === 'string' && item.nombre.trim() &&
+      (item.cantidad == null || (Number.isFinite(Number(item.cantidad)) && Number(item.cantidad) >= 0)) &&
+      (item.unidad == null || typeof item.unidad === 'string')
+    ) : [];
+    const resumen = `Copia analizada:\n${entrantes.length} recetas revisadas.\n${cambios.length} recetas con cambios que se pueden restaurar.\n${iguales} recetas idénticas.\n${desconocidas.length} IDs ajenos al catálogo (se omitirán).\n${historialesEntrantes.length} versiones de historial.\n${comprasEntrantes.length} productos de compra.\n\nLas recetas desconocidas nunca se crearán. Las recetas modificadas guardarán primero su versión local en el historial. Los productos con IDs en conflicto no sobrescribirán los existentes. ¿Continuar?`;
+    if (!confirm(resumen)) return;
+
+    const fechaImportacion = new Date().toISOString();
+    let resultado = { recetas: 0, historial: 0, compra: 0 };
+    await ejecutarTransaccion(['recetas', 'historial', 'compra'], 'readwrite', (tx, setResult) => {
+      const storeRecetas = tx.objectStore('recetas');
+      const storeHistorial = tx.objectStore('historial');
+      const storeCompra = tx.objectStore('compra');
+      const reqHistorial = storeHistorial.getAll();
+      const reqCompra = storeCompra.getAll();
+      let historialListo = false, compraLista = false;
+      let existentesHistorial = [], existentesCompra = [];
+      const aplicar = () => {
+        if (!historialListo || !compraLista) return;
+        try {
+          const historialMap = new Map(existentesHistorial.map(v => [String(v.key), v]));
+          for (const r of cambios) {
+            const id = String(r.id);
+            const base = bases.get(id);
+            const previo = actuales.get(id);
+            const key = `${id}:${Date.now()}:${hashSimple(JSON.stringify(previo))}`;
+            const snapshot = { key, id: base.id, fecha: fechaImportacion, receta: clonarDato(previo) };
+            historialMap.set(String(key), snapshot);
+            storeHistorial.put(snapshot);
+            // Restaurar los campos de la copia sin eliminar campos adicionales locales ausentes en copias antiguas.
+            storeRecetas.put({ ...clonarDato(previo), ...clonarDato(r), id: base.id });
+            resultado.recetas++;
+          }
+          for (const v of historialesEntrantes) {
+            const id = String(v.id);
+            const contenido = JSON.stringify(v.receta);
+            const duplicado = [...historialMap.values()].some(x => String(x.id) === id && String(x.fecha) === String(v.fecha) && JSON.stringify(x.receta) === contenido);
+            if (duplicado) continue;
+            const originalKey = String(v.key);
+            const colision = historialMap.has(originalKey);
+            const key = colision ? `${originalKey}:import-${hashSimple(contenido + String(v.fecha))}` : originalKey;
+            if (historialMap.has(key)) continue;
+            const item = { ...clonarDato(v), key };
+            historialMap.set(key, item);
+            storeHistorial.put(item);
+            resultado.historial++;
+          }
+          // Mantener como máximo 20 versiones por receta, sin tocar las recetas ni las versiones de otras IDs.
+          const porReceta = new Map();
+          for (const v of historialMap.values()) {
+            const id = String(v.id);
+            if (!porReceta.has(id)) porReceta.set(id, []);
+            porReceta.get(id).push(v);
+          }
+          for (const versiones of porReceta.values()) {
+            versiones.sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
+            versiones.slice(20).forEach(v => { storeHistorial.delete(v.key); historialMap.delete(String(v.key)); });
+          }
+          const compraMap = new Map(existentesCompra.map(v => [String(v.id), v]));
+          for (const item of comprasEntrantes) {
+            const contenido = x => JSON.stringify({ nombre:x.nombre, cantidad:x.cantidad ?? null, unidad:x.unidad || '', comprado:!!x.comprado, receta:x.receta || '', grupo:x.grupo || '', tipo:x.tipo || '', origenes:x.origenes || [] });
+            if ([...compraMap.values()].some(x => contenido(x) === contenido(item))) continue;
+            const originalId = String(item.id);
+            let id = originalId;
+            if (compraMap.has(id)) id = `import-${hashSimple(originalId + contenido(item))}`;
+            if (compraMap.has(id)) continue;
+            const copia = { ...clonarDato(item), id };
+            compraMap.set(id, copia);
+            storeCompra.put(copia);
+            resultado.compra++;
+          }
+          setResult(resultado);
+        } catch (error) {
+          try { tx.abort(); } catch (_) {}
+        }
+      };
+      reqHistorial.onerror = () => { try { tx.abort(); } catch (_) {} };
+      reqHistorial.onsuccess = () => { existentesHistorial = reqHistorial.result || []; historialListo = true; aplicar(); };
+      reqCompra.onerror = () => { try { tx.abort(); } catch (_) {} };
+      reqCompra.onsuccess = () => { existentesCompra = reqCompra.result || []; compraLista = true; aplicar(); };
+    }).then(res => { if (res) resultado = res; });
+    for (const r of cambios) {
+      const base = bases.get(String(r.id));
+      const indice = recetas.findIndex(x => String(x.id) === String(r.id));
+      if (indice >= 0) recetas[indice] = { ...clonarDato(actuales.get(String(r.id))), ...clonarDato(r), id: base.id };
+    }
+    pintarFiltros();
+    pintarPanel();
+    pintarRejilla();
+    if (actual) {
+      const actualizada = recetas.find(x => String(x.id) === String(actual.id));
+      if (actualizada) actual = actualizada;
+    }
+    alert(`Importación terminada.\nRecetas restauradas: ${resultado.recetas}.\nVersiones de historial añadidas: ${resultado.historial}.\nProductos de compra añadidos: ${resultado.compra}.\nIDs ajenos omitidos: ${desconocidas.length}.\nNo se ha creado ni eliminado ninguna receta.`);
+  } catch (err) {
+    console.error('Recueil: importación cancelada o fallida.', err);
+    alert('No se pudo importar la copia: ' + (err?.message || err));
+  }
 }
 function aplanarParaComparacion(valor, ruta = '', salida = {}, profundidad = 0) {
   if (profundidad > 8) {
@@ -728,7 +918,7 @@ async function mostrarHistorial(r){
     if(!v || !v.receta || String(v.receta.id)!==String(r.id))return;
     if(!confirm(`Se restaurará la versión del ${fecha(v.fecha)}. La versión actual se guardará como una nueva entrada del historial. Las versiones posteriores no se eliminarán. ¿Continuar?`))return;
     try{
-      const restaurada={...v.receta,id:r.id,fechaActualizacion:new Date().toISOString()};
+      const restaurada={...r,...v.receta,id:r.id,fechaActualizacion:new Date().toISOString()};
       await guardarRecetaLocal(restaurada,r);
       cerrar();
       pintarFiltros();pintarRejilla();

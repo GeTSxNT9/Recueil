@@ -183,3 +183,27 @@ main{max-width:1180px;margin:0 auto;padding:0 1.25rem 6rem}
 .compra-nuevo{margin-top:1.2rem;padding:1rem;border:1px solid var(--linea)}.compra-nuevo h4{margin:0 0 .7rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}.compra-nuevo-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.6rem}.compra-nuevo>.boton{margin-top:.7rem}.compra-herramientas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--linea)}.compra-herramientas button{font-size:.75rem}
 @media(max-width:560px){.compra-dialog{max-height:100dvh}.compra-fila{grid-template-columns:1.3rem minmax(0,1fr)}.compra-fila-acciones{grid-column:2;justify-content:flex-end}.compra-nuevo-grid{grid-template-columns:1fr 1fr}.compra-nuevo-grid label:first-child{grid-column:1/-1}}
 @media print{body.compra-abierta .top,body.compra-abierta main,body.compra-abierta .detalle{display:none!important}.compra-overlay{position:static!important;display:block!important;background:white!important;color:black!important}.compra-overlay .velo,.compra-overlay .pie-filtros,.compra-overlay .compra-nuevo,.compra-overlay .compra-herramientas,.compra-fila-acciones{display:none!important}.compra-overlay .hoja-filtros{position:static!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:white!important;color:black!important}.compra-overlay .compra-fila{break-inside:avoid}.compra-overlay input{border:0!important;color:black!important}.compra-overlay .compra-fila-contenido small{color:#444!important}}
+
+/* Accesibilidad y preparación de impresión */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.editor-abierto{overflow:hidden}
+.editor-dialog{overscroll-behavior:contain}
+.editor-item-head button:focus-visible,.editor-add:focus-visible,.editor-save:focus-visible,.editor-cancel:focus-visible{outline-offset:2px}
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .detalle{background:#fff!important;color:#111!important}
+  .detalle .ficha{max-width:none!important;padding:0!important;font-size:11pt!important}
+  .detalle .marco{border:0!important;padding:0!important;break-inside:avoid}
+  .detalle .foto{max-height:105mm!important;object-fit:contain!important}
+  .detalle .ingredientes li,.detalle .pasos li,.detalle .notas{break-inside:avoid}
+  .detalle .ingredientes{columns:2}
+  .detalle .pasos li{padding:.65rem 0!important;line-height:1.45!important}
+  .detalle .sec{margin:1.2rem 0 .6rem!important}
+  .detalle .ingredientes input{display:none!important}
+  .detalle .ingredientes label{padding:.2rem 0!important}
+  .editor-overlay,.panel:not(.compra-overlay){display:none!important}
+}
+@media(max-width:600px){
+  .editor-dialog{overscroll-behavior:contain}
+}
