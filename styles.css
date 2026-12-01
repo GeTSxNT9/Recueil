@@ -144,3 +144,4 @@ main{max-width:1180px;margin:0 auto;padding:0 1.25rem 6rem}
 .grande .foto{aspect-ratio:auto;height:auto;max-height:78vh}
 .foto{object-position:center 45%}
 .descripcion{text-align:center;max-width:680px;margin:-.35rem auto 1.25rem;color:var(--suave);font-size:.96rem;line-height:1.55}
+.acciones-top{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}.acciones-top button{font-size:.72rem}.top{display:flex;justify-content:space-between;align-items:center;gap:1rem}

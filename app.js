@@ -11,6 +11,18 @@ let orden = leer('orden', 'volumen'), vista = leer('vista', 'rejilla');
 if (!['volumen', 'az', 'nuevas'].includes(orden)) orden = 'az';
 if (!['rejilla', 'lista'].includes(vista)) vista = 'rejilla';
 
+/* ---------- Persistencia local-first ---------- */
+const DB_NAME = 'recueil-local', DB_VERSION = 1;
+function abrirDB() { return new Promise((resolve, reject) => { if (!('indexedDB' in window)) return reject(new Error('IndexedDB no disponible')); const req = indexedDB.open(DB_NAME, DB_VERSION); req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains('recetas')) db.createObjectStore('recetas', { keyPath: 'id' }); if (!db.objectStoreNames.contains('historial')) db.createObjectStore('historial', { keyPath: 'key' }); if (!db.objectStoreNames.contains('compra')) db.createObjectStore('compra', { keyPath: 'id' }); }; req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); }); }
+async function dbAll(store) { const db = await abrirDB(); return new Promise((resolve,reject)=>{ const q=db.transaction(store).objectStore(store).getAll(); q.onsuccess=()=>resolve(q.result); q.onerror=()=>reject(q.error); }); }
+async function dbPut(store, value) { const db=await abrirDB(); return new Promise((resolve,reject)=>{ const tx=db.transaction(store,'readwrite'); tx.objectStore(store).put(value); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); }); }
+async function dbDelete(store, key) { const db=await abrirDB(); return new Promise((resolve,reject)=>{ const tx=db.transaction(store,'readwrite'); tx.objectStore(store).delete(key); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); }); }
+async function guardarRecetaLocal(r, previo) { if (previo) await dbPut('historial',{key:`${r.id}:${Date.now()}`, id:r.id, fecha:new Date().toISOString(), receta:JSON.parse(JSON.stringify(previo))}); await dbPut('recetas',r); const i=recetas.findIndex(x=>x.id===r.id); if(i<0) recetas.push(r); else recetas[i]=r; }
+function exportarJSON() { const blob=new Blob([JSON.stringify(recetas,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='recueil-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+$('#exportar').onclick=exportarJSON;
+$('#nueva').onclick=()=>editarReceta(null);
+$('#compra').onclick=mostrarCompra;
+
 /* ---------- Tema ---------- */
 function pintarTema() { $('#tema').textContent = document.documentElement.dataset.tema === 'oscuro' ? 'Modo claro' : 'Modo oscuro'; }
 $('#tema').onclick = () => {
@@ -159,7 +171,7 @@ function abrir(r) {
   d.innerHTML = `
     <div class="barra">
       <button id="cerrar" class="texto">← Volver</button>
-      <button id="cocina" class="texto" aria-pressed="false">Modo cocina</button>
+      <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="editar" class="texto">Editar</button><button id="cocina" class="texto" aria-pressed="false">Modo cocina</button>
     </div>
     <div class="ficha">
       <span class="sello">— ${esc(r.categoria)} —</span>
@@ -189,6 +201,8 @@ function abrir(r) {
     mas.onclick = () => { if (raciones < 40) { raciones++; pintarIngredientes(); } };
   }
   $('#cerrar').onclick = () => { location.hash = ''; };
+  $('#editar').onclick=()=>editarReceta(r);
+  $('#anadir-compra').onclick=()=>anadirCompra(r);
   $('#borrar-receta').onclick = () => abrirDialogoBorrar(r);
   $('#cocina').onclick = alternarCocina;
 }
@@ -231,7 +245,7 @@ Promise.all([
   data.forEach(r => {
     if (typeof r.volumen === 'number') r.volumen = String(r.volumen).padStart(2, '0') + (nombres[r.volumen] ? '. ' + nombres[r.volumen] : '');
   });
-  recetas = data; pintarFiltros(); pintarRejilla(); ruta();
+  dbAll('recetas').then(locales=>{ const mapa=new Map(data.map(r=>[r.id,r])); locales.forEach(r=>mapa.set(r.id,r)); recetas=[...mapa.values()]; pintarFiltros(); pintarRejilla(); ruta(); }).catch(()=>{ recetas=data; pintarFiltros(); pintarRejilla(); ruta(); });
 }).catch(e => { $('#vacio').hidden = false; $('#vacio').textContent = 'No se pudieron mostrar las recetas (' + e.message + '). Si abres index.html directamente desde el ordenador, usa un servidor local o súbelo a GitHub Pages.'; });
 
 /* ---------- Eliminar receta (API de GitHub) ---------- */
@@ -288,3 +302,30 @@ $('#dlg-ok').onclick = async () => {
     $('#cuenta').textContent += '  ·  Receta eliminada: GitHub Pages tardará 1-2 minutos en actualizarse.';
   } catch (e) { est.textContent = e.message; $('#dlg-ok').disabled = false; }
 };
+
+/* ---------- Editor, historial y lista de la compra ---------- */
+function editarReceta(r) {
+  const titulo=prompt('Título de la receta:',r?.titulo||''); if(titulo===null)return; if(!titulo.trim()){alert('El título es obligatorio.');return;}
+  const descripcion=prompt('Descripción breve (opcional):',r?.descripcion||''); if(descripcion===null)return;
+  const rawIng=prompt('Ingredientes, uno por línea (conserva el texto original):',(r?.ingredientes||[]).map(i=>[i.cantidad??'',i.unidad||'',i.nombre||i.texto||''].filter(Boolean).join(' ')).join('\n')); if(rawIng===null)return;
+  const rawPasos=prompt('Pasos, uno por línea:',(r?.pasos||[]).map(x=>typeof x==='string'?x:(x.grupo||'')).join('\n')); if(rawPasos===null)return;
+  const notas=prompt('Notas (opcional):',r?.notas||''); if(notas===null)return;
+  const id=r?.id||('receta-'+Date.now().toString(36));
+  const nuevo={...(r||{}),id,titulo:titulo.trim(),descripcion:descripcion.trim(),notas:notas.trim(),ingredientes:rawIng.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({nombre:x,cantidad:null,unidad:'',texto:x})),pasos:rawPasos.split('\n').map(x=>x.trim()).filter(Boolean),fecha:r?.fecha||new Date().toISOString().slice(0,10),fechaActualizacion:new Date().toISOString(),schemaVersion:1};
+  guardarRecetaLocal(nuevo,r).then(()=>{pintarFiltros();pintarRejilla();location.hash=id;}).catch(e=>alert('No se pudo guardar localmente: '+e.message));
+}
+async function anadirCompra(r) {
+  const factor=r.raciones? raciones/r.raciones:1;
+  for(const i of (r.ingredientes||[])){const id='c-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); await dbPut('compra',{id,nombre:i.nombre||i.texto||'Ingrediente',cantidad:i.cantidad==null?null:i.cantidad*factor,unidad:i.unidad||'',comprado:false,receta:r.titulo,grupo:i.grupo||''});}
+  alert('Ingredientes añadidos a la lista de compra.');
+}
+async function mostrarCompra(){
+  const items=await dbAll('compra'); const overlay=document.createElement('div'); overlay.className='panel'; overlay.style.zIndex='40'; overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros" role="dialog" aria-modal="true"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Lista de la compra</h3><i></i></div><div id="compra-items"></div><label class="campo">Añadir producto<input id="compra-nuevo" placeholder="Producto"></label><button id="compra-add" class="boton">Añadir</button><button id="compra-copiar" class="texto">Copiar lista</button></div><div class="pie-filtros"><button id="compra-cerrar" class="texto">Cerrar</button><button id="compra-limpiar" class="texto">Vaciar lista</button></div></section>`; document.body.append(overlay);
+  const render=()=>{const cont=overlay.querySelector('#compra-items');cont.innerHTML=items.map(i=>`<label class="chk"><input type="checkbox" data-id="${esc(i.id)}" ${i.comprado?'checked':''}> ${esc(i.nombre)} ${i.cantidad!=null?esc(i.cantidad)+' ':''}${esc(i.unidad)} <small>— ${esc(i.receta||'Manual')}</small><button data-del="${esc(i.id)}" aria-label="Eliminar">×</button></label>`).join('')||'<p class="dlg-texto">La lista está vacía.</p>';}; render();
+  overlay.querySelector('.velo').onclick=()=>overlay.remove(); overlay.querySelector('#compra-cerrar').onclick=()=>overlay.remove();
+  overlay.querySelector('#compra-items').onchange=async e=>{if(e.target.dataset.id){const i=items.find(x=>x.id===e.target.dataset.id);i.comprado=e.target.checked;await dbPut('compra',i);}};
+  overlay.querySelector('#compra-items').onclick=async e=>{if(e.target.dataset.del){await dbDelete('compra',e.target.dataset.del);items.splice(items.findIndex(x=>x.id===e.target.dataset.del),1);render();}};
+  overlay.querySelector('#compra-add').onclick=async()=>{const n=overlay.querySelector('#compra-nuevo').value.trim();if(!n)return;const i={id:'manual-'+Date.now(),nombre:n,cantidad:null,unidad:'',comprado:false,receta:'Manual'};items.push(i);await dbPut('compra',i);render();overlay.querySelector('#compra-nuevo').value='';};
+  overlay.querySelector('#compra-copiar').onclick=()=>{const text=items.map(i=>`${i.comprado?'[x]':'[ ]'} ${i.nombre}${i.cantidad!=null?' '+i.cantidad:''} ${i.unidad}`).join('\n');navigator.clipboard?.writeText(text).then(()=>alert('Lista copiada.')).catch(()=>prompt('Copia la lista:',text));};
+  overlay.querySelector('#compra-limpiar').onclick=async()=>{for(const i of items)await dbDelete('compra',i.id);items.length=0;render();};
+}
