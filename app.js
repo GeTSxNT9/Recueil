@@ -122,6 +122,33 @@ async function guardarRecetaLocal(r, previo) {
   // Actualizar memoria únicamente después de confirmar toda la transacción.
   recetas[indice] = copiaNueva;
 }
+async function exportarJSON() {
+  try {
+    // La exportación es una copia de seguridad; nunca modifica IndexedDB ni el catálogo.
+    const copia = {
+      schemaVersion: 1,
+      exportedAt: new Date().toISOString(),
+      recetas: JSON.parse(JSON.stringify(recetas)),
+      historial: await dbAll('historial'),
+      compra: await dbAll('compra')
+    };
+    const blob = new Blob([JSON.stringify(copia, null, 2)], {
+      type: 'application/json;charset=utf-8'
+    });
+    const url = URL.createObjectURL(blob);
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = `recueil-copia-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(enlace);
+    enlace.click();
+    enlace.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (error) {
+    console.error('Recueil: no se pudo crear la copia de seguridad.', error);
+    alert('No se pudo exportar la copia de seguridad: ' + (error?.message || error));
+  }
+}
+
 $('#exportar').onclick=exportarJSON;
 $('#importar').onclick=()=>$('#archivo-importar').click();
 $('#archivo-importar').onchange=importarJSON;
