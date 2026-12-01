@@ -13,12 +13,110 @@ if (!['rejilla', 'lista'].includes(vista)) vista = 'rejilla';
 
 /* ---------- Persistencia local-first ---------- */
 const DB_NAME = 'recueil-local', DB_VERSION = 1;
-function abrirDB() { return new Promise((resolve, reject) => { if (!('indexedDB' in window)) return reject(new Error('IndexedDB no disponible')); const req = indexedDB.open(DB_NAME, DB_VERSION); req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains('recetas')) db.createObjectStore('recetas', { keyPath: 'id' }); if (!db.objectStoreNames.contains('historial')) db.createObjectStore('historial', { keyPath: 'key' }); if (!db.objectStoreNames.contains('compra')) db.createObjectStore('compra', { keyPath: 'id' }); }; req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); }); }
-async function dbAll(store) { const db = await abrirDB(); return new Promise((resolve,reject)=>{ const q=db.transaction(store).objectStore(store).getAll(); q.onsuccess=()=>resolve(q.result); q.onerror=()=>reject(q.error); }); }
-async function dbPut(store, value) { const db=await abrirDB(); return new Promise((resolve,reject)=>{ const tx=db.transaction(store,'readwrite'); tx.objectStore(store).put(value); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); }); }
-async function dbDelete(store, key) { const db=await abrirDB(); return new Promise((resolve,reject)=>{ const tx=db.transaction(store,'readwrite'); tx.objectStore(store).delete(key); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); }); }
-async function guardarRecetaLocal(r, previo) { if (!esRecetaExistente(r) || !previo || String(r.id)!==String(previo.id)) throw new Error('Operación bloqueada: solo se pueden modificar recetas que ya existen en el catálogo original.'); if (previo) { await dbPut('historial',{key:`${r.id}:${Date.now()}`, id:r.id, fecha:new Date().toISOString(), receta:JSON.parse(JSON.stringify(previo))}); const hs=(await dbAll('historial')).filter(v=>String(v.id)===String(r.id)).sort((a,b)=>b.fecha.localeCompare(a.fecha)); for(const v of hs.slice(20)) await dbDelete('historial',v.key); } await dbPut('recetas',r); const i=recetas.findIndex(x=>String(x.id)===String(r.id)); if(i<0) throw new Error('La receta ya no existe en la colección cargada.'); recetas[i]=r; }
-async function exportarJSON() { const [historial, compra] = await Promise.all([dbAll('historial').catch(()=>[]), dbAll('compra').catch(()=>[])]); const backup={format:'recueil-backup',version:2,exportado:new Date().toISOString(),recetas,historial,compra}; const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='recueil-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+function abrirDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('IndexedDB no disponible'));
+    let req, bloqueada = false;
+    try { req = indexedDB.open(DB_NAME, DB_VERSION); }
+    catch (error) { reject(error); return; }
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains('recetas')) db.createObjectStore('recetas', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('historial')) db.createObjectStore('historial', { keyPath: 'key' });
+      if (!db.objectStoreNames.contains('compra')) db.createObjectStore('compra', { keyPath: 'id' });
+    };
+    req.onblocked = () => {
+      bloqueada = true;
+      reject(new Error('La base de datos está bloqueada por otra pestaña. Cierra las demás pestañas de Recueil e inténtalo de nuevo.'));
+    };
+    req.onerror = () => reject(req.error || new Error('No se pudo abrir la base de datos local.'));
+    req.onsuccess = () => {
+      const db = req.result;
+      if (bloqueada) { db.close(); return; }
+      db.onversionchange = () => db.close();
+      resolve(db);
+    };
+  });
+}
+function ejecutarTransaccion(storeNames, mode, configurar) {
+  return abrirDB().then(db => new Promise((resolve, reject) => {
+    let tx, resultado;
+    try {
+      tx = db.transaction(storeNames, mode);
+      configurar(tx, value => { resultado = value; });
+    } catch (error) {
+      db.close();
+      reject(error);
+      return;
+    }
+    let terminado = false;
+    const fallar = error => {
+      if (terminado) return;
+      terminado = true;
+      db.close();
+      reject(error || new Error('La operación local no se ha completado.'));
+    };
+    tx.oncomplete = () => {
+      if (terminado) return;
+      terminado = true;
+      db.close();
+      resolve(resultado);
+    };
+    tx.onerror = () => fallar(tx.error);
+    tx.onabort = () => fallar(tx.error || new Error('La operación local se ha cancelado.'));
+  }));
+}
+async function dbAll(store) {
+  return ejecutarTransaccion(store, 'readonly', (tx, setResult) => {
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => setResult(req.result || []);
+    req.onerror = () => { try { tx.abort(); } catch (_) {} };
+  });
+}
+async function dbPut(store, value) {
+  return ejecutarTransaccion(store, 'readwrite', tx => {
+    const req = tx.objectStore(store).put(value);
+    req.onerror = () => { try { tx.abort(); } catch (_) {} };
+  });
+}
+async function dbDelete(store, key) {
+  return ejecutarTransaccion(store, 'readwrite', tx => {
+    const req = tx.objectStore(store).delete(key);
+    req.onerror = () => { try { tx.abort(); } catch (_) {} };
+  });
+}
+async function guardarRecetaLocal(r, previo) {
+  const indice = recetas.findIndex(x => String(x.id) === String(r?.id));
+  if (!esRecetaExistente(r) || !previo || String(r.id) !== String(previo.id) ||
+      indice < 0 || !esRecetaExistente(recetas[indice])) {
+    throw new Error('Operación bloqueada: solo se pueden modificar recetas que ya existen en el catálogo original.');
+  }
+  const copiaPrevia = JSON.parse(JSON.stringify(previo));
+  const copiaNueva = JSON.parse(JSON.stringify(r));
+  const fecha = new Date().toISOString();
+  const sufijo = (typeof crypto !== 'undefined' && crypto.randomUUID)
+    ? crypto.randomUUID() : Math.random().toString(36).slice(2);
+  const entrada = { key: `${r.id}:${Date.now()}:${sufijo}`, id: r.id, fecha, receta: copiaPrevia };
+  await ejecutarTransaccion(['recetas', 'historial'], 'readwrite', tx => {
+    const storeHist = tx.objectStore('historial');
+    const req = storeHist.getAll();
+    req.onerror = () => { try { tx.abort(); } catch (_) {} };
+    req.onsuccess = () => {
+      try {
+        const anteriores = (req.result || [])
+          .filter(v => String(v.id) === String(r.id))
+          .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
+        storeHist.put(entrada);
+        for (const v of anteriores.slice(19)) storeHist.delete(v.key);
+        tx.objectStore('recetas').put(copiaNueva);
+      } catch (_) {
+        try { tx.abort(); } catch (_) {}
+      }
+    };
+  });
+  // Actualizar memoria únicamente después de confirmar toda la transacción.
+  recetas[indice] = copiaNueva;
+}
 $('#exportar').onclick=exportarJSON;
 $('#importar').onclick=()=>$('#archivo-importar').click();
 $('#archivo-importar').onchange=importarJSON;
@@ -322,10 +420,24 @@ async function importarJSON(e){
     const conflictos=entrantes.filter(r=>actuales.has(String(r.id))&&JSON.stringify(actuales.get(String(r.id)))!==JSON.stringify(r));
     const aceptar=confirm(`Copia analizada:\n${nuevas.length} recetas nuevas.\n${iguales.length} ya idénticas.\n${conflictos.length} con el mismo ID pero contenido diferente.\n\nNo se crearán recetas nuevas. Los IDs ausentes y los conflictos se omitirán para proteger los datos locales. ¿Continuar?`);if(!aceptar)return;
     // No se añaden recetas nuevas desde la interfaz. Solo se recuperan historial y compra.
-    let h=0,c=0;
-    if(Array.isArray(backup.historial)){for(const v of backup.historial){if(v?.key&&v?.id!=null){await dbPut('historial',v);h++;}}}
-    if(Array.isArray(backup.compra)){for(const item of backup.compra){if(item?.id){await dbPut('compra',item);c++;}}}
-    pintarFiltros();pintarRejilla();alert(`Importación terminada.\nRecetas nuevas omitidas (la app no permite crearlas): ${nuevas.length}.\nConflictos omitidos: ${conflictos.length}.\nVersiones de historial importadas: ${h}.\nProductos de compra importados: ${c}.\nNo se ha creado, sobrescrito ni eliminado ninguna receta existente.`);
+    let h=0,c=0,hOmitidas=0,cOmitidos=0;
+    if(Array.isArray(backup.historial)){
+      for(const v of backup.historial){
+        const id=v?.id==null?'':String(v.id);
+        if(v?.key && id && idsCatalogoBase.has(id) && v.receta &&
+           String(v.receta.id)===id && typeof v.fecha==='string'){
+          await dbPut('historial',v);h++;
+        } else hOmitidas++;
+      }
+    }
+    if(Array.isArray(backup.compra)){
+      for(const item of backup.compra){
+        if(item?.id && typeof item.nombre==='string' && item.nombre.trim()){
+          await dbPut('compra',item);c++;
+        } else cOmitidos++;
+      }
+    }
+    pintarFiltros();pintarRejilla();alert(`Importación terminada.\nRecetas nuevas omitidas (la app no permite crearlas): ${nuevas.length}.\nConflictos omitidos: ${conflictos.length}.\nVersiones de historial importadas: ${h} (omitidas por no pertenecer al catálogo: ${hOmitidas}).\nProductos de compra importados: ${c} (inválidos: ${cOmitidos}).\nNo se ha creado, sobrescrito ni eliminado ninguna receta existente.`);
   }catch(err){alert('No se pudo importar: '+err.message);}
 }
 async function mostrarHistorial(r){
