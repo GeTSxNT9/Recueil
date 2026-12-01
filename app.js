@@ -17,8 +17,8 @@ function abrirDB() { return new Promise((resolve, reject) => { if (!('indexedDB'
 async function dbAll(store) { const db = await abrirDB(); return new Promise((resolve,reject)=>{ const q=db.transaction(store).objectStore(store).getAll(); q.onsuccess=()=>resolve(q.result); q.onerror=()=>reject(q.error); }); }
 async function dbPut(store, value) { const db=await abrirDB(); return new Promise((resolve,reject)=>{ const tx=db.transaction(store,'readwrite'); tx.objectStore(store).put(value); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); }); }
 async function dbDelete(store, key) { const db=await abrirDB(); return new Promise((resolve,reject)=>{ const tx=db.transaction(store,'readwrite'); tx.objectStore(store).delete(key); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); }); }
-async function guardarRecetaLocal(r, previo) { if (previo) await dbPut('historial',{key:`${r.id}:${Date.now()}`, id:r.id, fecha:new Date().toISOString(), receta:JSON.parse(JSON.stringify(previo))}); await dbPut('recetas',r); const i=recetas.findIndex(x=>x.id===r.id); if(i<0) recetas.push(r); else recetas[i]=r; }
-function exportarJSON() { const blob=new Blob([JSON.stringify(recetas,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='recueil-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+async function guardarRecetaLocal(r, previo) { if (previo) { await dbPut('historial',{key:`${r.id}:${Date.now()}`, id:r.id, fecha:new Date().toISOString(), receta:JSON.parse(JSON.stringify(previo))}); const hs=(await dbAll('historial')).filter(v=>String(v.id)===String(r.id)).sort((a,b)=>b.fecha.localeCompare(a.fecha)); for(const v of hs.slice(20)) await dbDelete('historial',v.key); } await dbPut('recetas',r); const i=recetas.findIndex(x=>x.id===r.id); if(i<0) recetas.push(r); else recetas[i]=r; }
+async function exportarJSON() { const [historial, compra] = await Promise.all([dbAll('historial').catch(()=>[]), dbAll('compra').catch(()=>[])]); const backup={format:'recueil-backup',version:2,exportado:new Date().toISOString(),recetas,historial,compra}; const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='recueil-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
 $('#exportar').onclick=exportarJSON;
 $('#importar').onclick=()=>$('#archivo-importar').click();
 $('#archivo-importar').onchange=importarJSON;
@@ -45,7 +45,7 @@ function filtradas() {
     (!selVol.size || selVol.has(String(r.volumen))) &&
     (!selCat.size || selCat.has(r.categoria)) &&
     [...selEtq].every(t => (r.etiquetas || []).includes(t)) &&
-    (!q || norm(r.titulo).includes(q) || r.ingredientes.some(i => i.nombre && norm(i.nombre).includes(q))));
+    (!q || norm(r.titulo).includes(q) || (r.ingredientes || []).some(i => i.nombre && norm(i.nombre).includes(q))));
 }
 function ordenadas(l) {
   const c = [...l];
@@ -147,11 +147,14 @@ function secciones(ings) {
 }
 function pintarIngredientes() {
   const k = actual.raciones ? raciones / actual.raciones : 1;
+  const checks = leer('checks:'+actual.id, '{}'); let marcados={}; try{marcados=JSON.parse(checks)}catch(e){}
+  let indice=0;
   $('#ings').innerHTML = secciones(actual.ingredientes).map((s, n) => (n ? sec(s.titulo) : '') + '<ul class="ingredientes">' + s.items.map(i => {
-    const c = i.cantidad == null ? null : i.cantidad * k;
+    const idx=indice++, c = i.cantidad == null ? null : i.cantidad * k;
     const q = c == null ? (i.texto || (i.pendiente ? 'por confirmar' : 'al gusto')) : fmt(c, i.unidad) + (i.unidad ? ' ' + unidad(i.unidad, c) : '');
-    return `<li><label><input type="checkbox"><span class="n">${esc(cap(i.nombre))}</span><i class="l"></i><b>${esc(q)}</b></label></li>`;
+    return `<li><label><input type="checkbox" data-check="${idx}" ${marcados[idx]?'checked':''}><span class="n">${esc(cap(i.nombre || i.texto || 'Ingrediente'))}</span><i class="l"></i><b>${esc(q)}</b></label></li>`;
   }).join('') + '</ul>').join('');
+  $('#ings').onchange=e=>{const el=e.target.closest('input[data-check]');if(!el)return;marcados[el.dataset.check]=el.checked;guardar('checks:'+actual.id,JSON.stringify(marcados));};
   const n = $('#n'); if (n) n.textContent = raciones;
 }
 function pasosHTML(pasos) {
@@ -172,12 +175,11 @@ function abrir(r) {
   d.innerHTML = `
     <div class="barra">
       <button id="cerrar" class="texto">← Volver</button>
-      <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="editar" class="texto">Editar</button><button id="historial" class="texto">Historial</button><button id="cocina" class="texto" aria-pressed="false">Modo cocina</button>
+      <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="editar" class="texto">Editar</button><button id="historial" class="texto">Historial</button><button id="compartir-receta" class="texto">Compartir</button><button id="imprimir-receta" class="texto">Imprimir</button><button id="cocina" class="texto" aria-pressed="false">Modo cocina</button>
     </div>
     <div class="ficha">
       <span class="sello">— ${esc(r.categoria)} —</span>
       <h2>${esc(r.titulo)}</h2>
-      ${r.descripcion ? `<p class="descripcion">${esc(r.descripcion)}</p>` : ''}
       <p class="datos">${esc(/^00\b/.test(r.volumen) ? 'Restaurantes' : r.volumen.replace(/^\d+\.\s*/, 'Volumen ' + r.volumen.slice(0, 2) + ': '))}${r.origen ? ' / ' + esc(r.origen) : ''}</p>
       ${r.tipo ? `<p class="datos">${esc(r.tipo)}</p>` : ''}
       ${r.etiquetas && r.etiquetas.length ? `<p class="datos">${esc(r.etiquetas.map(cap).join(' / '))}</p>` : ''}
@@ -185,12 +187,14 @@ function abrir(r) {
       ${r.imagenTipo ? `<p class="datos">${r.imagenTipo === 'restaurante' ? 'Fotografía del menú de Camposanto' : 'Imagen ilustrativa de referencia; no corresponde necesariamente al emplatado de Camposanto'}</p>` : ''}
       ${marco(r, 'grande')}
       ${(r.imagenes || []).map(s => `<div class="marco grande"><div class="in"><img class="foto" src="${esc(s)}" alt="${esc(r.titulo)}" loading="lazy"></div></div>`).join('')}
+      ${r.descripcion ? `<p class="descripcion">${esc(r.descripcion)}</p>` : ''}
       ${secciones(r.ingredientes).length ? sec(secciones(r.ingredientes)[0].titulo) : ''}
       ${r.raciones ? `<div class="escalador">Raciones <button id="menos" aria-label="Menos raciones">−</button><b id="n"></b><button id="mas" aria-label="Más raciones">+</button></div>` : ''}
       <div id="ings"></div>
       ${sec('Elaboración')}
       ${pasosHTML(r.pasos)}
-      ${r.notas ? sec('Notas') + `<div class="notas"><p>${esc(r.notas)}</p></div>` : ''}
+      ${r.notas ? sec('Notas') + `<div class="notas"><p>${esc(Array.isArray(r.notas)?r.notas.join('\n'):r.notas)}</p></div>` : ''}
+      ${(r.fuentes || r.fuente) ? sec('Fuentes y procedencia') + `<div class="notas"><p>${esc(Array.isArray(r.fuentes)?r.fuentes.map(f=>typeof f==='string'?f:[f.titulo,f.autor,f.url,f.pagina].filter(Boolean).join(' · ')).join('\n'):r.fuentes || r.fuente)}</p></div>` : ''}
       <div class="zona-borrar"><button id="borrar-receta" class="texto">Eliminar receta</button></div>
     </div>`;
   d.hidden = false; d.scrollTop = 0;
@@ -204,9 +208,16 @@ function abrir(r) {
   $('#cerrar').onclick = () => { location.hash = ''; };
   $('#editar').onclick=()=>editarReceta(r);
   $('#historial').onclick=()=>mostrarHistorial(r);
+  $('#imprimir-receta').onclick=()=>window.print();
+  $('#compartir-receta').onclick=()=>compartirReceta(r);
   $('#anadir-compra').onclick=()=>anadirCompra(r);
   $('#borrar-receta').onclick = () => abrirDialogoBorrar(r);
   $('#cocina').onclick = alternarCocina;
+}
+async function compartirReceta(r){
+  const url=location.href.split('#')[0]+'#'+encodeURIComponent(r.id);
+  const texto=`${r.titulo}\n${url}`;
+  try{if(navigator.share){await navigator.share({title:r.titulo,text:r.descripcion||r.titulo,url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(texto);alert('Enlace copiado.');}else prompt('Copia el enlace de la receta:',url);}catch(e){if(e.name!=='AbortError')prompt('Copia el enlace de la receta:',url);}
 }
 function cerrar() {
   $('#detalle').hidden = true;
@@ -307,16 +318,24 @@ $('#dlg-ok').onclick = async () => {
 
 /* ---------- Editor, historial y lista de la compra ---------- */
 function editarReceta(r) {
-  // Solo edición de recetas existentes. Se preservan íntegramente ingredientes,
-  // pasos, grupos y campos heredados que el editor todavía no administra.
+  // Editor exclusivamente para recetas existentes; los campos avanzados se editan como JSON
+  // para preservar con exactitud grupos, cantidades, objetos heredados y estructuras mixtas.
   if (!r || !recetas.some(x => String(x.id) === String(r.id))) return;
   const titulo=prompt('Título de la receta:',r.titulo||''); if(titulo===null)return;
   if(!titulo.trim()){alert('El título es obligatorio.');return;}
   const descripcion=prompt('Descripción breve (opcional):',r.descripcion||''); if(descripcion===null)return;
-  const notas=prompt('Notas (opcional):',typeof r.notas==='string'?r.notas:Array.isArray(r.notas)?r.notas.join('\n'):JSON.stringify(r.notas||'')); if(notas===null)return;
-  const id=r.id;
-  const nuevo={...r,id,titulo:titulo.trim(),descripcion:descripcion.trim(),notas:notas.trim(),fecha:r.fecha||new Date().toISOString().slice(0,10),fechaActualizacion:new Date().toISOString(),schemaVersion:r.schemaVersion||1};
-  guardarRecetaLocal(nuevo,r).then(()=>{pintarFiltros();pintarRejilla();location.hash=id;}).catch(e=>alert('No se pudo guardar localmente: '+e.message));
+  const notasBase=Array.isArray(r.notas)?r.notas.join('\n'):typeof r.notas==='string'?r.notas:JSON.stringify(r.notas||'');
+  const notas=prompt('Notas y consejos (opcional):',notasBase); if(notas===null)return;
+  const editarJSON=(label,value)=>{const raw=prompt(label+'\nPuedes cancelar para conservar el contenido actual.',JSON.stringify(value??[],null,2));if(raw===null)return {cancelado:true};try{return {value:JSON.parse(raw)};}catch(e){throw new Error(label+': JSON no válido ('+e.message+'). No se ha guardado ningún cambio.');}};
+  let ingredientes=r.ingredientes||[], pasos=r.pasos||[], fuentes=r.fuentes??r.fuente??[];
+  try {
+    if(confirm('¿Quieres editar también los ingredientes y sus grupos?')){const x=editarJSON('Ingredientes (array JSON)',ingredientes);if(x.cancelado)return; if(!Array.isArray(x.value))throw new Error('Los ingredientes deben ser una lista.');ingredientes=x.value;}
+    if(confirm('¿Quieres editar los pasos y sus grupos?')){const x=editarJSON('Pasos (array JSON)',pasos);if(x.cancelado)return; if(!Array.isArray(x.value))throw new Error('Los pasos deben ser una lista.');pasos=x.value;}
+    if(confirm('¿Quieres editar las fuentes y procedencia?')){const x=editarJSON('Fuentes (array u objeto JSON)',Array.isArray(fuentes)?fuentes:[fuentes]);if(x.cancelado)return; fuentes=x.value;}
+    const nuevo={...r,id:r.id,titulo:titulo.trim(),descripcion:descripcion.trim(),notas:notas.trim(),ingredientes,pasos,fecha:r.fecha||new Date().toISOString().slice(0,10),fechaActualizacion:new Date().toISOString(),schemaVersion:r.schemaVersion||1};
+    if(Array.isArray(fuentes)){nuevo.fuentes=fuentes;if(Object.prototype.hasOwnProperty.call(r,'fuente'))nuevo.fuente=r.fuente;}
+    guardarRecetaLocal(nuevo,r).then(()=>{pintarFiltros();pintarRejilla();location.hash=r.id;}).catch(e=>alert('No se pudo guardar localmente: '+e.message));
+  } catch(e){alert(e.message);}
 }
 async function anadirCompra(r) {
   const factor=r.raciones? raciones/r.raciones:1;
@@ -325,7 +344,7 @@ async function anadirCompra(r) {
 }
 async function mostrarCompra(){
   const items=await dbAll('compra'); const overlay=document.createElement('div'); overlay.className='panel'; overlay.style.zIndex='40'; overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros" role="dialog" aria-modal="true"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Lista de la compra</h3><i></i></div><div id="compra-items"></div><label class="campo">Añadir producto<input id="compra-nuevo" placeholder="Producto"></label><button id="compra-add" class="boton">Añadir</button><button id="compra-copiar" class="texto">Copiar lista</button></div><div class="pie-filtros"><button id="compra-cerrar" class="texto">Cerrar</button><button id="compra-limpiar" class="texto">Vaciar lista</button></div></section>`; document.body.append(overlay);
-  const render=()=>{const cont=overlay.querySelector('#compra-items');cont.innerHTML=items.map(i=>`<label class="chk"><input type="checkbox" data-id="${esc(i.id)}" ${i.comprado?'checked':''}> ${esc(i.nombre)} ${i.cantidad!=null?esc(i.cantidad)+' ':''}${esc(i.unidad)} <small>— ${esc(i.receta||'Manual')}</small><button data-del="${esc(i.id)}" aria-label="Eliminar">×</button></label>`).join('')||'<p class="dlg-texto">La lista está vacía.</p>';}; render();
+  const render=()=>{const cont=overlay.querySelector('#compra-items');cont.innerHTML=items.map(i=>`<label class="chk"><input type="checkbox" data-id="${esc(i.id)}" ${i.comprado?'checked':''}> ${esc(i.nombre)} ${i.cantidad!=null?esc(fmt(i.cantidad,i.unidad))+' ':''}${esc(i.unidad)} <small>— ${esc(i.receta||'Manual')}${i.grupo?' · '+esc(i.grupo):''}</small><button data-del="${esc(i.id)}" aria-label="Eliminar">×</button></label>`).join('')||'<p class="dlg-texto">La lista está vacía.</p>';}; render();
   overlay.querySelector('.velo').onclick=()=>overlay.remove(); overlay.querySelector('#compra-cerrar').onclick=()=>overlay.remove();
   overlay.querySelector('#compra-items').onchange=async e=>{if(e.target.dataset.id){const i=items.find(x=>x.id===e.target.dataset.id);i.comprado=e.target.checked;await dbPut('compra',i);}};
   overlay.querySelector('#compra-items').onclick=async e=>{if(e.target.dataset.del){await dbDelete('compra',e.target.dataset.del);items.splice(items.findIndex(x=>x.id===e.target.dataset.del),1);render();}};
@@ -340,12 +359,21 @@ async function importarJSON(e){
   const file=e.target.files?.[0]; e.target.value=''; if(!file)return;
   try{
     const parsed=JSON.parse(await file.text());
-    if(!Array.isArray(parsed)||!parsed.every(r=>r&&typeof r==='object'&&r.id!=null&&typeof r.titulo==='string')) throw new Error('El archivo no parece una colección válida de recetas.');
+    const backup=Array.isArray(parsed)?{recetas:parsed}:parsed;
+    const entrantes=backup?.recetas;
+    if(!Array.isArray(entrantes)||!entrantes.every(r=>r&&typeof r==='object'&&r.id!=null&&typeof r.titulo==='string')) throw new Error('El archivo no parece una copia válida de Recueil.');
+    const ids=new Set();for(const r of entrantes){const id=String(r.id);if(ids.has(id))throw new Error('El archivo contiene identificadores repetidos: '+id);ids.add(id);}
     const actuales=new Map(recetas.map(r=>[String(r.id),r]));
-    const entrantes=new Map(); for(const r of parsed){const id=String(r.id);if(entrantes.has(id))throw new Error('El archivo contiene identificadores repetidos: '+id);entrantes.set(id,r);}
-    const modo=confirm(`¿Aceptar la copia?\nAceptar: actualizar recetas con el mismo ID y añadir las que falten.\nCancelar: no importar.`); if(!modo)return;
-    for(const r of entrantes.values()){const previo=actuales.get(String(r.id));if(previo)await guardarRecetaLocal({...r,id:previo.id},previo);else{await dbPut('recetas',r);recetas.push(r);}}
-    pintarFiltros();pintarRejilla();alert('Copia importada. No se han eliminado recetas locales.');
+    const nuevas=entrantes.filter(r=>!actuales.has(String(r.id)));
+    // La app no crea recetas: los IDs ausentes se informan y se omiten incluso al importar copias.
+    const iguales=entrantes.filter(r=>actuales.has(String(r.id))&&JSON.stringify(actuales.get(String(r.id)))===JSON.stringify(r));
+    const conflictos=entrantes.filter(r=>actuales.has(String(r.id))&&JSON.stringify(actuales.get(String(r.id)))!==JSON.stringify(r));
+    const aceptar=confirm(`Copia analizada:\n${nuevas.length} recetas nuevas.\n${iguales.length} ya idénticas.\n${conflictos.length} con el mismo ID pero contenido diferente.\n\nNo se crearán recetas nuevas. Los IDs ausentes y los conflictos se omitirán para proteger los datos locales. ¿Continuar?`);if(!aceptar)return;
+    // No se añaden recetas nuevas desde la interfaz. Solo se recuperan historial y compra.
+    let h=0,c=0;
+    if(Array.isArray(backup.historial)){for(const v of backup.historial){if(v?.key&&v?.id!=null){await dbPut('historial',v);h++;}}}
+    if(Array.isArray(backup.compra)){for(const item of backup.compra){if(item?.id){await dbPut('compra',item);c++;}}}
+    pintarFiltros();pintarRejilla();alert(`Importación terminada.\nRecetas nuevas omitidas (la app no permite crearlas): ${nuevas.length}.\nConflictos omitidos: ${conflictos.length}.\nVersiones de historial importadas: ${h}.\nProductos de compra importados: ${c}.\nNo se ha creado, sobrescrito ni eliminado ninguna receta existente.`);
   }catch(err){alert('No se pudo importar: '+err.message);}
 }
 async function mostrarHistorial(r){
