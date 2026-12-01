@@ -20,7 +20,6 @@ async function dbDelete(store, key) { const db=await abrirDB(); return new Promi
 async function guardarRecetaLocal(r, previo) { if (previo) await dbPut('historial',{key:`${r.id}:${Date.now()}`, id:r.id, fecha:new Date().toISOString(), receta:JSON.parse(JSON.stringify(previo))}); await dbPut('recetas',r); const i=recetas.findIndex(x=>x.id===r.id); if(i<0) recetas.push(r); else recetas[i]=r; }
 function exportarJSON() { const blob=new Blob([JSON.stringify(recetas,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='recueil-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
 $('#exportar').onclick=exportarJSON;
-$('#nueva').onclick=()=>editarReceta(null);
 $('#compra').onclick=mostrarCompra;
 
 /* ---------- Tema ---------- */
@@ -305,13 +304,14 @@ $('#dlg-ok').onclick = async () => {
 
 /* ---------- Editor, historial y lista de la compra ---------- */
 function editarReceta(r) {
+  if (!r) return; // La app permite editar recetas existentes, no crear nuevas.
   const titulo=prompt('Título de la receta:',r?.titulo||''); if(titulo===null)return; if(!titulo.trim()){alert('El título es obligatorio.');return;}
   const descripcion=prompt('Descripción breve (opcional):',r?.descripcion||''); if(descripcion===null)return;
   const rawIng=prompt('Ingredientes, uno por línea (conserva el texto original):',(r?.ingredientes||[]).map(i=>[i.cantidad??'',i.unidad||'',i.nombre||i.texto||''].filter(Boolean).join(' ')).join('\n')); if(rawIng===null)return;
   const rawPasos=prompt('Pasos, uno por línea:',(r?.pasos||[]).map(x=>typeof x==='string'?x:(x.grupo||'')).join('\n')); if(rawPasos===null)return;
   const notas=prompt('Notas (opcional):',r?.notas||''); if(notas===null)return;
-  const id=r?.id||('receta-'+Date.now().toString(36));
-  const nuevo={...(r||{}),id,titulo:titulo.trim(),descripcion:descripcion.trim(),notas:notas.trim(),ingredientes:rawIng.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({nombre:x,cantidad:null,unidad:'',texto:x})),pasos:rawPasos.split('\n').map(x=>x.trim()).filter(Boolean),fecha:r?.fecha||new Date().toISOString().slice(0,10),fechaActualizacion:new Date().toISOString(),schemaVersion:1};
+  const id=r.id;
+  const nuevo={...r,id,titulo:titulo.trim(),descripcion:descripcion.trim(),notas:notas.trim(),ingredientes:rawIng.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({nombre:x,cantidad:null,unidad:'',texto:x})),pasos:rawPasos.split('\n').map(x=>x.trim()).filter(Boolean),fecha:r?.fecha||new Date().toISOString().slice(0,10),fechaActualizacion:new Date().toISOString(),schemaVersion:1};
   guardarRecetaLocal(nuevo,r).then(()=>{pintarFiltros();pintarRejilla();location.hash=id;}).catch(e=>alert('No se pudo guardar localmente: '+e.message));
 }
 async function anadirCompra(r) {
