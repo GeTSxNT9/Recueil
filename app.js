@@ -8,6 +8,11 @@ const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
 let recetas = [], selVol = new Set(), selCat = new Set(), selEtq = new Set(), busqueda = '', actual = null, raciones = 0, cocina = false, wake = null;
 let orden = leer('orden', 'volumen'), vista = leer('vista', 'rejilla');
+// IDs permitidos: únicamente los que llegan en el catálogo oficial.
+const idsCatalogoBase = new Set();
+function esRecetaExistente(r) {
+  return !!r && r.id != null && idsCatalogoBase.has(String(r.id));
+}
 if (!['volumen', 'az', 'nuevas'].includes(orden)) orden = 'az';
 if (!['rejilla', 'lista'].includes(vista)) vista = 'rejilla';
 
@@ -350,21 +355,55 @@ Promise.all([
   fetch('recipes.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status + ' en recipes.json'); return r.json(); }),
   fetch('volumes.json').then(r => r.ok ? r.json() : []).catch(() => [])
 ]).then(([data, vols]) => {
-  const nombres = {}; vols.forEach(v => { nombres[v.n] = v.nombre; });
+  if (!Array.isArray(data)) throw new Error('recipes.json no contiene una lista de recetas válida.');
+  const nombres = {};
+  (Array.isArray(vols) ? vols : []).forEach(v => { if (v && v.n != null) nombres[v.n] = v.nombre; });
+
+  // El catálogo remoto es la fuente principal y se pinta sin esperar a IndexedDB.
+  // Un fallo del almacenamiento local nunca debe dejar vacíos el catálogo y los filtros.
   data.forEach(r => {
-    if (typeof r.volumen === 'number') r.volumen = String(r.volumen).padStart(2, '0') + (nombres[r.volumen] ? '. ' + nombres[r.volumen] : '');
+    if (r && typeof r.volumen === 'number') {
+      r.volumen = String(r.volumen).padStart(2, '0') + (nombres[r.volumen] ? '. ' + nombres[r.volumen] : '');
+    }
   });
-  idsCatalogoBase.clear(); data.forEach(r=>idsCatalogoBase.add(String(r.id)));
-  dbAll('recetas').then(locales=>{ const mapa=new Map(data.map(r=>[String(r.id),r])); locales.forEach(r=>{ if (idsCatalogoBase.has(String(r.id))) mapa.set(String(r.id),r); }); recetas=[...mapa.values()]; pintarFiltros(); pintarRejilla(); ruta(); }).catch(()=>{ recetas=data; pintarFiltros(); pintarRejilla(); ruta(); });
-}).catch(e => { $('#vacio').hidden = false; $('#vacio').textContent = 'No se pudieron mostrar las recetas (' + e.message + '). Si abres index.html directamente desde el ordenador, usa un servidor local o súbelo a GitHub Pages.'; });
+  idsCatalogoBase.clear();
+  data.forEach(r => { if (r && r.id != null) idsCatalogoBase.add(String(r.id)); });
+  recetas = data.slice();
+  pintarFiltros();
+  pintarPanel();
+  pintarRejilla();
+  ruta();
+
+  // Incorporar únicamente cambios locales pertenecientes al catálogo original.
+  dbAll('recetas').then(locales => {
+    if (!Array.isArray(locales) || !locales.length) return;
+    const mapa = new Map(data.map(r => [String(r.id), r]));
+    locales.forEach(local => {
+      if (!local || local.id == null || !idsCatalogoBase.has(String(local.id))) return;
+      const base = mapa.get(String(local.id));
+      if (!base) return;
+      if (typeof local.titulo !== 'string') return;
+      if (Object.prototype.hasOwnProperty.call(base, 'ingredientes') &&
+          Array.isArray(local.ingredientes) !== Array.isArray(base.ingredientes)) return;
+      if (Object.prototype.hasOwnProperty.call(base, 'pasos') &&
+          Array.isArray(local.pasos) !== Array.isArray(base.pasos)) return;
+      mapa.set(String(local.id), { ...base, ...local, id: base.id });
+    });
+    recetas = [...mapa.values()];
+    pintarFiltros();
+    pintarPanel();
+    pintarRejilla();
+    ruta();
+  }).catch(error => {
+    console.warn('Recueil: no se pudieron leer los cambios locales; se mantiene el catálogo remoto.', error);
+  });
+}).catch(e => {
+  $('#vacio').hidden = false;
+  $('#vacio').textContent = 'No se pudieron mostrar las recetas (' + e.message + '). Comprueba la conexión o vuelve a cargar la aplicación.';
+});
 
 /* ---------- Protección permanente de la colección ---------- */
 // Recueil es un catálogo cerrado: la interfaz no puede crear ni eliminar recetas.
-// Las operaciones de edición y restauración solo aceptan IDs presentes en el catálogo base.
-const idsCatalogoBase = new Set();
-function esRecetaExistente(r) {
-  return !!r && r.id != null && idsCatalogoBase.has(String(r.id));
-}
 
 /* ---------- Editor, historial y lista de la compra ---------- */
 function editarReceta(r) {
