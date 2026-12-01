@@ -20,6 +20,8 @@ async function dbDelete(store, key) { const db=await abrirDB(); return new Promi
 async function guardarRecetaLocal(r, previo) { if (previo) await dbPut('historial',{key:`${r.id}:${Date.now()}`, id:r.id, fecha:new Date().toISOString(), receta:JSON.parse(JSON.stringify(previo))}); await dbPut('recetas',r); const i=recetas.findIndex(x=>x.id===r.id); if(i<0) recetas.push(r); else recetas[i]=r; }
 function exportarJSON() { const blob=new Blob([JSON.stringify(recetas,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='recueil-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
 $('#exportar').onclick=exportarJSON;
+$('#importar').onclick=()=>$('#archivo-importar').click();
+$('#archivo-importar').onchange=importarJSON;
 $('#compra').onclick=mostrarCompra;
 
 /* ---------- Tema ---------- */
@@ -170,7 +172,7 @@ function abrir(r) {
   d.innerHTML = `
     <div class="barra">
       <button id="cerrar" class="texto">← Volver</button>
-      <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="editar" class="texto">Editar</button><button id="cocina" class="texto" aria-pressed="false">Modo cocina</button>
+      <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="editar" class="texto">Editar</button><button id="historial" class="texto">Historial</button><button id="cocina" class="texto" aria-pressed="false">Modo cocina</button>
     </div>
     <div class="ficha">
       <span class="sello">— ${esc(r.categoria)} —</span>
@@ -201,6 +203,7 @@ function abrir(r) {
   }
   $('#cerrar').onclick = () => { location.hash = ''; };
   $('#editar').onclick=()=>editarReceta(r);
+  $('#historial').onclick=()=>mostrarHistorial(r);
   $('#anadir-compra').onclick=()=>anadirCompra(r);
   $('#borrar-receta').onclick = () => abrirDialogoBorrar(r);
   $('#cocina').onclick = alternarCocina;
@@ -328,4 +331,27 @@ async function mostrarCompra(){
   overlay.querySelector('#compra-add').onclick=async()=>{const n=overlay.querySelector('#compra-nuevo').value.trim();if(!n)return;const i={id:'manual-'+Date.now(),nombre:n,cantidad:null,unidad:'',comprado:false,receta:'Manual'};items.push(i);await dbPut('compra',i);render();overlay.querySelector('#compra-nuevo').value='';};
   overlay.querySelector('#compra-copiar').onclick=()=>{const text=items.map(i=>`${i.comprado?'[x]':'[ ]'} ${i.nombre}${i.cantidad!=null?' '+i.cantidad:''} ${i.unidad}`).join('\n');navigator.clipboard?.writeText(text).then(()=>alert('Lista copiada.')).catch(()=>prompt('Copia la lista:',text));};
   overlay.querySelector('#compra-limpiar').onclick=async()=>{for(const i of items)await dbDelete('compra',i.id);items.length=0;render();};
+}
+
+
+/* ---------- Copias de seguridad e historial recuperable ---------- */
+async function importarJSON(e){
+  const file=e.target.files?.[0]; e.target.value=''; if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text());
+    if(!Array.isArray(parsed)||!parsed.every(r=>r&&typeof r==='object'&&r.id!=null&&typeof r.titulo==='string')) throw new Error('El archivo no parece una colección válida de recetas.');
+    const actuales=new Map(recetas.map(r=>[String(r.id),r]));
+    const entrantes=new Map(); for(const r of parsed){const id=String(r.id);if(entrantes.has(id))throw new Error('El archivo contiene identificadores repetidos: '+id);entrantes.set(id,r);}
+    const modo=confirm(`¿Aceptar la copia?\nAceptar: actualizar recetas con el mismo ID y añadir las que falten.\nCancelar: no importar.`); if(!modo)return;
+    for(const r of entrantes.values()){const previo=actuales.get(String(r.id));if(previo)await guardarRecetaLocal({...r,id:previo.id},previo);else{await dbPut('recetas',r);recetas.push(r);}}
+    pintarFiltros();pintarRejilla();alert('Copia importada. No se han eliminado recetas locales.');
+  }catch(err){alert('No se pudo importar: '+err.message);}
+}
+async function mostrarHistorial(r){
+  const versiones=(await dbAll('historial')).filter(v=>String(v.id)===String(r.id)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const overlay=document.createElement('div');overlay.className='panel';overlay.style.zIndex='50';
+  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros" role="dialog" aria-modal="true"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Historial · ${esc(r.titulo)}</h3><i></i></div><div id="hist-list"></div></div><div class="pie-filtros"><button class="texto" id="hist-cerrar">Cerrar</button></div></section>`;document.body.append(overlay);
+  const cont=overlay.querySelector('#hist-list');cont.innerHTML=versiones.map((v,i)=>`<div class="fila-hist"><p>${new Date(v.fecha).toLocaleString('es-ES')}</p><button class="texto" data-restaurar="${i}">Restaurar esta versión</button></div>`).join('')||'<p class="dlg-texto">Todavía no hay versiones anteriores guardadas.</p>';
+  const cerrar=()=>overlay.remove();overlay.querySelector('.velo').onclick=cerrar;overlay.querySelector('#hist-cerrar').onclick=cerrar;
+  cont.onclick=async ev=>{const b=ev.target.closest('[data-restaurar]');if(!b)return;const v=versiones[Number(b.dataset.restaurar)];if(!confirm('Se restaurará esta versión como una nueva edición. La versión actual quedará guardada en el historial.'))return;try{const restaurada={...v.receta,id:r.id,fechaActualizacion:new Date().toISOString()};await guardarRecetaLocal(restaurada,r);cerrar();pintarFiltros();pintarRejilla();location.hash=r.id;}catch(err){alert('No se pudo restaurar: '+err.message);}};
 }
