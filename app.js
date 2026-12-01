@@ -17,7 +17,7 @@ function abrirDB() { return new Promise((resolve, reject) => { if (!('indexedDB'
 async function dbAll(store) { const db = await abrirDB(); return new Promise((resolve,reject)=>{ const q=db.transaction(store).objectStore(store).getAll(); q.onsuccess=()=>resolve(q.result); q.onerror=()=>reject(q.error); }); }
 async function dbPut(store, value) { const db=await abrirDB(); return new Promise((resolve,reject)=>{ const tx=db.transaction(store,'readwrite'); tx.objectStore(store).put(value); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); }); }
 async function dbDelete(store, key) { const db=await abrirDB(); return new Promise((resolve,reject)=>{ const tx=db.transaction(store,'readwrite'); tx.objectStore(store).delete(key); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); }); }
-async function guardarRecetaLocal(r, previo) { if (previo) { await dbPut('historial',{key:`${r.id}:${Date.now()}`, id:r.id, fecha:new Date().toISOString(), receta:JSON.parse(JSON.stringify(previo))}); const hs=(await dbAll('historial')).filter(v=>String(v.id)===String(r.id)).sort((a,b)=>b.fecha.localeCompare(a.fecha)); for(const v of hs.slice(20)) await dbDelete('historial',v.key); } await dbPut('recetas',r); const i=recetas.findIndex(x=>x.id===r.id); if(i<0) recetas.push(r); else recetas[i]=r; }
+async function guardarRecetaLocal(r, previo) { if (!esRecetaExistente(r) || !previo || String(r.id)!==String(previo.id)) throw new Error('Operación bloqueada: solo se pueden modificar recetas que ya existen en el catálogo original.'); if (previo) { await dbPut('historial',{key:`${r.id}:${Date.now()}`, id:r.id, fecha:new Date().toISOString(), receta:JSON.parse(JSON.stringify(previo))}); const hs=(await dbAll('historial')).filter(v=>String(v.id)===String(r.id)).sort((a,b)=>b.fecha.localeCompare(a.fecha)); for(const v of hs.slice(20)) await dbDelete('historial',v.key); } await dbPut('recetas',r); const i=recetas.findIndex(x=>String(x.id)===String(r.id)); if(i<0) throw new Error('La receta ya no existe en la colección cargada.'); recetas[i]=r; }
 async function exportarJSON() { const [historial, compra] = await Promise.all([dbAll('historial').catch(()=>[]), dbAll('compra').catch(()=>[])]); const backup={format:'recueil-backup',version:2,exportado:new Date().toISOString(),recetas,historial,compra}; const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='recueil-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
 $('#exportar').onclick=exportarJSON;
 $('#importar').onclick=()=>$('#archivo-importar').click();
@@ -195,7 +195,6 @@ function abrir(r) {
       ${pasosHTML(r.pasos)}
       ${r.notas ? sec('Notas') + `<div class="notas"><p>${esc(Array.isArray(r.notas)?r.notas.join('\n'):r.notas)}</p></div>` : ''}
       ${(r.fuentes || r.fuente) ? sec('Fuentes y procedencia') + `<div class="notas"><p>${esc(Array.isArray(r.fuentes)?r.fuentes.map(f=>typeof f==='string'?f:[f.titulo,f.autor,f.url,f.pagina].filter(Boolean).join(' · ')).join('\n'):r.fuentes || r.fuente)}</p></div>` : ''}
-      <div class="zona-borrar"><button id="borrar-receta" class="texto">Eliminar receta</button></div>
     </div>`;
   d.hidden = false; d.scrollTop = 0;
   document.body.classList.add('bloqueado');
@@ -211,7 +210,6 @@ function abrir(r) {
   $('#imprimir-receta').onclick=()=>window.print();
   $('#compartir-receta').onclick=()=>compartirReceta(r);
   $('#anadir-compra').onclick=()=>anadirCompra(r);
-  $('#borrar-receta').onclick = () => abrirDialogoBorrar(r);
   $('#cocina').onclick = alternarCocina;
 }
 async function compartirReceta(r){
@@ -258,69 +256,23 @@ Promise.all([
   data.forEach(r => {
     if (typeof r.volumen === 'number') r.volumen = String(r.volumen).padStart(2, '0') + (nombres[r.volumen] ? '. ' + nombres[r.volumen] : '');
   });
-  dbAll('recetas').then(locales=>{ const mapa=new Map(data.map(r=>[r.id,r])); locales.forEach(r=>mapa.set(r.id,r)); recetas=[...mapa.values()]; pintarFiltros(); pintarRejilla(); ruta(); }).catch(()=>{ recetas=data; pintarFiltros(); pintarRejilla(); ruta(); });
+  idsCatalogoBase.clear(); data.forEach(r=>idsCatalogoBase.add(String(r.id)));
+  dbAll('recetas').then(locales=>{ const mapa=new Map(data.map(r=>[String(r.id),r])); locales.forEach(r=>{ if (idsCatalogoBase.has(String(r.id))) mapa.set(String(r.id),r); }); recetas=[...mapa.values()]; pintarFiltros(); pintarRejilla(); ruta(); }).catch(()=>{ recetas=data; pintarFiltros(); pintarRejilla(); ruta(); });
 }).catch(e => { $('#vacio').hidden = false; $('#vacio').textContent = 'No se pudieron mostrar las recetas (' + e.message + '). Si abres index.html directamente desde el ordenador, usa un servidor local o súbelo a GitHub Pages.'; });
 
-/* ---------- Eliminar receta (API de GitHub) ---------- */
-let porBorrar = null;
-const b64 = s => { const by = new TextEncoder().encode(s); let t = ''; for (let k = 0; k < by.length; k += 0x8000) t += String.fromCharCode(...by.subarray(k, k + 0x8000)); return btoa(t); };
-const deb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
-function repoPorDefecto() {
-  try { const g = localStorage.getItem('gh_repo'); if (g) return g; } catch (e) {}
-  const h = location.hostname;
-  if (h.endsWith('.github.io')) { const o = h.split('.')[0]; return o + '/' + (location.pathname.split('/')[1] || h); }
-  return '';
+/* ---------- Protección permanente de la colección ---------- */
+// Recueil es un catálogo cerrado: la interfaz no puede crear ni eliminar recetas.
+// Las operaciones de edición y restauración solo aceptan IDs presentes en el catálogo base.
+const idsCatalogoBase = new Set();
+function esRecetaExistente(r) {
+  return !!r && r.id != null && idsCatalogoBase.has(String(r.id));
 }
-function abrirDialogoBorrar(r) {
-  porBorrar = r;
-  $('#dlg-msg').textContent = `Se eliminará «${r.titulo}» de recipes.json y su foto (${r.imagen || 'sin foto'}) del repositorio de GitHub. Esta acción no se puede deshacer desde la app.`;
-  $('#dlg-repo').value = repoPorDefecto();
-  try { $('#dlg-token').value = sessionStorage.getItem('gh_token') || ''; } catch (e) { $('#dlg-token').value = ''; }
-  $('#dlg-estado').textContent = ''; $('#dlg-ok').disabled = false;
-  $('#dialogo').hidden = false;
-}
-function cerrarDialogoBorrar() { $('#dialogo').hidden = true; porBorrar = null; }
-async function gh(token, repo, path, { method = 'GET', body, raw = false } = {}) {
-  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
-    method, body: body ? JSON.stringify(body) : undefined,
-    headers: { Authorization: 'Bearer ' + token, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(body ? { 'Content-Type': 'application/json' } : {}) }
-  });
-  if (res.status === 401 || res.status === 403) throw new Error('Token no válido o sin permiso de escritura (necesita «Contents: Read and write» en este repositorio).');
-  if (res.status === 404 && method === 'GET' && path !== 'recipes.json') return null;
-  if (res.status === 404) throw new Error('No se encuentra el repositorio o el archivo. Revisa el nombre del repositorio.');
-  if (!res.ok) throw new Error('GitHub respondió con el error ' + res.status + '.');
-  return raw ? res.text() : res.json();
-}
-async function eliminarReceta(r, token, repo) {
-  const meta = await gh(token, repo, 'recipes.json');
-  const texto = meta.content && meta.encoding === 'base64' ? deb64(meta.content) : await gh(token, repo, 'recipes.json', { raw: true });
-  const datos = JSON.parse(texto), nuevos = datos.filter(x => x.id !== r.id);
-  if (nuevos.length === datos.length) throw new Error('La receta no figura en el recipes.json del repositorio.');
-  await gh(token, repo, 'recipes.json', { method: 'PUT', body: { message: `Eliminar receta: ${r.titulo}`, content: b64(JSON.stringify(nuevos, null, 1)), sha: meta.sha } });
-  if (r.imagen) {
-    const im = await gh(token, repo, r.imagen);
-    if (im && im.sha) await gh(token, repo, r.imagen, { method: 'DELETE', body: { message: `Eliminar foto: ${r.titulo}`, sha: im.sha } });
-  }
-}
-$('#dlg-cancelar').onclick = $('#velo2').onclick = cerrarDialogoBorrar;
-$('#dlg-ok').onclick = async () => {
-  const token = $('#dlg-token').value.trim(), repo = $('#dlg-repo').value.trim(), est = $('#dlg-estado');
-  if (!token || !/^[^/\s]+\/[^/\s]+$/.test(repo)) { est.textContent = 'Escribe el token y el repositorio con el formato usuario/repositorio.'; return; }
-  $('#dlg-ok').disabled = true; est.textContent = 'Eliminando…';
-  try {
-    await eliminarReceta(porBorrar, token, repo);
-    try { localStorage.setItem('gh_repo', repo); $('#dlg-recordar').checked ? sessionStorage.setItem('gh_token', token) : sessionStorage.removeItem('gh_token'); } catch (e) {}
-    const id = porBorrar.id; recetas = recetas.filter(x => x.id !== id);
-    cerrarDialogoBorrar(); location.hash = ''; pintarFiltros(); pintarRejilla();
-    $('#cuenta').textContent += '  ·  Receta eliminada: GitHub Pages tardará 1-2 minutos en actualizarse.';
-  } catch (e) { est.textContent = e.message; $('#dlg-ok').disabled = false; }
-};
 
 /* ---------- Editor, historial y lista de la compra ---------- */
 function editarReceta(r) {
   // Editor exclusivamente para recetas existentes; los campos avanzados se editan como JSON
   // para preservar con exactitud grupos, cantidades, objetos heredados y estructuras mixtas.
-  if (!r || !recetas.some(x => String(x.id) === String(r.id))) return;
+  if (!r || !esRecetaExistente(r) || !recetas.some(x => String(x.id) === String(r.id))) return;
   const titulo=prompt('Título de la receta:',r.titulo||''); if(titulo===null)return;
   if(!titulo.trim()){alert('El título es obligatorio.');return;}
   const descripcion=prompt('Descripción breve (opcional):',r.descripcion||''); if(descripcion===null)return;
