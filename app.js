@@ -329,14 +329,43 @@ function pintarIngredientes() {
   $('#ings').onchange=e=>{const el=e.target.closest('input[data-check]');if(!el)return;marcados[el.dataset.check]=el.checked;guardar('checks:'+actual.id,JSON.stringify(marcados));};
   const n = $('#n'); if (n) n.textContent = raciones;
 }
+function leerPasosMarcados(id) {
+  try {
+    const valor = JSON.parse(leer('pasos:' + id, '{}'));
+    return valor && typeof valor === 'object' && !Array.isArray(valor) ? valor : {};
+  } catch (_) { return {}; }
+}
 function pasosHTML(pasos) {
   const secs = []; let cur = { titulo: null, items: [] };
-  for (const p of pasos) {
-    if (typeof p === 'object') { if (cur.items.length) secs.push(cur); cur = { titulo: p.grupo, items: [] }; }
-    else cur.items.push(p);
+  for (const p of pasos || []) {
+    if (p && typeof p === 'object') {
+      if (cur.items.length) secs.push(cur);
+      cur = { titulo: p.grupo || '', items: [] };
+    } else cur.items.push(p);
   }
   secs.push(cur);
-  return secs.filter(s => s.items.length).map(s => (s.titulo ? sec(s.titulo) : '') + `<ol class="pasos">${s.items.map(p => `<li>${esc(p)}</li>`).join('')}</ol>`).join('');
+  const marcados = leerPasosMarcados(actual.id);
+  let indice = 0;
+  const total = secs.reduce((n, s) => n + s.items.length, 0);
+  const contenido = secs.filter(s => s.items.length).map(s =>
+    (s.titulo ? sec(s.titulo) : '') +
+    `<ol class="pasos">${s.items.map(p => {
+      const i = indice++;
+      return `<li><label class="paso-check"><input type="checkbox" data-step-check="${i}" aria-label="Marcar paso ${i + 1} como completado" ${marcados[i] ? 'checked' : ''}><span class="sr">Paso ${i + 1} completado</span></label><span class="paso-text">${esc(p)}</span></li>`;
+    }).join('')}</ol>`
+  ).join('');
+  return total
+    ? `<div class="progreso-cocina" id="progreso-cocina"><div class="progreso-cocina-texto"><strong id="progreso-cocina-label">0 de ${total} pasos completados</strong><span>Progreso de preparación</span></div><progress id="progreso-cocina-barra" max="${total}" value="${Array.from({ length: total }, (_, i) => !!marcados[i]).filter(Boolean).length}">0%</progress></div>${contenido}`
+    : contenido;
+}
+function actualizarProgresoCocina() {
+  const checks = [...document.querySelectorAll('#detalle input[data-step-check]')];
+  const total = checks.length;
+  const hechos = checks.filter(c => c.checked).length;
+  const label = $('#progreso-cocina-label');
+  const barra = $('#progreso-cocina-barra');
+  if (label) label.textContent = `${hechos} de ${total} pasos completados`;
+  if (barra) { barra.max = total || 1; barra.value = hechos; }
 }
 const sec = t => `<div class="sec"><i></i><h3>${t}</h3><i></i></div>`;
 
@@ -383,6 +412,17 @@ function abrir(r) {
   $('#compartir-receta').onclick=()=>compartirReceta(r);
   $('#anadir-compra').onclick=()=>anadirCompra(r);
   $('#cocina').onclick = alternarCocina;
+  d.querySelectorAll('.pasos').forEach(lista => {
+    lista.addEventListener('change', e => {
+      const input = e.target.closest('input[data-step-check]');
+      if (!input) return;
+      const estado = leerPasosMarcados(r.id);
+      estado[input.dataset.stepCheck] = input.checked;
+      guardar('pasos:' + r.id, JSON.stringify(estado));
+      actualizarProgresoCocina();
+    });
+  });
+  actualizarProgresoCocina();
 }
 async function compartirReceta(r){
   const url=location.href.split('#')[0]+'#'+encodeURIComponent(r.id);
@@ -410,8 +450,14 @@ async function pedirWake() {
 }
 async function alternarCocina() {
   cocina = !cocina;
+  document.documentElement.classList.toggle('modo-cocina', cocina);
   document.documentElement.style.setProperty('--base', cocina ? '1.3rem' : '');
-  const b = $('#cocina'); if (b) b.setAttribute('aria-pressed', cocina);
+  const b = $('#cocina');
+  if (b) {
+    b.setAttribute('aria-pressed', String(cocina));
+    b.textContent = cocina ? 'Salir del modo cocina' : 'Modo cocina';
+  }
+  actualizarProgresoCocina();
   if (cocina) await pedirWake();
   else if (wake) { try { await wake.release(); } catch (e) {} wake = null; }
 }

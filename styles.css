@@ -207,3 +207,23 @@ main{max-width:1180px;margin:0 auto;padding:0 1.25rem 6rem}
 @media(max-width:600px){
   .editor-dialog{overscroll-behavior:contain}
 }
+
+
+/* Modo cocina: controles de pasos y progreso, sin alterar la ficha en modo normal. */
+.paso-check{display:none}
+.paso-check input{width:1.15rem;height:1.15rem;accent-color:var(--acento);cursor:pointer}
+.progreso-cocina{display:none;margin:1.25rem 0 1.75rem;padding:1rem;border:1px solid var(--linea);background:color-mix(in srgb,var(--fondo) 92%,var(--texto))}
+.progreso-cocina-texto{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.65rem}
+.progreso-cocina-texto strong{font-size:.82rem}
+.progreso-cocina-texto span{font-size:.68rem;color:var(--suave);letter-spacing:.08em;text-transform:uppercase}
+.progreso-cocina progress{display:block;width:100%;height:.55rem;accent-color:var(--acento)}
+.modo-cocina .progreso-cocina{display:block}
+.modo-cocina .pasos li{grid-template-columns:2rem 3.1rem minmax(0,1fr);align-items:start;gap:.25rem}
+.modo-cocina .paso-check{display:flex;align-items:center;justify-content:center;min-height:2.2rem}
+.modo-cocina .pasos li:has(.paso-check input:checked) .paso-text{color:var(--suave);text-decoration:line-through;text-decoration-thickness:1px}
+.modo-cocina .pasos li:has(.paso-check input:checked)::before{opacity:.45}
+.modo-cocina .pasos li{padding:1.1rem 0}
+@media print{
+  .paso-check,.progreso-cocina{display:none!important}
+  .modo-cocina .pasos li{grid-template-columns:3.4rem 1fr}
+}

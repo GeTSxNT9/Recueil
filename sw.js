@@ -75,11 +75,13 @@ self.addEventListener('fetch', event => {
       if (response.ok && response.type === 'basic') await guardarImagenLimitada(request, response);
       return response;
     }).catch(() => null);
-    // Si hay copia local se muestra inmediatamente y se actualiza en segundo plano.
+    // Las imágenes ya guardadas se sirven al instante y se actualizan en segundo plano.
+    // Si es un recurso del shell (por ejemplo favicon.svg), también se consulta esa caché.
     event.waitUntil(actualizacion.then(() => {}));
     event.respondWith((async () => {
-      const cache = await caches.open(IMAGE_CACHE);
-      const cached = await cache.match(request);
+      const imagenes = await caches.open(IMAGE_CACHE);
+      const shell = await caches.open(CACHE);
+      const cached = await imagenes.match(request) || await shell.match(request);
       if (cached) return cached;
       return (await actualizacion) || Response.error();
     })());
