@@ -149,6 +149,7 @@ async function exportarJSON() {
   }
 }
 
+
 $('#exportar').onclick=exportarJSON;
 $('#importar').onclick=()=>$('#archivo-importar').click();
 $('#archivo-importar').onchange=importarJSON;
@@ -269,8 +270,18 @@ const unidad = (u, c) => { if (!u) return ''; const s = PLU[u] || u; return UNI[
 function secciones(ings) {
   const out = []; let cur = { titulo: 'Ingredientes', items: [] };
   for (const i of ings) {
-    if (i.grupo) { if (cur.items.length) out.push(cur); cur = { titulo: i.grupo, items: [] }; }
-    else cur.items.push(i);
+    const esMarcadorGrupo = i && typeof i === 'object' && i.grupo &&
+      !i.nombre && !i.texto && i.cantidad == null && !i.unidad;
+    if (esMarcadorGrupo) {
+      if (cur.items.length) out.push(cur);
+      cur = { titulo: i.grupo, items: [] };
+      continue;
+    }
+    if (i && typeof i === 'object' && i.grupo && cur.titulo !== i.grupo) {
+      if (cur.items.length) out.push(cur);
+      cur = { titulo: i.grupo, items: [] };
+    }
+    cur.items.push(i);
   }
   if (cur.items.length) out.push(cur);
   return out;
@@ -434,25 +445,70 @@ Promise.all([
 
 /* ---------- Editor, historial y lista de la compra ---------- */
 function editarReceta(r) {
-  // Editor exclusivamente para recetas existentes; los campos avanzados se editan como JSON
-  // para preservar con exactitud grupos, cantidades, objetos heredados y estructuras mixtas.
   if (!r || !esRecetaExistente(r) || !recetas.some(x => String(x.id) === String(r.id))) return;
-  const titulo=prompt('Título de la receta:',r.titulo||''); if(titulo===null)return;
-  if(!titulo.trim()){alert('El título es obligatorio.');return;}
-  const descripcion=prompt('Descripción breve (opcional):',r.descripcion||''); if(descripcion===null)return;
-  const notasBase=Array.isArray(r.notas)?r.notas.join('\n'):typeof r.notas==='string'?r.notas:JSON.stringify(r.notas||'');
-  const notas=prompt('Notas y consejos (opcional):',notasBase); if(notas===null)return;
-  const editarJSON=(label,value)=>{const raw=prompt(label+'\nPuedes cancelar para conservar el contenido actual.',JSON.stringify(value??[],null,2));if(raw===null)return {cancelado:true};try{return {value:JSON.parse(raw)};}catch(e){throw new Error(label+': JSON no válido ('+e.message+'). No se ha guardado ningún cambio.');}};
-  let ingredientes=r.ingredientes||[], pasos=r.pasos||[], fuentes=r.fuentes??r.fuente??[];
-  try {
-    if(confirm('¿Quieres editar también los ingredientes y sus grupos?')){const x=editarJSON('Ingredientes (array JSON)',ingredientes);if(x.cancelado)return; if(!Array.isArray(x.value))throw new Error('Los ingredientes deben ser una lista.');ingredientes=x.value;}
-    if(confirm('¿Quieres editar los pasos y sus grupos?')){const x=editarJSON('Pasos (array JSON)',pasos);if(x.cancelado)return; if(!Array.isArray(x.value))throw new Error('Los pasos deben ser una lista.');pasos=x.value;}
-    if(confirm('¿Quieres editar las fuentes y procedencia?')){const x=editarJSON('Fuentes (array u objeto JSON)',Array.isArray(fuentes)?fuentes:[fuentes]);if(x.cancelado)return; fuentes=x.value;}
-    const nuevo={...r,id:r.id,titulo:titulo.trim(),descripcion:descripcion.trim(),notas:notas.trim(),ingredientes,pasos,fecha:r.fecha||new Date().toISOString().slice(0,10),fechaActualizacion:new Date().toISOString(),schemaVersion:r.schemaVersion||1};
-    if(Array.isArray(fuentes)){nuevo.fuentes=fuentes;if(Object.prototype.hasOwnProperty.call(r,'fuente'))nuevo.fuente=r.fuente;}
-    guardarRecetaLocal(nuevo,r).then(()=>{pintarFiltros();pintarRejilla();location.hash=r.id;}).catch(e=>alert('No se pudo guardar localmente: '+e.message));
-  } catch(e){alert(e.message);}
+  const copia = JSON.parse(JSON.stringify(r));
+  const overlay = document.createElement('div');
+  overlay.className = 'editor-overlay';
+  overlay.innerHTML = `
+    <section class="editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editor-titulo">
+      <header class="editor-header"><div><span class="editor-kicker">RECUEIL · EDICIÓN</span><h2 id="editor-titulo">Editar receta</h2><p>Los cambios se guardan en este dispositivo. La receta original se conserva en el historial.</p></div><button type="button" class="editor-close" data-editor-close aria-label="Cerrar">×</button></header>
+      <form id="editor-form" class="editor-form">
+        <section class="editor-section"><h3>Información general</h3>
+          <div class="editor-grid"><label class="editor-field editor-wide">Título<input name="titulo" required maxlength="240"></label>
+          <label class="editor-field editor-wide">Descripción<textarea name="descripcion" rows="2"></textarea></label>
+          <label class="editor-field">Categoría<input name="categoria"></label><label class="editor-field">Volumen<input name="volumen"></label>
+          <label class="editor-field">Fotografía (ruta)<input name="imagen" placeholder="img/archivo.jpg"></label><label class="editor-field">Raciones<input name="raciones" type="number" min="0" step="any"></label>
+          <label class="editor-field">Origen<input name="origen"></label><label class="editor-field">Tipo<input name="tipo"></label>
+          <label class="editor-field">Etiquetas<input name="etiquetas" placeholder="Separadas por comas"></label><label class="editor-field">Alérgenos<input name="alergenos" placeholder="Separados por comas"></label></div>
+        </section>
+        <section class="editor-section"><div class="editor-section-head"><h3>Ingredientes</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-ingredient>+ Añadir ingrediente</button><button type="button" class="editor-add" data-add-ingredient-group>+ Añadir grupo</button></div></div><p class="editor-help">Se conservan los campos adicionales de cada ingrediente, aunque no estén representados aquí.</p><div id="editor-ingredients"></div></section>
+        <section class="editor-section"><div class="editor-section-head"><h3>Elaboración</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-step>+ Añadir paso</button><button type="button" class="editor-add" data-add-group>+ Añadir grupo</button></div></div><div id="editor-steps"></div></section>
+        <section class="editor-section"><h3>Notas y consejos</h3><label class="editor-field editor-wide"><textarea name="notas" rows="4" placeholder="Consejos, conservación, presentación…"></textarea></label></section>
+        <section class="editor-section"><div class="editor-section-head"><h3>Fuentes y procedencia</h3><button type="button" class="editor-add" data-add-source>+ Añadir fuente</button></div><label class="editor-field editor-wide">Fuente heredada<input name="fuente" placeholder="Se conserva por compatibilidad"></label><div id="editor-sources"></div></section>
+        <footer class="editor-footer"><span>El identificador de la receta no se puede modificar.</span><div><button type="button" class="editor-cancel" data-editor-close>Cancelar</button><button type="submit" class="editor-save">Guardar cambios</button></div></footer>
+      </form>
+    </section>`;
+  document.body.append(overlay);
+  const form=overlay.querySelector('#editor-form');
+  const set=(name,value)=>{const el=form.elements.namedItem(name);if(el)el.value=value==null?'':String(value);};
+  set('titulo',copia.titulo);set('descripcion',copia.descripcion);set('categoria',copia.categoria);set('volumen',copia.volumen);set('imagen',copia.imagen);set('raciones',copia.raciones);set('origen',copia.origen);set('tipo',copia.tipo);
+  set('etiquetas',Array.isArray(copia.etiquetas)?copia.etiquetas.join(', '):'');set('alergenos',Array.isArray(copia.alergenos)?copia.alergenos.join(', '):'');
+  set('notas',Array.isArray(copia.notas)?copia.notas.join('\n'):copia.notas);set('fuente',typeof copia.fuente==='string'?copia.fuente:'');
+  const ingBox=overlay.querySelector('#editor-ingredients'),stepBox=overlay.querySelector('#editor-steps'),srcBox=overlay.querySelector('#editor-sources');
+  let ingredientes=Array.isArray(copia.ingredientes)?copia.ingredientes:[];
+  let pasos=Array.isArray(copia.pasos)?copia.pasos:[];
+  let fuentes=Array.isArray(copia.fuentes)?copia.fuentes:[];
+  const move=(arr,i,delta)=>{const j=i+delta;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];};
+  const renderIngredients=()=>{ingBox.innerHTML=ingredientes.map((v,i)=>{const x=v&&typeof v==='object'?v:{nombre:String(v??'')};const marker=!!(x.grupo&&!x.nombre&&!x.texto&&x.cantidad==null&&!x.unidad);return `<article class="editor-item editor-ingredient" data-index="${i}" data-group-marker="${marker}"><div class="editor-item-head"><b>${marker?'Grupo de ingredientes':'Ingrediente'} ${i+1}</b><div><button type="button" data-up="ingredient" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="ingredient" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="ingredient" data-index="${i}" aria-label="Eliminar">×</button></div></div>${marker?`<label class="editor-field editor-wide">Nombre del grupo<input data-field="grupo" value="${esc(x.grupo)}"></label>`:`<div class="editor-grid"><label class="editor-field editor-wide">Nombre<input data-field="nombre" value="${esc(x.nombre??'')}"></label><label class="editor-field">Cantidad<input data-field="cantidad" inputmode="decimal" value="${esc(x.cantidad??'')}"></label><label class="editor-field">Unidad<input data-field="unidad" value="${esc(x.unidad??'')}"></label><label class="editor-field">Texto original<input data-field="texto" value="${esc(x.texto??'')}"></label><label class="editor-field">Grupo<input data-field="grupo" value="${esc(x.grupo??'')}"></label><label class="editor-field editor-wide">Nota<input data-field="nota" value="${esc(x.nota??'')}"></label><label class="editor-check"><input type="checkbox" data-field="gusto" ${x.gusto?'checked':''}> Al gusto</label><label class="editor-check"><input type="checkbox" data-field="opcional" ${x.opcional?'checked':''}> Opcional</label><label class="editor-check"><input type="checkbox" data-field="escalable" ${x.escalable?'checked':''}> Escalable</label><label class="editor-check"><input type="checkbox" data-field="estimada" ${x.estimada?'checked':''}> Cantidad estimada</label></div>`}</article>`;}).join('')||'<p class="editor-empty">Todavía no hay ingredientes.</p>';};
+  const renderSteps=()=>{stepBox.innerHTML=pasos.map((v,i)=>{const isGroup=v&&typeof v==='object';const value=isGroup?(v.grupo??''):String(v??'');return `<article class="editor-item editor-step" data-index="${i}" data-group="${isGroup}"><div class="editor-item-head"><b>${isGroup?'Grupo':'Paso'} ${i+1}</b><div><button type="button" data-up="step" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="step" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="step" data-index="${i}" aria-label="Eliminar">×</button></div></div><label class="editor-field editor-wide">${isGroup?'Nombre del grupo':'Instrucción'}${isGroup?`<input data-step-value value="${esc(value)}">`:`<textarea data-step-value rows="2">${esc(value)}</textarea>`}</label></article>`;}).join('')||'<p class="editor-empty">Todavía no hay pasos.</p>';};
+  const renderSources=()=>{srcBox.innerHTML=fuentes.map((v,i)=>{const obj=v&&typeof v==='object';const x=obj?v:{};return `<article class="editor-item editor-source" data-index="${i}" data-object="${obj}"><div class="editor-item-head"><b>Fuente ${i+1}</b><button type="button" data-remove="source" data-index="${i}" aria-label="Eliminar">×</button></div>${obj?`<div class="editor-grid">${['tipo','titulo','autor','url','libro','pagina','capitulo','procedencia','notas'].map(k=>`<label class="editor-field">${({tipo:'Tipo',titulo:'Título',autor:'Autor',url:'URL',libro:'Libro',pagina:'Página',capitulo:'Capítulo',procedencia:'Procedencia',notas:'Notas'})[k]}<input data-source-field="${k}" value="${esc(x[k]??'')}"></label>`).join('')}</div>`:`<label class="editor-field editor-wide">Referencia<input data-source-text value="${esc(String(v??''))}"></label>`}</article>`;}).join('')||'<p class="editor-empty">No hay fuentes adicionales.</p>';};
+  renderIngredients();renderSteps();renderSources();
+  const close=()=>overlay.remove();overlay.querySelectorAll('[data-editor-close]').forEach(b=>b.onclick=close);overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+  overlay.querySelector('[data-add-ingredient]').onclick=()=>{ingredientes.push({nombre:'',cantidad:null,unidad:''});renderIngredients();};
+  overlay.querySelector('[data-add-ingredient-group]').onclick=()=>{ingredientes.push({grupo:'Nuevo grupo'});renderIngredients();};
+  overlay.querySelector('[data-add-step]').onclick=()=>{pasos.push('');renderSteps();};
+  overlay.querySelector('[data-add-group]').onclick=()=>{pasos.push({grupo:'Nuevo grupo'});renderSteps();};
+  overlay.querySelector('[data-add-source]').onclick=()=>{fuentes.push('');renderSources();};
+  overlay.addEventListener('click',e=>{const b=e.target.closest('button[data-remove],button[data-up],button[data-down]');if(!b)return;const kind=b.dataset.remove||b.dataset.up||b.dataset.down;const type=b.dataset.remove||b.dataset.up||b.dataset.down;const index=Number(b.dataset.index);const arr=type==='ingredient'?ingredientes:type==='step'?pasos:fuentes;if(b.dataset.remove)arr.splice(index,1);else move(arr,index,b.dataset.up?-1:1);type==='ingredient'?renderIngredients():type==='step'?renderSteps():renderSources();});
+  form.onsubmit=async e=>{e.preventDefault();const value=name=>form.elements.namedItem(name)?.value??'';const parseNum=v=>{if(String(v).trim()==='')return null;const n=Number(String(v).replace(',','.'));if(!Number.isFinite(n))throw new Error('Hay una cantidad o número de raciones no válido.');return n;};
+    try{
+      const ing=[];for(const el of ingBox.querySelectorAll('.editor-ingredient')){const i=Number(el.dataset.index),base=ingredientes[i],x=base&&typeof base==='object'?{...base}:{nombre:String(base??'')};if(el.dataset.groupMarker==='true'){x.grupo=el.querySelector('[data-field="grupo"]').value.trim();if(!x.grupo)throw new Error(`El grupo ${i+1} necesita un nombre.`);ing.push(x);continue;}for(const field of ['nombre','unidad','texto','grupo','nota']){const v=el.querySelector(`[data-field="${field}"]`)?.value??'';if(v.trim()||Object.prototype.hasOwnProperty.call(x,field))x[field]=v.trim();}const qty=parseNum(el.querySelector('[data-field="cantidad"]').value);if(qty!==null||Object.prototype.hasOwnProperty.call(x,'cantidad'))x.cantidad=qty;for(const field of ['gusto','opcional','escalable','estimada']){const cb=el.querySelector(`[data-field="${field}"]`);if(cb.checked||Object.prototype.hasOwnProperty.call(x,field))x[field]=cb.checked;}if(!x.nombre?.trim()&&!x.texto?.trim())throw new Error(`El ingrediente ${i+1} necesita un nombre o texto.`);ing.push(x);}
+      const steps=[];for(const el of stepBox.querySelectorAll('.editor-step')){const i=Number(el.dataset.index),base=pasos[i],v=el.querySelector('[data-step-value]').value.trim();if(!v)throw new Error(`El paso o grupo ${i+1} está vacío.`);if(el.dataset.group==='true')steps.push({...base,grupo:v});else steps.push(v);}
+      const src=[];for(const el of srcBox.querySelectorAll('.editor-source')){const i=Number(el.dataset.index),base=fuentes[i];if(el.dataset.object==='true'){const obj={...base};el.querySelectorAll('[data-source-field]').forEach(inp=>{const v=inp.value.trim();if(v||Object.prototype.hasOwnProperty.call(obj,inp.dataset.sourceField))obj[inp.dataset.sourceField]=v;});src.push(obj);}else{const v=el.querySelector('[data-source-text]').value.trim();if(v)src.push(v);}}
+      const nuevo={...copia,id:copia.id,titulo:value('titulo').trim(),descripcion:value('descripcion').trim(),categoria:value('categoria').trim(),volumen:value('volumen').trim(),imagen:value('imagen').trim(),origen:value('origen').trim(),tipo:value('tipo').trim(),ingredientes:ing,pasos,notas:value('notas').trim(),raciones:parseNum(value('raciones'))};
+      const tags=value('etiquetas').split(',').map(x=>x.trim()).filter(Boolean),allergens=value('alergenos').split(',').map(x=>x.trim()).filter(Boolean);
+      if(tags.length||Object.prototype.hasOwnProperty.call(copia,'etiquetas'))nuevo.etiquetas=tags;if(allergens.length||Object.prototype.hasOwnProperty.call(copia,'alergenos'))nuevo.alergenos=allergens;
+      if(src.length||Object.prototype.hasOwnProperty.call(copia,'fuentes'))nuevo.fuentes=src;
+      const legacy=value('fuente').trim();if(legacy||Object.prototype.hasOwnProperty.call(copia,'fuente'))nuevo.fuente=legacy;
+      if(!nuevo.titulo)throw new Error('El título es obligatorio.');
+      if(nuevo.raciones!==null&&nuevo.raciones<0)throw new Error('Las raciones no pueden ser negativas.');
+      nuevo.fechaActualizacion=new Date().toISOString();
+      const save=overlay.querySelector('.editor-save');save.disabled=true;save.textContent='Guardando…';
+      await guardarRecetaLocal(nuevo,copia);close();pintarFiltros();pintarRejilla();location.hash=copia.id;
+    }catch(err){alert('No se han guardado los cambios: '+err.message);const save=overlay.querySelector('.editor-save');save.disabled=false;save.textContent='Guardar cambios';}
+  };
 }
+
 async function anadirCompra(r) {
   const factor=r.raciones? raciones/r.raciones:1;
   for(const i of (r.ingredientes||[])){const id='c-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); await dbPut('compra',{id,nombre:i.nombre||i.texto||'Ingrediente',cantidad:i.cantidad==null?null:i.cantidad*factor,unidad:i.unidad||'',comprado:false,receta:r.titulo,grupo:i.grupo||''});}
