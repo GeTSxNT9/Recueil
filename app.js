@@ -509,20 +509,103 @@ function editarReceta(r) {
   };
 }
 
+function claveIngredienteCompra(nombre, unidadCompra) {
+  return `${norm(String(nombre || '').trim())}::${String(unidadCompra || '').trim().toLocaleLowerCase('es')}`;
+}
+function fuentesCompra(item) {
+  if (Array.isArray(item.origenes) && item.origenes.length) return item.origenes;
+  return [{ receta: item.receta || 'Manual', grupo: item.grupo || '', ref: '' }];
+}
 async function anadirCompra(r) {
-  const factor=r.raciones? raciones/r.raciones:1;
-  for(const i of (r.ingredientes||[])){const id='c-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); await dbPut('compra',{id,nombre:i.nombre||i.texto||'Ingrediente',cantidad:i.cantidad==null?null:i.cantidad*factor,unidad:i.unidad||'',comprado:false,receta:r.titulo,grupo:i.grupo||''});}
-  alert('Ingredientes añadidos a la lista de compra.');
+  if (!r || !esRecetaExistente(r)) return;
+  const factor=r.raciones ? (raciones || r.raciones)/r.raciones : 1;
+  const items=await dbAll('compra');
+  let anadidos=0, agrupados=0, yaIncluidos=0, omitidos=0;
+  for (let indice=0; indice<(r.ingredientes||[]).length; indice++) {
+    const ing=r.ingredientes[indice];
+    const marcador=ing && typeof ing==='object' && ing.grupo && !ing.nombre && !ing.texto && ing.cantidad==null && !ing.unidad;
+    if(marcador) continue;
+    const nombre=String(ing?.nombre || ing?.texto || '').trim();
+    if(!nombre){omitidos++;continue;}
+    const unidadIng=String(ing?.unidad||'').trim();
+    const cantidad=ing?.cantidad==null?null:Number(ing.cantidad)*factor;
+    if(cantidad!==null && !Number.isFinite(cantidad)){omitidos++;continue;}
+    const ref=`${r.id}:${indice}`;
+    const origen={ref,receta:r.titulo,grupo:String(ing?.grupo||''),nota:String(ing?.nota||''),gusto:!!ing?.gusto};
+    const key=claveIngredienteCompra(nombre,unidadIng);
+    const existentes=items.filter(x=>claveIngredienteCompra(x.nombre,x.unidad)===key && x.tipo!=='manual' && x.receta!=='Manual');
+    const ya=existentes.find(x=>fuentesCompra(x).some(o=>o.ref===ref) || (!Array.isArray(x.origenes) && x.receta===r.titulo && String(x.grupo||'')===origen.grupo));
+    if(ya){yaIncluidos++;continue;}
+    // Solo se suman cantidades cuando nombre y unidad coinciden exactamente y ambas cantidades son conocidas.
+    const compatible=existentes.find(x=>(x.cantidad==null && cantidad==null) || (x.cantidad!=null && Number.isFinite(Number(x.cantidad)) && cantidad!==null));
+    if(compatible){
+      if(cantidad!==null) compatible.cantidad=Number(compatible.cantidad)+cantidad;
+      compatible.origenes=fuentesCompra(compatible).concat(origen);
+      compatible.receta=[...new Set(compatible.origenes.map(o=>o.receta).filter(Boolean))].join(', ');
+      compatible.grupo=compatible.origenes.length===1?compatible.origenes[0].grupo:'';
+      await dbPut('compra',compatible);
+      agrupados++;
+      continue;
+    }
+    const id=`rec-${String(r.id)}-${indice}`;
+    const item={id,nombre,cantidad,unidad:unidadIng,comprado:false,receta:r.titulo,grupo:origen.grupo,tipo:'receta',origenes:[origen],orden:items.length};
+    await dbPut('compra',item);items.push(item);anadidos++;
+  }
+  const partes=[];
+  if(anadidos)partes.push(`${anadidos} añadidos`);
+  if(agrupados)partes.push(`${agrupados} agrupados con ingredientes compatibles`);
+  if(yaIncluidos)partes.push(`${yaIncluidos} ya estaban incluidos`);
+  if(omitidos)partes.push(`${omitidos} omitidos por datos incompletos`);
+  alert(partes.length?'Lista actualizada: '+partes.join(', ')+'.':'No había ingredientes que añadir.');
 }
 async function mostrarCompra(){
-  const items=await dbAll('compra'); const overlay=document.createElement('div'); overlay.className='panel'; overlay.style.zIndex='40'; overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros" role="dialog" aria-modal="true"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Lista de la compra</h3><i></i></div><div id="compra-items"></div><label class="campo">Añadir producto<input id="compra-nuevo" placeholder="Producto"></label><button id="compra-add" class="boton">Añadir</button><button id="compra-copiar" class="texto">Copiar lista</button></div><div class="pie-filtros"><button id="compra-cerrar" class="texto">Cerrar</button><button id="compra-limpiar" class="texto">Vaciar lista</button></div></section>`; document.body.append(overlay);
-  const render=()=>{const cont=overlay.querySelector('#compra-items');cont.innerHTML=items.map(i=>`<label class="chk"><input type="checkbox" data-id="${esc(i.id)}" ${i.comprado?'checked':''}> ${esc(i.nombre)} ${i.cantidad!=null?esc(fmt(i.cantidad,i.unidad))+' ':''}${esc(i.unidad)} <small>— ${esc(i.receta||'Manual')}${i.grupo?' · '+esc(i.grupo):''}</small><button data-del="${esc(i.id)}" aria-label="Eliminar">×</button></label>`).join('')||'<p class="dlg-texto">La lista está vacía.</p>';}; render();
-  overlay.querySelector('.velo').onclick=()=>overlay.remove(); overlay.querySelector('#compra-cerrar').onclick=()=>overlay.remove();
-  overlay.querySelector('#compra-items').onchange=async e=>{if(e.target.dataset.id){const i=items.find(x=>x.id===e.target.dataset.id);i.comprado=e.target.checked;await dbPut('compra',i);}};
-  overlay.querySelector('#compra-items').onclick=async e=>{if(e.target.dataset.del){await dbDelete('compra',e.target.dataset.del);items.splice(items.findIndex(x=>x.id===e.target.dataset.del),1);render();}};
-  overlay.querySelector('#compra-add').onclick=async()=>{const n=overlay.querySelector('#compra-nuevo').value.trim();if(!n)return;const i={id:'manual-'+Date.now(),nombre:n,cantidad:null,unidad:'',comprado:false,receta:'Manual'};items.push(i);await dbPut('compra',i);render();overlay.querySelector('#compra-nuevo').value='';};
-  overlay.querySelector('#compra-copiar').onclick=()=>{const text=items.map(i=>`${i.comprado?'[x]':'[ ]'} ${i.nombre}${i.cantidad!=null?' '+i.cantidad:''} ${i.unidad}`).join('\n');navigator.clipboard?.writeText(text).then(()=>alert('Lista copiada.')).catch(()=>prompt('Copia la lista:',text));};
-  overlay.querySelector('#compra-limpiar').onclick=async()=>{for(const i of items)await dbDelete('compra',i.id);items.length=0;render();};
+  const items=(await dbAll('compra')).sort((a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0));
+  const overlay=document.createElement('div');overlay.className='panel compra-overlay';overlay.style.zIndex='40';
+  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros compra-dialog" role="dialog" aria-modal="true" aria-label="Lista de la compra"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Lista de la compra</h3><i></i></div><p class="compra-intro">Los ingredientes se agrupan únicamente cuando coinciden el nombre y la unidad. Las recetas de procedencia se conservan.</p><div id="compra-items"></div><section class="compra-nuevo"><h4>Añadir producto manual</h4><div class="compra-nuevo-grid"><label>Producto<input id="compra-nuevo" placeholder="Producto" maxlength="180"></label><label>Cantidad<input id="compra-cantidad" inputmode="decimal" placeholder="Opcional"></label><label>Unidad<input id="compra-unidad" placeholder="g, ml, ud…"></label></div><button id="compra-add" class="boton">Añadir producto</button></section><div class="compra-herramientas"><button id="compra-copiar" class="texto">Copiar</button><button id="compra-compartir" class="texto">Compartir</button><button id="compra-imprimir" class="texto">Imprimir</button></div></div><div class="pie-filtros"><button id="compra-cerrar" class="texto">Cerrar</button><button id="compra-limpiar" class="texto">Vaciar lista</button></div></section>`;
+  document.body.append(overlay);document.body.classList.add('compra-abierta');
+  const cont=overlay.querySelector('#compra-items');
+  const fuentesTexto=i=>fuentesCompra(i).map(o=>`${o.receta||'Manual'}${o.grupo?' · '+o.grupo:''}`).filter(Boolean).join(' / ');
+  const render=()=>{
+    items.sort((a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0));
+    cont.innerHTML=items.map((i,n)=>`<article class="compra-fila ${i.comprado?'esta-comprado':''}" data-item="${esc(i.id)}"><div class="compra-fila-check"><input type="checkbox" data-check="${esc(i.id)}" aria-label="Marcar ${esc(i.nombre)} como comprado" ${i.comprado?'checked':''}></div><div class="compra-fila-contenido"><input class="compra-editar-nombre" data-name="${esc(i.id)}" aria-label="Nombre del producto" value="${esc(i.nombre)}" maxlength="180"><div class="compra-cantidades"><label>Cantidad<input data-quantity="${esc(i.id)}" inputmode="decimal" aria-label="Cantidad de ${esc(i.nombre)}" value="${i.cantidad==null?'':esc(i.cantidad)}" placeholder="—"></label><label>Unidad<input data-unit="${esc(i.id)}" aria-label="Unidad de ${esc(i.nombre)}" value="${esc(i.unidad||'')}" placeholder="—"></label></div><small>${esc(fuentesTexto(i))}</small></div><div class="compra-fila-acciones"><button type="button" data-move="up" data-id="${esc(i.id)}" aria-label="Subir producto" ${n===0?'disabled':''}>↑</button><button type="button" data-move="down" data-id="${esc(i.id)}" aria-label="Bajar producto" ${n===items.length-1?'disabled':''}>↓</button><button type="button" data-del="${esc(i.id)}" aria-label="Eliminar producto">×</button></div></article>`).join('')||'<p class="dlg-texto">La lista está vacía.</p>';
+  };
+  const persistirOrden=async()=>{for(let i=0;i<items.length;i++){items[i].orden=i;await dbPut('compra',items[i]);}};
+  const cerrar=()=>{overlay.remove();document.body.classList.remove('compra-abierta');};
+  render();
+  overlay.querySelector('.velo').onclick=cerrar;overlay.querySelector('#compra-cerrar').onclick=cerrar;
+  cont.onchange=async e=>{
+    const id=e.target.dataset.check||e.target.dataset.quantity||e.target.dataset.unit||e.target.dataset.name;
+    if(!id)return;
+    const item=items.find(x=>String(x.id)===String(id));if(!item)return;
+    try{
+      if(e.target.dataset.check){item.comprado=e.target.checked;}
+      if(e.target.dataset.name){const v=e.target.value.trim();if(!v)throw new Error('El nombre no puede quedar vacío.');item.nombre=v;}
+      if(e.target.dataset.quantity){const raw=e.target.value.trim();if(!raw)item.cantidad=null;else{const n=Number(raw.replace(',','.'));if(!Number.isFinite(n)||n<0)throw new Error('Introduce una cantidad válida y no negativa.');item.cantidad=n;}}
+      if(e.target.dataset.unit)item.unidad=e.target.value.trim();
+      await dbPut('compra',item);render();
+    }catch(err){alert(err.message);render();}
+  };
+  cont.onclick=async e=>{
+    const del=e.target.closest('[data-del]');
+    if(del){const id=del.dataset.del;await dbDelete('compra',id);items.splice(items.findIndex(x=>String(x.id)===String(id)),1);await persistirOrden();render();return;}
+    const move=e.target.closest('[data-move]');
+    if(move){const index=items.findIndex(x=>String(x.id)===String(move.dataset.id));const next=index+(move.dataset.move==='up'?-1:1);if(index<0||next<0||next>=items.length)return;[items[index],items[next]]=[items[next],items[index]];await persistirOrden();render();}
+  };
+  overlay.querySelector('#compra-add').onclick=async()=>{
+    const nombre=overlay.querySelector('#compra-nuevo').value.trim();
+    const raw=overlay.querySelector('#compra-cantidad').value.trim();
+    const unidadManual=overlay.querySelector('#compra-unidad').value.trim();
+    if(!nombre){alert('Escribe el nombre del producto.');return;}
+    let cantidad=null;if(raw){cantidad=Number(raw.replace(',','.'));if(!Number.isFinite(cantidad)||cantidad<0){alert('Introduce una cantidad válida y no negativa.');return;}}
+    const id=`manual-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
+    const item={id,nombre,cantidad,unidad:unidadManual,comprado:false,receta:'Manual',grupo:'',tipo:'manual',origenes:[{receta:'Manual',grupo:'',ref:''}],orden:items.length};
+    try{await dbPut('compra',item);items.push(item);render();overlay.querySelector('#compra-nuevo').value='';overlay.querySelector('#compra-cantidad').value='';overlay.querySelector('#compra-unidad').value='';}catch(err){alert('No se pudo añadir el producto: '+err.message);}
+  };
+  const textoLista=()=>items.map(i=>`${i.comprado?'[x]':'[ ]'} ${i.nombre}${i.cantidad!=null?' · '+i.cantidad:''}${i.unidad?' '+i.unidad:''}${fuentesTexto(i)?' — '+fuentesTexto(i):''}`).join('\n');
+  overlay.querySelector('#compra-copiar').onclick=async()=>{const text=textoLista();try{await navigator.clipboard.writeText(text);alert('Lista copiada.');}catch(_){prompt('Copia la lista:',text);}};
+  overlay.querySelector('#compra-compartir').onclick=async()=>{const text=textoLista();try{if(navigator.share)await navigator.share({title:'Lista de la compra · Recueil',text});else{await navigator.clipboard.writeText(text);alert('Lista copiada para compartir.');}}catch(err){if(err?.name!=='AbortError')prompt('Copia la lista para compartir:',text);}};
+  overlay.querySelector('#compra-imprimir').onclick=()=>window.print();
+  overlay.querySelector('#compra-limpiar').onclick=async()=>{if(!items.length)return;if(!confirm('¿Vaciar toda la lista de la compra? Esta acción no se puede deshacer desde la lista.'))return;for(const i of items)await dbDelete('compra',i.id);items.length=0;render();};
 }
 
 
@@ -562,11 +645,95 @@ async function importarJSON(e){
     pintarFiltros();pintarRejilla();alert(`Importación terminada.\nRecetas nuevas omitidas (la app no permite crearlas): ${nuevas.length}.\nConflictos omitidos: ${conflictos.length}.\nVersiones de historial importadas: ${h} (omitidas por no pertenecer al catálogo: ${hOmitidas}).\nProductos de compra importados: ${c} (inválidos: ${cOmitidos}).\nNo se ha creado, sobrescrito ni eliminado ninguna receta existente.`);
   }catch(err){alert('No se pudo importar: '+err.message);}
 }
+function aplanarParaComparacion(valor, ruta = '', salida = {}, profundidad = 0) {
+  if (profundidad > 8) {
+    salida[ruta || 'contenido'] = '[estructura profunda]';
+    return salida;
+  }
+  if (valor === null || typeof valor !== 'object') {
+    salida[ruta || 'valor'] = valor;
+    return salida;
+  }
+  if (Array.isArray(valor)) {
+    if (!valor.length) salida[ruta || 'valor'] = [];
+    valor.forEach((item, i) => aplanarParaComparacion(item, `${ruta}[${i + 1}]`, salida, profundidad + 1));
+    return salida;
+  }
+  const claves = Object.keys(valor).sort((a, b) => a.localeCompare(b, 'es'));
+  if (!claves.length) salida[ruta || 'valor'] = {};
+  claves.forEach(k => aplanarParaComparacion(valor[k], ruta ? `${ruta}.${k}` : k, salida, profundidad + 1));
+  return salida;
+}
+function resumirCambiosReceta(anterior, actual) {
+  const a = aplanarParaComparacion(anterior || {});
+  const b = aplanarParaComparacion(actual || {});
+  const claves = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort((x, y) => x.localeCompare(y, 'es'));
+  return claves.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(k => ({
+    campo: k,
+    antes: Object.prototype.hasOwnProperty.call(a, k) ? a[k] : undefined,
+    despues: Object.prototype.hasOwnProperty.call(b, k) ? b[k] : undefined,
+    añadido: !Object.prototype.hasOwnProperty.call(a, k),
+    eliminado: !Object.prototype.hasOwnProperty.call(b, k)
+  }));
+}
+function textoValorHistorial(valor) {
+  if (valor === undefined) return '—';
+  if (valor === null) return 'null';
+  if (typeof valor === 'string') return valor || '(vacío)';
+  if (typeof valor === 'object') return JSON.stringify(valor);
+  return String(valor);
+}
+function etiquetaCampoHistorial(campo) {
+  const etiquetas = {
+    titulo: 'Título', descripcion: 'Descripción', categoria: 'Categoría', volumen: 'Volumen',
+    imagen: 'Fotografía', raciones: 'Raciones', origen: 'Origen', tipo: 'Tipo',
+    ingredientes: 'Ingredientes', pasos: 'Elaboración', notas: 'Notas', fuentes: 'Fuentes',
+    fuente: 'Fuente heredada', etiquetas: 'Etiquetas', alergenos: 'Alérgenos', fechaActualizacion: 'Fecha de actualización'
+  };
+  const raiz = campo.split(/[.[]/)[0];
+  return (etiquetas[raiz] || raiz) + (campo === raiz ? '' : ` · ${campo.slice(raiz.length).replace(/^\./, '')}`);
+}
 async function mostrarHistorial(r){
-  const versiones=(await dbAll('historial')).filter(v=>String(v.id)===String(r.id)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  if (!r || !esRecetaExistente(r)) return;
+  const versiones=(await dbAll('historial'))
+    .filter(v=>String(v.id)===String(r.id) && v.receta && String(v.receta.id)===String(r.id))
+    .sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));
   const overlay=document.createElement('div');overlay.className='panel';overlay.style.zIndex='50';
-  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros" role="dialog" aria-modal="true"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Historial · ${esc(r.titulo)}</h3><i></i></div><div id="hist-list"></div></div><div class="pie-filtros"><button class="texto" id="hist-cerrar">Cerrar</button></div></section>`;document.body.append(overlay);
-  const cont=overlay.querySelector('#hist-list');cont.innerHTML=versiones.map((v,i)=>`<div class="fila-hist"><p>${new Date(v.fecha).toLocaleString('es-ES')}</p><button class="texto" data-restaurar="${i}">Restaurar esta versión</button></div>`).join('')||'<p class="dlg-texto">Todavía no hay versiones anteriores guardadas.</p>';
-  const cerrar=()=>overlay.remove();overlay.querySelector('.velo').onclick=cerrar;overlay.querySelector('#hist-cerrar').onclick=cerrar;
-  cont.onclick=async ev=>{const b=ev.target.closest('[data-restaurar]');if(!b)return;const v=versiones[Number(b.dataset.restaurar)];if(!confirm('Se restaurará esta versión como una nueva edición. La versión actual quedará guardada en el historial.'))return;try{const restaurada={...v.receta,id:r.id,fechaActualizacion:new Date().toISOString()};await guardarRecetaLocal(restaurada,r);cerrar();pintarFiltros();pintarRejilla();location.hash=r.id;}catch(err){alert('No se pudo restaurar: '+err.message);}};
+  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros historial-dialog" role="dialog" aria-modal="true" aria-label="Historial de receta"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Historial · ${esc(r.titulo)}</h3><i></i></div><p class="historial-intro">Se conservan hasta 20 versiones anteriores. Puedes comparar cada una con la receta actual antes de restaurarla.</p><div class="historial-actual"><div><span class="historial-kicker">VERSIÓN ACTUAL</span><strong>${esc(r.titulo)}</strong><small>Estado guardado actualmente</small></div><span class="historial-badge">Actual</span></div><div id="hist-list"></div><div id="hist-comparacion" class="historial-comparacion" aria-live="polite"><p class="dlg-texto">Selecciona «Comparar» en una versión para revisar sus diferencias.</p></div></div><div class="pie-filtros"><button class="texto" id="hist-cerrar">Cerrar</button></div></section>`;
+  document.body.append(overlay);
+  const cont=overlay.querySelector('#hist-list');
+  const comparacion=overlay.querySelector('#hist-comparacion');
+  const fecha=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?'Fecha desconocida':d.toLocaleString('es-ES');};
+  cont.innerHTML=versiones.map((v,i)=>{
+    const cambios=resumirCambiosReceta(v.receta,r);
+    const cantidad=cambios.length;
+    return `<article class="fila-historial-avanzada"><div class="fila-historial-info"><span class="historial-kicker">VERSIÓN ANTERIOR ${versiones.length-i}</span><strong>${esc(fecha(v.fecha))}</strong><small>${cantidad===0?'Sin diferencias detectadas':`${cantidad} ${cantidad===1?'campo modificado':'campos modificados'} respecto a la versión actual`}</small></div><div class="fila-historial-acciones"><button class="texto" data-comparar="${i}" type="button">Comparar</button><button class="texto" data-restaurar="${i}" type="button">Restaurar</button></div></article>`;
+  }).join('')||'<p class="dlg-texto">Todavía no hay versiones anteriores guardadas. Cuando edites una receta, su versión previa aparecerá aquí.</p>';
+  const cerrar=()=>overlay.remove();
+  overlay.querySelector('.velo').onclick=cerrar;
+  overlay.querySelector('#hist-cerrar').onclick=cerrar;
+  cont.onclick=async ev=>{
+    const comparar=ev.target.closest('[data-comparar]');
+    if(comparar){
+      const v=versiones[Number(comparar.dataset.comparar)];
+      if(!v)return;
+      const cambios=resumirCambiosReceta(v.receta,r);
+      comparacion.innerHTML=`<div class="historial-comparacion-head"><div><span class="historial-kicker">COMPARACIÓN</span><h4>Versión anterior frente a versión actual</h4><p>${esc(fecha(v.fecha))} → Actual</p></div><span class="historial-total">${cambios.length} cambios</span></div>${cambios.length?`<div class="historial-cambios">${cambios.slice(0,100).map(c=>`<article class="historial-cambio"><strong>${esc(etiquetaCampoHistorial(c.campo))}</strong><div class="historial-valores"><div><small>${c.añadido?'No existía':'Antes'}</small><p>${esc(textoValorHistorial(c.antes).slice(0,700))}</p></div><div><small>${c.eliminado?'Ya no existe':'Ahora'}</small><p>${esc(textoValorHistorial(c.despues).slice(0,700))}</p></div></div></article>`).join('')}</div>${cambios.length>100?'<p class="historial-mas">Se muestran los primeros 100 cambios. La comparación completa sigue disponible en la copia exportada.</p>':''}`:'<p class="dlg-texto">No se han detectado diferencias entre esta versión y la actual.</p>'}`;
+      comparacion.scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+    const restaurar=ev.target.closest('[data-restaurar]');
+    if(!restaurar)return;
+    const v=versiones[Number(restaurar.dataset.restaurar)];
+    if(!v || !v.receta || String(v.receta.id)!==String(r.id))return;
+    if(!confirm(`Se restaurará la versión del ${fecha(v.fecha)}. La versión actual se guardará como una nueva entrada del historial. Las versiones posteriores no se eliminarán. ¿Continuar?`))return;
+    try{
+      const restaurada={...v.receta,id:r.id,fechaActualizacion:new Date().toISOString()};
+      await guardarRecetaLocal(restaurada,r);
+      cerrar();
+      pintarFiltros();pintarRejilla();
+      if(actual && String(actual.id)===String(r.id)) actual=recetas.find(x=>String(x.id)===String(r.id))||restaurada;
+      location.hash=r.id;
+    }catch(err){alert('No se pudo restaurar: '+err.message);}
+  };
 }
