@@ -307,14 +307,15 @@ $('#dlg-ok').onclick = async () => {
 
 /* ---------- Editor, historial y lista de la compra ---------- */
 function editarReceta(r) {
-  if (!r) return; // La app permite editar recetas existentes, no crear nuevas.
-  const titulo=prompt('Título de la receta:',r?.titulo||''); if(titulo===null)return; if(!titulo.trim()){alert('El título es obligatorio.');return;}
-  const descripcion=prompt('Descripción breve (opcional):',r?.descripcion||''); if(descripcion===null)return;
-  const rawIng=prompt('Ingredientes, uno por línea (conserva el texto original):',(r?.ingredientes||[]).map(i=>[i.cantidad??'',i.unidad||'',i.nombre||i.texto||''].filter(Boolean).join(' ')).join('\n')); if(rawIng===null)return;
-  const rawPasos=prompt('Pasos, uno por línea:',(r?.pasos||[]).map(x=>typeof x==='string'?x:(x.grupo||'')).join('\n')); if(rawPasos===null)return;
-  const notas=prompt('Notas (opcional):',r?.notas||''); if(notas===null)return;
+  // Solo edición de recetas existentes. Se preservan íntegramente ingredientes,
+  // pasos, grupos y campos heredados que el editor todavía no administra.
+  if (!r || !recetas.some(x => String(x.id) === String(r.id))) return;
+  const titulo=prompt('Título de la receta:',r.titulo||''); if(titulo===null)return;
+  if(!titulo.trim()){alert('El título es obligatorio.');return;}
+  const descripcion=prompt('Descripción breve (opcional):',r.descripcion||''); if(descripcion===null)return;
+  const notas=prompt('Notas (opcional):',typeof r.notas==='string'?r.notas:Array.isArray(r.notas)?r.notas.join('\n'):JSON.stringify(r.notas||'')); if(notas===null)return;
   const id=r.id;
-  const nuevo={...r,id,titulo:titulo.trim(),descripcion:descripcion.trim(),notas:notas.trim(),ingredientes:rawIng.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({nombre:x,cantidad:null,unidad:'',texto:x})),pasos:rawPasos.split('\n').map(x=>x.trim()).filter(Boolean),fecha:r?.fecha||new Date().toISOString().slice(0,10),fechaActualizacion:new Date().toISOString(),schemaVersion:1};
+  const nuevo={...r,id,titulo:titulo.trim(),descripcion:descripcion.trim(),notas:notas.trim(),fecha:r.fecha||new Date().toISOString().slice(0,10),fechaActualizacion:new Date().toISOString(),schemaVersion:r.schemaVersion||1};
   guardarRecetaLocal(nuevo,r).then(()=>{pintarFiltros();pintarRejilla();location.hash=id;}).catch(e=>alert('No se pudo guardar localmente: '+e.message));
 }
 async function anadirCompra(r) {
