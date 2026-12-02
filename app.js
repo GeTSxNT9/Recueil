@@ -39,10 +39,15 @@ function activarDialogoAccesible(overlay, cerrar) {
       ev.preventDefault(); primero.focus();
     }
   };
+  const esDialogoSuperior = () => {
+    const dialogos = [...document.querySelectorAll('[role="dialog"]')].filter(el => el.getClientRects().length);
+    return dialogos[dialogos.length - 1] === dialogo;
+  };
   const alFoco = ev => {
+    if (!esDialogoSuperior()) return;
     if (!dialogo.contains(ev.target)) (visibles()[0] || dialogo).focus();
   };
-  overlay.addEventListener('keydown', alTeclado);
+  overlay.addEventListener('keydown', ev => { if (esDialogoSuperior()) alTeclado(ev); });
   document.addEventListener('focusin', alFoco, true);
   return () => {
     overlay.removeEventListener('keydown', alTeclado);
@@ -930,7 +935,7 @@ async function mostrarCompra(){
     });
   };
   const focoPrevio=document.activeElement;
-  const alTeclear=ev=>{if(ev.key==='Escape'){ev.preventDefault();cerrar();}};
+  const alTeclear=ev=>{if(ev.key==='Escape'){const ds=[...document.querySelectorAll('[role="dialog"]')].filter(el=>el.getClientRects().length);if(ds[ds.length-1]!==overlay.querySelector('[role="dialog"]'))return;ev.preventDefault();cerrar();}};
   let restaurarAccesibilidad=()=>{};
   const cerrar=()=>{restaurarAccesibilidad();overlay.remove();removeEventListener('keydown',alTeclear);document.body.classList.remove('compra-abierta');if(focoPrevio&&focoPrevio.focus)focoPrevio.focus();};
   addEventListener('keydown',alTeclear);
@@ -1216,7 +1221,7 @@ async function mostrarHistorial(r){
     const cantidad=cambios.length;
     return `<article class="fila-historial-avanzada"><div class="fila-historial-info"><span class="historial-kicker">VERSIÓN ANTERIOR ${versiones.length-i}</span><strong>${esc(fecha(v.fecha))}</strong><small>${cantidad===0?'Sin diferencias detectadas':`${cantidad} ${cantidad===1?'campo modificado':'campos modificados'} respecto a la versión actual`}</small></div><div class="fila-historial-acciones"><button class="texto" data-comparar="${i}" type="button">Comparar</button><button class="texto" data-restaurar="${i}" type="button">Restaurar</button></div></article>`;
   }).join('')||'<p class="dlg-texto">Todavía no hay versiones anteriores guardadas. Cuando edites una receta, su versión previa aparecerá aquí.</p>';
-  const alTeclear=ev=>{if(ev.key==='Escape'){ev.preventDefault();cerrar();}};
+  const alTeclear=ev=>{if(ev.key==='Escape'){const ds=[...document.querySelectorAll('[role="dialog"]')].filter(el=>el.getClientRects().length);if(ds[ds.length-1]!==overlay.querySelector('[role="dialog"]'))return;ev.preventDefault();cerrar();}};
   let restaurarAccesibilidad=()=>{};
   const cerrar=()=>{restaurarAccesibilidad();overlay.remove();removeEventListener('keydown',alTeclear);if(focoPrevio&&focoPrevio.focus)focoPrevio.focus();};
   addEventListener('keydown',alTeclear);
@@ -1370,7 +1375,7 @@ async function mostrarDatos() {
   overlay.className = 'panel datos-overlay'; overlay.style.zIndex = '45';
   overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Todo se guarda en este dispositivo. Recueil no se conecta a GitHub: para sincronizar, descarga el catálogo con tus cambios y súbelo tú al repositorio.</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-acciones"><button id="datos-catalogo" class="boton" type="button">Descargar recipes.json con mis cambios</button><button id="datos-copia" class="texto" type="button">Descargar copia completa (con historial y compra)</button></div><div class="sec"><i></i><h3>Uso sin conexión</h3><i></i></div><p class="compra-intro">Las recetas y la lista funcionan sin conexión. Las fotografías solo se guardan cuando las ves; aquí puedes guardarlas todas de una vez. Las 19 imágenes externas de Camposanto no se incluyen en la caché sin conexión y pueden no estar disponibles sin red.</p><div class="datos-acciones"><button id="datos-imagenes" class="boton" type="button">Guardar fotografías para uso sin conexión</button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Antes de importar una copia se guarda un respaldo en este dispositivo (se conservan los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
   document.body.append(overlay);
-  const alTeclear = ev => { if (ev.key === 'Escape') { ev.preventDefault(); cerrar(); } };
+  const alTeclear = ev => { if (ev.key === 'Escape') { const ds=[...document.querySelectorAll('[role="dialog"]')].filter(el=>el.getClientRects().length); if(ds[ds.length-1]!==overlay.querySelector('[role="dialog"]'))return; ev.preventDefault(); cerrar(); } };
   let restaurarAccesibilidad=()=>{};
   const cerrar = () => { restaurarAccesibilidad(); overlay.remove(); removeEventListener('keydown', alTeclear); if (focoPrevio && focoPrevio.focus) focoPrevio.focus(); };
   addEventListener('keydown', alTeclear);
