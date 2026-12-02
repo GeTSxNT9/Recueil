@@ -239,3 +239,10 @@ main{max-width:1180px;margin:0 auto;padding:0 1.25rem 6rem}
 #datos-detalle:empty{display:none}
 .top #tema{white-space:nowrap;flex:none}
 .acciones-top button{white-space:nowrap}
+
+/* Actualización 09: avisos legibles y barra de ficha adaptable. */
+.barra{flex-wrap:wrap;align-items:center;gap:.25rem .9rem}
+.aviso-referencia-antigua{margin:.75rem 0 1rem;padding:.8rem 1rem;border:1px solid var(--linea);color:var(--texto);background:var(--acento-fondo);font-size:.82rem;line-height:1.55}
+.datos-dialog button:disabled{opacity:.45;cursor:not-allowed}
+.datos-dialog select{max-width:100%;padding:.45rem .6rem;border:1px solid var(--linea);background:var(--fondo);color:var(--texto);font:inherit}
+@media(max-width:560px){.barra{justify-content:flex-start}.barra .texto{font-size:.64rem;letter-spacing:.08em}}

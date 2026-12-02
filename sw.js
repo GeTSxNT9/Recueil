@@ -1,4 +1,4 @@
-const CACHE = 'recueil-shell-v8';
+const CACHE = 'recueil-shell-v9';
 const IMAGE_CACHE = 'recueil-images-v1';
 const FONT_CACHE = 'recueil-fonts-v1';
 const MAX_RUNTIME_IMAGES = 250;

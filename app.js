@@ -17,6 +17,44 @@ let nombresVol = {};
 let catalogoTexto = '';
 const textoVolumen = n => String(n).padStart(2, '0') + (nombresVol[n] ? '. ' + nombresVol[n] : '');
 let cargaCatalogoCompleta = Promise.resolve();
+
+/* Accesibilidad común para diálogos: fondo inerte, foco contenido y restauración. */
+function activarDialogoAccesible(overlay, cerrar) {
+  const dialogo = overlay.querySelector('[role="dialog"]');
+  if (!dialogo) return () => {};
+  const anteriores = [...document.body.children].filter(el => el !== overlay).map(el => ({
+    el, inert: el.inert, ariaHidden: el.getAttribute('aria-hidden')
+  }));
+  anteriores.forEach(x => { x.el.inert = true; x.el.setAttribute('aria-hidden', 'true'); });
+  const selector = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const visibles = () => [...dialogo.querySelectorAll(selector)].filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+  const alTeclado = ev => {
+    if (ev.key !== 'Tab') return;
+    const lista = visibles();
+    if (!lista.length) { ev.preventDefault(); dialogo.setAttribute('tabindex', '-1'); dialogo.focus(); return; }
+    const primero = lista[0], ultimo = lista[lista.length - 1];
+    if (ev.shiftKey && (document.activeElement === primero || !dialogo.contains(document.activeElement))) {
+      ev.preventDefault(); ultimo.focus();
+    } else if (!ev.shiftKey && (document.activeElement === ultimo || !dialogo.contains(document.activeElement))) {
+      ev.preventDefault(); primero.focus();
+    }
+  };
+  const alFoco = ev => {
+    if (!dialogo.contains(ev.target)) (visibles()[0] || dialogo).focus();
+  };
+  overlay.addEventListener('keydown', alTeclado);
+  document.addEventListener('focusin', alFoco, true);
+  return () => {
+    overlay.removeEventListener('keydown', alTeclado);
+    document.removeEventListener('focusin', alFoco, true);
+    anteriores.forEach(x => {
+      x.el.inert = x.inert;
+      if (x.ariaHidden === null) x.el.removeAttribute('aria-hidden');
+      else x.el.setAttribute('aria-hidden', x.ariaHidden);
+    });
+  };
+}
+
 function esRecetaExistente(r) {
   return !!r && r.id != null && idsCatalogoBase.has(String(r.id));
 }
@@ -266,11 +304,19 @@ $('#tema').onclick = () => {
 };
 pintarTema();
 
+// Sustituye los manejadores inline de imágenes; listener delegado compatible con CSP más estricta.
+document.addEventListener('error', ev => {
+  const img = ev.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  if (img.dataset.ph) { const plantilla = document.createElement('template'); plantilla.innerHTML = img.dataset.ph; img.replaceWith(plantilla.content.cloneNode(true)); }
+  else img.remove();
+}, true);
+
 /* ---------- Catálogo ---------- */
 function foto(r) {
   const ph = `<div class="ph">${esc(r.titulo)}</div>`;
   if (!r.imagen) return ph;
-  return `<img class="foto" src="${esc(r.imagen)}" alt="${esc(r.titulo)}" loading="lazy" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(ph)}">`;
+  return `<img class="foto" src="${esc(r.imagen)}" alt="${esc(r.titulo)}" loading="lazy" data-ph="${esc(ph)}">`;
 }
 const marco = (r, extra = '') => `<div class="marco ${extra}"><div class="in">${foto(r)}</div></div>`;
 function filtradas() {
@@ -296,7 +342,7 @@ const tarjeta = r => {
 };
 const fila = r => {
   const sub = [r.categoria, r.tipo, ...(r.etiquetas || []).map(cap)].filter(Boolean).join(' / ');
-  return `<a class="fila" href="#${esc(r.id)}"><span class="thumb">${r.imagen ? `<img src="${esc(r.imagen)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>
+  return `<a class="fila" href="#${esc(r.id)}"><span class="thumb">${r.imagen ? `<img src="${esc(r.imagen)}" alt="" loading="lazy">` : ''}</span>
     <span class="txt"><span class="l1"><b>${esc(r.titulo)}</b></span><span class="l2">${esc(sub)}</span></span></a>`;
 };
 function pintarRejilla() {
@@ -449,7 +495,7 @@ function abrir(r) {
   d.innerHTML = `
     <div class="barra">
       <button id="cerrar" class="texto">← Volver</button>
-      <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="editar" class="texto">Editar</button><button id="historial" class="texto">Historial</button><button id="compartir-receta" class="texto">Compartir</button><button id="imprimir-receta" class="texto">Imprimir</button><button id="cocina" class="texto" aria-pressed="false">Modo cocina</button>
+      <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="ver-compra-receta" class="texto">Ver lista de compra</button><button id="editar" class="texto">Editar</button><button id="historial" class="texto">Historial</button><button id="compartir-receta" class="texto">Compartir</button><button id="imprimir-receta" class="texto">Imprimir</button><button id="cocina" class="texto" aria-pressed="false">Modo cocina</button>
     </div>
     <div class="ficha">
       <span class="sello">— ${esc(r.categoria)} —</span>
@@ -484,6 +530,7 @@ function abrir(r) {
   $('#imprimir-receta').onclick=()=>window.print();
   $('#compartir-receta').onclick=()=>compartirReceta(r);
   $('#anadir-compra').onclick=()=>anadirCompra(r);
+  $('#ver-compra-receta').onclick=mostrarCompra;
   $('#cocina').onclick = alternarCocina;
   d.querySelectorAll('.pasos').forEach(lista => {
     lista.addEventListener('change', e => {
@@ -661,13 +708,16 @@ function editarReceta(r) {
   let editorModificado = false;
   const antesDeSalir = ev => { if (editorModificado) { ev.preventDefault(); ev.returnValue = ''; } };
   addEventListener('beforeunload', antesDeSalir);
+  let restaurarAccesibilidad=()=>{};
   const close = (forzar = false) => {
     if (editorModificado && !forzar && !confirm('Hay cambios sin guardar. ¿Cerrar el editor y descartarlos?')) return;
+    restaurarAccesibilidad();
     overlay.remove();
     removeEventListener('beforeunload', antesDeSalir);
     document.body.classList.remove('editor-abierto');
     if (focoAnterior && typeof focoAnterior.focus === 'function') focoAnterior.focus();
   };
+  restaurarAccesibilidad=activarDialogoAccesible(overlay,()=>close());
   document.body.classList.add('editor-abierto');
   form.addEventListener('input', () => { editorModificado = true; });
   overlay.addEventListener('click', e => {
@@ -872,11 +922,19 @@ async function mostrarCompra(){
     items.sort((a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0));
     cont.innerHTML=items.map((i,n)=>`<article class="compra-fila ${i.comprado?'esta-comprado':''}" data-item="${esc(i.id)}"><div class="compra-fila-check"><input type="checkbox" data-check="${esc(i.id)}" aria-label="Marcar ${esc(i.nombre)} como comprado" ${i.comprado?'checked':''}></div><div class="compra-fila-contenido"><input class="compra-editar-nombre" data-name="${esc(i.id)}" aria-label="Nombre del producto" value="${esc(i.nombre)}" maxlength="180"><div class="compra-cantidades"><label>Cantidad<input data-quantity="${esc(i.id)}" inputmode="decimal" aria-label="Cantidad de ${esc(i.nombre)}" value="${i.cantidad==null?'':esc(Math.round(Number(i.cantidad)*10000)/10000)}" placeholder="—"></label><label>Unidad<input data-unit="${esc(i.id)}" aria-label="Unidad de ${esc(i.nombre)}" value="${esc(i.unidad||'')}" placeholder="—"></label></div><small>${esc(fuentesTexto(i))}</small></div><div class="compra-fila-acciones"><button type="button" data-move="up" data-id="${esc(i.id)}" aria-label="Subir producto" ${n===0?'disabled':''}>↑</button><button type="button" data-move="down" data-id="${esc(i.id)}" aria-label="Bajar producto" ${n===items.length-1?'disabled':''}>↓</button><button type="button" data-del="${esc(i.id)}" aria-label="Eliminar producto">×</button></div></article>`).join('')||'<p class="dlg-texto">La lista está vacía.</p>';
   };
-  const persistirOrden=async()=>{for(let i=0;i<items.length;i++){items[i].orden=i;await dbPut('compra',items[i]);}};
+  const persistirOrden=async()=>{
+    items.forEach((item,i)=>{item.orden=i;});
+    await ejecutarTransaccion('compra','readwrite',tx=>{
+      const store=tx.objectStore('compra');
+      items.forEach(item=>store.put(item));
+    });
+  };
   const focoPrevio=document.activeElement;
   const alTeclear=ev=>{if(ev.key==='Escape'){ev.preventDefault();cerrar();}};
-  const cerrar=()=>{overlay.remove();removeEventListener('keydown',alTeclear);document.body.classList.remove('compra-abierta');if(focoPrevio&&focoPrevio.focus)focoPrevio.focus();};
+  let restaurarAccesibilidad=()=>{};
+  const cerrar=()=>{restaurarAccesibilidad();overlay.remove();removeEventListener('keydown',alTeclear);document.body.classList.remove('compra-abierta');if(focoPrevio&&focoPrevio.focus)focoPrevio.focus();};
   addEventListener('keydown',alTeclear);
+  restaurarAccesibilidad=activarDialogoAccesible(overlay,cerrar);
   render();
   overlay.querySelector('#compra-cerrar').focus();
   overlay.querySelector('.velo').onclick=cerrar;overlay.querySelector('#compra-cerrar').onclick=cerrar;
@@ -1113,7 +1171,7 @@ function aplanarParaComparacion(valor, ruta = '', salida = {}, profundidad = 0) 
 function resumirCambiosReceta(anterior, actual) {
   const a = aplanarParaComparacion(anterior || {});
   const b = aplanarParaComparacion(actual || {});
-  const claves = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort((x, y) => x.localeCompare(y, 'es'));
+  const claves = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => k !== 'fechaActualizacion').sort((x, y) => x.localeCompare(y, 'es'));
   return claves.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(k => ({
     campo: k,
     antes: Object.prototype.hasOwnProperty.call(a, k) ? a[k] : undefined,
@@ -1159,8 +1217,10 @@ async function mostrarHistorial(r){
     return `<article class="fila-historial-avanzada"><div class="fila-historial-info"><span class="historial-kicker">VERSIÓN ANTERIOR ${versiones.length-i}</span><strong>${esc(fecha(v.fecha))}</strong><small>${cantidad===0?'Sin diferencias detectadas':`${cantidad} ${cantidad===1?'campo modificado':'campos modificados'} respecto a la versión actual`}</small></div><div class="fila-historial-acciones"><button class="texto" data-comparar="${i}" type="button">Comparar</button><button class="texto" data-restaurar="${i}" type="button">Restaurar</button></div></article>`;
   }).join('')||'<p class="dlg-texto">Todavía no hay versiones anteriores guardadas. Cuando edites una receta, su versión previa aparecerá aquí.</p>';
   const alTeclear=ev=>{if(ev.key==='Escape'){ev.preventDefault();cerrar();}};
-  const cerrar=()=>{overlay.remove();removeEventListener('keydown',alTeclear);if(focoPrevio&&focoPrevio.focus)focoPrevio.focus();};
+  let restaurarAccesibilidad=()=>{};
+  const cerrar=()=>{restaurarAccesibilidad();overlay.remove();removeEventListener('keydown',alTeclear);if(focoPrevio&&focoPrevio.focus)focoPrevio.focus();};
   addEventListener('keydown',alTeclear);
+  restaurarAccesibilidad=activarDialogoAccesible(overlay,cerrar);
   overlay.querySelector('.velo').onclick=cerrar;
   overlay.querySelector('#hist-cerrar').onclick=cerrar;
   overlay.querySelector('#hist-cerrar').focus();
@@ -1241,6 +1301,12 @@ function catalogoParaRepositorio() {
   if (!Array.isArray(verificacion) || verificacion.length !== ids.length || verificacion.some((r, i) => String(r.id) !== ids[i])) throw new Error('La verificación del archivo generado ha fallado. No se ha descargado nada.');
   return { texto, modificadas };
 }
+const huellasCatalogoSesion = new Map();
+async function huellaCatalogoSesion(id, algoritmo) {
+  const clave = `${id}::${algoritmo || 'sha256'}`;
+  if (!huellasCatalogoSesion.has(clave)) huellasCatalogoSesion.set(clave, huella(catalogoCrudo.get(String(id)) || '', algoritmo));
+  return huellasCatalogoSesion.get(clave);
+}
 async function calcularEstadoSync() {
   await cargaCatalogoCompleta;
   const [locales, metas] = await Promise.all([dbAll('recetas'), dbAll('meta')]);
@@ -1256,16 +1322,16 @@ async function calcularEstadoSync() {
     if (!cambios.length) continue;
     let conflicto = false;
     let meta = metaPorId.get(id);
+    let referenciaPendiente = false;
     if (!meta) {
-      // Edición hecha antes de existir esta referencia: se toma el catálogo actual como punto de partida.
-      meta = { key: 'base:' + id, id, baseHash: await huella(catalogoCrudo.get(id)), fecha: new Date().toISOString(), adoptada: true };
-      await dbPut('meta', meta);
+      // Las ediciones anteriores a la v08 carecen de huella fiable: no se adopta la referencia sin revisión.
+      referenciaPendiente = true;
     } else {
       const alg = String(meta.baseHash || '').split(':')[0];
-      const h = await huella(catalogoCrudo.get(id), alg);
+      const h = await huellaCatalogoSesion(id, alg);
       if (h === null) sinComprobar++; else conflicto = h !== meta.baseHash;
     }
-    items.push({ id, receta, base, cambios, conflicto });
+    items.push({ id, receta, base, cambios, conflicto, referenciaPendiente });
   }
   items.sort((a, b) => Number(b.conflicto) - Number(a.conflicto) || es(a.receta.titulo, b.receta.titulo));
   return { items, sinComprobar, total: idsCatalogoBase.size };
@@ -1297,15 +1363,18 @@ async function guardarImagenesOffline(alProgresar) {
   await Promise.all([trabajador(), trabajador(), trabajador(), trabajador()]);
   return r;
 }
+
 async function mostrarDatos() {
   const focoPrevio = document.activeElement;
   const overlay = document.createElement('div');
   overlay.className = 'panel datos-overlay'; overlay.style.zIndex = '45';
-  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Todo se guarda en este dispositivo. Recueil no se conecta a GitHub: para sincronizar, descarga el catálogo con tus cambios y súbelo tú al repositorio.</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-acciones"><button id="datos-catalogo" class="boton" type="button">Descargar recipes.json con mis cambios</button><button id="datos-copia" class="texto" type="button">Descargar copia completa (con historial y compra)</button></div><div class="sec"><i></i><h3>Uso sin conexión</h3><i></i></div><p class="compra-intro">Las recetas y la lista funcionan sin conexión. Las fotografías solo se guardan cuando las ves; aquí puedes guardarlas todas de una vez.</p><div class="datos-acciones"><button id="datos-imagenes" class="boton" type="button">Guardar fotografías para uso sin conexión</button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Antes de importar una copia se guarda un respaldo en este dispositivo (se conservan los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
+  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Todo se guarda en este dispositivo. Recueil no se conecta a GitHub: para sincronizar, descarga el catálogo con tus cambios y súbelo tú al repositorio.</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-acciones"><button id="datos-catalogo" class="boton" type="button">Descargar recipes.json con mis cambios</button><button id="datos-copia" class="texto" type="button">Descargar copia completa (con historial y compra)</button></div><div class="sec"><i></i><h3>Uso sin conexión</h3><i></i></div><p class="compra-intro">Las recetas y la lista funcionan sin conexión. Las fotografías solo se guardan cuando las ves; aquí puedes guardarlas todas de una vez. Las 19 imágenes externas de Camposanto no se incluyen en la caché sin conexión y pueden no estar disponibles sin red.</p><div class="datos-acciones"><button id="datos-imagenes" class="boton" type="button">Guardar fotografías para uso sin conexión</button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Antes de importar una copia se guarda un respaldo en este dispositivo (se conservan los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
   document.body.append(overlay);
   const alTeclear = ev => { if (ev.key === 'Escape') { ev.preventDefault(); cerrar(); } };
-  const cerrar = () => { overlay.remove(); removeEventListener('keydown', alTeclear); if (focoPrevio && focoPrevio.focus) focoPrevio.focus(); };
+  let restaurarAccesibilidad=()=>{};
+  const cerrar = () => { restaurarAccesibilidad(); overlay.remove(); removeEventListener('keydown', alTeclear); if (focoPrevio && focoPrevio.focus) focoPrevio.focus(); };
   addEventListener('keydown', alTeclear);
+  restaurarAccesibilidad=activarDialogoAccesible(overlay,cerrar);
   overlay.querySelector('.velo').onclick = cerrar;
   overlay.querySelector('#datos-cerrar').onclick = cerrar;
   overlay.querySelector('#datos-cerrar').focus();
@@ -1317,17 +1386,64 @@ async function mostrarDatos() {
     try { datos = await calcularEstadoSync(); }
     catch (err) { estado.innerHTML = `<p class="dlg-texto">No se pudo comprobar el estado: ${esc(err.message)}</p>`; return; }
     const conflictos = datos.items.filter(x => x.conflicto).length;
+    const pendientes = datos.items.filter(x => x.referenciaPendiente).length;
     const resumen = `${datos.total} recetas en el catálogo · ${datos.items.length} con cambios locales${conflictos ? ` · <b>${conflictos} en conflicto</b>` : ''}`;
-    estado.innerHTML = `<p class="datos-resumen">${resumen}</p>` + (datos.sinComprobar ? '<p class="dlg-texto">En este navegador no se puede comprobar si el catálogo cambió (falta SHA-256).</p>' : '') +
-      (datos.items.length ? datos.items.map(x => `<article class="fila-historial-avanzada" data-id="${esc(x.id)}"><div class="fila-historial-info"><span class="historial-kicker">${x.conflicto ? 'CONFLICTO: EL CATÁLOGO CAMBIÓ DESPUÉS DE TU EDICIÓN' : 'CAMBIOS LOCALES'}</span><strong>${esc(x.receta.titulo)}</strong><small>${x.cambios.length} ${x.cambios.length === 1 ? 'campo' : 'campos'}${x.receta.fechaActualizacion ? ' · ' + esc(fechaTxt(x.receta.fechaActualizacion)) : ''}</small></div><div class="fila-historial-acciones"><button class="texto" type="button" data-ver="${esc(x.id)}">Ver cambios</button>${x.conflicto ? `<button class="texto" type="button" data-conservar="${esc(x.id)}">Conservar la mía</button><button class="texto" type="button" data-catalogo="${esc(x.id)}">Usar catálogo</button>` : ''}</div></article>`).join('') : '<p class="dlg-texto">No hay cambios locales respecto al catálogo.</p>');
+    estado.innerHTML = `<p class="datos-resumen">${resumen}</p>` + (pendientes ? `<p class="aviso-referencia-antigua" role="note">Aviso: ${pendientes} receta(s) tienen cambios anteriores a la actualización 08 y no conservan una huella de referencia. No es posible saber si el catálogo cambió antes de esas ediciones. Revisa cada comparación con el catálogo actual y adopta la referencia solo después de comprobarla.</p>` : '') + (datos.sinComprobar ? '<p class="dlg-texto">En este navegador no se puede comprobar si el catálogo cambió (falta SHA-256).</p>' : '') +
+      (datos.items.length ? datos.items.map(x => `<article class="fila-historial-avanzada" data-id="${esc(x.id)}"><div class="fila-historial-info"><span class="historial-kicker">${x.conflicto ? 'CONFLICTO: EL CATÁLOGO CAMBIÓ DESPUÉS DE TU EDICIÓN' : 'CAMBIOS LOCALES'}</span><strong>${esc(x.receta.titulo)}</strong><small>${x.cambios.length} ${x.cambios.length === 1 ? 'campo' : 'campos'}${x.receta.fechaActualizacion ? ' · ' + esc(fechaTxt(x.receta.fechaActualizacion)) : ''}</small></div><div class="fila-historial-acciones"><button class="texto" type="button" data-ver="${esc(x.id)}">Ver cambios</button>${x.referenciaPendiente ? `<button class="texto" type="button" data-adoptar="${esc(x.id)}" ${revisadasLegacy.has(x.id)?'':'disabled'}>Adoptar referencia tras revisar</button>` : ''}${x.conflicto ? `<button class="texto" type="button" data-resolver="${esc(x.id)}">Resolver campo a campo</button><button class="texto" type="button" data-conservar="${esc(x.id)}">Conservar la mía</button><button class="texto" type="button" data-catalogo="${esc(x.id)}">Usar catálogo</button>` : ''}</div></article>`).join('') : '<p class="dlg-texto">No hay cambios locales respecto al catálogo.</p>');
   };
   estado.onclick = async ev => {
     const ver = ev.target.closest('[data-ver]');
     const conservar = ev.target.closest('[data-conservar]');
     const usarCat = ev.target.closest('[data-catalogo]');
+    const adoptar = ev.target.closest('[data-adoptar]');
+    const resolver = ev.target.closest('[data-resolver]');
     const item = id => datos.items.find(x => x.id === id);
-    if (ver) {
+    if (adoptar) {
+      const x=item(adoptar.dataset.adoptar); if(!x || !x.referenciaPendiente || !revisadasLegacy.has(x.id)) return;
+      if(!confirm('Has revisado la comparación con el catálogo actual. Se guardará ahora su huella como referencia para futuras detecciones. Esto no modifica la receta. ¿Continuar?')) return;
+      try {
+        const hash=await huellaCatalogoSesion(x.id);
+        if(hash===null) throw new Error('Este navegador no permite calcular SHA-256; no se ha adoptado la referencia.');
+        await dbPut('meta',{key:'base:'+x.id,id:x.id,baseHash:hash,fecha:new Date().toISOString(),adoptadaTrasRevision:true});
+        detalle.innerHTML='<p class="dlg-texto">Referencia adoptada. Las futuras modificaciones del catálogo podrán compararse con esta huella.</p>';
+        await pintarEstado();
+      } catch(err){alert('No se pudo adoptar la referencia: '+err.message);}
+    } else if (resolver) {
+      const x=item(resolver.dataset.resolver); if(!x || !x.conflicto) return;
+      // La resolución se ofrece por campos de primer nivel; los arrays (ingredientes/pasos) se mantienen como unidades completas para evitar desplazar índices.
+      const campos=[...new Set(x.cambios.map(c=>c.campo.split(/[.[]/)[0]))].map(campo=>({
+        campo, antes:x.base[campo], despues:x.receta[campo],
+        existeAntes:Object.prototype.hasOwnProperty.call(x.base,campo),
+        existeDespues:Object.prototype.hasOwnProperty.call(x.receta,campo)
+      }));
+      detalle.innerHTML=`<div class="historial-comparacion-head"><div><span class="historial-kicker">RESOLUCIÓN MANUAL</span><h4>${esc(x.receta.titulo)}</h4><p>Elige por campo qué versión conservar. Ingredientes, pasos y otros arrays se resuelven como un campo completo. No se guardará nada hasta confirmar.</p></div></div><form id="datos-resolver-form"><div class="historial-cambios">${campos.map(c=>`<article class="historial-cambio"><strong>${esc(etiquetaCampoHistorial(c.campo))}</strong><div class="historial-valores"><div><small>Catálogo</small><p>${esc(textoValorHistorial(c.antes).slice(0,500))}</p></div><div><small>Local</small><p>${esc(textoValorHistorial(c.despues).slice(0,500))}</p></div></div><label class="editor-field">Conservar <select data-field-choice="${esc(c.campo)}"><option value="local" selected>Mi versión local</option><option value="catalogo">Valor del catálogo</option></select></label></article>`).join('')}</div><div class="datos-acciones"><button class="boton" type="submit">Guardar resolución</button></div></form>`;
+      detalle.querySelector('#datos-resolver-form').onsubmit=async e=>{
+        e.preventDefault();
+        if(!confirm('Se guardará la combinación elegida. La versión local actual quedará registrada en el historial. ¿Aplicar la resolución?'))return;
+        try{
+          const resultado=clonarDato(x.receta);
+          detalle.querySelectorAll('[data-field-choice]').forEach(sel=>{
+            if(sel.value!=='catalogo')return;
+            const cambio=campos.find(c=>c.campo===sel.dataset.fieldChoice);
+            if(!cambio)return;
+            if(cambio.existeAntes) resultado[cambio.campo]=clonarDato(cambio.antes);
+            else delete resultado[cambio.campo];
+          });
+          resultado.id=x.base.id;
+          await guardarRecetaLocal(resultado,x.receta);
+          await dbPut('meta',{key:'base:'+x.id,id:x.id,baseHash:await huellaCatalogoSesion(x.id),fecha:new Date().toISOString(),resueltaManualmente:true});
+          detalle.innerHTML='<p class="dlg-texto">Resolución guardada en el dispositivo y versión anterior conservada en el historial.</p>';
+          refrescarTrasGuardar(x.id);
+          await pintarEstado();
+        }catch(err){alert('No se pudo guardar la resolución: '+err.message);}
+      };
+      detalle.scrollIntoView({behavior:'smooth',block:'nearest'});
+    } else if (ver) {
       const x = item(ver.dataset.ver); if (!x) return;
+      if(x.referenciaPendiente){
+        revisadasLegacy.add(x.id);
+        estado.querySelectorAll('[data-adoptar]').forEach(b=>{if(b.dataset.adoptar===x.id)b.disabled=false;});
+      }
       detalle.innerHTML = `<div class="historial-comparacion-head"><div><span class="historial-kicker">${x.conflicto ? 'DIFERENCIAS CON EL CATÁLOGO ACTUAL' : 'CAMBIOS RESPECTO AL CATÁLOGO'}</span><h4>${esc(x.receta.titulo)}</h4></div><span class="historial-total">${x.cambios.length} cambios</span></div>${pintarCambios(x.cambios)}`;
       detalle.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } else if (conservar) {
