@@ -4,7 +4,7 @@ const FONT_CACHE = 'recueil-fonts-v1';
 const MAX_RUNTIME_IMAGES = 250;
 const RED_TIMEOUT_MS = 4000;
 // Sin estos archivos la aplicación no funciona: si alguno falla, la instalación se cancela y sigue la versión anterior.
-const CRITICOS = ['./', './index.html', './styles.css', './app.js', './recipes.json'];
+const CRITICOS = ['./', './index.html', './styles.css', './bootstrap.js', './app.js', './recipes.json'];
 // El resto es opcional: si alguno falta, no impide instalar la aplicación.
 const OPCIONALES = [
   './volumes.json', './manifest.webmanifest', './favicon.svg',

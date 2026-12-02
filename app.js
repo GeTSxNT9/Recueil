@@ -47,10 +47,11 @@ function activarDialogoAccesible(overlay, cerrar) {
     if (!esDialogoSuperior()) return;
     if (!dialogo.contains(ev.target)) (visibles()[0] || dialogo).focus();
   };
-  overlay.addEventListener('keydown', ev => { if (esDialogoSuperior()) alTeclado(ev); });
+  const alTecladoSuperior = ev => { if (esDialogoSuperior()) alTeclado(ev); };
+  overlay.addEventListener('keydown', alTecladoSuperior);
   document.addEventListener('focusin', alFoco, true);
   return () => {
-    overlay.removeEventListener('keydown', alTeclado);
+    overlay.removeEventListener('keydown', alTecladoSuperior);
     document.removeEventListener('focusin', alFoco, true);
     anteriores.forEach(x => {
       x.el.inert = x.inert;
