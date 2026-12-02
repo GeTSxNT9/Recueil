@@ -227,3 +227,15 @@ main{max-width:1180px;margin:0 auto;padding:0 1.25rem 6rem}
   .paso-check,.progreso-cocina{display:none!important}
   .modo-cocina .pasos li{grid-template-columns:3.4rem 1fr}
 }
+
+/* Datos, sincronización y restauración del original */
+.datos-overlay{z-index:45}
+.datos-resumen{font-size:.9rem;margin:.25rem 0 1rem}
+.datos-acciones{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin:1rem 0}
+.datos-dialog .fila-historial-avanzada{margin-bottom:.5rem}
+.historial-original{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1rem;margin:.75rem 0;padding:.65rem .9rem;border:1px solid var(--linea)}
+.historial-original small{font-size:.8rem;color:var(--suave)}
+@media print{.datos-overlay{display:none!important}}
+#datos-detalle:empty{display:none}
+.top #tema{white-space:nowrap;flex:none}
+.acciones-top button{white-space:nowrap}

@@ -10,6 +10,12 @@ let recetas = [], selVol = new Set(), selCat = new Set(), selEtq = new Set(), bu
 let orden = leer('orden', 'volumen'), vista = leer('vista', 'rejilla');
 // IDs permitidos: únicamente los que llegan en el catálogo oficial.
 const idsCatalogoBase = new Set();
+const catalogoCrudo = new Map();   // id -> JSON exacto de recipes.json (antes de cualquier transformación)
+const catalogoBase = new Map();    // id -> receta del catálogo tal como se muestra
+const volumenBase = new Map();     // id -> { raw, texto }: el volumen numérico original y su texto visible
+let nombresVol = {};
+let catalogoTexto = '';
+const textoVolumen = n => String(n).padStart(2, '0') + (nombresVol[n] ? '. ' + nombresVol[n] : '');
 let cargaCatalogoCompleta = Promise.resolve();
 function esRecetaExistente(r) {
   return !!r && r.id != null && idsCatalogoBase.has(String(r.id));
@@ -18,7 +24,7 @@ if (!['volumen', 'az', 'nuevas'].includes(orden)) orden = 'az';
 if (!['rejilla', 'lista'].includes(vista)) vista = 'rejilla';
 
 /* ---------- Persistencia local-first ---------- */
-const DB_NAME = 'recueil-local', DB_VERSION = 1;
+const DB_NAME = 'recueil-local', DB_VERSION = 2;
 function abrirDB() {
   return new Promise((resolve, reject) => {
     if (!('indexedDB' in window)) return reject(new Error('IndexedDB no disponible'));
@@ -30,6 +36,9 @@ function abrirDB() {
       if (!db.objectStoreNames.contains('recetas')) db.createObjectStore('recetas', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('historial')) db.createObjectStore('historial', { keyPath: 'key' });
       if (!db.objectStoreNames.contains('compra')) db.createObjectStore('compra', { keyPath: 'id' });
+      // v2 (migración solo aditiva: no toca ni borra los datos existentes).
+      if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+      if (!db.objectStoreNames.contains('respaldos')) db.createObjectStore('respaldos', { keyPath: 'key' });
     };
     req.onblocked = () => {
       bloqueada = true;
@@ -91,19 +100,52 @@ async function dbDelete(store, key) {
     req.onerror = () => { try { tx.abort(); } catch (_) {} };
   });
 }
+function paraAlmacen(r) {
+  const c = clonarDato(r);
+  const vb = volumenBase.get(String(c.id));
+  if (vb && c.volumen === vb.texto) c.volumen = vb.raw;
+  return c;
+}
+function desdeAlmacen(r) {
+  const c = clonarDato(r);
+  if (typeof c.volumen === 'number') c.volumen = textoVolumen(c.volumen);
+  return c;
+}
+async function huella(texto, algoritmo) {
+  if (algoritmo !== 'fnv') {
+    const d = await calcularSHA256(texto);
+    if (d) return 'sha256:' + d;
+    if (algoritmo === 'sha256') return null;
+  }
+  return 'fnv:' + hashSimple(texto);
+}
+function reconciliarMarcas(previo, nuevo) {
+  // Las marcas de ingredientes y pasos se guardan por posición: si cambia la estructura, se reinician para no marcar el elemento equivocado.
+  try {
+    const n = (v, k) => (Array.isArray(v?.[k]) ? v[k] : []);
+    const pasosIguales = JSON.stringify(n(previo, 'pasos')) === JSON.stringify(n(nuevo, 'pasos'));
+    const ingsIguales = JSON.stringify(n(previo, 'ingredientes').map(i => [i?.nombre, i?.texto, i?.grupo])) ===
+      JSON.stringify(n(nuevo, 'ingredientes').map(i => [i?.nombre, i?.texto, i?.grupo]));
+    if (!pasosIguales) localStorage.removeItem('pasos:' + nuevo.id);
+    if (!ingsIguales) localStorage.removeItem('checks:' + nuevo.id);
+  } catch (_) {}
+}
 async function guardarRecetaLocal(r, previo) {
   const indice = recetas.findIndex(x => String(x.id) === String(r?.id));
   if (!esRecetaExistente(r) || !previo || String(r.id) !== String(previo.id) ||
       indice < 0 || !esRecetaExistente(recetas[indice])) {
     throw new Error('Operación bloqueada: solo se pueden modificar recetas que ya existen en el catálogo original.');
   }
-  const copiaPrevia = JSON.parse(JSON.stringify(previo));
-  const copiaNueva = JSON.parse(JSON.stringify(r));
+  const copiaPrevia = clonarDato(previo);
+  const copiaNueva = clonarDato(r);
+  const aGuardar = paraAlmacen(copiaNueva);
   const fecha = new Date().toISOString();
   const sufijo = (typeof crypto !== 'undefined' && crypto.randomUUID)
     ? crypto.randomUUID() : Math.random().toString(36).slice(2);
   const entrada = { key: `${r.id}:${Date.now()}:${sufijo}`, id: r.id, fecha, receta: copiaPrevia };
-  await ejecutarTransaccion(['recetas', 'historial'], 'readwrite', tx => {
+  // Referencia para sincronizar: huella de la versión del catálogo sobre la que empieza la edición local.
+  const metaBase = { key: 'base:' + r.id, id: r.id, baseHash: await huella(catalogoCrudo.get(String(r.id)) || ''), fecha };
+  await ejecutarTransaccion(['recetas', 'historial', 'meta'], 'readwrite', tx => {
     const storeHist = tx.objectStore('historial');
     const req = storeHist.getAll();
     req.onerror = () => { try { tx.abort(); } catch (_) {} };
@@ -114,14 +156,24 @@ async function guardarRecetaLocal(r, previo) {
           .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
         storeHist.put(entrada);
         for (const v of anteriores.slice(19)) storeHist.delete(v.key);
-        tx.objectStore('recetas').put(copiaNueva);
+        tx.objectStore('recetas').put(aGuardar);
+        const metaStore = tx.objectStore('meta');
+        const gm = metaStore.get(metaBase.key);
+        gm.onsuccess = () => { if (!gm.result) metaStore.put(metaBase); };
       } catch (_) {
         try { tx.abort(); } catch (_) {}
       }
     };
   });
-  // Actualizar memoria únicamente después de confirmar toda la transacción.
+  // Verificación posterior: lo leído de IndexedDB debe coincidir con lo que se quería guardar.
+  const leidas = (await dbAll('recetas')).filter(x => String(x.id) === String(r.id));
+  const guardada = leidas[0];
+  if (!guardada || JSON.stringify(guardada) !== JSON.stringify(aGuardar)) {
+    throw new Error('La comprobación posterior al guardado ha fallado. La receta en pantalla no se ha modificado; vuelve a intentarlo.');
+  }
+  // Actualizar memoria únicamente después de confirmar y verificar toda la operación.
   recetas[indice] = copiaNueva;
+  reconciliarMarcas(copiaPrevia, copiaNueva);
 }
 async function calcularSHA256(texto) {
   if (!globalThis.crypto?.subtle || !globalThis.TextEncoder) return null;
@@ -132,54 +184,74 @@ async function calcularSHA256(texto) {
 function clonarDato(valor) {
   return JSON.parse(JSON.stringify(valor));
 }
+function descargarTexto(nombre, texto, tipo) {
+  const blob = new Blob([texto], { type: tipo || 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const enlace = document.createElement('a');
+  enlace.href = url;
+  enlace.download = nombre;
+  document.body.append(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+async function construirCopia() {
+  await cargaCatalogoCompleta;
+  if (!recetas.length || !idsCatalogoBase.size) {
+    throw new Error('El catálogo todavía no está disponible. Espera a que aparezcan las recetas e inténtalo de nuevo.');
+  }
+  // Se leen las tres tiendas antes de exportar: nunca se genera una copia parcial silenciosamente.
+  const [locales, historial, compra] = await Promise.all([dbAll('recetas'), dbAll('historial'), dbAll('compra')]);
+  const mapa = new Map(recetas.map(r => [String(r.id), clonarDato(r)]));
+  for (const local of locales) {
+    if (!local || local.id == null || !idsCatalogoBase.has(String(local.id))) continue;
+    const base = mapa.get(String(local.id));
+    if (!base || typeof local.titulo !== 'string') continue;
+    mapa.set(String(local.id), { ...base, ...desdeAlmacen(local), id: base.id });
+  }
+  const contenido = {
+    schemaVersion: 2,
+    exportedAt: new Date().toISOString(),
+    catalogoCount: idsCatalogoBase.size,
+    recetas: [...mapa.values()],
+    historial,
+    compra
+  };
+  const digest = await calcularSHA256(JSON.stringify(contenido));
+  const copia = digest
+    ? { ...contenido, integrity: { algorithm: 'SHA-256', digest } }
+    : { ...contenido, integrity: { algorithm: 'unavailable', digest: null } };
+  return { copia, digest };
+}
 async function exportarJSON() {
   try {
-    await cargaCatalogoCompleta;
-    if (!recetas.length || !idsCatalogoBase.size) {
-      throw new Error('El catálogo todavía no está disponible. Espera a que aparezcan las recetas e inténtalo de nuevo.');
-    }
-    // Se leen las tres tiendas antes de exportar: nunca se genera una copia parcial silenciosamente.
-    const [locales, historial, compra] = await Promise.all([
-      dbAll('recetas'), dbAll('historial'), dbAll('compra')
-    ]);
-    const mapa = new Map(recetas.map(r => [String(r.id), clonarDato(r)]));
-    for (const local of locales) {
-      if (!local || local.id == null || !idsCatalogoBase.has(String(local.id))) continue;
-      const base = mapa.get(String(local.id));
-      if (!base || typeof local.titulo !== 'string') continue;
-      mapa.set(String(local.id), { ...base, ...clonarDato(local), id: base.id });
-    }
-    const contenido = {
-      schemaVersion: 2,
-      exportedAt: new Date().toISOString(),
-      catalogoCount: idsCatalogoBase.size,
-      recetas: [...mapa.values()],
-      historial,
-      compra
-    };
-    const contenidoTexto = JSON.stringify(contenido);
-    const digest = await calcularSHA256(contenidoTexto);
-    const copia = digest
-      ? { ...contenido, integrity: { algorithm: 'SHA-256', digest } }
-      : { ...contenido, integrity: { algorithm: 'unavailable', digest: null } };
-    const blob = new Blob([JSON.stringify(copia, null, 2)], {
-      type: 'application/json;charset=utf-8'
-    });
-    const url = URL.createObjectURL(blob);
-    const enlace = document.createElement('a');
-    enlace.href = url;
-    enlace.download = `recueil-copia-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.append(enlace);
-    enlace.click();
-    enlace.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    const { copia, digest } = await construirCopia();
+    descargarTexto(`recueil-copia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(copia, null, 2));
     if (!digest) alert('Copia exportada. Este navegador no permite calcular SHA-256, por lo que la copia no incluye una huella criptográfica.');
   } catch (error) {
     console.error('Recueil: no se pudo crear la copia de seguridad.', error);
     alert('No se pudo exportar la copia de seguridad completa: ' + (error?.message || error));
   }
 }
-
+async function crearRespaldoAutomatico(motivo) {
+  const { copia } = await construirCopia();
+  const fecha = new Date().toISOString();
+  const registro = { key: fecha, fecha, motivo, recetas: copia.recetas.length, texto: JSON.stringify(copia) };
+  await ejecutarTransaccion(['respaldos'], 'readwrite', tx => {
+    const st = tx.objectStore('respaldos');
+    st.put(registro);
+    const todos = st.getAllKeys();
+    todos.onsuccess = () => {
+      const claves = (todos.result || []).map(String).sort().reverse();
+      claves.slice(3).forEach(k => st.delete(k));   // se conservan los 3 respaldos más recientes
+    };
+  });
+  const guardados = await dbAll('respaldos');
+  if (!guardados.some(x => x.key === fecha && x.texto === registro.texto)) {
+    throw new Error('No se pudo verificar el respaldo automático previo.');
+  }
+  return registro;
+}
 
 $('#exportar').onclick=exportarJSON;
 $('#importar').onclick=()=>$('#archivo-importar').click();
@@ -292,10 +364,11 @@ function fmt(n, u) {
   if (n >= 10) return String(Math.round(n));
   if (u === 'g' || u === 'ml') return String(Math.round(n * 10) / 10).replace('.', ',');
   const q = Math.round(n * 4) / 4, ent = Math.floor(q), fr = q - ent;
+  if (n > 0 && q === 0) return String(Math.round(n * 100) / 100).replace('.', ',');
   const f = { 0: '', .25: '¼', .5: '½', .75: '¾' }[fr];
   return String(ent || !f ? ent : '') + f;
 }
-const UNI = { bote: 'botes', bola: 'bolas', vaina: 'vainas', tira: 'tiras', rodaja: 'rodajas', hebra: 'hebras', diente: 'dientes', hoja: 'hojas', rama: 'ramas', loncha: 'lonchas', rebanada: 'rebanadas', vaso: 'vasos', lata: 'latas', sobre: 'sobres', taza: 'tazas', puñado: 'puñados', pizca: 'pizcas', chorro: 'chorros', manojo: 'manojos', ramillete: 'ramilletes', cabeza: 'cabezas', trozo: 'trozos', barra: 'barras', bote: 'botes' };
+const UNI = { bote: 'botes', bola: 'bolas', vaina: 'vainas', tira: 'tiras', rodaja: 'rodajas', hebra: 'hebras', diente: 'dientes', hoja: 'hojas', rama: 'ramas', loncha: 'lonchas', rebanada: 'rebanadas', vaso: 'vasos', lata: 'latas', sobre: 'sobres', taza: 'tazas', puñado: 'puñados', pizca: 'pizcas', chorro: 'chorros', manojo: 'manojos', ramillete: 'ramilletes', cabeza: 'cabezas', trozo: 'trozos', barra: 'barras' };
 const PLU = Object.fromEntries(Object.entries(UNI).map(([s, p]) => [p, s]));
 const unidad = (u, c) => { if (!u) return ''; const s = PLU[u] || u; return UNI[s] ? (c <= 1 ? s : UNI[s]) : u; };
 function secciones(ings) {
@@ -367,7 +440,7 @@ function actualizarProgresoCocina() {
   if (label) label.textContent = `${hechos} de ${total} pasos completados`;
   if (barra) { barra.max = total || 1; barra.value = hechos; }
 }
-const sec = t => `<div class="sec"><i></i><h3>${t}</h3><i></i></div>`;
+const sec = t => `<div class="sec"><i></i><h3>${esc(t)}</h3><i></i></div>`;
 
 /* ---------- Detalle ---------- */
 function abrir(r) {
@@ -422,6 +495,8 @@ function abrir(r) {
       actualizarProgresoCocina();
     });
   });
+  const botonCocina = $('#cocina');
+  if (botonCocina && cocina) { botonCocina.setAttribute('aria-pressed', 'true'); botonCocina.textContent = 'Salir del modo cocina'; }
   actualizarProgresoCocina();
 }
 async function compartirReceta(r){
@@ -434,13 +509,19 @@ function cerrar() {
   document.body.classList.remove('bloqueado');
   if (cocina) alternarCocina();
 }
+function idDesdeHash() {
+  const crudo = location.hash.slice(1);
+  try { return decodeURIComponent(crudo); } catch (_) { return crudo; }
+}
 function ruta() {
-  const r = recetas.find(x => x.id === decodeURIComponent(location.hash.slice(1)));
+  const id = idDesdeHash();
+  const r = recetas.find(x => String(x.id) === id);
   r ? abrir(r) : cerrar();
 }
 addEventListener('hashchange', ruta);
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
+  if (document.querySelector('.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay')) return;
   if (!$('#panel').hidden) cerrarPanel(); else if (!$('#detalle').hidden) location.hash = '';
 });
 
@@ -467,19 +548,24 @@ document.addEventListener('visibilitychange', () => {
 
 /* ---------- Inicio ---------- */
 cargaCatalogoCompleta = Promise.all([
-  fetch('recipes.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status + ' en recipes.json'); return r.json(); }),
+  fetch('recipes.json').then(async r => { if (!r.ok) throw new Error('HTTP ' + r.status + ' en recipes.json'); catalogoTexto = await r.text(); return JSON.parse(catalogoTexto); }),
   fetch('volumes.json').then(r => r.ok ? r.json() : []).catch(() => [])
 ]).then(async ([data, vols]) => {
   if (!Array.isArray(data)) throw new Error('recipes.json no contiene una lista de recetas válida.');
   const nombres = {};
   (Array.isArray(vols) ? vols : []).forEach(v => { if (v && v.n != null) nombres[v.n] = v.nombre; });
+  nombresVol = nombres;
+  catalogoCrudo.clear(); volumenBase.clear(); catalogoBase.clear();
   data.forEach(r => {
-    if (r && typeof r.volumen === 'number') {
-      r.volumen = String(r.volumen).padStart(2, '0') + (nombres[r.volumen] ? '. ' + nombres[r.volumen] : '');
-    }
+    if (!r || r.id == null) return;
+    catalogoCrudo.set(String(r.id), JSON.stringify(r));
+    if (typeof r.volumen === 'number') volumenBase.set(String(r.id), { raw: r.volumen, texto: textoVolumen(r.volumen) });
+  });
+  data.forEach(r => {
+    if (r && typeof r.volumen === 'number') r.volumen = textoVolumen(r.volumen);
   });
   idsCatalogoBase.clear();
-  data.forEach(r => { if (r && r.id != null) idsCatalogoBase.add(String(r.id)); });
+  data.forEach(r => { if (r && r.id != null) { idsCatalogoBase.add(String(r.id)); catalogoBase.set(String(r.id), clonarDato(r)); } });
   recetas = data.slice();
   // El catálogo base aparece de inmediato, aunque IndexedDB tarde o no esté disponible.
   pintarFiltros();
@@ -496,7 +582,7 @@ cargaCatalogoCompleta = Promise.all([
         if (!base || typeof local.titulo !== 'string') return;
         if (Object.prototype.hasOwnProperty.call(base, 'ingredientes') && !Array.isArray(local.ingredientes)) return;
         if (Object.prototype.hasOwnProperty.call(base, 'pasos') && !Array.isArray(local.pasos)) return;
-        mapa.set(String(local.id), { ...base, ...local, id: base.id });
+        mapa.set(String(local.id), { ...base, ...desdeAlmacen(local), id: base.id });
       });
       recetas = [...mapa.values()];
       pintarFiltros();
@@ -520,9 +606,18 @@ cargaCatalogoCompleta.catch(() => {});
 // Recueil es un catálogo cerrado: la interfaz no puede crear ni eliminar recetas.
 
 /* ---------- Editor, historial y lista de la compra ---------- */
+function refrescarTrasGuardar(id) {
+  pintarFiltros(); pintarPanel(); pintarRejilla();
+  const nueva = recetas.find(x => String(x.id) === String(id));
+  if (!nueva) return;
+  // Si la ficha ya está abierta no habrá 'hashchange': se vuelve a pintar con los datos guardados.
+  if (idDesdeHash() === String(id)) abrir(nueva); else location.hash = encodeURIComponent(id);
+}
+
 function editarReceta(r) {
   if (!r || !esRecetaExistente(r) || !recetas.some(x => String(x.id) === String(r.id))) return;
-  const copia = JSON.parse(JSON.stringify(r));
+  const original = clonarDato(r);   // versión previa intacta: es la que se guarda en el historial
+  const copia = clonarDato(r);      // solo para rellenar el formulario
   const overlay = document.createElement('div');
   overlay.className = 'editor-overlay';
   overlay.innerHTML = `
@@ -551,9 +646,12 @@ function editarReceta(r) {
   set('etiquetas',Array.isArray(copia.etiquetas)?copia.etiquetas.join(', '):'');set('alergenos',Array.isArray(copia.alergenos)?copia.alergenos.join(', '):'');
   set('notas',Array.isArray(copia.notas)?copia.notas.join('\n'):copia.notas);set('fuente',typeof copia.fuente==='string'?copia.fuente:'');
   const ingBox=overlay.querySelector('#editor-ingredients'),stepBox=overlay.querySelector('#editor-steps'),srcBox=overlay.querySelector('#editor-sources');
-  let ingredientes=Array.isArray(copia.ingredientes)?copia.ingredientes:[];
-  let pasos=Array.isArray(copia.pasos)?copia.pasos:[];
-  let fuentes=Array.isArray(copia.fuentes)?copia.fuentes:[];
+  let ingredientes=clonarDato(Array.isArray(original.ingredientes)?original.ingredientes:[]);
+  let pasos=clonarDato(Array.isArray(original.pasos)?original.pasos:[]);
+  let fuentes=clonarDato(Array.isArray(original.fuentes)?original.fuentes:[]);
+  const nuevosIng=new WeakSet();
+  const inicial={};
+  [...form.elements].forEach(el=>{if(el.name)inicial[el.name]=el.value;});
   const move=(arr,i,delta)=>{const j=i+delta;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];};
   const renderIngredients=()=>{ingBox.innerHTML=ingredientes.map((v,i)=>{const x=v&&typeof v==='object'?v:{nombre:String(v??'')};const marker=!!(x.grupo&&!x.nombre&&!x.texto&&x.cantidad==null&&!x.unidad);return `<article class="editor-item editor-ingredient" data-index="${i}" data-group-marker="${marker}"><div class="editor-item-head"><b>${marker?'Grupo de ingredientes':'Ingrediente'} ${i+1}</b><div><button type="button" data-up="ingredient" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="ingredient" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="ingredient" data-index="${i}" aria-label="Eliminar">×</button></div></div>${marker?`<label class="editor-field editor-wide">Nombre del grupo<input data-field="grupo" value="${esc(x.grupo)}"></label>`:`<div class="editor-grid"><label class="editor-field editor-wide">Nombre<input data-field="nombre" value="${esc(x.nombre??'')}"></label><label class="editor-field">Cantidad<input data-field="cantidad" inputmode="decimal" value="${esc(x.cantidad??'')}"></label><label class="editor-field">Unidad<input data-field="unidad" value="${esc(x.unidad??'')}"></label><label class="editor-field">Texto original<input data-field="texto" value="${esc(x.texto??'')}"></label><label class="editor-field">Grupo<input data-field="grupo" value="${esc(x.grupo??'')}"></label><label class="editor-field editor-wide">Nota<input data-field="nota" value="${esc(x.nota??'')}"></label><label class="editor-check"><input type="checkbox" data-field="gusto" ${x.gusto?'checked':''}> Al gusto</label><label class="editor-check"><input type="checkbox" data-field="opcional" ${x.opcional?'checked':''}> Opcional</label><label class="editor-check"><input type="checkbox" data-field="escalable" ${x.escalable?'checked':''}> Escalable</label><label class="editor-check"><input type="checkbox" data-field="estimada" ${x.estimada?'checked':''}> Cantidad estimada</label></div>`}</article>`;}).join('')||'<p class="editor-empty">Todavía no hay ingredientes.</p>';};
   const renderSteps=()=>{stepBox.innerHTML=pasos.map((v,i)=>{const isGroup=v&&typeof v==='object';const value=isGroup?(v.grupo??''):String(v??'');return `<article class="editor-item editor-step" data-index="${i}" data-group="${isGroup}"><div class="editor-item-head"><b>${isGroup?'Grupo':'Paso'} ${i+1}</b><div><button type="button" data-up="step" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="step" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="step" data-index="${i}" aria-label="Eliminar">×</button></div></div><label class="editor-field editor-wide">${isGroup?'Nombre del grupo':'Instrucción'}${isGroup?`<input data-step-value value="${esc(value)}">`:`<textarea data-step-value rows="2">${esc(value)}</textarea>`}</label></article>`;}).join('')||'<p class="editor-empty">Todavía no hay pasos.</p>';};
@@ -561,9 +659,12 @@ function editarReceta(r) {
   renderIngredients();renderSteps();renderSources();
   const focoAnterior = document.activeElement;
   let editorModificado = false;
+  const antesDeSalir = ev => { if (editorModificado) { ev.preventDefault(); ev.returnValue = ''; } };
+  addEventListener('beforeunload', antesDeSalir);
   const close = (forzar = false) => {
     if (editorModificado && !forzar && !confirm('Hay cambios sin guardar. ¿Cerrar el editor y descartarlos?')) return;
     overlay.remove();
+    removeEventListener('beforeunload', antesDeSalir);
     document.body.classList.remove('editor-abierto');
     if (focoAnterior && typeof focoAnterior.focus === 'function') focoAnterior.focus();
   };
@@ -584,28 +685,129 @@ function editarReceta(r) {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   form.querySelector('[name="titulo"]')?.focus();
-  overlay.querySelector('[data-add-ingredient]').onclick=()=>{ingredientes.push({nombre:'',cantidad:null,unidad:''});renderIngredients();};
-  overlay.querySelector('[data-add-ingredient-group]').onclick=()=>{ingredientes.push({grupo:'Nuevo grupo'});renderIngredients();};
+  overlay.querySelector('[data-add-ingredient]').onclick=()=>{const o={nombre:'',cantidad:null,unidad:''};nuevosIng.add(o);ingredientes.push(o);renderIngredients();};
+  overlay.querySelector('[data-add-ingredient-group]').onclick=()=>{const o={grupo:'Nuevo grupo'};nuevosIng.add(o);ingredientes.push(o);renderIngredients();};
   overlay.querySelector('[data-add-step]').onclick=()=>{pasos.push('');renderSteps();};
   overlay.querySelector('[data-add-group]').onclick=()=>{pasos.push({grupo:'Nuevo grupo'});renderSteps();};
   overlay.querySelector('[data-add-source]').onclick=()=>{fuentes.push('');renderSources();};
-  overlay.addEventListener('click',e=>{const b=e.target.closest('button[data-remove],button[data-up],button[data-down]');if(!b)return;const kind=b.dataset.remove||b.dataset.up||b.dataset.down;const type=b.dataset.remove||b.dataset.up||b.dataset.down;const index=Number(b.dataset.index);const arr=type==='ingredient'?ingredientes:type==='step'?pasos:fuentes;if(b.dataset.remove)arr.splice(index,1);else move(arr,index,b.dataset.up?-1:1);type==='ingredient'?renderIngredients():type==='step'?renderSteps():renderSources();});
-  form.onsubmit=async e=>{e.preventDefault();const value=name=>form.elements.namedItem(name)?.value??'';const parseNum=v=>{if(String(v).trim()==='')return null;const n=Number(String(v).replace(',','.'));if(!Number.isFinite(n))throw new Error('Hay una cantidad o número de raciones no válido.');return n;};
-    try{
-      const ing=[];for(const el of ingBox.querySelectorAll('.editor-ingredient')){const i=Number(el.dataset.index),base=ingredientes[i],x=base&&typeof base==='object'?{...base}:{nombre:String(base??'')};if(el.dataset.groupMarker==='true'){x.grupo=el.querySelector('[data-field="grupo"]').value.trim();if(!x.grupo)throw new Error(`El grupo ${i+1} necesita un nombre.`);ing.push(x);continue;}for(const field of ['nombre','unidad','texto','grupo','nota']){const v=el.querySelector(`[data-field="${field}"]`)?.value??'';if(v.trim()||Object.prototype.hasOwnProperty.call(x,field))x[field]=v.trim();}const qty=parseNum(el.querySelector('[data-field="cantidad"]').value);if(qty!==null||Object.prototype.hasOwnProperty.call(x,'cantidad'))x.cantidad=qty;for(const field of ['gusto','opcional','escalable','estimada']){const cb=el.querySelector(`[data-field="${field}"]`);if(cb.checked||Object.prototype.hasOwnProperty.call(x,field))x[field]=cb.checked;}if(!x.nombre?.trim()&&!x.texto?.trim())throw new Error(`El ingrediente ${i+1} necesita un nombre o texto.`);ing.push(x);}
-      const steps=[];for(const el of stepBox.querySelectorAll('.editor-step')){const i=Number(el.dataset.index),base=pasos[i],v=el.querySelector('[data-step-value]').value.trim();if(!v)throw new Error(`El paso o grupo ${i+1} está vacío.`);if(el.dataset.group==='true')steps.push({...base,grupo:v});else steps.push(v);}
-      const src=[];for(const el of srcBox.querySelectorAll('.editor-source')){const i=Number(el.dataset.index),base=fuentes[i];if(el.dataset.object==='true'){const obj={...base};el.querySelectorAll('[data-source-field]').forEach(inp=>{const v=inp.value.trim();if(v||Object.prototype.hasOwnProperty.call(obj,inp.dataset.sourceField))obj[inp.dataset.sourceField]=v;});src.push(obj);}else{const v=el.querySelector('[data-source-text]').value.trim();if(v)src.push(v);}}
-      const nuevo={...copia,id:copia.id,titulo:value('titulo').trim(),descripcion:value('descripcion').trim(),categoria:value('categoria').trim(),volumen:value('volumen').trim(),imagen:value('imagen').trim(),origen:value('origen').trim(),tipo:value('tipo').trim(),ingredientes:ing,pasos,notas:value('notas').trim(),raciones:parseNum(value('raciones'))};
-      const tags=value('etiquetas').split(',').map(x=>x.trim()).filter(Boolean),allergens=value('alergenos').split(',').map(x=>x.trim()).filter(Boolean);
-      if(tags.length||Object.prototype.hasOwnProperty.call(copia,'etiquetas'))nuevo.etiquetas=tags;if(allergens.length||Object.prototype.hasOwnProperty.call(copia,'alergenos'))nuevo.alergenos=allergens;
-      if(src.length||Object.prototype.hasOwnProperty.call(copia,'fuentes'))nuevo.fuentes=src;
-      const legacy=value('fuente').trim();if(legacy||Object.prototype.hasOwnProperty.call(copia,'fuente'))nuevo.fuente=legacy;
-      if(!nuevo.titulo)throw new Error('El título es obligatorio.');
-      if(nuevo.raciones!==null&&nuevo.raciones<0)throw new Error('Las raciones no pueden ser negativas.');
-      nuevo.fechaActualizacion=new Date().toISOString();
-      const save=overlay.querySelector('.editor-save');save.disabled=true;save.textContent='Guardando…';
-      await guardarRecetaLocal(nuevo,copia);editorModificado=false;close(true);pintarFiltros();pintarRejilla();location.hash=copia.id;
-    }catch(err){alert('No se han guardado los cambios: '+err.message);const save=overlay.querySelector('.editor-save');save.disabled=false;save.textContent='Guardar cambios';}
+  overlay.addEventListener('click',e=>{const b=e.target.closest('button[data-remove],button[data-up],button[data-down]');if(!b)return;const type=b.dataset.remove||b.dataset.up||b.dataset.down;const index=Number(b.dataset.index);const arr=type==='ingredient'?ingredientes:type==='step'?pasos:fuentes;if(b.dataset.remove)arr.splice(index,1);else move(arr,index,b.dataset.up?-1:1);type==='ingredient'?renderIngredients():type==='step'?renderSteps():renderSources();});
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const botonGuardar = overlay.querySelector('.editor-save');
+    const tiene = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    const valor = name => form.elements.namedItem(name)?.value ?? '';
+    const cambiado = name => valor(name) !== inicial[name];
+    const aNumero = v => {
+      if (String(v).trim() === '') return null;
+      const n = Number(String(v).replace(',', '.'));
+      if (!Number.isFinite(n)) throw new Error('Hay una cantidad o un número de raciones no válido.');
+      if (n < 0) throw new Error('Las cantidades y las raciones no pueden ser negativas.');
+      return n;
+    };
+    const lista = v => v.split(',').map(x => x.trim()).filter(Boolean);
+    const rutaValida = v => v === '' || /^https:\/\//i.test(v) || !/^[a-z][a-z0-9+.-]*:/i.test(v);
+    try {
+      const nuevo = clonarDato(original);
+      // Solo se modifica lo que la persona ha cambiado; el resto de campos y de formatos queda tal cual.
+      for (const name of ['titulo', 'descripcion', 'categoria', 'volumen', 'imagen', 'origen', 'tipo']) {
+        if (!cambiado(name)) continue;
+        const v = valor(name).trim();
+        if (v === '' && !tiene(original, name)) continue;
+        if (name === 'imagen' && !rutaValida(v)) throw new Error('La ruta de la fotografía debe ser relativa (por ejemplo img/archivo.jpg) o una dirección https.');
+        nuevo[name] = v;
+      }
+      if (cambiado('raciones')) { const n = aNumero(valor('raciones')); if (n !== null || tiene(original, 'raciones')) nuevo.raciones = n; }
+      if (cambiado('notas')) {
+        const v = valor('notas').trim();
+        if (Array.isArray(original.notas)) nuevo.notas = v ? v.split('\n').map(x => x.trim()).filter(Boolean) : [];
+        else if (v || tiene(original, 'notas')) nuevo.notas = v;
+      }
+      for (const name of ['etiquetas', 'alergenos']) {
+        if (!cambiado(name)) continue;
+        const l = lista(valor(name));
+        if (l.length || tiene(original, name)) nuevo[name] = l;
+      }
+      if (cambiado('fuente')) { const v = valor('fuente').trim(); if (v || tiene(original, 'fuente')) nuevo.fuente = v; }
+
+      const ing = [];
+      for (const el of ingBox.querySelectorAll('.editor-ingredient')) {
+        const i = Number(el.dataset.index), base = ingredientes[i];
+        const x = base && typeof base === 'object' ? { ...base } : { nombre: String(base ?? '') };
+        const esNuevo = nuevosIng.has(base);
+        if (el.dataset.groupMarker === 'true') {
+          const g = el.querySelector('[data-field="grupo"]').value.trim();
+          if (!g) throw new Error(`El grupo ${i + 1} necesita un nombre.`);
+          if (esNuevo || g !== String(x.grupo ?? '').trim()) x.grupo = g;
+          ing.push(x); continue;
+        }
+        let tocado = esNuevo;
+        for (const f of ['nombre', 'unidad', 'texto', 'grupo', 'nota']) {
+          const v = el.querySelector(`[data-field="${f}"]`)?.value ?? '';
+          const orig = x[f] == null ? '' : String(x[f]);
+          if (v.trim() !== orig.trim()) { tocado = true; if (v.trim() || tiene(x, f)) x[f] = v.trim(); }
+        }
+        const crudoQ = el.querySelector('[data-field="cantidad"]').value;
+        if (crudoQ.trim() !== (x.cantidad == null ? '' : String(x.cantidad)).trim()) {
+          tocado = true;
+          const q = aNumero(crudoQ);
+          if (q !== null || tiene(x, 'cantidad')) x.cantidad = q;
+        }
+        for (const f of ['gusto', 'opcional', 'escalable', 'estimada']) {
+          const cb = el.querySelector(`[data-field="${f}"]`);
+          if (cb && cb.checked !== !!x[f]) { tocado = true; if (cb.checked || tiene(x, f)) x[f] = cb.checked; }
+        }
+        if (tocado && !String(x.nombre ?? '').trim() && !String(x.texto ?? '').trim()) throw new Error(`El ingrediente ${i + 1} necesita un nombre o texto.`);
+        ing.push(x);
+      }
+      const steps = [];
+      for (const el of stepBox.querySelectorAll('.editor-step')) {
+        const i = Number(el.dataset.index), base = pasos[i];
+        const v = el.querySelector('[data-step-value]').value;
+        const esGrupo = el.dataset.group === 'true';
+        if (!v.trim()) throw new Error(`El paso o grupo ${i + 1} está vacío.`);
+        const orig = esGrupo ? String(base?.grupo ?? '') : String(base ?? '');
+        if (v.trim() === orig.trim()) steps.push(base);
+        else steps.push(esGrupo ? { ...base, grupo: v.trim() } : v.trim());
+      }
+      const src = [];
+      for (const el of srcBox.querySelectorAll('.editor-source')) {
+        const i = Number(el.dataset.index), base = fuentes[i];
+        if (el.dataset.object === 'true') {
+          const obj = { ...base };
+          el.querySelectorAll('[data-source-field]').forEach(inp => {
+            const k = inp.dataset.sourceField, v = inp.value.trim();
+            const orig = obj[k] == null ? '' : String(obj[k]).trim();
+            if (v === orig) return;
+            if (k === 'url' && v && !/^https?:\/\//i.test(v)) throw new Error('La URL de la fuente debe empezar por http:// o https://.');
+            if (v || tiene(obj, k)) obj[k] = v;
+          });
+          src.push(obj);
+        } else {
+          const v = el.querySelector('[data-source-text]').value.trim();
+          const orig = String(base ?? '').trim();
+          if (v === orig) { if (orig) src.push(base); } else if (v) src.push(v);
+        }
+      }
+      const asignar = (clave, v) => {
+        const existe = tiene(original, clave);
+        if ((existe || v.length) && JSON.stringify(v) !== JSON.stringify(original[clave])) nuevo[clave] = v;
+      };
+      asignar('ingredientes', ing); asignar('pasos', steps); asignar('fuentes', src);
+
+      if (!String(nuevo.titulo ?? '').trim()) throw new Error('El título es obligatorio.');
+      if (JSON.stringify(nuevo) === JSON.stringify(original)) {
+        alert('No hay cambios que guardar.');
+        return;
+      }
+      nuevo.fechaActualizacion = new Date().toISOString();
+      botonGuardar.disabled = true; botonGuardar.textContent = 'Guardando…';
+      await guardarRecetaLocal(nuevo, original);
+      editorModificado = false; close(true);
+      refrescarTrasGuardar(original.id);
+    } catch (err) {
+      alert('No se han guardado los cambios: ' + err.message);
+      botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios';
+    }
   };
 }
 
@@ -628,7 +830,7 @@ async function anadirCompra(r) {
     const nombre=String(ing?.nombre || ing?.texto || '').trim();
     if(!nombre){omitidos++;continue;}
     const unidadIng=String(ing?.unidad||'').trim();
-    const cantidad=ing?.cantidad==null?null:Number(ing.cantidad)*factor;
+    const cantidad=ing?.cantidad==null?null:Math.round(Number(ing.cantidad)*factor*10000)/10000;
     if(cantidad!==null && !Number.isFinite(cantidad)){omitidos++;continue;}
     const ref=`${r.id}:${indice}`;
     const origen={ref,receta:r.titulo,grupo:String(ing?.grupo||''),nota:String(ing?.nota||''),gusto:!!ing?.gusto};
@@ -637,9 +839,10 @@ async function anadirCompra(r) {
     const ya=existentes.find(x=>fuentesCompra(x).some(o=>o.ref===ref) || (!Array.isArray(x.origenes) && x.receta===r.titulo && String(x.grupo||'')===origen.grupo));
     if(ya){yaIncluidos++;continue;}
     // Solo se suman cantidades cuando nombre y unidad coinciden exactamente y ambas cantidades son conocidas.
+    const redondear=n=>Math.round(n*10000)/10000;
     const compatible=existentes.find(x=>(x.cantidad==null && cantidad==null) || (x.cantidad!=null && Number.isFinite(Number(x.cantidad)) && cantidad!==null));
     if(compatible){
-      if(cantidad!==null) compatible.cantidad=Number(compatible.cantidad)+cantidad;
+      if(cantidad!==null) compatible.cantidad=redondear(Number(compatible.cantidad)+cantidad);
       compatible.origenes=fuentesCompra(compatible).concat(origen);
       compatible.receta=[...new Set(compatible.origenes.map(o=>o.receta).filter(Boolean))].join(', ');
       compatible.grupo=compatible.origenes.length===1?compatible.origenes[0].grupo:'';
@@ -667,11 +870,15 @@ async function mostrarCompra(){
   const fuentesTexto=i=>fuentesCompra(i).map(o=>`${o.receta||'Manual'}${o.grupo?' · '+o.grupo:''}`).filter(Boolean).join(' / ');
   const render=()=>{
     items.sort((a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0));
-    cont.innerHTML=items.map((i,n)=>`<article class="compra-fila ${i.comprado?'esta-comprado':''}" data-item="${esc(i.id)}"><div class="compra-fila-check"><input type="checkbox" data-check="${esc(i.id)}" aria-label="Marcar ${esc(i.nombre)} como comprado" ${i.comprado?'checked':''}></div><div class="compra-fila-contenido"><input class="compra-editar-nombre" data-name="${esc(i.id)}" aria-label="Nombre del producto" value="${esc(i.nombre)}" maxlength="180"><div class="compra-cantidades"><label>Cantidad<input data-quantity="${esc(i.id)}" inputmode="decimal" aria-label="Cantidad de ${esc(i.nombre)}" value="${i.cantidad==null?'':esc(i.cantidad)}" placeholder="—"></label><label>Unidad<input data-unit="${esc(i.id)}" aria-label="Unidad de ${esc(i.nombre)}" value="${esc(i.unidad||'')}" placeholder="—"></label></div><small>${esc(fuentesTexto(i))}</small></div><div class="compra-fila-acciones"><button type="button" data-move="up" data-id="${esc(i.id)}" aria-label="Subir producto" ${n===0?'disabled':''}>↑</button><button type="button" data-move="down" data-id="${esc(i.id)}" aria-label="Bajar producto" ${n===items.length-1?'disabled':''}>↓</button><button type="button" data-del="${esc(i.id)}" aria-label="Eliminar producto">×</button></div></article>`).join('')||'<p class="dlg-texto">La lista está vacía.</p>';
+    cont.innerHTML=items.map((i,n)=>`<article class="compra-fila ${i.comprado?'esta-comprado':''}" data-item="${esc(i.id)}"><div class="compra-fila-check"><input type="checkbox" data-check="${esc(i.id)}" aria-label="Marcar ${esc(i.nombre)} como comprado" ${i.comprado?'checked':''}></div><div class="compra-fila-contenido"><input class="compra-editar-nombre" data-name="${esc(i.id)}" aria-label="Nombre del producto" value="${esc(i.nombre)}" maxlength="180"><div class="compra-cantidades"><label>Cantidad<input data-quantity="${esc(i.id)}" inputmode="decimal" aria-label="Cantidad de ${esc(i.nombre)}" value="${i.cantidad==null?'':esc(Math.round(Number(i.cantidad)*10000)/10000)}" placeholder="—"></label><label>Unidad<input data-unit="${esc(i.id)}" aria-label="Unidad de ${esc(i.nombre)}" value="${esc(i.unidad||'')}" placeholder="—"></label></div><small>${esc(fuentesTexto(i))}</small></div><div class="compra-fila-acciones"><button type="button" data-move="up" data-id="${esc(i.id)}" aria-label="Subir producto" ${n===0?'disabled':''}>↑</button><button type="button" data-move="down" data-id="${esc(i.id)}" aria-label="Bajar producto" ${n===items.length-1?'disabled':''}>↓</button><button type="button" data-del="${esc(i.id)}" aria-label="Eliminar producto">×</button></div></article>`).join('')||'<p class="dlg-texto">La lista está vacía.</p>';
   };
   const persistirOrden=async()=>{for(let i=0;i<items.length;i++){items[i].orden=i;await dbPut('compra',items[i]);}};
-  const cerrar=()=>{overlay.remove();document.body.classList.remove('compra-abierta');};
+  const focoPrevio=document.activeElement;
+  const alTeclear=ev=>{if(ev.key==='Escape'){ev.preventDefault();cerrar();}};
+  const cerrar=()=>{overlay.remove();removeEventListener('keydown',alTeclear);document.body.classList.remove('compra-abierta');if(focoPrevio&&focoPrevio.focus)focoPrevio.focus();};
+  addEventListener('keydown',alTeclear);
   render();
+  overlay.querySelector('#compra-cerrar').focus();
   overlay.querySelector('.velo').onclick=cerrar;overlay.querySelector('#compra-cerrar').onclick=cerrar;
   cont.onchange=async e=>{
     const id=e.target.dataset.check||e.target.dataset.quantity||e.target.dataset.unit||e.target.dataset.name;
@@ -682,7 +889,8 @@ async function mostrarCompra(){
       if(e.target.dataset.name){const v=e.target.value.trim();if(!v)throw new Error('El nombre no puede quedar vacío.');item.nombre=v;}
       if(e.target.dataset.quantity){const raw=e.target.value.trim();if(!raw)item.cantidad=null;else{const n=Number(raw.replace(',','.'));if(!Number.isFinite(n)||n<0)throw new Error('Introduce una cantidad válida y no negativa.');item.cantidad=n;}}
       if(e.target.dataset.unit)item.unidad=e.target.value.trim();
-      await dbPut('compra',item);render();
+      await dbPut('compra',item);
+      if(e.target.dataset.check){const fila=e.target.closest('.compra-fila');if(fila)fila.classList.toggle('esta-comprado',!!item.comprado);}
     }catch(err){alert(err.message);render();}
   };
   cont.onclick=async e=>{
@@ -701,7 +909,7 @@ async function mostrarCompra(){
     const item={id,nombre,cantidad,unidad:unidadManual,comprado:false,receta:'Manual',grupo:'',tipo:'manual',origenes:[{receta:'Manual',grupo:'',ref:''}],orden:items.length};
     try{await dbPut('compra',item);items.push(item);render();overlay.querySelector('#compra-nuevo').value='';overlay.querySelector('#compra-cantidad').value='';overlay.querySelector('#compra-unidad').value='';}catch(err){alert('No se pudo añadir el producto: '+err.message);}
   };
-  const textoLista=()=>items.map(i=>`${i.comprado?'[x]':'[ ]'} ${i.nombre}${i.cantidad!=null?' · '+i.cantidad:''}${i.unidad?' '+i.unidad:''}${fuentesTexto(i)?' — '+fuentesTexto(i):''}`).join('\n');
+  const textoLista=()=>items.map(i=>`${i.comprado?'[x]':'[ ]'} ${i.nombre}${i.cantidad!=null?' · '+String(Math.round(Number(i.cantidad)*1000)/1000).replace('.',','):''}${i.unidad?' '+i.unidad:''}${fuentesTexto(i)?' — '+fuentesTexto(i):''}`).join('\n');
   overlay.querySelector('#compra-copiar').onclick=async()=>{const text=textoLista();try{await navigator.clipboard.writeText(text);alert('Lista copiada.');}catch(_){prompt('Copia la lista:',text);}};
   overlay.querySelector('#compra-compartir').onclick=async()=>{const text=textoLista();try{if(navigator.share)await navigator.share({title:'Lista de la compra · Recueil',text});else{await navigator.clipboard.writeText(text);alert('Lista copiada para compartir.');}}catch(err){if(err?.name!=='AbortError')prompt('Copia la lista para compartir:',text);}};
   overlay.querySelector('#compra-imprimir').onclick=()=>window.print();
@@ -788,6 +996,8 @@ async function importarJSON(e) {
     ) : [];
     const resumen = `Copia analizada:\n${entrantes.length} recetas revisadas.\n${cambios.length} recetas con cambios que se pueden restaurar.\n${iguales} recetas idénticas.\n${desconocidas.length} IDs ajenos al catálogo (se omitirán).\n${historialesEntrantes.length} versiones de historial.\n${comprasEntrantes.length} productos de compra.\n\nLas recetas desconocidas nunca se crearán. Las recetas modificadas guardarán primero su versión local en el historial. Los productos con IDs en conflicto no sobrescribirán los existentes. ¿Continuar?`;
     if (!confirm(resumen)) return;
+    try { await crearRespaldoAutomatico('Antes de importar una copia'); }
+    catch (errRespaldo) { throw new Error('No se importó nada porque no se pudo crear el respaldo automático previo: ' + (errRespaldo?.message || errRespaldo)); }
 
     const fechaImportacion = new Date().toISOString();
     let resultado = { recetas: 0, historial: 0, compra: 0 };
@@ -812,7 +1022,7 @@ async function importarJSON(e) {
             historialMap.set(String(key), snapshot);
             storeHistorial.put(snapshot);
             // Restaurar los campos de la copia sin eliminar campos adicionales locales ausentes en copias antiguas.
-            storeRecetas.put({ ...clonarDato(previo), ...clonarDato(r), id: base.id });
+            storeRecetas.put(paraAlmacen({ ...clonarDato(previo), ...clonarDato(r), id: base.id }));
             resultado.recetas++;
           }
           for (const v of historialesEntrantes) {
@@ -934,8 +1144,11 @@ async function mostrarHistorial(r){
   const versiones=(await dbAll('historial'))
     .filter(v=>String(v.id)===String(r.id) && v.receta && String(v.receta.id)===String(r.id))
     .sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));
-  const overlay=document.createElement('div');overlay.className='panel';overlay.style.zIndex='50';
-  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros historial-dialog" role="dialog" aria-modal="true" aria-label="Historial de receta"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Historial · ${esc(r.titulo)}</h3><i></i></div><p class="historial-intro">Se conservan hasta 20 versiones anteriores. Puedes comparar cada una con la receta actual antes de restaurarla.</p><div class="historial-actual"><div><span class="historial-kicker">VERSIÓN ACTUAL</span><strong>${esc(r.titulo)}</strong><small>Estado guardado actualmente</small></div><span class="historial-badge">Actual</span></div><div id="hist-list"></div><div id="hist-comparacion" class="historial-comparacion" aria-live="polite"><p class="dlg-texto">Selecciona «Comparar» en una versión para revisar sus diferencias.</p></div></div><div class="pie-filtros"><button class="texto" id="hist-cerrar">Cerrar</button></div></section>`;
+  const baseCatalogo=catalogoBase.get(String(r.id));
+  const diferenciasConCatalogo=baseCatalogo?resumirCambiosReceta(baseCatalogo,r).length:0;
+  const focoPrevio=document.activeElement;
+  const overlay=document.createElement('div');overlay.className='panel historial-overlay';overlay.style.zIndex='50';
+  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros historial-dialog" role="dialog" aria-modal="true" aria-label="Historial de receta"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Historial · ${esc(r.titulo)}</h3><i></i></div><p class="historial-intro">Se conservan hasta 20 versiones anteriores. Puedes comparar cada una con la receta actual antes de restaurarla.</p><div class="historial-actual"><div><span class="historial-kicker">VERSIÓN ACTUAL</span><strong>${esc(r.titulo)}</strong><small>Estado guardado actualmente</small></div><span class="historial-badge">Actual</span></div>${diferenciasConCatalogo>0?`<div class="historial-original"><small>${diferenciasConCatalogo} ${diferenciasConCatalogo===1?'campo difiere':'campos difieren'} de la receta original del catálogo.</small><button class="texto" id="hist-original" type="button">Restaurar original del catálogo</button></div>`:''}<div id="hist-list"></div><div id="hist-comparacion" class="historial-comparacion" aria-live="polite"><p class="dlg-texto">Selecciona «Comparar» en una versión para revisar sus diferencias.</p></div></div><div class="pie-filtros"><button class="texto" id="hist-cerrar">Cerrar</button></div></section>`;
   document.body.append(overlay);
   const cont=overlay.querySelector('#hist-list');
   const comparacion=overlay.querySelector('#hist-comparacion');
@@ -945,9 +1158,20 @@ async function mostrarHistorial(r){
     const cantidad=cambios.length;
     return `<article class="fila-historial-avanzada"><div class="fila-historial-info"><span class="historial-kicker">VERSIÓN ANTERIOR ${versiones.length-i}</span><strong>${esc(fecha(v.fecha))}</strong><small>${cantidad===0?'Sin diferencias detectadas':`${cantidad} ${cantidad===1?'campo modificado':'campos modificados'} respecto a la versión actual`}</small></div><div class="fila-historial-acciones"><button class="texto" data-comparar="${i}" type="button">Comparar</button><button class="texto" data-restaurar="${i}" type="button">Restaurar</button></div></article>`;
   }).join('')||'<p class="dlg-texto">Todavía no hay versiones anteriores guardadas. Cuando edites una receta, su versión previa aparecerá aquí.</p>';
-  const cerrar=()=>overlay.remove();
+  const alTeclear=ev=>{if(ev.key==='Escape'){ev.preventDefault();cerrar();}};
+  const cerrar=()=>{overlay.remove();removeEventListener('keydown',alTeclear);if(focoPrevio&&focoPrevio.focus)focoPrevio.focus();};
+  addEventListener('keydown',alTeclear);
   overlay.querySelector('.velo').onclick=cerrar;
   overlay.querySelector('#hist-cerrar').onclick=cerrar;
+  overlay.querySelector('#hist-cerrar').focus();
+  const botonOriginal=overlay.querySelector('#hist-original');
+  if(botonOriginal)botonOriginal.onclick=async()=>{
+    if(!confirm('Se restaurará la receta original del catálogo. Tu versión actual se guardará como una nueva entrada del historial y no se perderá. ¿Continuar?'))return;
+    try{
+      await guardarRecetaLocal(clonarDato(baseCatalogo),r);
+      cerrar();refrescarTrasGuardar(r.id);
+    }catch(err){alert('No se pudo restaurar el original: '+err.message);}
+  };
   cont.onclick=async ev=>{
     const comparar=ev.target.closest('[data-comparar]');
     if(comparar){
@@ -964,12 +1188,199 @@ async function mostrarHistorial(r){
     if(!v || !v.receta || String(v.receta.id)!==String(r.id))return;
     if(!confirm(`Se restaurará la versión del ${fecha(v.fecha)}. La versión actual se guardará como una nueva entrada del historial. Las versiones posteriores no se eliminarán. ¿Continuar?`))return;
     try{
-      const restaurada={...r,...v.receta,id:r.id,fechaActualizacion:new Date().toISOString()};
+      // Restauración fiel: la versión guardada completa (con sus campos desconocidos), no una mezcla con la actual.
+      const restaurada={...clonarDato(v.receta),id:r.id,fechaActualizacion:new Date().toISOString()};
       await guardarRecetaLocal(restaurada,r);
       cerrar();
-      pintarFiltros();pintarRejilla();
-      if(actual && String(actual.id)===String(r.id)) actual=recetas.find(x=>String(x.id)===String(r.id))||restaurada;
-      location.hash=r.id;
+      refrescarTrasGuardar(r.id);
     }catch(err){alert('No se pudo restaurar: '+err.message);}
   };
 }
+
+
+/* ---------- Datos, sincronización preparada y uso sin conexión ---------- */
+// Recueil no se conecta a GitHub ni guarda credenciales. Esta sección compara el catálogo del repositorio con los cambios locales,
+// detecta conflictos (el catálogo cambió después de editar aquí) y genera un recipes.json listo para subir manualmente.
+function trocearCatalogo(texto, esperados) {
+  // El archivo está formateado con 2 espacios: cada receta es un bloque entre «  {» y «  }».
+  const lineas = texto.split('\n'), bloques = [];
+  let actual = null;
+  for (const l of lineas) {
+    if (actual === null) { if (l === '  {') actual = [l]; continue; }
+    actual.push(l);
+    if (l === '  }' || l === '  },') { bloques.push(actual.join('\n').replace(/,$/, '')); actual = null; }
+  }
+  if (actual !== null || bloques.length !== esperados) return null;
+  return bloques;
+}
+function catalogoParaRepositorio() {
+  const porId = new Map(recetas.map(r => [String(r.id), r]));
+  const ids = [...catalogoCrudo.keys()];
+  const salida = [], modificadas = [];
+  for (const id of ids) {
+    const orig = JSON.parse(catalogoCrudo.get(id));
+    const actual = porId.get(id);
+    if (!actual) throw new Error('Falta la receta ' + id + ': la exportación se ha cancelado.');
+    const candidata = paraAlmacen(actual);
+    if (JSON.stringify(candidata) === JSON.stringify(orig)) { salida.push({ id, cambiada: false }); continue; }
+    const perdidas = Object.keys(orig).filter(k => !Object.prototype.hasOwnProperty.call(candidata, k));
+    if (perdidas.length) throw new Error(`La receta ${id} perdería campos (${perdidas.join(', ')}). Exportación cancelada para proteger los datos.`);
+    salida.push({ id, cambiada: true, receta: candidata });
+    modificadas.push(id);
+  }
+  if (salida.length !== idsCatalogoBase.size || salida.some((x, i) => x.id !== ids[i])) throw new Error('El inventario de recetas no coincide con el catálogo original. Exportación cancelada.');
+  const bloques = catalogoTexto ? trocearCatalogo(catalogoTexto, ids.length) : null;
+  let texto;
+  if (bloques && bloques.every((b, i) => { try { return JSON.stringify(JSON.parse(b)) === JSON.stringify(JSON.parse(catalogoCrudo.get(ids[i]))); } catch (_) { return false; } })) {
+    // Las recetas sin cambios conservan exactamente su texto original, para que Git solo muestre lo realmente modificado.
+    texto = '[\n' + salida.map((x, i) => x.cambiada ? JSON.stringify(x.receta, null, 2).split('\n').map(l => '  ' + l).join('\n') : bloques[i]).join(',\n') + '\n]';
+  } else {
+    texto = JSON.stringify(salida.map(x => x.cambiada ? x.receta : JSON.parse(catalogoCrudo.get(x.id))), null, 2);
+  }
+  const verificacion = JSON.parse(texto);
+  if (!Array.isArray(verificacion) || verificacion.length !== ids.length || verificacion.some((r, i) => String(r.id) !== ids[i])) throw new Error('La verificación del archivo generado ha fallado. No se ha descargado nada.');
+  return { texto, modificadas };
+}
+async function calcularEstadoSync() {
+  await cargaCatalogoCompleta;
+  const [locales, metas] = await Promise.all([dbAll('recetas'), dbAll('meta')]);
+  const metaPorId = new Map(metas.filter(m => m && m.id != null).map(m => [String(m.id), m]));
+  const items = [];
+  let sinComprobar = 0;
+  for (const local of locales) {
+    const id = String(local?.id);
+    if (!idsCatalogoBase.has(id)) continue;
+    const base = catalogoBase.get(id);
+    const receta = { ...base, ...desdeAlmacen(local), id: base.id };
+    const cambios = resumirCambiosReceta(base, receta);
+    if (!cambios.length) continue;
+    let conflicto = false;
+    let meta = metaPorId.get(id);
+    if (!meta) {
+      // Edición hecha antes de existir esta referencia: se toma el catálogo actual como punto de partida.
+      meta = { key: 'base:' + id, id, baseHash: await huella(catalogoCrudo.get(id)), fecha: new Date().toISOString(), adoptada: true };
+      await dbPut('meta', meta);
+    } else {
+      const alg = String(meta.baseHash || '').split(':')[0];
+      const h = await huella(catalogoCrudo.get(id), alg);
+      if (h === null) sinComprobar++; else conflicto = h !== meta.baseHash;
+    }
+    items.push({ id, receta, base, cambios, conflicto });
+  }
+  items.sort((a, b) => Number(b.conflicto) - Number(a.conflicto) || es(a.receta.titulo, b.receta.titulo));
+  return { items, sinComprobar, total: idsCatalogoBase.size };
+}
+async function guardarImagenesOffline(alProgresar) {
+  if (!('caches' in window)) throw new Error('Este navegador no permite guardar archivos para uso sin conexión.');
+  const cache = await caches.open('recueil-images-v1');
+  const rutas = [...new Set(recetas.flatMap(r => [r.imagen, ...(Array.isArray(r.imagenes) ? r.imagenes : [])])
+    .filter(x => typeof x === 'string' && x && !/^[a-z][a-z0-9+.-]*:/i.test(x)))];
+  const r = { total: rutas.length, guardadas: 0, yaGuardadas: 0, noEncontradas: 0, errores: 0, procesadas: 0 };
+  let cursor = 0;
+  const trabajador = async () => {
+    while (cursor < rutas.length) {
+      const ruta = rutas[cursor++];
+      try {
+        const url = new URL(ruta, location.href).href;
+        if (await cache.match(url)) r.yaGuardadas++;
+        else {
+          const resp = await fetch(url, { cache: 'reload' });
+          if (resp.ok && resp.type === 'basic') { await cache.put(url, resp); r.guardadas++; }
+          else if (resp.status === 404) r.noEncontradas++;
+          else r.errores++;
+        }
+      } catch (_) { r.errores++; }
+      r.procesadas++;
+      if (alProgresar) alProgresar(r);
+    }
+  };
+  await Promise.all([trabajador(), trabajador(), trabajador(), trabajador()]);
+  return r;
+}
+async function mostrarDatos() {
+  const focoPrevio = document.activeElement;
+  const overlay = document.createElement('div');
+  overlay.className = 'panel datos-overlay'; overlay.style.zIndex = '45';
+  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Todo se guarda en este dispositivo. Recueil no se conecta a GitHub: para sincronizar, descarga el catálogo con tus cambios y súbelo tú al repositorio.</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-acciones"><button id="datos-catalogo" class="boton" type="button">Descargar recipes.json con mis cambios</button><button id="datos-copia" class="texto" type="button">Descargar copia completa (con historial y compra)</button></div><div class="sec"><i></i><h3>Uso sin conexión</h3><i></i></div><p class="compra-intro">Las recetas y la lista funcionan sin conexión. Las fotografías solo se guardan cuando las ves; aquí puedes guardarlas todas de una vez.</p><div class="datos-acciones"><button id="datos-imagenes" class="boton" type="button">Guardar fotografías para uso sin conexión</button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Antes de importar una copia se guarda un respaldo en este dispositivo (se conservan los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
+  document.body.append(overlay);
+  const alTeclear = ev => { if (ev.key === 'Escape') { ev.preventDefault(); cerrar(); } };
+  const cerrar = () => { overlay.remove(); removeEventListener('keydown', alTeclear); if (focoPrevio && focoPrevio.focus) focoPrevio.focus(); };
+  addEventListener('keydown', alTeclear);
+  overlay.querySelector('.velo').onclick = cerrar;
+  overlay.querySelector('#datos-cerrar').onclick = cerrar;
+  overlay.querySelector('#datos-cerrar').focus();
+  const estado = overlay.querySelector('#datos-estado'), detalle = overlay.querySelector('#datos-detalle');
+  const fechaTxt = v => { const d = new Date(v); return Number.isNaN(d.getTime()) ? '' : d.toLocaleString('es-ES'); };
+  let datos = { items: [] };
+  const pintarCambios = cambios => `<div class="historial-cambios">${cambios.slice(0, 60).map(c => `<article class="historial-cambio"><strong>${esc(etiquetaCampoHistorial(c.campo))}</strong><div class="historial-valores"><div><small>${c.añadido ? 'No existía' : 'Catálogo'}</small><p>${esc(textoValorHistorial(c.antes).slice(0, 500))}</p></div><div><small>${c.eliminado ? 'Ya no existe' : 'Local'}</small><p>${esc(textoValorHistorial(c.despues).slice(0, 500))}</p></div></div></article>`).join('')}</div>${cambios.length > 60 ? '<p class="historial-mas">Se muestran los primeros 60 cambios.</p>' : ''}`;
+  const pintarEstado = async () => {
+    try { datos = await calcularEstadoSync(); }
+    catch (err) { estado.innerHTML = `<p class="dlg-texto">No se pudo comprobar el estado: ${esc(err.message)}</p>`; return; }
+    const conflictos = datos.items.filter(x => x.conflicto).length;
+    const resumen = `${datos.total} recetas en el catálogo · ${datos.items.length} con cambios locales${conflictos ? ` · <b>${conflictos} en conflicto</b>` : ''}`;
+    estado.innerHTML = `<p class="datos-resumen">${resumen}</p>` + (datos.sinComprobar ? '<p class="dlg-texto">En este navegador no se puede comprobar si el catálogo cambió (falta SHA-256).</p>' : '') +
+      (datos.items.length ? datos.items.map(x => `<article class="fila-historial-avanzada" data-id="${esc(x.id)}"><div class="fila-historial-info"><span class="historial-kicker">${x.conflicto ? 'CONFLICTO: EL CATÁLOGO CAMBIÓ DESPUÉS DE TU EDICIÓN' : 'CAMBIOS LOCALES'}</span><strong>${esc(x.receta.titulo)}</strong><small>${x.cambios.length} ${x.cambios.length === 1 ? 'campo' : 'campos'}${x.receta.fechaActualizacion ? ' · ' + esc(fechaTxt(x.receta.fechaActualizacion)) : ''}</small></div><div class="fila-historial-acciones"><button class="texto" type="button" data-ver="${esc(x.id)}">Ver cambios</button>${x.conflicto ? `<button class="texto" type="button" data-conservar="${esc(x.id)}">Conservar la mía</button><button class="texto" type="button" data-catalogo="${esc(x.id)}">Usar catálogo</button>` : ''}</div></article>`).join('') : '<p class="dlg-texto">No hay cambios locales respecto al catálogo.</p>');
+  };
+  estado.onclick = async ev => {
+    const ver = ev.target.closest('[data-ver]');
+    const conservar = ev.target.closest('[data-conservar]');
+    const usarCat = ev.target.closest('[data-catalogo]');
+    const item = id => datos.items.find(x => x.id === id);
+    if (ver) {
+      const x = item(ver.dataset.ver); if (!x) return;
+      detalle.innerHTML = `<div class="historial-comparacion-head"><div><span class="historial-kicker">${x.conflicto ? 'DIFERENCIAS CON EL CATÁLOGO ACTUAL' : 'CAMBIOS RESPECTO AL CATÁLOGO'}</span><h4>${esc(x.receta.titulo)}</h4></div><span class="historial-total">${x.cambios.length} cambios</span></div>${pintarCambios(x.cambios)}`;
+      detalle.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (conservar) {
+      const x = item(conservar.dataset.conservar); if (!x) return;
+      if (!confirm('Se conservará tu versión y se tomará el catálogo actual como nueva referencia. No se modifica ninguna receta. ¿Continuar?')) return;
+      try { await dbPut('meta', { key: 'base:' + x.id, id: x.id, baseHash: await huella(catalogoCrudo.get(x.id)), fecha: new Date().toISOString() }); detalle.innerHTML = ''; await pintarEstado(); }
+      catch (err) { alert('No se pudo registrar la decisión: ' + err.message); }
+    } else if (usarCat) {
+      const x = item(usarCat.dataset.catalogo); if (!x) return;
+      if (!confirm('Se usará la versión del catálogo. Tu versión actual se guardará en el historial de la receta y podrás recuperarla. ¿Continuar?')) return;
+      try {
+        const actualReceta = recetas.find(r => String(r.id) === x.id);
+        await guardarRecetaLocal(clonarDato(x.base), actualReceta);
+        await dbPut('meta', { key: 'base:' + x.id, id: x.id, baseHash: await huella(catalogoCrudo.get(x.id)), fecha: new Date().toISOString() });
+        detalle.innerHTML = ''; refrescarTrasGuardar(x.id); await pintarEstado();
+      } catch (err) { alert('No se pudo aplicar el catálogo: ' + err.message); }
+    }
+  };
+  overlay.querySelector('#datos-catalogo').onclick = () => {
+    try {
+      const { texto, modificadas } = catalogoParaRepositorio();
+      if (!modificadas.length && !confirm('No hay cambios locales: el archivo será idéntico al actual. ¿Descargarlo igualmente?')) return;
+      descargarTexto('recipes.json', texto);
+      detalle.innerHTML = `<p class="dlg-texto">Se ha descargado recipes.json con ${idsCatalogoBase.size} recetas (${modificadas.length} modificadas). Sustituye el archivo en tu repositorio, revisa la diferencia en GitHub antes de confirmar el cambio y recarga la aplicación.</p>`;
+    } catch (err) { alert('No se pudo generar el catálogo: ' + (err?.message || err)); }
+  };
+  overlay.querySelector('#datos-copia').onclick = exportarJSON;
+  const botonImg = overlay.querySelector('#datos-imagenes'), estadoImg = overlay.querySelector('#datos-imagenes-estado');
+  botonImg.onclick = async () => {
+    botonImg.disabled = true; estadoImg.textContent = 'Guardando…';
+    try {
+      const r = await guardarImagenesOffline(p => { estadoImg.textContent = `Guardando… ${p.procesadas} de ${p.total}`; });
+      estadoImg.textContent = `Listo: ${r.guardadas} guardadas, ${r.yaGuardadas} que ya estaban${r.noEncontradas ? `, ${r.noEncontradas} no existen en el repositorio` : ''}${r.errores ? `, ${r.errores} con error de red` : ''}.`;
+    } catch (err) { estadoImg.textContent = 'No se pudo completar: ' + (err?.message || err); }
+    botonImg.disabled = false;
+  };
+  try {
+    if (navigator.storage?.persist) {
+      const ya = await navigator.storage.persisted();
+      const ok = ya || await navigator.storage.persist();
+      overlay.querySelector('#datos-persist').textContent = ok ? 'Almacenamiento protegido: el navegador no borrará tus cambios por falta de espacio.' : 'El navegador no ha concedido almacenamiento protegido; haz copias de seguridad de vez en cuando.';
+    }
+  } catch (_) {}
+  const pintarRespaldos = async () => {
+    const lista = (await dbAll('respaldos')).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+    overlay.querySelector('#datos-respaldos').innerHTML = lista.length ? lista.map(x => `<article class="fila-historial-avanzada"><div class="fila-historial-info"><strong>${esc(fechaTxt(x.fecha))}</strong><small>${esc(x.motivo || 'Respaldo')} · ${x.recetas} recetas</small></div><div class="fila-historial-acciones"><button class="texto" type="button" data-bajar="${esc(x.key)}">Descargar</button></div></article>`).join('') : '<p class="dlg-texto">Todavía no hay respaldos automáticos.</p>';
+  };
+  overlay.querySelector('#datos-respaldos').onclick = async ev => {
+    const b = ev.target.closest('[data-bajar]'); if (!b) return;
+    const x = (await dbAll('respaldos')).find(v => v.key === b.dataset.bajar);
+    if (x) descargarTexto('recueil-respaldo-' + x.fecha.slice(0, 19).replace(/[:T]/g, '-') + '.json', x.texto);
+  };
+  await pintarEstado();
+  try { await pintarRespaldos(); } catch (_) {}
+}
+if ($('#datos')) $('#datos').onclick = mostrarDatos;
