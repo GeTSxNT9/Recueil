@@ -4,7 +4,6 @@
     "titulo": "Berenjena a la Miel",
     "volumen": 1,
     "categoria": "Verduras salteadas, fritas y cocidas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -48,7 +47,6 @@
       "Fríelas en aceite muy caliente, en pequeñas tandas.",
       "Colócalas en un plato y echa un chorro de miel por encima, o sirve la miel aparte en un recipiente."
     ],
-    "origen": "Andalucía/ córdoba",
     "raciones": 2,
     "racionesEstimadas": false,
     "_old": 4,
@@ -60,7 +58,6 @@
     "titulo": "Bisaltos - (Guisantes tiernos)",
     "volumen": 1,
     "categoria": "Verduras salteadas, fritas y cocidas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 800.0,
@@ -106,7 +103,6 @@
     "titulo": "Escalivada",
     "volumen": 1,
     "categoria": "Verduras asadas y guisadas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -155,10 +151,6 @@
     ],
     "raciones": 7,
     "racionesEstimadas": false,
-    "fuentes": [
-      "https://www.directoalpaladar.com/recetas-de-legumbres-y-verduras/receta-de-escalivada",
-      "https://www.trendencias.com/gourmet/escalivada-uno-platos-que-repito-casa-me-sirve-para-hacer-cinco-recetas-diferentes-para-toda-semana"
-    ],
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/escalivada.jpg",
@@ -169,7 +161,6 @@
     "titulo": "Fritada",
     "volumen": 1,
     "categoria": "Verduras salteadas, fritas y cocidas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 8.0,
@@ -227,7 +218,6 @@
     "titulo": "Hamburguesa de Soja Texturizada",
     "volumen": 1,
     "categoria": "Elaboraciones vegetales",
-    "fuente": "ETC",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -289,7 +279,6 @@
     "titulo": "Judías Verdes con Kimchi",
     "volumen": 1,
     "categoria": "Verduras salteadas, fritas y cocidas",
-    "fuente": "JUDIAS VERDES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -350,7 +339,6 @@
     "titulo": "Kimchi",
     "volumen": 17,
     "categoria": "Fermentados y conservas",
-    "fuente": "ASIÁTICO",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -433,7 +421,6 @@
     "titulo": "Menestra de Verduras",
     "volumen": 1,
     "categoria": "Verduras asadas y guisadas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -494,7 +481,6 @@
       "Puedes añadir caldo de fondo de carne, tomate triturado.",
       "Hay que cambiar para que sea rentable los ingredientes según la temporada en que se esté. * receta francesa: Panaché."
     ],
-    "origen": "Navarra",
     "raciones": 16,
     "racionesEstimadas": false,
     "_old": 8,
@@ -507,7 +493,6 @@
     "titulo": "Panaché",
     "volumen": 1,
     "categoria": "Verduras asadas y guisadas",
-    "fuente": "ETC",
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -566,7 +551,6 @@
     "titulo": "Papas Arrugadas con Mojo Verde y Mojo Picón",
     "volumen": 1,
     "categoria": "Patatas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -590,7 +574,6 @@
       "Cuece 25 minutos sin tapar, hasta que estén tiernas (pincha una para comprobarlo). Remueve para que cojan la sal.",
       "Tira el exceso de agua y deja secar las patatas 2 minutos más al fuego. Sírvelas con mojo rojo (picón) y mojo verde."
     ],
-    "origen": "Islas canarias",
     "raciones": 5,
     "racionesEstimadas": false,
     "_old": 5,
@@ -603,7 +586,6 @@
     "titulo": "Patatas a la Importancia",
     "volumen": 1,
     "categoria": "Patatas",
-    "fuente": "PATATA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -683,10 +665,6 @@
     ],
     "raciones": 7,
     "racionesEstimadas": false,
-    "fuentes": [
-      "https://www.hola.com/cocina/recetas/20210421188232/patatas-importancia-receta-tradicional/",
-      "https://www.directoalpaladar.com/recetas-de-salsas-y-guarniciones/patatas-a-importancia-receta-origen-palentino"
-    ],
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/patatas-a-la-importancia.jpg",
@@ -697,7 +675,6 @@
     "titulo": "Patatas a la Riojana",
     "volumen": 1,
     "categoria": "Patatas",
-    "fuente": "ESTOFADOS Y GUISOS",
     "ingredientes": [
       {
         "cantidad": 1.2,
@@ -757,9 +734,6 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "fuentes": [
-      "https://www.publico.es/culturas/recetas/receta-patatas-riojana.html"
-    ],
     "_old": 5,
     "racionesCalculadas": true,
     "imagen": "img/patatas-a-la-riojana.jpg"
@@ -769,7 +743,6 @@
     "titulo": "Patatas a lo Pobre",
     "volumen": 1,
     "categoria": "Patatas",
-    "fuente": "PATATA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -826,7 +799,6 @@
     "titulo": "Patatas Hasselback con Crème Fraîche Sazonada",
     "volumen": 1,
     "categoria": "Patatas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 4.0,
@@ -911,7 +883,6 @@
     "titulo": "Patatas Puente Nuevo",
     "volumen": 1,
     "categoria": "Patatas",
-    "fuente": "PATATA",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -950,7 +921,6 @@
     "titulo": "Patatas Revolconas",
     "volumen": 1,
     "categoria": "Patatas",
-    "fuente": "PATATA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1011,7 +981,6 @@
     "titulo": "Pisto Manchego",
     "volumen": 1,
     "categoria": "Verduras asadas y guisadas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1068,7 +1037,6 @@
       "Ve añadiendo, en este orden, el pimiento verde, el rojo, la berenjena y el calabacín (cortados en dados) y, por último, el tomate triturado.",
       "Cuece 15 minutos más, destapado, y salpimienta. Puedes completar con huevo, cocinado de cualquier forma."
     ],
-    "origen": "Castilla la mancha",
     "raciones": 7,
     "racionesEstimadas": false,
     "_old": 4,
@@ -1080,7 +1048,6 @@
     "titulo": "Puré de Patata",
     "volumen": 1,
     "categoria": "Patatas",
-    "fuente": "PATATA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1126,7 +1093,6 @@
     "titulo": "Revuelto de Judías Verdes con Jamón",
     "volumen": 1,
     "categoria": "Verduras salteadas, fritas y cocidas",
-    "fuente": "JUDIAS VERDES",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -1178,7 +1144,6 @@
     "titulo": "Tartiflette - (Gratinado de patata, bacon y queso)",
     "volumen": 1,
     "categoria": "Patatas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1234,13 +1199,8 @@
       "En una bandeja de horno alterna capas de patata, bacon y una mezcla de la cebolla con el vino, la nata, la sal y la pimienta, hasta agotar todas las patatas.",
       "Cubre con el queso rallado y hornea a 150 °C durante 45 minutos."
     ],
-    "origen": "Francia",
     "raciones": 10,
     "racionesEstimadas": false,
-    "fuentes": [
-      "https://www.directoalpaladar.com/recetario/tartiflette-receta",
-      "https://www.france.fr/it/articolo/la-tartiflette-la-ricetta-originale/"
-    ],
     "_old": 7,
     "racionesCalculadas": true,
     "imagen": "img/tartiflette-o-tartifflette.jpg",
@@ -1251,7 +1211,6 @@
     "titulo": "Tumbet",
     "volumen": 1,
     "categoria": "Verduras asadas y guisadas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 5.0,
@@ -1301,7 +1260,6 @@
       "Las ve colocando en una fuente, en capas, en el mismo orden en que salen de la sartén.",
       "Termina poniendo por encima la salsa de tomate."
     ],
-    "origen": "Islas baleares",
     "raciones": 10,
     "racionesEstimadas": false,
     "_old": 4,
@@ -1314,7 +1272,6 @@
     "titulo": "Alubias Estofadas en Blanco",
     "volumen": 2,
     "categoria": "Alubias y fabadas",
-    "fuente": "LEGUMBRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1370,7 +1327,6 @@
     "titulo": "Cocido",
     "volumen": 2,
     "categoria": "Cocidos y potajes",
-    "fuente": "ESTOFADOS Y GUISOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1448,7 +1404,6 @@
     "titulo": "Dhal - (Curry de lentejas y coco)",
     "volumen": 2,
     "categoria": "Lentejas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 300.0,
@@ -1507,7 +1462,6 @@
       "Rectifica el punto de sal.",
       "Cuece 10 minutos decora con cilantro fresco y acompaña con arroz basmati."
     ],
-    "origen": "Asia/ india",
     "raciones": 3,
     "racionesEstimadas": false,
     "_old": 2,
@@ -1519,7 +1473,6 @@
     "titulo": "Fabada Asturiana",
     "volumen": 2,
     "categoria": "Alubias y fabadas",
-    "fuente": "ESTOFADOS Y GUISOS",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -1585,7 +1538,6 @@
     "titulo": "Falafel",
     "volumen": 2,
     "categoria": "Garbanzos",
-    "fuente": "ETC",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1656,7 +1608,6 @@
     "titulo": "Garbanzos al Curry",
     "volumen": 2,
     "categoria": "Garbanzos",
-    "fuente": "LEGUMBRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1737,7 +1688,6 @@
     "titulo": "Garbanzos Provenzales",
     "volumen": 2,
     "categoria": "Garbanzos",
-    "fuente": "LEGUMBRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1821,7 +1771,6 @@
     "titulo": "Hummus",
     "volumen": 2,
     "categoria": "Garbanzos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 0.25,
@@ -1869,7 +1818,6 @@
       "Tritura los garbanzos con el ajo, el zumo de limón, la tahina, el comino, la sal y un chorro de aceite de oliva hasta obtener una crema fina. Si queda muy espesa, añade un poco de agua.",
       "Sirve espolvoreado con el pimentón dulce."
     ],
-    "origen": "Líbano/ oriente medio",
     "raciones": 3,
     "racionesEstimadas": false,
     "_old": 2,
@@ -1881,7 +1829,6 @@
     "titulo": "Lentejas",
     "volumen": 2,
     "categoria": "Lentejas",
-    "fuente": "LEGUMBRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1985,7 +1932,6 @@
     "titulo": "Lentejas con Chipirones",
     "volumen": 2,
     "categoria": "Lentejas",
-    "fuente": "LEGUMBRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2056,7 +2002,6 @@
     "titulo": "Lentejas con Chorizo",
     "volumen": 2,
     "categoria": "Lentejas",
-    "fuente": "LEGUMBRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2129,7 +2074,6 @@
     "titulo": "Lentejas Lionesas",
     "volumen": 2,
     "categoria": "Lentejas",
-    "fuente": "LEGUMBRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2192,7 +2136,6 @@
     "titulo": "Arroz a la Zamorana",
     "volumen": 3,
     "categoria": "Arroces melosos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -2296,7 +2239,6 @@
     "titulo": "Paella Valenciana",
     "volumen": 3,
     "categoria": "Paellas",
-    "fuente": "PAELLAS",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -2379,7 +2321,6 @@
     "titulo": "Risotto",
     "volumen": 3,
     "categoria": "Risottos",
-    "fuente": "ARROCES",
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -2460,7 +2401,6 @@
     "titulo": "Risotto de Pera y Gorgonzola",
     "volumen": 3,
     "categoria": "Risottos",
-    "fuente": "ARROCES",
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -2528,7 +2468,6 @@
     "titulo": "Arroz Tres Delicias",
     "volumen": 3,
     "categoria": "Arroces salteados",
-    "fuente": "ARROCES",
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -2590,7 +2529,6 @@
     "titulo": "Canelones de Panceta Asada y Setas",
     "volumen": 4,
     "categoria": "Canelones",
-    "fuente": "CARNE ROJA 2",
     "ingredientes": [
       {
         "cantidad": 15.0,
@@ -2684,7 +2622,6 @@
     "titulo": "Fideuá de Sepia y Gambas",
     "volumen": 4,
     "categoria": "Fideuás",
-    "fuente": "PASTAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2766,7 +2703,6 @@
     "titulo": "Ñoquis",
     "volumen": 4,
     "categoria": "Ñoquis",
-    "fuente": "PATATA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2807,7 +2743,6 @@
     "titulo": "Pad Thai",
     "volumen": 4,
     "categoria": "Pasta oriental y noodles",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 300.0,
@@ -2892,7 +2827,6 @@
       "Añade el azúcar y los ingredientes salteados, mezcla y agrega un huevo batido.",
       "Reparte en platos y decora con los cacahuetes, la lima en cuartos y el cilantro picado."
     ],
-    "origen": "Tailandia",
     "raciones": 4,
     "racionesEstimadas": false,
     "_old": 4,
@@ -2905,7 +2839,6 @@
     "titulo": "Pasta Casera",
     "volumen": 4,
     "categoria": "Pasta fresca",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2947,7 +2880,6 @@
     "titulo": "Tofu Marinado con Tallarines",
     "volumen": 4,
     "categoria": "Pasta oriental y noodles",
-    "fuente": "PASTAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -3014,7 +2946,6 @@
     "titulo": "Pesto Genovés",
     "volumen": 5,
     "categoria": "Pestos",
-    "fuente": "MASAS ABIZCOCHADAS",
     "ingredientes": [
       {
         "cantidad": 20.0,
@@ -3060,7 +2991,6 @@
     "titulo": "Salsa Arrabbiata",
     "volumen": 5,
     "categoria": "Salsas de tomate",
-    "fuente": "SALSAS PARA PASTA",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -3115,7 +3045,6 @@
     "titulo": "Salsa Boloñesa",
     "volumen": 5,
     "categoria": "Salsas de carne",
-    "fuente": "SALSAS PARA PASTA",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -3203,7 +3132,6 @@
     "titulo": "Salsa Carbonara",
     "volumen": 5,
     "categoria": "Salsas de huevo y queso",
-    "fuente": "MASAS ABIZCOCHADAS",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -3256,7 +3184,6 @@
     "titulo": "Albóndigas en Salsa de Almendras",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
-    "fuente": "CARNE ROJA",
     "ingredientes": [
       {
         "cantidad": 750.0,
@@ -3360,7 +3287,6 @@
     "titulo": "Albóndigas",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 0.25,
@@ -3505,7 +3431,6 @@
     "titulo": "Cachopo Asturiano",
     "volumen": 6,
     "categoria": "Carnes de ternera y vacuno",
-    "fuente": "TERNERA",
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -3568,7 +3493,6 @@
     "titulo": "Carbonada Flamenca",
     "volumen": 6,
     "categoria": "Guisos de carne",
-    "fuente": "ESTOFADOS Y GUISOS",
     "ingredientes": [
       {
         "cantidad": 12.0,
@@ -3634,7 +3558,6 @@
     "titulo": "Churrasco",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -3699,7 +3622,6 @@
       "Salsa criolla= ingredientes del chimichurri + tomate+ cebolla.",
       "Haz un majado con todos los ingredientes."
     ],
-    "origen": "Argentina",
     "raciones": 6,
     "racionesEstimadas": false,
     "_old": 4,
@@ -3711,7 +3633,6 @@
     "titulo": "Costilla Carnosa con Miel y Mostaza",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
-    "fuente": "CARNE ROJA 2",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -3768,7 +3689,6 @@
     "titulo": "Dados de Lomo en Salsa de Lima y Nata",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
-    "fuente": "CARNE ROJA 2",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -3831,7 +3751,6 @@
     "titulo": "Falda de Ternera a Baja Temperatura",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
-    "fuente": "TERNERA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -3897,7 +3816,6 @@
     "titulo": "Flamenquines",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -3952,7 +3870,6 @@
       "Sácalo a un papel de cocina para quitar el exceso de aceite.",
       "Acompaña con una ensalada o con patatas fritas."
     ],
-    "origen": "Córdoba y jaén",
     "raciones": 6,
     "racionesEstimadas": false,
     "_old": 4,
@@ -3964,7 +3881,6 @@
     "titulo": "Goulash",
     "volumen": 6,
     "categoria": "Guisos de carne",
-    "fuente": "ESTOFADOS Y GUISOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4050,7 +3966,6 @@
     "titulo": "Guiso de Lomo con Patatas",
     "volumen": 6,
     "categoria": "Guisos de carne",
-    "fuente": "ESTOFADOS Y GUISOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4131,7 +4046,6 @@
     "titulo": "Lomo al Pedro Ximénez",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
-    "fuente": "CARNE ROJA 2",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4209,7 +4123,6 @@
     "titulo": "Lomo de Cerdo con Melocotón Asado",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
-    "fuente": "CARNE ROJA 2",
     "ingredientes": [
       {
         "cantidad": 1.5,
@@ -4275,7 +4188,6 @@
     "titulo": "Magras con Tomate",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
-    "fuente": "CARNE ROJA 2",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4341,7 +4253,6 @@
     "titulo": "Manitas de Cerdo a la Charcutera",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
-    "fuente": "CARNE ROJA 2",
     "ingredientes": [
       {
         "grupo": "Ingredientes de las manitas"
@@ -4409,7 +4320,6 @@
     "titulo": "Papada de Cerdo a Baja Temperatura",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
-    "fuente": "CARNE ROJA 2",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4487,7 +4397,6 @@
     "titulo": "Papada en Dos Cocciones",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
-    "fuente": "CARNE ROJA 2",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4545,7 +4454,6 @@
     "titulo": "Parmentier de Carrillera de Ternera con Piña Caramelizada",
     "volumen": 6,
     "categoria": "Carnes de ternera y vacuno",
-    "fuente": "TERNERA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4674,7 +4582,6 @@
     "titulo": "Rancho de Ternasco",
     "volumen": 6,
     "categoria": "Guisos de carne",
-    "fuente": "ESTOFADOS Y GUISOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4755,7 +4662,6 @@
     "titulo": "Steak Tartar",
     "volumen": 6,
     "categoria": "Carnes de ternera y vacuno",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4829,7 +4735,6 @@
     "titulo": "Ternasco Asado",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
-    "fuente": "ARAGONÉS",
     "ingredientes": [
       {
         "cantidad": 3.0,
@@ -4883,7 +4788,6 @@
     "titulo": "Vitello Tonnato",
     "volumen": 6,
     "categoria": "Carnes de ternera y vacuno",
-    "fuente": "ETC",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4953,7 +4857,6 @@
     "titulo": "Zurrapa con Manteca Colorada",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -5022,7 +4925,6 @@
       "Dale el punto de sal y resérvalo en una cazuela de barro.",
       "Puedes comer al momento untada en pan tostado o dejar que solidifique en frío. Es una receta que se conserva en buenas condiciones durante mucho tiempo."
     ],
-    "origen": "Cádiz, málaga y jaén",
     "raciones": 4,
     "imagen": "img/zurrapa-con-manteca-colorada.jpg",
     "racionesEstimadas": false
@@ -5032,7 +4934,6 @@
     "titulo": "Æbleflæsk - (Cerdo con manzana)",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
-    "fuente": "CARNE ROJA 2",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -5091,7 +4992,6 @@
     "titulo": "Alitas de Pollo a la Coca-Cola",
     "volumen": 7,
     "categoria": "Pollo",
-    "fuente": "AVES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -5154,7 +5054,6 @@
     "titulo": "Codorniz a la Naranja",
     "volumen": 7,
     "categoria": "Codorniz y otras aves",
-    "fuente": "AVES",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -5203,7 +5102,6 @@
     "titulo": "Conejo Escabechado",
     "volumen": 7,
     "categoria": "Conejo y caza",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -5285,7 +5183,6 @@
       "Deja enfriar en el mismo recipiente, o pásalo a uno inalterable y pequeño (por ejemplo, un bote) para que el conejo quede completamente cubierto de aceite.",
       "Conserva en el frigorífico: mantén desde 1 semana hasta 3-4 meses."
     ],
-    "origen": "España",
     "raciones": 4,
     "racionesEstimadas": false,
     "_old": 4,
@@ -5298,7 +5195,6 @@
     "titulo": "Escabeche Suave de Pollo y Seta de Chopo",
     "volumen": 7,
     "categoria": "Pollo",
-    "fuente": "AVES",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -5383,7 +5279,6 @@
     "titulo": "Palomitas de Pollo",
     "volumen": 7,
     "categoria": "Pollo",
-    "fuente": "AVES",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -5488,7 +5383,6 @@
     "titulo": "Pechugas Villaroy",
     "volumen": 7,
     "categoria": "Pollo",
-    "fuente": "AVES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -5574,7 +5468,6 @@
     "titulo": "Pollo a la Naranja",
     "volumen": 7,
     "categoria": "Pollo",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 4.0,
@@ -5636,7 +5529,6 @@
       "Reduce o tritura la salsa y gratina los muslos por el lado de la piel.",
       "Sirve los muslos con la salsa y, de guarnición, unas chalotas confitadas."
     ],
-    "origen": "China- hunan",
     "raciones": 4,
     "racionesEstimadas": false,
     "_old": 4,
@@ -5648,7 +5540,6 @@
     "titulo": "Pollo al Chilindrón",
     "volumen": 7,
     "categoria": "Pollo",
-    "fuente": "ESTOFADOS Y GUISOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -5742,7 +5633,6 @@
     "titulo": "Pollo al Limón",
     "volumen": 7,
     "categoria": "Pollo",
-    "fuente": "AVES",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -5818,7 +5708,6 @@
     "titulo": "Pollo en Pepitoria",
     "volumen": 7,
     "categoria": "Pollo",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -5892,7 +5781,6 @@
       "Cocina a fuego lento durante 30 minutos y rectifica de sal.",
       "Decora con la clara de huevo picada."
     ],
-    "origen": "Castilla y león. Tradición árabe- judía",
     "raciones": 6,
     "imagen": "img/pollo-en-pepitoria.jpg",
     "racionesEstimadas": false
@@ -5902,7 +5790,6 @@
     "titulo": "Pollo Korma",
     "volumen": 7,
     "categoria": "Pollo",
-    "fuente": "AVES",
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -5994,7 +5881,6 @@
     "titulo": "Rulos de Pollo y Bacon",
     "volumen": 7,
     "categoria": "Pollo",
-    "fuente": "AVES",
     "ingredientes": [
       {
         "cantidad": 300.0,
@@ -6037,7 +5923,6 @@
     "titulo": "Albóndigas de Bacalao",
     "volumen": 8,
     "categoria": "Bacalao",
-    "fuente": "PESCADOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6107,7 +5992,6 @@
     "titulo": "Almejas a la Marinera",
     "volumen": 8,
     "categoria": "Mariscos y moluscos",
-    "fuente": "ESTOFADOS Y GUISOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6188,7 +6072,6 @@
     "titulo": "Bacalao al Pil-Pil",
     "volumen": 8,
     "categoria": "Bacalao",
-    "fuente": "PESCADOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6246,7 +6129,6 @@
     "titulo": "Bacalao Benedictina",
     "volumen": 8,
     "categoria": "Bacalao",
-    "fuente": "PESCADOS",
     "ingredientes": [
       {
         "cantidad": 300.0,
@@ -6274,7 +6156,6 @@
     "titulo": "Bacalao Orly en Salsa de Pimientos Gratinado con Alioli",
     "volumen": 8,
     "categoria": "Bacalao",
-    "fuente": "PESCADOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6408,7 +6289,6 @@
     "titulo": "Bonito Encebollado",
     "volumen": 8,
     "categoria": "Pescados azules",
-    "fuente": "PESCADOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6487,7 +6367,6 @@
     "titulo": "Boquerones Rellenos de Bacon y Queso",
     "volumen": 8,
     "categoria": "Pescados azules",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -6544,7 +6423,6 @@
     "titulo": "Brandada de Bacalao",
     "volumen": 8,
     "categoria": "Bacalao",
-    "fuente": "PESCADOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6590,7 +6468,6 @@
     "titulo": "Carpaccio de Gambas",
     "volumen": 8,
     "categoria": "Mariscos y moluscos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -6631,7 +6508,6 @@
     "titulo": "Cazón en Adobo",
     "volumen": 8,
     "categoria": "Pescados blancos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 750,
@@ -6691,16 +6567,10 @@
       "Remueve, añádele el vinagre y deja macerar 8 horas mínimo hasta 24 horas.",
       "Pasa por harina y fríe en abundante aceite muy caliente, unos 200 °C."
     ],
-    "origen": "Andalucía. En cádiz es llamado bienmesabe",
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/cazon-en-adobo.jpg",
     "racionesCalculadas": false,
-    "fuentes": [
-      "https://www.directoalpaladar.com/recetas-de-aperitivos/como-se-hace-el-cazon-en-adobo-receta-de-bienmesabe",
-      "https://www.hola.com/cocina/tecnicas-de-cocina/20220816215225/como-hacer-cazon-en-adobo/",
-      "https://okdiario.com/recetas/cazon-adobo-980"
-    ],
     "notas": "Deja macerar el cazón en el adobo en la nevera, tapado, durante varias horas antes de enharinarlo y freírlo."
   },
   {
@@ -6708,7 +6578,6 @@
     "titulo": "Kamba wa Nazi - (Gambones al coco)",
     "volumen": 8,
     "categoria": "Mariscos y moluscos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 8.0,
@@ -6766,7 +6635,6 @@
       "En un vaso, pon la maicena y añade 3-4 cucharadas del caldo caliente y mezcla bien. Añade a la cacerola y deja cocinando a fuego lento durante 10 minutos.",
       "Emplata con un poco de perejil espolvoreado por encima."
     ],
-    "origen": "Uganda/ áfrica",
     "raciones": 4,
     "racionesEstimadas": false,
     "_old": 2,
@@ -6778,7 +6646,6 @@
     "titulo": "Lubina en Salsa Verde de Borraja",
     "volumen": 8,
     "categoria": "Pescados blancos",
-    "fuente": "PESCADOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6852,7 +6719,6 @@
     "titulo": "Marmitako",
     "volumen": 8,
     "categoria": "Pescados azules",
-    "fuente": "ESTOFADOS Y GUISOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6932,7 +6798,6 @@
     "titulo": "Merluza a la Vasca - (Koskera)",
     "volumen": 8,
     "categoria": "Pescados blancos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7016,7 +6881,6 @@
     "titulo": "Merluza Gratinada con Alioli en Salsa de Piquillos",
     "volumen": 8,
     "categoria": "Pescados blancos",
-    "fuente": "PESCADOS",
     "ingredientes": [
       {
         "grupo": "Ingredientes de la merluza"
@@ -7127,7 +6991,6 @@
     "titulo": "Pescadilla a la Sal",
     "volumen": 8,
     "categoria": "Pescados blancos",
-    "fuente": "PESCADOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7162,7 +7025,6 @@
     "titulo": "Tajine de Sepia",
     "volumen": 8,
     "categoria": "Mariscos y moluscos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.5,
@@ -7244,7 +7106,6 @@
     "titulo": "Trucha en Escabeche de Cítricos",
     "volumen": 8,
     "categoria": "Pescados azules",
-    "fuente": "PESCADOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7330,7 +7191,6 @@
     "titulo": "Vasito de Pulpo a Feira",
     "volumen": 8,
     "categoria": "Mariscos y moluscos",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": null,
@@ -7371,7 +7231,6 @@
     "titulo": "Ajoblanco",
     "volumen": 9,
     "categoria": "Sopas frías",
-    "fuente": "CREMAS",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -7420,7 +7279,6 @@
     "titulo": "Ajoblanco Suave de Coco",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "grupo": "Ingredientes del ajoblanco"
@@ -7500,7 +7358,6 @@
     "titulo": "Crema Condé",
     "volumen": 9,
     "categoria": "Cremas",
-    "fuente": "CREMAS",
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -7545,7 +7402,6 @@
     "titulo": "Crema de Curry con Shiitake y Gambas",
     "volumen": 9,
     "categoria": "Cremas",
-    "fuente": "CREMAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7624,7 +7480,6 @@
     "titulo": "Crema de Espárragos Trigueros",
     "volumen": 9,
     "categoria": "Cremas",
-    "fuente": "CREMAS",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -7670,7 +7525,6 @@
     "titulo": "Crema de Pollo",
     "volumen": 9,
     "categoria": "Cremas",
-    "fuente": "CREMAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7743,7 +7597,6 @@
     "titulo": "Crema de Zanahoria y Naranja",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 5.0,
@@ -7804,7 +7657,6 @@
     "titulo": "Crema Esaú",
     "volumen": 9,
     "categoria": "Cremas",
-    "fuente": "CREMAS",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -7857,7 +7709,6 @@
     "titulo": "Crema Reina",
     "volumen": 9,
     "categoria": "Cremas",
-    "fuente": "CREMAS",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -7902,7 +7753,6 @@
     "titulo": "Gazpacho",
     "volumen": 9,
     "categoria": "Sopas frías",
-    "fuente": "SOPAS",
     "ingredientes": [
       {
         "cantidad": 900.0,
@@ -7963,7 +7813,6 @@
     "titulo": "Porrusalda Vizcaína",
     "volumen": 9,
     "categoria": "Sopas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8026,7 +7875,6 @@
     "titulo": "Ramen",
     "volumen": 9,
     "categoria": "Sopas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.5,
@@ -8116,7 +7964,6 @@
     "titulo": "Salmorejo",
     "volumen": 9,
     "categoria": "Sopas frías",
-    "fuente": "SOPAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8177,7 +8024,6 @@
     "titulo": "Sopa de Cebolla",
     "volumen": 9,
     "categoria": "Sopas",
-    "fuente": "SOPAS",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -8248,7 +8094,6 @@
     "titulo": "Sopa de Patata y Comino",
     "volumen": 9,
     "categoria": "Sopas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 3.0,
@@ -8306,7 +8151,6 @@
       "Cubre con agua fría y pon a hervir hasta que la patata esté tierna.",
       "En ese momento escalfa un huevo por ración o bátelo y remueve en la sopa o caldo."
     ],
-    "origen": "Extremadura/ sierra de gredos",
     "raciones": 4,
     "imagen": "img/sopa-de-patata-y-comino.jpg",
     "racionesEstimadas": false
@@ -8316,7 +8160,6 @@
     "titulo": "Sopa de Patata y Salmón",
     "volumen": 9,
     "categoria": "Sopas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8371,7 +8214,6 @@
       "Echa el salmón troceado sin espinas y el eneldo. Apaga el fuego, mezcla la nata, salpimienta y sirve.",
       "* la combinación del salmón con el eneldo es muy típico y muy utilizado solo en esta zona."
     ],
-    "origen": "Países nórdicos- escandinava",
     "raciones": 7,
     "racionesEstimadas": false,
     "_old": 4,
@@ -8383,7 +8225,6 @@
     "titulo": "Vichyssoise",
     "volumen": 9,
     "categoria": "Cremas",
-    "fuente": "CREMAS",
     "ingredientes": [
       {
         "cantidad": 1.5,
@@ -8428,7 +8269,6 @@
     "titulo": "Ensalada de Alubias y Atún",
     "volumen": 10,
     "categoria": "Ensaladas",
-    "fuente": "ENSALADAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8495,7 +8335,6 @@
     "titulo": "Ensalada de Coliflor y Naranja",
     "volumen": 10,
     "categoria": "Ensaladas",
-    "fuente": "ENSALADAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8598,7 +8437,6 @@
     "titulo": "Ensalada de Garbanzos y Morcilla",
     "volumen": 10,
     "categoria": "Ensaladas",
-    "fuente": "ENSALADAS",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -8667,7 +8505,6 @@
     "titulo": "Ensalada Niçoise",
     "volumen": 10,
     "categoria": "Ensaladas",
-    "fuente": "ENSALADAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8759,7 +8596,6 @@
     "titulo": "Ensaladilla Rusa",
     "volumen": 10,
     "categoria": "Ensaladillas",
-    "fuente": "ENSALADAS",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -8822,7 +8658,6 @@
     "titulo": "Kartoffelsalat - (Ensalada alemana de patata)",
     "volumen": 10,
     "categoria": "Ensaladas",
-    "fuente": "ENSALADAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8889,7 +8724,6 @@
     "titulo": "Pipirana - (Ensalada andaluza de tomate y pimiento)",
     "volumen": 10,
     "categoria": "Ensaladas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -8943,7 +8777,6 @@
       "Haz un majado con los ajos, la yema del huevo, el aceite, el vinagre y sal.",
       "Mezcla el majado con las hortalizas, como si fuera una ensalada, y decora con la clara picada."
     ],
-    "origen": "Andalucía/ jaén",
     "raciones": 5,
     "racionesEstimadas": false,
     "_old": 4,
@@ -8955,7 +8788,6 @@
     "titulo": "Rin Ran de Bacalao - (Ensalada de bacalao y ñoras)",
     "volumen": 10,
     "categoria": "Ensaladas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 300.0,
@@ -8997,7 +8829,6 @@
       "Rectifica de sal y añade un chorro de aceite crudo.",
       "Sirve frío o templado sobre tostadas, o como ensalada acompañada de olivas y huevo duro."
     ],
-    "origen": "Murcia",
     "raciones": 5,
     "racionesEstimadas": false,
     "_old": 3,
@@ -9009,7 +8840,6 @@
     "titulo": "Tabulé - (Ensalada de cuscús)",
     "volumen": 10,
     "categoria": "Ensaladas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9075,7 +8905,6 @@
     "titulo": "Zorongollo - (Ensalada extremeña de pimientos asados)",
     "volumen": 10,
     "categoria": "Ensaladas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 4.0,
@@ -9130,7 +8959,6 @@
       "Añade el tomate triturado y el ajo picado en crudo.",
       "Mezcla con una vinagreta o aliño y decora con la cebolla en juliana y el huevo duro cortado en cuartos."
     ],
-    "origen": "Extremeño/ la vera",
     "raciones": 6,
     "racionesEstimadas": false,
     "_old": 4,
@@ -9142,7 +8970,6 @@
     "titulo": "Bomba de Patata",
     "volumen": 11,
     "categoria": "Tapas calientes",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9224,7 +9051,6 @@
     "titulo": "Croquetas de Jamón",
     "volumen": 11,
     "categoria": "Croquetas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9322,7 +9148,6 @@
     "titulo": "Croquetas de Pollo",
     "volumen": 11,
     "categoria": "Croquetas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9398,7 +9223,6 @@
     "titulo": "Esferas de Parmesano",
     "volumen": 11,
     "categoria": "Fritos y bocaditos",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9442,7 +9266,6 @@
     "titulo": "Latkes con Crème Fraîche y Salsa de Manzana",
     "volumen": 11,
     "categoria": "Tapas calientes",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 4.0,
@@ -9512,7 +9335,6 @@
     "titulo": "Montadito de Bonito y Anchoa",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -9556,7 +9378,6 @@
     "titulo": "Montadito de Huevo",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -9630,7 +9451,6 @@
     "titulo": "Montadito de Morcilla, Manzana, Queso de Cabra y Membrillo",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9679,7 +9499,6 @@
     "titulo": "Montaditos de Croissant Mixto",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": null,
@@ -9719,7 +9538,6 @@
     "titulo": "Nachos Mexicanos",
     "volumen": 11,
     "categoria": "Aperitivos",
-    "fuente": "PICOTEOS",
     "ingredientes": [
       {
         "grupo": "Ingredientes del pico de gallo"
@@ -9896,7 +9714,6 @@
     "titulo": "Palitos de Pizza",
     "volumen": 11,
     "categoria": "Fritos y bocaditos",
-    "fuente": "PICOTEOS",
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -9942,7 +9759,6 @@
     "titulo": "Paté de Sardinas",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 1.6,
@@ -10010,7 +9826,6 @@
     "titulo": "Pigs in a Blanket - (Salchichas envueltas en masa)",
     "volumen": 11,
     "categoria": "Fritos y bocaditos",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 300.0,
@@ -10078,7 +9893,6 @@
     "titulo": "Pimientos Rellenos de Tortilla de Patata",
     "volumen": 11,
     "categoria": "Tapas calientes",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -10131,7 +9945,6 @@
     "titulo": "Pincho de Pollo, Bacon y Queso",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -10192,7 +10005,6 @@
     "titulo": "Rollitos de Primavera",
     "volumen": 11,
     "categoria": "Fritos y bocaditos",
-    "fuente": "ASIÁTICO",
     "ingredientes": [
       {
         "cantidad": 15.0,
@@ -10252,7 +10064,6 @@
     "titulo": "Rollitos Vietnamitas",
     "volumen": 11,
     "categoria": "Fritos y bocaditos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -10311,7 +10122,6 @@
     "titulo": "Tortilla Española",
     "volumen": 11,
     "categoria": "Tapas calientes",
-    "fuente": "PATATA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -10363,7 +10173,6 @@
     "titulo": "Tostada Caníbal",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -10426,7 +10235,6 @@
     "titulo": "Tostadas Coronation Chicken",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": null,
@@ -10509,7 +10317,6 @@
     "titulo": "Tostadas de Ricotta",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": null,
@@ -10567,7 +10374,6 @@
     "titulo": "Bobotie - (Pastel de carne sudafricano)",
     "volumen": 12,
     "categoria": "Quiches y tartas saladas",
-    "fuente": "EMPANADAS, PASTELES Y TARTAS SALADAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -10647,7 +10453,6 @@
     "titulo": "Coca",
     "volumen": 12,
     "categoria": "Quiches y tartas saladas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 350.0,
@@ -10675,7 +10480,6 @@
       "Estira sobre una mesa enharinada para darle forma rectangular. Pon en una bandeja engrasada con aceite de oliva y deja fermentar 30 minutos Pintar con aceite de oliva y hornea a 250 °C durante 10 minutos.",
       "Si la cubres con ingredientes como tomate, escalivada, huevo, romesco, aceitunas o salsa pesto, déjala 15 minutos en el horno."
     ],
-    "origen": "Cataluña",
     "raciones": 3,
     "racionesEstimadas": false,
     "_old": 3,
@@ -10688,7 +10492,6 @@
     "titulo": "Crepes de Trigueros con Jamón",
     "volumen": 12,
     "categoria": "Panes y crepes rellenos",
-    "fuente": "ETC",
     "ingredientes": [
       {
         "grupo": "Ingredientes de los crepes"
@@ -10774,7 +10577,6 @@
     "titulo": "Empanada",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
-    "fuente": "EMPANADAS, PASTELES Y TARTAS SALADAS",
     "ingredientes": [
       {
         "grupo": "Ingredientes de la masa"
@@ -10883,7 +10685,6 @@
     "titulo": "Empanada de Verduras",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
-    "fuente": "EMPANADAS, PASTELES Y TARTAS SALADAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -10937,7 +10738,6 @@
     "titulo": "Empanadillas",
     "volumen": 12,
     "categoria": "Empanadillas",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 16.0,
@@ -11001,7 +10801,6 @@
     "titulo": "Pan Preñao - (Pan relleno de chorizo)",
     "volumen": 12,
     "categoria": "Panes y crepes rellenos",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -11048,7 +10847,6 @@
     "titulo": "Pastela - (Pastel marroquí de pollo y almendras)",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -11128,7 +10926,6 @@
       "Pinta la superficie con huevo batido y hornea 30 minutos a 180 °C.",
       "Decóralo con azúcar glas y canela."
     ],
-    "origen": "Marruecos",
     "raciones": 6,
     "racionesEstimadas": false,
     "_old": 2,
@@ -11140,7 +10937,6 @@
     "titulo": "Pastelillo de Pollo a la Aragonesa",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "grupo": "Ingredientes de la masa"
@@ -11250,7 +11046,6 @@
     "titulo": "Quiche Lorraine",
     "volumen": 12,
     "categoria": "Quiches y tartas saladas",
-    "fuente": "EMPANADAS, PASTELES Y TARTAS SALADAS",
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -11314,7 +11109,6 @@
     "titulo": "Spanakopita - (Pastel griego de espinacas y queso feta)",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
-    "fuente": "EMPANADAS, PASTELES Y TARTAS SALADAS",
     "ingredientes": [
       {
         "cantidad": 10,
@@ -11400,7 +11194,6 @@
     "titulo": "Arepas - (Tortas de maíz)",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -11441,7 +11234,6 @@
     "titulo": "Baguette",
     "volumen": 13,
     "categoria": "Panes",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 10.0,
@@ -11493,7 +11285,6 @@
     "titulo": "Bizcocho Base",
     "volumen": 13,
     "categoria": "Masas abizcochadas",
-    "fuente": "MASAS ABIZCOCHADAS",
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -11575,7 +11366,6 @@
     "titulo": "Bizcocho Soletilla",
     "volumen": 13,
     "categoria": "Masas abizcochadas",
-    "fuente": "MASAS ABIZCOCHADAS 2",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -11620,7 +11410,6 @@
     "titulo": "Bollo Berlín",
     "volumen": 13,
     "categoria": "Masas fritas",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -11671,7 +11460,6 @@
     "titulo": "Chapata",
     "volumen": 13,
     "categoria": "Panes",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -11725,7 +11513,6 @@
     "titulo": "Focaccia",
     "volumen": 13,
     "categoria": "Pizzas y focaccias",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 10.0,
@@ -11772,7 +11559,6 @@
     "titulo": "Hogaza de Masa Madre",
     "volumen": 13,
     "categoria": "Panes",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -11816,7 +11602,6 @@
     "titulo": "Hojaldre",
     "volumen": 13,
     "categoria": "Masas quebradas y de hojaldre",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1000,
@@ -11861,7 +11646,6 @@
     "titulo": "Masa de Empanada",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -11917,7 +11701,6 @@
     "titulo": "Masa de Gyoza",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 620.0,
@@ -11955,7 +11738,6 @@
     "titulo": "Masa de Pizza",
     "volumen": 13,
     "categoria": "Pizzas y focaccias",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 30.0,
@@ -12000,7 +11782,6 @@
     "titulo": "Masa de Pizza Napolitana - (65 % de hidratación)",
     "volumen": 13,
     "categoria": "Pizzas y focaccias",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 160.0,
@@ -12051,7 +11832,6 @@
     "titulo": "Masa Quebrada Sablée",
     "volumen": 13,
     "categoria": "Masas quebradas y de hojaldre",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12090,7 +11870,6 @@
     "titulo": "Masa Quebrada Sucrée",
     "volumen": 13,
     "categoria": "Masas quebradas y de hojaldre",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12134,7 +11913,6 @@
     "titulo": "Pan Bao",
     "volumen": 13,
     "categoria": "Panes",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -12187,7 +11965,6 @@
     "titulo": "Pan Brioche",
     "volumen": 13,
     "categoria": "Panes",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12245,7 +12022,6 @@
     "titulo": "Pan de Hamburguesa",
     "volumen": 13,
     "categoria": "Panes",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12313,7 +12089,6 @@
     "titulo": "Pan Pita",
     "volumen": 13,
     "categoria": "Panes",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12363,7 +12138,6 @@
     "titulo": "Porras",
     "volumen": 13,
     "categoria": "Masas fritas",
-    "fuente": "MASAS FRITAS",
     "ingredientes": [
       {
         "cantidad": 10.0,
@@ -12409,7 +12183,6 @@
     "titulo": "Tortillas de Trigo",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -12449,7 +12222,6 @@
     "titulo": "Totopos - (Chips de maíz)",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12511,7 +12283,6 @@
     "titulo": "Almendras Garrapiñadas",
     "volumen": 14,
     "categoria": "Confitería y dulces",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -12545,7 +12316,6 @@
     "titulo": "Apple Crumble",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "grupo": "Ingredientes del relleno"
@@ -12634,7 +12404,6 @@
     "titulo": "Arroz con Leche",
     "volumen": 14,
     "categoria": "Postres lácteos",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12684,7 +12453,6 @@
     "titulo": "Arroz con Leche de Coco",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 4.0,
@@ -12740,7 +12508,6 @@
     "titulo": "Babá al Ron",
     "volumen": 14,
     "categoria": "Bizcochos",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 210.0,
@@ -12820,7 +12587,6 @@
     "titulo": "Baklava",
     "volumen": 14,
     "categoria": "Confitería y dulces",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 20.0,
@@ -12879,7 +12645,6 @@
       "Mete 15 minutos más al horno.",
       "Apaga y deja reposar otros 15 minutos."
     ],
-    "origen": "Turquía",
     "raciones": 51,
     "racionesEstimadas": false,
     "_old": 10,
@@ -12891,7 +12656,6 @@
     "titulo": "Banana Cream Pie",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "grupo": "Ingredientes de la base de galletas"
@@ -13039,7 +12803,6 @@
     "titulo": "Bizcocho de Calabaza con Sopa de Chocolate Blanco",
     "volumen": 14,
     "categoria": "Bizcochos",
-    "fuente": "MASAS ABIZCOCHADAS 2",
     "ingredientes": [
       {
         "grupo": "Ingredientes del bizcocho"
@@ -13122,7 +12885,6 @@
     "titulo": "Bizcocho de Sifón",
     "volumen": 14,
     "categoria": "Bizcochos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 160.0,
@@ -13156,7 +12918,6 @@
       "Desmolda separando de las paredes, o si no, teniendo que cortar el vaso de plástico para su extracción.",
       "Es preferible mantener la elaboración en el sifón si no se va a consumir en el mismo día el bizcocho, ya que es un bizcocho que aguantaría poco tiempo."
     ],
-    "origen": "Bizcocho original de pistacho",
     "raciones": 5,
     "racionesEstimadas": false,
     "_old": 3,
@@ -13169,7 +12930,6 @@
     "titulo": "Bizcocho",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 600.0,
@@ -13240,7 +13000,6 @@
     "titulo": "Bizcocho Marmolado",
     "volumen": 14,
     "categoria": "Bizcochos",
-    "fuente": "MASAS ABIZCOCHADAS",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -13300,7 +13059,6 @@
     "titulo": "Bollycao",
     "volumen": 14,
     "categoria": "Bollería y galletas",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -13363,7 +13121,6 @@
     "titulo": "Briouats de Frutos Secos - (Pastelitos marroquíes)",
     "volumen": 14,
     "categoria": "Confitería y dulces",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 10.0,
@@ -13421,7 +13178,6 @@
     "titulo": "Brownie",
     "volumen": 14,
     "categoria": "Bizcochos",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -13471,7 +13227,6 @@
     "titulo": "Buñuelos de Viento",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -13524,7 +13279,6 @@
     "titulo": "Carrot Cake",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -13722,7 +13476,6 @@
     "titulo": "Casadiellas - (Empanadillas dulces asturianas de nueces)",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 420.0,
@@ -13809,7 +13562,6 @@
     "titulo": "Chantilly",
     "volumen": 14,
     "categoria": "Cremas dulces",
-    "fuente": "CREMAS BATIDAS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -13843,7 +13595,6 @@
     "titulo": "Cinnamon Rolls",
     "volumen": 14,
     "categoria": "Bollería y galletas",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 600.0,
@@ -13950,7 +13701,6 @@
     "titulo": "Cookies",
     "volumen": 14,
     "categoria": "Bollería y galletas",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 340.0,
@@ -14022,7 +13772,6 @@
     "titulo": "Copa Danone",
     "volumen": 14,
     "categoria": "Postres lácteos",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -14080,7 +13829,6 @@
     "titulo": "Coulant Jordi Roca",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -14136,7 +13884,6 @@
     "titulo": "Crema Catalana",
     "volumen": 14,
     "categoria": "Cremas dulces",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -14187,7 +13934,6 @@
     "titulo": "Crema Inglesa",
     "volumen": 14,
     "categoria": "Cremas dulces",
-    "fuente": "CREMAS BATIDAS",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -14227,7 +13973,6 @@
     "titulo": "Crema Pastelera",
     "volumen": 14,
     "categoria": "Cremas dulces",
-    "fuente": "CREMAS BATIDAS",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -14274,7 +14019,6 @@
     "titulo": "Crepes",
     "volumen": 14,
     "categoria": "Bollería y galletas",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -14328,7 +14072,6 @@
     "titulo": "Crespillos de Borraja",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -14401,7 +14144,6 @@
     "titulo": "Dorayaki - (Pastelitos japoneses rellenos de judía dulce)",
     "volumen": 14,
     "categoria": "Bollería y galletas",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -14482,7 +14224,6 @@
     "titulo": "Dulce Real",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -14565,7 +14306,6 @@
     "titulo": "Filloas - (Crepes gallegos)",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 3.0,
@@ -14615,7 +14355,6 @@
     "titulo": "Flan de Huevo",
     "volumen": 14,
     "categoria": "Postres lácteos",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -14656,7 +14395,6 @@
     "titulo": "Flan de Huevo y Nata",
     "volumen": 14,
     "categoria": "Postres lácteos",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -14708,7 +14446,6 @@
     "titulo": "Flan de Queso",
     "volumen": 14,
     "categoria": "Postres lácteos",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -14760,7 +14497,6 @@
     "titulo": "Flaó Ibicenco - (Tarta ibicenca de queso)",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "grupo": "Ingredientes de la base (torta)"
@@ -14841,7 +14577,6 @@
     "titulo": "Hotteok - (Tortitas rellenas coreanas)",
     "volumen": 14,
     "categoria": "Bollería y galletas",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 380.0,
@@ -14949,7 +14684,6 @@
     "titulo": "Intxaursaltsa - (Crema vasca de nueces)",
     "volumen": 14,
     "categoria": "Confitería y dulces",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -14989,7 +14723,6 @@
     "titulo": "Leche Frita",
     "volumen": 14,
     "categoria": "Postres lácteos",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -15059,7 +14792,6 @@
     "titulo": "Lemon Curd - (Crema de limón)",
     "volumen": 14,
     "categoria": "Cremas dulces",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 80.0,
@@ -15099,7 +14831,6 @@
     "titulo": "Magdalenas Naturales",
     "volumen": 14,
     "categoria": "Bizcochos",
-    "fuente": "MASAS ABIZCOCHADAS 2",
     "ingredientes": [
       {
         "grupo": "Ingredientes de las magdalenas sin moño"
@@ -15181,7 +14912,6 @@
     "titulo": "Manjar Blanco",
     "volumen": 14,
     "categoria": "Cremas dulces",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -15235,7 +14965,6 @@
     "titulo": "Merengue Francés",
     "volumen": 14,
     "categoria": "Merengues",
-    "fuente": "CREMAS BATIDAS",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -15271,7 +15000,6 @@
     "titulo": "Merengue Italiano",
     "volumen": 14,
     "categoria": "Merengues",
-    "fuente": "CREMAS BATIDAS",
     "ingredientes": [
       {
         "cantidad": 240.0,
@@ -15304,7 +15032,6 @@
     "titulo": "Merengue Suizo",
     "volumen": 14,
     "categoria": "Merengues",
-    "fuente": "CREMAS BATIDAS",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -15346,7 +15073,6 @@
     "titulo": "Mochis - (Dulces japoneses de arroz glutinoso)",
     "volumen": 14,
     "categoria": "Confitería y dulces",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 220.0,
@@ -15377,7 +15103,6 @@
       "Marca con un corta pasta redondo y pon en el centro de esta masa una bola del relleno como pasta de judía dulce, sésamo, chocolate… y envuelve el relleno con la pasta.",
       "Puedes comer así o cocidos con un hervor hasta que flote."
     ],
-    "origen": "Japón y china",
     "raciones": 4,
     "racionesEstimadas": false,
     "_old": 4,
@@ -15389,7 +15114,6 @@
     "titulo": "Mousse Limón",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -15436,9 +15160,6 @@
     ],
     "raciones": 38,
     "racionesEstimadas": false,
-    "fuentes": [
-      "https://www.directoalpaladar.com/postres/tarta-mousse-limon-receta-horno-para-rematar-comidas-cenas-estilo"
-    ],
     "_old": 12,
     "racionesCalculadas": true,
     "imagen": "img/mousse-limon.jpg",
@@ -15450,7 +15171,6 @@
     "titulo": "Mousse Tiramisú",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -15492,10 +15212,6 @@
     ],
     "raciones": 80,
     "racionesEstimadas": false,
-    "fuentes": [
-      "https://www.directoalpaladar.com/postres/crema-de-tiramisu-receta-facil-y-rapida",
-      "https://www.directoalpaladar.com/videos-recetas/claves-buen-tiramisu-casero-video-incluido/amp"
-    ],
     "_old": 12,
     "racionesCalculadas": true,
     "imagen": "img/mousse-tiramisu.jpg",
@@ -15507,7 +15223,6 @@
     "titulo": "Natillas",
     "volumen": 14,
     "categoria": "Postres lácteos",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -15549,7 +15264,6 @@
     "titulo": "Oreo Milk Shake",
     "volumen": 14,
     "categoria": "Batidos y smoothies",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -15608,7 +15322,6 @@
     "titulo": "Pain Perdu",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -15663,7 +15376,6 @@
     "titulo": "Pancakes",
     "volumen": 14,
     "categoria": "Desayunos y meriendas",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -15718,7 +15430,6 @@
     "titulo": "Pancakes con Sifón",
     "volumen": 14,
     "categoria": "Desayunos y meriendas",
-    "fuente": "SIFÓN",
     "ingredientes": [
       {
         "cantidad": 240.0,
@@ -15766,7 +15477,6 @@
     "titulo": "Pasta Frola con Dulce de Leche",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -15827,7 +15537,6 @@
     "titulo": "Pavê de Cacau",
     "volumen": 14,
     "categoria": "Postres de cuchara y copas",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "cantidad": 10.0,
@@ -15882,7 +15591,6 @@
     "titulo": "Polvorones",
     "volumen": 14,
     "categoria": "Bollería y galletas",
-    "fuente": "MASAS",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -15946,7 +15654,6 @@
     "titulo": "Quesada Pasiega",
     "volumen": 14,
     "categoria": "Postres lácteos",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 125.0,
@@ -16007,7 +15714,6 @@
     "titulo": "Refollaus",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -16060,7 +15766,6 @@
     "titulo": "Salsa de Chocolate",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -16111,7 +15816,6 @@
     "titulo": "Salsa Inglesa",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 1.35,
@@ -16148,10 +15852,6 @@
     ],
     "raciones": 14,
     "racionesEstimadas": false,
-    "fuentes": [
-      "https://www.cordonbleu.edu/news/receta-crema-inglesa/es",
-      "https://dam.valrhona.com/m/3be325dcf6bbfcc1"
-    ],
     "_old": 12,
     "racionesCalculadas": true,
     "imagen": "img/salsa-inglesa.jpg",
@@ -16163,7 +15863,6 @@
     "titulo": "Smoothie de Melocotón",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 1.6,
@@ -16219,7 +15918,6 @@
     "titulo": "Smoothie de Oreo",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -16269,7 +15967,6 @@
     "titulo": "Suspiros de Amante de Teruel",
     "volumen": 14,
     "categoria": "Confitería y dulces",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 120.0,
@@ -16343,7 +16040,6 @@
     "titulo": "Tarta de 3 Chocolates",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -16409,7 +16105,6 @@
     "titulo": "Tarta de Queso Cremosa",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -16460,7 +16155,6 @@
     "titulo": "Tarta Pavlova",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -16509,7 +16203,6 @@
     "titulo": "Tarta San Marcos",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "grupo": "Ingredientes del bizcocho"
@@ -16573,7 +16266,6 @@
       "Emborracha la tercera capa de bizcocho y cubre con la yema y decora con la nata montada.",
       "Guarda refrigerada máx. 4 días."
     ],
-    "origen": "León",
     "raciones": 3,
     "racionesEstimadas": false,
     "_old": 2,
@@ -16585,7 +16277,6 @@
     "titulo": "Tarta Tatin",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -16627,7 +16318,6 @@
     "titulo": "Tartaletas de Almendras Garrapiñadas",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
-    "fuente": "TARTAS Y PASTELES DULCES",
     "ingredientes": [
       {
         "grupo": "Ingredientes de la masa"
@@ -16694,7 +16384,6 @@
     "titulo": "Tiramisú Jordi Roca",
     "volumen": 14,
     "categoria": "Postres de cuchara y copas",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 600.0,
@@ -16770,7 +16459,6 @@
     "titulo": "Torrijas",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -16837,7 +16525,6 @@
     "titulo": "Yogur",
     "volumen": 14,
     "categoria": "Postres lácteos",
-    "fuente": "POSTRES",
     "ingredientes": [
       {
         "cantidad": 3.0,
@@ -16872,7 +16559,6 @@
     "titulo": "Zabaione - (Crema italiana de yema y marsala)",
     "volumen": 14,
     "categoria": "Cremas dulces",
-    "fuente": "CREMAS BATIDAS",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -16912,7 +16598,6 @@
     "titulo": "Bandeja Paisa",
     "volumen": 15,
     "categoria": "Cocina latinoamericana",
-    "fuente": "ETC",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -16996,7 +16681,6 @@
     "titulo": "Causa Limeña - (Pastel frío de patata y atún)",
     "volumen": 15,
     "categoria": "Cocina latinoamericana",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 180.0,
@@ -17057,7 +16741,6 @@
       "Unidad formativa 070.",
       "Recetas / cocina creativa o de autor."
     ],
-    "origen": "Perú",
     "raciones": 3,
     "racionesEstimadas": false,
     "_old": 7,
@@ -17069,7 +16752,6 @@
     "titulo": "Couscous de Verduras",
     "volumen": 15,
     "categoria": "Cocina árabe",
-    "fuente": "ETC",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17152,7 +16834,6 @@
     "titulo": "Cuscús",
     "volumen": 15,
     "categoria": "Cocina árabe",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -17257,7 +16938,6 @@
       "Remuévelo con un tenedor y añade un poco de aceite para que no se apelmace.",
       "Sirve el cuscús haciendo una montaña y coloca las hortalizas, la carne y los garbanzos alrededor o en un hueco en el centro, como un volcán. Decora con los dátiles y acompaña con cilantro, perejil, ras el hanout o kefta."
     ],
-    "origen": "Maghreb/ senegal/ gambia",
     "raciones": 6,
     "racionesEstimadas": false,
     "_old": 4,
@@ -17270,7 +16950,6 @@
     "titulo": "Duelos y Quebrantos - (Huevos con chorizo y tocino)",
     "volumen": 15,
     "categoria": "Cocina regional española",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 5.0,
@@ -17329,7 +17008,6 @@
     "titulo": "Farinetas - (Gachas de harina de maíz y trigo)",
     "volumen": 15,
     "categoria": "Cocina regional española",
-    "fuente": "ARAGONÉS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17381,7 +17059,6 @@
     "titulo": "Matoke - (Guiso ugandés de plátano verde y pollo)",
     "volumen": 15,
     "categoria": "Cocina africana",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17477,7 +17154,6 @@
     "titulo": "Migas de Pastor",
     "volumen": 15,
     "categoria": "Cocina regional española",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 600,
@@ -17541,7 +17217,6 @@
     "titulo": "Morteruelo - (Paté de caza manchego)",
     "volumen": 15,
     "categoria": "Cocina regional española",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 0.5,
@@ -17617,7 +17292,6 @@
       "Derrite la manteca con las especias. Añade la carne picada, remueve y echa el caldo justo hasta que cubra. Echa el pan rallado, remueve, dale el punto de sal y mántenlo 30 minutos a fuego flojo.",
       "Sírvelo caliente con tostadas de pan."
     ],
-    "origen": "Castilla la mancha/ cuenca",
     "raciones": 4,
     "racionesEstimadas": false,
     "_old": 3,
@@ -17629,7 +17303,6 @@
     "titulo": "Shakshuka - (Huevos en salsa de tomate y pimiento)",
     "volumen": 15,
     "categoria": "Cocina árabe",
-    "fuente": "ENTREMESES, PINTXOS Y MONTADITOS",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17717,7 +17390,6 @@
     "titulo": "Sushi",
     "volumen": 15,
     "categoria": "Cocina asiática",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -17746,7 +17418,6 @@
       "Mantén al mínimo 10 minutos (desde que comience a hervir, se mantiene tapado).",
       "Vuelca en un bol, añade el vinagre de arroz y remueve aireando hasta que se enfríe."
     ],
-    "origen": "Japón",
     "raciones": 3,
     "racionesEstimadas": false,
     "_old": 2,
@@ -17758,7 +17429,6 @@
     "titulo": "Tacos",
     "volumen": 15,
     "categoria": "Cocina mexicana",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "grupo": "Ingredientes de las tortillas"
@@ -17849,7 +17519,6 @@
     "titulo": "Chutney de Mango",
     "volumen": 16,
     "categoria": "Chutneys",
-    "fuente": "ETC",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17920,7 +17589,6 @@
     "titulo": "Chutney de Melocotón",
     "volumen": 16,
     "categoria": "Chutneys",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17997,7 +17665,6 @@
     "titulo": "Guacamole",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
-    "fuente": "CARNE ROJA",
     "ingredientes": [
       {
         "cantidad": 150,
@@ -18061,7 +17728,6 @@
     "titulo": "Mojo Rojo",
     "volumen": 16,
     "categoria": "Mojos canarios",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -18121,7 +17787,6 @@
     "titulo": "Mojo Verde",
     "volumen": 16,
     "categoria": "Mojos canarios",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -18175,7 +17840,6 @@
     "titulo": "Pesto de Nueces",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -18229,7 +17893,6 @@
     "titulo": "Pico de Gallo - (Salsa fresca mexicana)",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -18277,7 +17940,6 @@
     "titulo": "Salmorreta - (Salsa de ñoras y tomate)",
     "volumen": 16,
     "categoria": "Salsas calientes y bases",
-    "fuente": "PAELLAS",
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -18321,7 +17983,6 @@
     "titulo": "Salsa Agridulce",
     "volumen": 16,
     "categoria": "Salsas picantes y agridulces",
-    "fuente": "SALSAS",
     "ingredientes": [
       {
         "cantidad": 50.0,
@@ -18380,7 +18041,6 @@
     "titulo": "Salsa Barbacoa",
     "volumen": 16,
     "categoria": "Salsas picantes y agridulces",
-    "fuente": "CARNE ROJA",
     "ingredientes": [
       {
         "cantidad": 0.25,
@@ -18486,7 +18146,6 @@
     "titulo": "Salsa Bechamel",
     "volumen": 16,
     "categoria": "Salsas calientes y bases",
-    "fuente": "CARNE ROJA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -18538,7 +18197,6 @@
     "titulo": "Salsa Brava",
     "volumen": 16,
     "categoria": "Salsas picantes y agridulces",
-    "fuente": "CARNE ROJA",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -18600,7 +18258,6 @@
     "titulo": "Salsa de Yogur",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
-    "fuente": "CARNE ROJA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -18649,7 +18306,6 @@
     "titulo": "Salsa de Zanahoria",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
-    "fuente": "CARNE ROJA",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -18699,7 +18355,6 @@
     "titulo": "Salsa de Mantequilla",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -18737,7 +18392,6 @@
     "titulo": "Salsa Meunière",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
-    "fuente": "MONASTERIO DE PIEDRA",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -18788,7 +18442,6 @@
     "titulo": "Salsa Romesco",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -18857,7 +18510,6 @@
       "Pon la sal y los ajos.",
       "Haz un majado con todos los ingredientes añadiendo aceite crudo para emulsionar y se le añade un chorro de vinagre."
     ],
-    "origen": "Cataluña/ tarragona",
     "raciones": 13,
     "racionesEstimadas": false,
     "_old": 4,
@@ -18869,7 +18521,6 @@
     "titulo": "Salsa Rosa",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
-    "fuente": "CARNE ROJA",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -18921,7 +18572,6 @@
     "titulo": "Salsa Tártara",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
-    "fuente": "CARNE ROJA",
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -18976,7 +18626,6 @@
     "titulo": "Tzatziki - (Salsa griega de yogur y pepino)",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
-    "fuente": "CARNE ROJA",
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -19031,7 +18680,6 @@
     "titulo": "Coral",
     "volumen": 17,
     "categoria": "Decoraciones y crujientes",
-    "fuente": "DECORACIONES",
     "ingredientes": [
       {
         "cantidad": 90.0,
@@ -19070,7 +18718,6 @@
     "titulo": "Empanado",
     "volumen": 17,
     "categoria": "Rebozados y empanados",
-    "fuente": "REBOZADOS",
     "ingredientes": [
       {
         "cantidad": null,
@@ -19103,9 +18750,6 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/empanado.jpg",
-    "fuentes": [
-      "https://www.directoalpaladar.com/curso-de-cocina/que-rebozado-que-tipos-hay-como-hacerlo-mejor-para-cada-tipo-comida-no-fallar-intento"
-    ],
     "notas": "Orden clásico: harina, huevo y pan rallado. Para un empanado más grueso, repite el paso de huevo y pan rallado."
   },
   {
@@ -19113,7 +18757,6 @@
     "titulo": "Enharinado",
     "volumen": 17,
     "categoria": "Rebozados y empanados",
-    "fuente": "REBOZADOS",
     "ingredientes": [
       {
         "cantidad": null,
@@ -19131,10 +18774,6 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/enharinado.jpg",
-    "fuentes": [
-      "https://www.directoalpaladar.com/curso-de-cocina/que-rebozado-que-tipos-hay-como-hacerlo-mejor-para-cada-tipo-comida-no-fallar-intento",
-      "https://www.sanpedrodelpinatar.es/wp-content/uploads/2019/01/FRITURA.pdf"
-    ],
     "notas": "No hay proporciones fijas: usa la harina necesaria para cubrir el producto."
   },
   {
@@ -19142,7 +18781,6 @@
     "titulo": "Espuma de Puré de Patatas con Sifón",
     "volumen": 17,
     "categoria": "Espumas y sifón",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -19199,7 +18837,6 @@
     "titulo": "Pasta Orly",
     "volumen": 17,
     "categoria": "Rebozados y empanados",
-    "fuente": "REBOZADOS",
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -19249,7 +18886,6 @@
     "titulo": "Crujiente de Queso - (Piruleta o galleta)",
     "volumen": 17,
     "categoria": "Decoraciones y crujientes",
-    "fuente": "COCINA INTERNACIONAL",
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -19287,7 +18923,6 @@
     "titulo": "Rebozado a la Andaluza",
     "volumen": 17,
     "categoria": "Rebozados y empanados",
-    "fuente": "REBOZADOS",
     "ingredientes": [
       {
         "cantidad": null,
@@ -19319,10 +18954,6 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/rebozado-a-la-andaluza.jpg",
-    "fuentes": [
-      "https://www.directoalpaladar.com/curso-de-cocina/que-rebozado-que-tipos-hay-como-hacerlo-mejor-para-cada-tipo-comida-no-fallar-intento",
-      "https://www.sanpedrodelpinatar.es/wp-content/uploads/2019/01/FRITURA.pdf"
-    ],
     "notas": "Esta técnica no lleva huevo; la harina de garbanzo la hace más crujiente. La cantidad depende del producto a rebozar."
   },
   {
@@ -19330,7 +18961,6 @@
     "titulo": "Rebozado a la Romana",
     "volumen": 17,
     "categoria": "Rebozados y empanados",
-    "fuente": "REBOZADOS",
     "ingredientes": [
       {
         "cantidad": null,
@@ -19356,10 +18986,6 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/rebozado-a-la-romana.jpg",
-    "fuentes": [
-      "https://www.directoalpaladar.com/curso-de-cocina/que-rebozado-que-tipos-hay-como-hacerlo-mejor-para-cada-tipo-comida-no-fallar-intento",
-      "https://www.consumer.es/?p=6056"
-    ],
     "notas": "No hay proporciones fijas: usa la harina y el huevo batido necesarios para el producto."
   },
   {
@@ -19367,7 +18993,6 @@
     "titulo": "Tempura",
     "volumen": 17,
     "categoria": "Rebozados y empanados",
-    "fuente": "REBOZADOS",
     "ingredientes": [
       {
         "cantidad": null,
@@ -19395,10 +19020,6 @@
     "raciones": 5,
     "racionesEstimadas": false,
     "imagen": "img/tempura.jpg",
-    "fuentes": [
-      "https://www.emagister.com/blog/?p=89028",
-      "https://gastronosfera.com/tendencias/romana-o-tempura-propiedades-y-usos-de-los-rebozados-mas-populares"
-    ],
     "_old": 4,
     "racionesCalculadas": true,
     "notas": "Usa la masa recién hecha y el agua muy fría: la proporción habitual es 1 parte de harina por 2 a 3 de agua."
@@ -19442,7 +19063,6 @@
     "racionesCalculadas": true,
     "fecha": "2026-11-20",
     "imagen": "img/salsa-barbacoa-monasterio.jpg",
-    "fuente": "MONASTERIO DE PIEDRA",
     "tipo": "Salsas generales y fondos / Salsas picantes y agridulces",
     "ingredientes": [
       {
@@ -19561,7 +19181,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/argentinas-de-pulled-pork.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Huevos",
@@ -19709,7 +19328,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/argentinas-vegetarianas.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Huevos",
@@ -19812,7 +19430,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/bibimbap-con-vegetales-aragoneses.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Huevos",
       "Soja",
@@ -19948,7 +19565,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/bombones-de-mi-cuit-de-foie-gras.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Lácteos (en la versión con pan)"
@@ -20042,7 +19658,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/brownie-sorpresa.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Huevos",
@@ -20174,7 +19789,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/canastas-de-cochinita-pibil.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Soja (puede contener gluten)"
     ],
@@ -20306,7 +19920,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/ceviche-de-altura.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Soja",
       "Sésamo (apto para celíacos)"
@@ -20428,7 +20041,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/chuleton-vertico.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Ninguno (apto para celíacos)"
     ],
@@ -20523,7 +20135,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/chupa-chups-de-pollo-en-crema-de-borraja.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Frutos secos",
@@ -20689,7 +20300,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/churro-gosi-a-3-chocolates.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Huevo",
@@ -20764,7 +20374,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/el-origen.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -20872,7 +20481,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/el-secreto-de-teruel.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Lácteos",
       "Mostaza",
@@ -20968,7 +20576,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/fantasia-de-atun-rojo.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Pescado",
       "Soja",
@@ -21038,7 +20645,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/lasana-trufada-anjali-mudra.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -21200,7 +20806,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/los-3-cabezudos.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Lácteos",
       "Frutos secos",
@@ -21256,7 +20861,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/manitas-viajeras.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Huevos",
@@ -21422,7 +21026,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/nigiri-de-kimchi.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Huevos",
@@ -21564,7 +21167,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/perla-de-tiramisu.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -21641,7 +21243,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/saam-de-panceta-iberica.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Lácteos",
       "Huevo",
@@ -21701,7 +21302,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/ternasco-en-llamas.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Ninguno (apto para celíacos)"
     ],
@@ -21804,7 +21404,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/tesoros-de-graus.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Frutos secos",
@@ -21973,7 +21572,6 @@
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/tortillitas-de-camaron-y-gamba-roja.jpg",
-    "fuente": "VÉRTICO",
     "alergenos": [
       "Gluten",
       "Mariscos",
@@ -22137,8 +21735,6 @@
     "titulo": "Somos bien tradicionales",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Guacamole clásico de aguacate, lima y cilantro con pimienta rosa, pico de gallo, cacahuete salado y rabaneta.",
     "ingredientes": [
       {
@@ -22209,19 +21805,13 @@
       "Cacahuetes"
     ],
     "imagen": "img/camposanto/camposanto-somos-bien-tradicionales.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Guacamoles",
-    "imagenTipo": "restaurante"
+    "tipo": "Guacamoles"
   },
   {
     "id": "camposanto-aguacate-piparra-mejillon",
     "titulo": "El aguacate, la piparra y el mejillón escabechado",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Guacamole tradicional con piparras vascas, mejillones en escabeche casero y salsa texturizada de su jugo.",
     "ingredientes": [
       {
@@ -22329,19 +21919,13 @@
       "Sulfitos"
     ],
     "tipo": "Guacamoles",
-    "imagen": "https://axwwgrkdco.cloudimg.io/v7/__gmpics3__/d3c3581cf9ce489ba2bf07a3f255656d.jpeg?width=1000",
-    "fuentes": [
-      "https://guide.michelin.com/de/de/andalucia/cenes-de-la-vega/restaurant/ruta-del-veleta"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://axwwgrkdco.cloudimg.io/v7/__gmpics3__/d3c3581cf9ce489ba2bf07a3f255656d.jpeg?width=1000"
   },
   {
     "id": "camposanto-chicharron-soriano",
     "titulo": "Chicharrón soriano",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Guacamole de lima y pimentón de la Vera coronado con chicharrón crujiente de cerdo soriano.",
     "ingredientes": [
       {
@@ -22425,19 +22009,13 @@
       "Sin alérgenos declarables según receta base"
     ],
     "tipo": "Guacamoles",
-    "imagen": "https://cdn.shopify.com/s/files/1/0725/3911/1726/files/20240522014802-andy-20cooks-20-20chicharron-20and-20guacamole.jpg?height=900&v=1716342484&width=1600",
-    "fuentes": [
-      "https://www.andy-cooks.com/blogs/recipes/chicharron-with-guacamole"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://cdn.shopify.com/s/files/1/0725/3911/1726/files/20240522014802-andy-20cooks-20-20chicharron-20and-20guacamole.jpg?height=900&v=1716342484&width=1600"
   },
   {
     "id": "camposanto-molcajete-choriqueso",
     "titulo": "Molcajete de choriqueso",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Quesos fundidos con chorizo y rajas de poblano en crema, servidos hirviendo en molcajete caliente con totopos.",
     "ingredientes": [
       {
@@ -22500,19 +22078,13 @@
       "Lácteos"
     ],
     "tipo": "¡Quema un chingo!",
-    "imagen": "https://cdn01.s4shops.com/skytabweb/uploads/05102c99-be81-ef11-8473-6045bd780c6c/e03c0f1c-cd81-ef11-8473-6045bd780c6c.jpg",
-    "fuentes": [
-      "https://vivamargaritahazlet0880.s4shops.com/"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://cdn01.s4shops.com/skytabweb/uploads/05102c99-be81-ef11-8473-6045bd780c6c/e03c0f1c-cd81-ef11-8473-6045bd780c6c.jpg"
   },
   {
     "id": "camposanto-alitas-adobo-secreto",
     "titulo": "Alitas de pollo en adobo secreto",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Alitas marinadas en adobo de achiote, cítricos y especias, rebozadas en harina de maíz y fritas crujientes.",
     "ingredientes": [
       {
@@ -22592,19 +22164,13 @@
       "Verificar adobo comercial; sin alérgenos directos declarables"
     ],
     "tipo": "¡Quema un chingo!",
-    "imagen": "https://images.mrcook.app/recipe-image/0194e5d0-c53e-7b83-87c8-43d8aba42356?cacheKey=U2F0LCAwOCBGZWIgMjAyNSAxMzo0NzozNCBHTVQ%3D",
-    "fuentes": [
-      "https://www.mrcook.app/es/recipes/0194e5d0-c53e-7b83-87c8-43d8aba42356"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://images.mrcook.app/recipe-image/0194e5d0-c53e-7b83-87c8-43d8aba42356?cacheKey=U2F0LCAwOCBGZWIgMjAyNSAxMzo0NzozNCBHTVQ%3D"
   },
   {
     "id": "camposanto-empanadillas-caseras",
     "titulo": "Empanadillas caseras",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Empanadillas de masa fina casera rellenas con la propuesta semanal de cocina, a base de carnes o verduras especiadas.",
     "ingredientes": [
       {
@@ -22675,19 +22241,13 @@
       "Huevo"
     ],
     "tipo": "¡Quema un chingo!",
-    "imagen": "https://images.food52.com/3eUImJAF4VtWVxa2Z_WyjzGmWEg%3D/a1370b04-6fad-4712-83df-001c9c358ddd--2023-0404_empanadas-de-rajas_3x2_mj-kroeger-182.jpg?q=75&w=1080",
-    "fuentes": [
-      "https://food52.com/recipes/89097-empanadas-de-rajas-con-crema-recipe"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://images.food52.com/3eUImJAF4VtWVxa2Z_WyjzGmWEg%3D/a1370b04-6fad-4712-83df-001c9c358ddd--2023-0404_empanadas-de-rajas_3x2_mj-kroeger-182.jpg?q=75&w=1080"
   },
   {
     "id": "camposanto-nostalgia-quebradora",
     "titulo": "Nostalgia quebradora",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Totopos caseros fritos con cheddar, chile con carne, crema agria y guacamole.",
     "ingredientes": [
       {
@@ -22789,19 +22349,13 @@
       "Lácteos"
     ],
     "imagen": "img/camposanto/camposanto-nostalgia-quebradora.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Nachos",
-    "imagenTipo": "restaurante"
+    "tipo": "Nachos"
   },
   {
     "id": "camposanto-sonora-pulled-pork",
     "titulo": "Sonora pulled pork",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Totopos con cerdo macerado en tequila reposado y BBQ, quesos fundentes gratinados y crema agria.",
     "ingredientes": [
       {
@@ -22889,19 +22443,13 @@
       "Sulfitos"
     ],
     "imagen": "https://glovo.dhmedia.io/image/global-menu-service/GV_ES/vendor/884110/product/41914141733/08146a95-c2c3-425a-adda-7ee326a9c303.jpg?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Nachos",
-    "imagenTipo": "restaurante"
+    "tipo": "Nachos"
   },
   {
     "id": "camposanto-multiquesos-polen-abejas",
     "titulo": "Multiquesos y polen de abejas",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Nachos caseros con cebolla caramelizada, miel, polen, pétalos y helado de queso multiquesos.",
     "ingredientes": [
       {
@@ -22991,19 +22539,13 @@
       "Huevo (yemas opcionales)"
     ],
     "tipo": "Nachos",
-    "imagen": "https://fotografias.larazon.es/clipping/cmsimages02/2025/01/26/3361F557-5FB4-41DA-A92C-90793F945D9B/nublo-correccion-narrativa-culinaria_98.jpg?crop=1200%2C675%2Cx0%2Cy536&format=webply&height=1069&optimize=low&width=1900",
-    "fuentes": [
-      "https://www.larazon.es/madrid/nublo-correccion-narrativa-culinaria_202501266795e31f691a460001ee63d0.html"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://fotografias.larazon.es/clipping/cmsimages02/2025/01/26/3361F557-5FB4-41DA-A92C-90793F945D9B/nublo-correccion-narrativa-culinaria_98.jpg?crop=1200%2C675%2Cx0%2Cy536&format=webply&height=1069&optimize=low&width=1900"
   },
   {
     "id": "camposanto-churrasco-res-gallega",
     "titulo": "Churrasco de res gallega",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Tres tacos de churrasco de ternera gallega con queso Patamulo fundido, cebolla, cilantro y salsa chipotle aparte.",
     "ingredientes": [
       {
@@ -23054,19 +22596,13 @@
       "Huevo"
     ],
     "imagen": "img/camposanto/camposanto-churrasco-res-gallega.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Quesabirrias mancha camisas",
-    "imagenTipo": "restaurante"
+    "tipo": "Quesabirrias mancha camisas"
   },
   {
     "id": "camposanto-pollo-tikka-masala",
     "titulo": "Pollo tikka masala",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Tres tacos de pollo marinado en yogur y especias tikka masala con queso, consomé tikka, tomatillos asados y albahaca.",
     "ingredientes": [
       {
@@ -23136,19 +22672,13 @@
       "Lácteos"
     ],
     "imagen": "img/camposanto/camposanto-pollo-tikka-masala.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Quesabirrias mancha camisas",
-    "imagenTipo": "restaurante"
+    "tipo": "Quesabirrias mancha camisas"
   },
   {
     "id": "camposanto-bistec-chipotle",
     "titulo": "Bistec al chipotle",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Tres tacos de bistec de ternera a la plancha, queso Oaxaca fundido y cebollita, con salsa cremosa de chipotle aparte.",
     "ingredientes": [
       {
@@ -23208,19 +22738,13 @@
       "Lácteos"
     ],
     "imagen": "img/camposanto/camposanto-bistec-chipotle.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Quesabirrias mancha camisas",
-    "imagenTipo": "restaurante"
+    "tipo": "Quesabirrias mancha camisas"
   },
   {
     "id": "camposanto-secreto-teruel-mango-menta",
     "titulo": "Secreto de cerdo blanco de Teruel, mango y menta",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Secreto de cerdo de Teruel a la plancha con pico de gallo dulce-fresco de mango y menta en tortilla de trigo.",
     "ingredientes": [
       {
@@ -23277,19 +22801,13 @@
       "Gluten"
     ],
     "imagen": "img/camposanto/camposanto-secreto-teruel-mango-menta.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Taquería fusión",
-    "imagenTipo": "restaurante"
+    "tipo": "Taquería fusión"
   },
   {
     "id": "camposanto-rabo-toro-shiitake-teriyaki",
     "titulo": "Rabo de toro desmechado, shiitake y teriyaki",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Rabo de toro guisado y deshilachado con shiitake salteado y glaseado teriyaki en tortilla de trigo.",
     "ingredientes": [
       {
@@ -23362,19 +22880,13 @@
       "Sulfitos"
     ],
     "imagen": "img/camposanto/camposanto-rabo-toro-shiitake-teriyaki.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Taquería fusión",
-    "imagenTipo": "restaurante"
+    "tipo": "Taquería fusión"
   },
   {
     "id": "camposanto-carrillera-enmolada",
     "titulo": "Carrillera de cerdo enmolada con cebolletas asadas e hilos de chile",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Carrillera de cerdo estofada, glaseada en mole poblano, con cebollitas francesas glaseadas e hilos de chile seco.",
     "ingredientes": [
       {
@@ -23448,19 +22960,13 @@
       "Sulfitos"
     ],
     "imagen": "img/camposanto/camposanto-carrillera-enmolada.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Taquería fusión",
-    "imagenTipo": "restaurante"
+    "tipo": "Taquería fusión"
   },
   {
     "id": "camposanto-longaniza-portobello-pera",
     "titulo": "Longaniza fresca, portobello, peras asadas y salsa de sus huesos asados",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Taco de longaniza desmenuzada con portobello salteado, pera asada y fondo glacé reducido de huesos tostados.",
     "ingredientes": [
       {
@@ -23523,19 +23029,13 @@
       "Sulfitos"
     ],
     "imagen": "img/camposanto/camposanto-longaniza-portobello-pera.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Taquería fusión",
-    "imagenTipo": "restaurante"
+    "tipo": "Taquería fusión"
   },
   {
     "id": "camposanto-pastor-lemon-garden-chili",
     "titulo": "Pastor: cerdo adobado, piña, cebolla, cilantro y lemon garden chili",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Taco al pastor de aguja de cerdo adobada con achiote, piña asada y salsa cítrica de chile verde, servido en tortilla de maíz azul.",
     "ingredientes": [
       {
@@ -23597,19 +23097,13 @@
       "Huevo"
     ],
     "imagen": "img/camposanto/camposanto-pastor-lemon-garden-chili.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Taquería fusión",
-    "imagenTipo": "restaurante"
+    "tipo": "Taquería fusión"
   },
   {
     "id": "camposanto-lomo-vaca-manzana-foie",
     "titulo": "Lomo de vaca rustido, manzana en compota y foie fresco",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Lomo de vaca rustido con compota artesana de manzana reineta y escalope de foie fresco marcado.",
     "ingredientes": [
       {
@@ -23668,19 +23162,13 @@
       "Sulfitos"
     ],
     "tipo": "Taquería fusión",
-    "imagen": "https://estaticos-cdn.prensaiberica.es/clip/c5359a27-6f8f-473c-82ba-485d09adb5b6_alta-libre-aspect-ratio_default_0.jpg",
-    "fuentes": [
-      "https://www.elperiodico.com/es/gastronomia/restaurantes/20211125/xuba-tacos-barcelona-restaurante-12875608"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://estaticos-cdn.prensaiberica.es/clip/c5359a27-6f8f-473c-82ba-485d09adb5b6_alta-libre-aspect-ratio_default_0.jpg"
   },
   {
     "id": "camposanto-cochinita-pibil",
     "titulo": "Cochinita pibil",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Cerdo guisado lentamente al estilo yucateco con achiote y naranja agria, servido con cebolla morada encurtida en tortilla de maíz.",
     "ingredientes": [
       {
@@ -23742,19 +23230,13 @@
       "Sulfitos"
     ],
     "imagen": "img/camposanto/camposanto-cochinita-pibil.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Taquería fusión",
-    "imagenTipo": "restaurante"
+    "tipo": "Taquería fusión"
   },
   {
     "id": "camposanto-taco-atun-acevichado-wakame",
     "titulo": "Taco crujiente de atún acevichado con algas wakame",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Dados de atún rojo marinados brevemente en cítricos sobre wakame y sésamo en tortillas de maíz fritas crujientes.",
     "ingredientes": [
       {
@@ -23822,19 +23304,13 @@
       "Gluten"
     ],
     "tipo": "Taquería fusión",
-    "imagen": "https://resizer.otstatic.com/v4/photos/69119622-3?height=640&width=640",
-    "fuentes": [
-      "https://www.opentable.com/r/del-pez-mexican-gastropub-glen-mills"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://resizer.otstatic.com/v4/photos/69119622-3?height=640&width=640"
   },
   {
     "id": "camposanto-taco-gobernador",
     "titulo": "Taco gobernador (camarones, vieira, queso, calamares y mahonesa de piquillos de Lodosa)",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Mariscos salteados con queso Oaxaca fundido y mahonesa de pimientos del piquillo de Lodosa en tortilla de trigo.",
     "ingredientes": [
       {
@@ -23903,19 +23379,13 @@
       "Huevo"
     ],
     "imagen": "img/camposanto/camposanto-taco-gobernador.jpg",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Taquería fusión",
-    "imagenTipo": "restaurante"
+    "tipo": "Taquería fusión"
   },
   {
     "id": "camposanto-burrito-quebradora",
     "titulo": "Burrito Quebradora",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Burrito grande de trigo con arroz, frijoles negros, cochinita pibil, lechuga, crema agria, cebolla encurtida, queso gratinado y salsa verde.",
     "ingredientes": [
       {
@@ -23978,19 +23448,13 @@
       "Lácteos"
     ],
     "tipo": "Burritos",
-    "imagen": "https://www.thecreativebite.com/wp-content/uploads/2022/08/Pulled-Pork-Burrito-Feature-1024x1024.jpg",
-    "fuentes": [
-      "https://www.thecreativebite.com/pulled-pork-burrito/"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://www.thecreativebite.com/wp-content/uploads/2022/08/Pulled-Pork-Burrito-Feature-1024x1024.jpg"
   },
   {
     "id": "camposanto-burrito-camposanto",
     "titulo": "Burrito Camposanto",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Burrito de trigo con frijoles, lechuga, arroz, rabo de toro desmechado, crema agria, cebolla morada encurtida y guacamole.",
     "ingredientes": [
       {
@@ -24049,19 +23513,13 @@
       "Lácteos"
     ],
     "tipo": "Burritos",
-    "imagen": "https://i5-mx.walmartimages.com/gr/images/product-images/img_large/00750302374188L3.jpg?odnBg=FFFFFF&odnHeight=612&odnWidth=612",
-    "fuentes": [
-      "https://www.walmart.com.mx/ip/machaca-switch-chops-sazonada-130g/00750302374188"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://i5-mx.walmartimages.com/gr/images/product-images/img_large/00750302374188L3.jpg?odnBg=FFFFFF&odnHeight=612&odnWidth=612"
   },
   {
     "id": "camposanto-arroz-pulpo-achiote-rejos-burrata",
     "titulo": "Pulpo, achiote, rejos fritos y burrata",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Arroz meloso con sofrito de achiote y fumet marinero, pulpo tierno, rejos fritos y burrata fresca.",
     "ingredientes": [
       {
@@ -24140,19 +23598,13 @@
       "Gluten (verificar fritura compartida)"
     ],
     "tipo": "Cazuelas de arroz meloso",
-    "imagen": "https://static.tagme.com.br/pubimg/thumbs/MenuItem/89b77be0-3560-11ee-b549-cba590e30d04.jpg?ims=filters%3Aquality%2870%29%3Aformat%28webp%29",
-    "fuentes": [
-      "https://livemenu.app/menu/61eaac5ca547110012903bde"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://static.tagme.com.br/pubimg/thumbs/MenuItem/89b77be0-3560-11ee-b549-cba590e30d04.jpg?ims=filters%3Aquality%2870%29%3Aformat%28webp%29"
   },
   {
     "id": "camposanto-arroz-pato-foie-maiz-trigueros",
     "titulo": "Pato, foie, maíz dulce y trigueros asados",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Arroz meloso de pato con magret, maíz dulce, espárragos trigueros asados y escalope de foie fresco.",
     "ingredientes": [
       {
@@ -24216,19 +23668,13 @@
       "Sulfitos"
     ],
     "tipo": "Cazuelas de arroz meloso",
-    "imagen": "https://slevomat.sgcdn.cz/images/t/2000/26/aa/019c4c9e-ab8f-7065-9bf8-2bb9c75baa26-ijnvudsp5d.webp",
-    "fuentes": [
-      "https://www.slevomat.cz/akce/2380634-5chodove-degustacni-menu-kachna-i-tartar-z-lososa"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://slevomat.sgcdn.cz/images/t/2000/26/aa/019c4c9e-ab8f-7065-9bf8-2bb9c75baa26-ijnvudsp5d.webp"
   },
   {
     "id": "camposanto-enchiladas-rojas-suiza",
     "titulo": "Enchiladas Rojas de suiza",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Tres tortillas de maíz rellenas de pollo al chilindrón, bañadas en piperrada cremosa de tomatillos rojos y gratinadas con queso; helado de albahaca al pase.",
     "ingredientes": [
       {
@@ -24314,19 +23760,13 @@
       "Huevo"
     ],
     "tipo": "Enchiladas",
-    "imagen": "https://cdn7.kiwilimon.com/recetaimagen/40614/54264.jpg",
-    "fuentes": [
-      "https://www.kiwilimon.com/receta/enchiladas-suizas"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://cdn7.kiwilimon.com/recetaimagen/40614/54264.jpg"
   },
   {
     "id": "camposanto-enmoladas",
     "titulo": "Enmoladas",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Tres tortillas de maíz rellenas de tinga de pollo y cubiertas con mole artesanal de chocolate, chiles, frutas, especias, frutos secos y sésamo.",
     "ingredientes": [
       {
@@ -24399,19 +23839,13 @@
       "Gluten"
     ],
     "tipo": "Enchiladas",
-    "imagen": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/casa_don_diegos_enchilada_de_mole.jpg",
-    "fuentes": [
-      "https://www.snapcalorie.com/nutrition/casa_don_diegos_enchilada_de_mole_nutrition.html"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/casa_don_diegos_enchilada_de_mole.jpg"
   },
   {
     "id": "camposanto-enchiladas-vegetales",
     "titulo": "Vegetales",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Tres tortillas de maíz rellenas de champiñones y cebolla salteados, bañadas con salsa cremosa ligera de nata y epazote fresco.",
     "ingredientes": [
       {
@@ -24469,19 +23903,13 @@
       "Lácteos"
     ],
     "tipo": "Enchiladas",
-    "imagen": "https://itsonly.recipes/images/recipeimages/smoky-chipotle-mushroom-enchiladas.webp",
-    "fuentes": [
-      "https://itsonly.recipes/view/smoky-chipotle-mushroom-enchiladas"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://itsonly.recipes/images/recipeimages/smoky-chipotle-mushroom-enchiladas.webp"
   },
   {
     "id": "camposanto-torrija-croissant-caramelo-salado",
     "titulo": "Torrija de croissant, helado de caramelo salado y petazetas de chocolate",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Croissant infusionado en leche aromatizada con cítricos y canela, caramelizado en mantequilla y azúcar, con helado de caramelo salado y petazetas.",
     "ingredientes": [
       {
@@ -24554,19 +23982,13 @@
       "Soja (posible en petazetas/chocolate)"
     ],
     "tipo": "Laminerías",
-    "imagen": "https://www.restaurantdemeuresdecampagne-orleans.fr/i/restaurant-demeures-de-campagne-chemins-de-sologne-655263/3/5/4/3/8/5/1/5/1/0/4/7/8/1716537986_374/599eb8e6b9e84eecda6c061941175b2c.website.jpg",
-    "fuentes": [
-      "https://www.restaurantdemeuresdecampagne-orleans.fr/en/photos/"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://www.restaurantdemeuresdecampagne-orleans.fr/i/restaurant-demeures-de-campagne-chemins-de-sologne-655263/3/5/4/3/8/5/1/5/1/0/4/7/8/1716537986_374/599eb8e6b9e84eecda6c061941175b2c.website.jpg"
   },
   {
     "id": "camposanto-tarta-queso-tamarindo",
     "titulo": "Tarta de queso, galleta y salsa de tamarindo",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Tarta horneada muy cremosa de queso sobre base crujiente de galleta digestive, con salsa agridulce de tamarindo y lima.",
     "ingredientes": [
       {
@@ -24654,19 +24076,13 @@
       "Huevo"
     ],
     "imagen": "https://glovo.dhmedia.io/image/menus-glovo/products/826650e021801b455a976a0e4dad5de8758082f41b193639e30969386c31ee7d?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-    "fuentes": [
-      "https://glovoapp.com/es/es/zaragoza/stores/camposanto-restaurante-mexicano-fusion-zaragoza"
-    ],
-    "tipo": "Laminerías",
-    "imagenTipo": "restaurante"
+    "tipo": "Laminerías"
   },
   {
     "id": "camposanto-sorbete-pomelo-tequila",
     "titulo": "Sorbete de pomelo y tequila blanco",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "fuente": "Recetario Técnico Camposanto Fusión Mex",
-    "origen": "Camposanto Fusión Mex",
     "descripcion": "Sorbete helado cítrico de pomelo rosa con tequila blanco, zumo de lima y ralladura aromática.",
     "ingredientes": [
       {
@@ -24717,10 +24133,6 @@
       "Sin alérgenos directos obligatorios (verificar estabilizante)"
     ],
     "tipo": "Laminerías",
-    "imagen": "https://www.bofrost.it/dw/image/v2/BGLH_PRD/on/demandware.static/-/Sites-IT-master-catalog/default/dwa00d71c2/images/17023-LA-SORBETTOSERIA-POMPELMO-ROSA-R.JPG?sh=500&sw=845",
-    "fuentes": [
-      "https://www.bofrost.it/la-sorbettoseria-pompelmo-rosa-IT17023.html"
-    ],
-    "imagenTipo": "referencia"
+    "imagen": "https://www.bofrost.it/dw/image/v2/BGLH_PRD/on/demandware.static/-/Sites-IT-master-catalog/default/dwa00d71c2/images/17023-LA-SORBETTOSERIA-POMPELMO-ROSA-R.JPG?sh=500&sw=845"
   }
 ]

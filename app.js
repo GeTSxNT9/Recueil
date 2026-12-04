@@ -71,6 +71,12 @@ function activarDialogoAccesible(overlay, cerrar) {
   };
 }
 
+// Campos retirados de la aplicación: fuente, procedencia, origen y el texto de imagen ilustrativa.
+const CAMPOS_OBSOLETOS = ['fuente', 'fuentes', 'origen', 'imagenTipo'];
+function limpiarObsoletos(r) {
+  if (r && typeof r === 'object') CAMPOS_OBSOLETOS.forEach(k => { delete r[k]; });
+  return r;
+}
 function esRecetaExistente(r) {
   return !!r && r.id != null && idsCatalogoBase.has(String(r.id));
 }
@@ -161,7 +167,7 @@ function paraAlmacen(r) {
   return c;
 }
 function desdeAlmacen(r) {
-  const c = clonarDato(r);
+  const c = limpiarObsoletos(clonarDato(r));
   if (typeof c.volumen === 'number') c.volumen = textoVolumen(c.volumen);
   return c;
 }
@@ -311,6 +317,7 @@ $('#exportar').onclick=exportarJSON;
 $('#importar').onclick=()=>$('#archivo-importar').click();
 $('#archivo-importar').onchange=importarJSON;
 $('#compra').onclick=mostrarCompra;
+if ($('#github')) $('#github').onclick = () => mostrarGitHub();
 
 /* ---------- Tema ---------- */
 function pintarTema() { $('#tema').textContent = document.documentElement.dataset.tema === 'oscuro' ? 'Modo claro' : 'Modo oscuro'; }
@@ -353,7 +360,7 @@ function ordenadas(l) {
 const tarjeta = r => {
   const meta = r.raciones ? r.raciones + (r.raciones === 1 ? ' ración' : ' raciones') : '';
   return `<a class="tarjeta" href="#${esc(r.id)}">${marco(r)}
-    <span class="sello">— ${esc(r.categoria)} —</span>
+    ${selloFicha(r)}
     <h2>${esc(r.titulo)}</h2>${r.tipo ? `<p class="meta">${esc(r.tipo)}</p>` : ''}${meta ? `<p class="meta">${esc(meta)}</p>` : ''}</a>`;
 };
 const fila = r => {
@@ -505,6 +512,20 @@ function actualizarProgresoCocina() {
 const sec = t => `<div class="sec"><i></i><h3>${esc(t)}</h3><i></i></div>`;
 
 /* ---------- Detalle ---------- */
+// Cabecera de la ficha sin repeticiones: solo se muestra lo que aporta algo distinto del título y la categoría.
+function lineaVolumen(r) {
+  const v = String(r.volumen ?? '');
+  if (!v || /^00\b/.test(v)) return '';                       // Restaurantes: la categoría ya nombra el establecimiento
+  const nombre = v.replace(/^\d+\.\s*/, '');
+  if (norm(nombre) === norm(r.categoria)) return '';          // volumen y categoría coinciden
+  return v.replace(/^\d+\.\s*/, 'Volumen ' + v.slice(0, 2) + ': ');
+}
+function tipoUtil(r) {
+  const nombreVol = String(r.volumen ?? '').replace(/^\d+\.\s*/, '');
+  const vistos = new Set([norm(r.categoria), norm(nombreVol), norm(r.titulo)]);
+  return String(r.tipo ?? '').split(' / ').map(x => x.trim()).filter(x => x && !vistos.has(norm(x))).join(' / ');
+}
+const selloFicha = r => (!r.categoria || norm(r.categoria) === norm(r.titulo)) ? '' : `<span class="sello">${esc(r.categoria)}</span>`;
 function abrir(r) {
   actual = r; raciones = r.raciones || 0;
   const d = $('#detalle');
@@ -514,13 +535,12 @@ function abrir(r) {
       <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="ver-compra-receta" class="texto">Ver lista de compra</button><button id="editar" class="texto">Editar</button><button id="historial" class="texto">Historial</button><button id="compartir-receta" class="texto">Compartir</button><button id="imprimir-receta" class="texto">Imprimir</button><button id="cocina" class="texto" aria-pressed="false">Modo cocina</button>
     </div>
     <div class="ficha">
-      <span class="sello">— ${esc(r.categoria)} —</span>
+      ${selloFicha(r)}
       <h2>${esc(r.titulo)}</h2>
-      <p class="datos">${esc(/^00\b/.test(r.volumen) ? 'Restaurantes' : r.volumen.replace(/^\d+\.\s*/, 'Volumen ' + r.volumen.slice(0, 2) + ': '))}${r.origen ? ' / ' + esc(r.origen) : ''}</p>
-      ${r.tipo ? `<p class="datos">${esc(r.tipo)}</p>` : ''}
+      ${lineaVolumen(r) ? `<p class="datos">${esc(lineaVolumen(r))}</p>` : ''}
+      ${tipoUtil(r) ? `<p class="datos">${esc(tipoUtil(r))}</p>` : ''}
       ${r.etiquetas && r.etiquetas.length ? `<p class="datos">${esc(r.etiquetas.map(cap).join(' / '))}</p>` : ''}
       ${r.alergenos && r.alergenos.length ? `<p class="datos">Alérgenos: <b>${esc(r.alergenos.join(', '))}</b></p>` : ''}
-      ${r.imagenTipo ? `<p class="datos">${r.imagenTipo === 'restaurante' ? 'Fotografía del menú de Camposanto' : 'Imagen ilustrativa de referencia; no corresponde necesariamente al emplatado de Camposanto'}</p>` : ''}
       ${marco(r, 'grande')}
       ${(r.imagenes || []).map(s => `<div class="marco grande"><div class="in"><img class="foto" src="${esc(s)}" alt="${esc(r.titulo)}" loading="lazy"></div></div>`).join('')}
       ${r.descripcion ? `<p class="descripcion">${esc(r.descripcion)}</p>` : ''}
@@ -530,7 +550,7 @@ function abrir(r) {
       ${sec('Elaboración')}
       ${pasosHTML(r.pasos)}
       ${r.notas ? sec('Notas') + `<div class="notas"><p>${esc(Array.isArray(r.notas)?r.notas.join('\n'):r.notas)}</p></div>` : ''}
-      ${(r.fuentes || r.fuente) ? sec('Fuentes y procedencia') + `<div class="notas"><p>${esc(Array.isArray(r.fuentes)?r.fuentes.map(f=>typeof f==='string'?f:[f.titulo,f.autor,f.url,f.pagina].filter(Boolean).join(' · ')).join('\n'):r.fuentes || r.fuente)}</p></div>` : ''}
+      <div class="zona-borrar"><button id="eliminar" class="peligro" type="button">Eliminar receta</button></div>
     </div>`;
   d.hidden = false; d.scrollTop = 0;
   document.body.classList.add('bloqueado');
@@ -548,6 +568,7 @@ function abrir(r) {
   $('#anadir-compra').onclick=()=>anadirCompra(r);
   $('#ver-compra-receta').onclick=mostrarCompra;
   $('#cocina').onclick = alternarCocina;
+  $('#eliminar').onclick = () => eliminarRecetaUI(r);
   d.querySelectorAll('.pasos').forEach(lista => {
     lista.addEventListener('change', e => {
       const input = e.target.closest('input[data-step-check]');
@@ -584,7 +605,7 @@ function ruta() {
 addEventListener('hashchange', ruta);
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (document.querySelector('.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay')) return;
+  if (document.querySelector('.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay,.github-overlay')) return;
   if (!$('#panel').hidden) cerrarPanel(); else if (!$('#detalle').hidden) location.hash = '';
 });
 
@@ -615,6 +636,7 @@ cargaCatalogoCompleta = Promise.all([
   fetch('volumes.json').then(r => r.ok ? r.json() : []).catch(() => [])
 ]).then(async ([data, vols]) => {
   if (!Array.isArray(data)) throw new Error('recipes.json no contiene una lista de recetas válida.');
+  data = await ocultarEliminadas(data);
   const nombres = {};
   (Array.isArray(vols) ? vols : []).forEach(v => { if (v && v.n != null) nombres[v.n] = v.nombre; });
   nombresVol = nombres;
@@ -627,6 +649,7 @@ cargaCatalogoCompleta = Promise.all([
     if (typeof r.volumen === 'number') volumenBase.set(String(r.id), { raw: r.volumen, texto: textoVolumen(r.volumen) });
   });
   data.forEach(r => {
+    limpiarObsoletos(r);
     if (r && typeof r.volumen === 'number') r.volumen = textoVolumen(r.volumen);
   });
   idsCatalogoBase.clear();
@@ -668,7 +691,7 @@ cargaCatalogoCompleta = Promise.all([
 cargaCatalogoCompleta.catch(() => {});
 
 /* ---------- Protección permanente de la colección ---------- */
-// Recueil es un catálogo cerrado: la interfaz no puede crear ni eliminar recetas.
+// Recueil es un catálogo cerrado: la interfaz no crea recetas. Solo se pueden eliminar con «Eliminar receta» (sincronizado con GitHub).
 
 /* ---------- Editor, historial y lista de la compra ---------- */
 function refrescarTrasGuardar(id) {
@@ -694,34 +717,31 @@ function editarReceta(r) {
           <label class="editor-field editor-wide">Descripción<textarea name="descripcion" rows="2"></textarea></label>
           <label class="editor-field">Categoría<input name="categoria"></label><label class="editor-field">Volumen<input name="volumen"></label>
           <label class="editor-field">Fotografía (ruta)<input name="imagen" placeholder="img/archivo.jpg"></label><label class="editor-field">Raciones<input name="raciones" type="number" min="0" step="any"></label>
-          <label class="editor-field">Origen<input name="origen"></label><label class="editor-field">Tipo<input name="tipo"></label>
+          <label class="editor-field">Tipo<input name="tipo"></label>
           <label class="editor-field">Etiquetas<input name="etiquetas" placeholder="Separadas por comas"></label><label class="editor-field">Alérgenos<input name="alergenos" placeholder="Separados por comas"></label></div>
         </section>
         <section class="editor-section"><div class="editor-section-head"><h3>Ingredientes</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-ingredient>+ Añadir ingrediente</button><button type="button" class="editor-add" data-add-ingredient-group>+ Añadir grupo</button></div></div><p class="editor-help">Se conservan los campos adicionales de cada ingrediente, aunque no estén representados aquí.</p><div id="editor-ingredients"></div></section>
         <section class="editor-section"><div class="editor-section-head"><h3>Elaboración</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-step>+ Añadir paso</button><button type="button" class="editor-add" data-add-group>+ Añadir grupo</button></div></div><div id="editor-steps"></div></section>
         <section class="editor-section"><h3>Notas y consejos</h3><label class="editor-field editor-wide"><textarea name="notas" rows="4" placeholder="Consejos, conservación, presentación…"></textarea></label></section>
-        <section class="editor-section"><div class="editor-section-head"><h3>Fuentes y procedencia</h3><button type="button" class="editor-add" data-add-source>+ Añadir fuente</button></div><label class="editor-field editor-wide">Fuente heredada<input name="fuente" placeholder="Se conserva por compatibilidad"></label><div id="editor-sources"></div></section>
         <footer class="editor-footer"><span>El identificador de la receta no se puede modificar.</span><div><button type="button" class="editor-cancel" data-editor-close>Cancelar</button><button type="submit" class="editor-save">Guardar cambios</button></div></footer>
       </form>
     </section>`;
   document.body.append(overlay);
   const form=overlay.querySelector('#editor-form');
   const set=(name,value)=>{const el=form.elements.namedItem(name);if(el)el.value=value==null?'':String(value);};
-  set('titulo',copia.titulo);set('descripcion',copia.descripcion);set('categoria',copia.categoria);set('volumen',copia.volumen);set('imagen',copia.imagen);set('raciones',copia.raciones);set('origen',copia.origen);set('tipo',copia.tipo);
+  set('titulo',copia.titulo);set('descripcion',copia.descripcion);set('categoria',copia.categoria);set('volumen',copia.volumen);set('imagen',copia.imagen);set('raciones',copia.raciones);set('tipo',copia.tipo);
   set('etiquetas',Array.isArray(copia.etiquetas)?copia.etiquetas.join(', '):'');set('alergenos',Array.isArray(copia.alergenos)?copia.alergenos.join(', '):'');
-  set('notas',Array.isArray(copia.notas)?copia.notas.join('\n'):copia.notas);set('fuente',typeof copia.fuente==='string'?copia.fuente:'');
-  const ingBox=overlay.querySelector('#editor-ingredients'),stepBox=overlay.querySelector('#editor-steps'),srcBox=overlay.querySelector('#editor-sources');
+  set('notas',Array.isArray(copia.notas)?copia.notas.join('\n'):copia.notas);
+  const ingBox=overlay.querySelector('#editor-ingredients'),stepBox=overlay.querySelector('#editor-steps');
   let ingredientes=clonarDato(Array.isArray(original.ingredientes)?original.ingredientes:[]);
   let pasos=clonarDato(Array.isArray(original.pasos)?original.pasos:[]);
-  let fuentes=clonarDato(Array.isArray(original.fuentes)?original.fuentes:[]);
   const nuevosIng=new WeakSet();
   const inicial={};
   [...form.elements].forEach(el=>{if(el.name)inicial[el.name]=el.value;});
   const move=(arr,i,delta)=>{const j=i+delta;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];};
   const renderIngredients=()=>{ingBox.innerHTML=ingredientes.map((v,i)=>{const x=v&&typeof v==='object'?v:{nombre:String(v??'')};const marker=!!(x.grupo&&!x.nombre&&!x.texto&&x.cantidad==null&&!x.unidad);return `<article class="editor-item editor-ingredient" data-index="${i}" data-group-marker="${marker}"><div class="editor-item-head"><b>${marker?'Grupo de ingredientes':'Ingrediente'} ${i+1}</b><div><button type="button" data-up="ingredient" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="ingredient" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="ingredient" data-index="${i}" aria-label="Eliminar">×</button></div></div>${marker?`<label class="editor-field editor-wide">Nombre del grupo<input data-field="grupo" value="${esc(x.grupo)}"></label>`:`<div class="editor-grid"><label class="editor-field editor-wide">Nombre<input data-field="nombre" value="${esc(x.nombre??'')}"></label><label class="editor-field">Cantidad<input data-field="cantidad" inputmode="decimal" value="${esc(x.cantidad??'')}"></label><label class="editor-field">Unidad<input data-field="unidad" value="${esc(x.unidad??'')}"></label><label class="editor-field">Texto original<input data-field="texto" value="${esc(x.texto??'')}"></label><label class="editor-field">Grupo<input data-field="grupo" value="${esc(x.grupo??'')}"></label><label class="editor-field editor-wide">Nota<input data-field="nota" value="${esc(x.nota??'')}"></label><label class="editor-check"><input type="checkbox" data-field="gusto" ${x.gusto?'checked':''}> Al gusto</label><label class="editor-check"><input type="checkbox" data-field="opcional" ${x.opcional?'checked':''}> Opcional</label><label class="editor-check"><input type="checkbox" data-field="escalable" ${x.escalable?'checked':''}> Escalable</label><label class="editor-check"><input type="checkbox" data-field="estimada" ${x.estimada?'checked':''}> Cantidad estimada</label></div>`}</article>`;}).join('')||'<p class="editor-empty">Todavía no hay ingredientes.</p>';};
   const renderSteps=()=>{stepBox.innerHTML=pasos.map((v,i)=>{const isGroup=v&&typeof v==='object';const value=isGroup?(v.grupo??''):String(v??'');return `<article class="editor-item editor-step" data-index="${i}" data-group="${isGroup}"><div class="editor-item-head"><b>${isGroup?'Grupo':'Paso'} ${i+1}</b><div><button type="button" data-up="step" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="step" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="step" data-index="${i}" aria-label="Eliminar">×</button></div></div><label class="editor-field editor-wide">${isGroup?'Nombre del grupo':'Instrucción'}${isGroup?`<input data-step-value value="${esc(value)}">`:`<textarea data-step-value rows="2">${esc(value)}</textarea>`}</label></article>`;}).join('')||'<p class="editor-empty">Todavía no hay pasos.</p>';};
-  const renderSources=()=>{srcBox.innerHTML=fuentes.map((v,i)=>{const obj=v&&typeof v==='object';const x=obj?v:{};return `<article class="editor-item editor-source" data-index="${i}" data-object="${obj}"><div class="editor-item-head"><b>Fuente ${i+1}</b><button type="button" data-remove="source" data-index="${i}" aria-label="Eliminar">×</button></div>${obj?`<div class="editor-grid">${['tipo','titulo','autor','url','libro','pagina','capitulo','procedencia','notas'].map(k=>`<label class="editor-field">${({tipo:'Tipo',titulo:'Título',autor:'Autor',url:'URL',libro:'Libro',pagina:'Página',capitulo:'Capítulo',procedencia:'Procedencia',notas:'Notas'})[k]}<input data-source-field="${k}" value="${esc(x[k]??'')}"></label>`).join('')}</div>`:`<label class="editor-field editor-wide">Referencia<input data-source-text value="${esc(String(v??''))}"></label>`}</article>`;}).join('')||'<p class="editor-empty">No hay fuentes adicionales.</p>';};
-  renderIngredients();renderSteps();renderSources();
+  renderIngredients();renderSteps();
   const focoAnterior = document.activeElement;
   let editorModificado = false;
   const antesDeSalir = ev => { if (editorModificado) { ev.preventDefault(); ev.returnValue = ''; } };
@@ -739,7 +759,7 @@ function editarReceta(r) {
   document.body.classList.add('editor-abierto');
   form.addEventListener('input', () => { editorModificado = true; });
   overlay.addEventListener('click', e => {
-    if (e.target.closest('[data-add-ingredient],[data-add-ingredient-group],[data-add-step],[data-add-group],[data-add-source],[data-remove],[data-up],[data-down]')) editorModificado = true;
+    if (e.target.closest('[data-add-ingredient],[data-add-ingredient-group],[data-add-step],[data-add-group],[data-remove],[data-up],[data-down]')) editorModificado = true;
   }, true);
   overlay.querySelectorAll('[data-editor-close]').forEach(b => b.onclick = () => close());
   overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
@@ -757,8 +777,7 @@ function editarReceta(r) {
   overlay.querySelector('[data-add-ingredient-group]').onclick=()=>{const o={grupo:'Nuevo grupo'};nuevosIng.add(o);ingredientes.push(o);renderIngredients();};
   overlay.querySelector('[data-add-step]').onclick=()=>{pasos.push('');renderSteps();};
   overlay.querySelector('[data-add-group]').onclick=()=>{pasos.push({grupo:'Nuevo grupo'});renderSteps();};
-  overlay.querySelector('[data-add-source]').onclick=()=>{fuentes.push('');renderSources();};
-  overlay.addEventListener('click',e=>{const b=e.target.closest('button[data-remove],button[data-up],button[data-down]');if(!b)return;const type=b.dataset.remove||b.dataset.up||b.dataset.down;const index=Number(b.dataset.index);const arr=type==='ingredient'?ingredientes:type==='step'?pasos:fuentes;if(b.dataset.remove)arr.splice(index,1);else move(arr,index,b.dataset.up?-1:1);type==='ingredient'?renderIngredients():type==='step'?renderSteps():renderSources();});
+  overlay.addEventListener('click',e=>{const b=e.target.closest('button[data-remove],button[data-up],button[data-down]');if(!b)return;const type=b.dataset.remove||b.dataset.up||b.dataset.down;const index=Number(b.dataset.index);const arr=type==='ingredient'?ingredientes:pasos;if(b.dataset.remove)arr.splice(index,1);else move(arr,index,b.dataset.up?-1:1);type==='ingredient'?renderIngredients():renderSteps();});
   form.onsubmit = async e => {
     e.preventDefault();
     const botonGuardar = overlay.querySelector('.editor-save');
@@ -777,7 +796,7 @@ function editarReceta(r) {
     try {
       const nuevo = clonarDato(original);
       // Solo se modifica lo que la persona ha cambiado; el resto de campos y de formatos queda tal cual.
-      for (const name of ['titulo', 'descripcion', 'categoria', 'volumen', 'imagen', 'origen', 'tipo']) {
+      for (const name of ['titulo', 'descripcion', 'categoria', 'volumen', 'imagen', 'tipo']) {
         if (!cambiado(name)) continue;
         const v = valor(name).trim();
         if (v === '' && !tiene(original, name)) continue;
@@ -795,7 +814,6 @@ function editarReceta(r) {
         const l = lista(valor(name));
         if (l.length || tiene(original, name)) nuevo[name] = l;
       }
-      if (cambiado('fuente')) { const v = valor('fuente').trim(); if (v || tiene(original, 'fuente')) nuevo.fuente = v; }
 
       const ing = [];
       for (const el of ingBox.querySelectorAll('.editor-ingredient')) {
@@ -837,30 +855,11 @@ function editarReceta(r) {
         if (v.trim() === orig.trim()) steps.push(base);
         else steps.push(esGrupo ? { ...base, grupo: v.trim() } : v.trim());
       }
-      const src = [];
-      for (const el of srcBox.querySelectorAll('.editor-source')) {
-        const i = Number(el.dataset.index), base = fuentes[i];
-        if (el.dataset.object === 'true') {
-          const obj = { ...base };
-          el.querySelectorAll('[data-source-field]').forEach(inp => {
-            const k = inp.dataset.sourceField, v = inp.value.trim();
-            const orig = obj[k] == null ? '' : String(obj[k]).trim();
-            if (v === orig) return;
-            if (k === 'url' && v && !/^https?:\/\//i.test(v)) throw new Error('La URL de la fuente debe empezar por http:// o https://.');
-            if (v || tiene(obj, k)) obj[k] = v;
-          });
-          src.push(obj);
-        } else {
-          const v = el.querySelector('[data-source-text]').value.trim();
-          const orig = String(base ?? '').trim();
-          if (v === orig) { if (orig) src.push(base); } else if (v) src.push(v);
-        }
-      }
       const asignar = (clave, v) => {
         const existe = tiene(original, clave);
         if ((existe || v.length) && JSON.stringify(v) !== JSON.stringify(original[clave])) nuevo[clave] = v;
       };
-      asignar('ingredientes', ing); asignar('pasos', steps); asignar('fuentes', src);
+      asignar('ingredientes', ing); asignar('pasos', steps);
 
       if (!String(nuevo.titulo ?? '').trim()) throw new Error('El título es obligatorio.');
       if (JSON.stringify(nuevo) === JSON.stringify(original)) {
@@ -932,7 +931,7 @@ async function anadirCompra(r) {
 async function mostrarCompra(){
   const items=(await dbAll('compra')).sort((a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0));
   const overlay=document.createElement('div');overlay.className='panel compra-overlay';overlay.style.zIndex='40';
-  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros compra-dialog" role="dialog" aria-modal="true" aria-label="Lista de la compra"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Lista de la compra</h3><i></i></div><p class="compra-intro">Los ingredientes se agrupan únicamente cuando coinciden el nombre y la unidad. Las recetas de procedencia se conservan.</p><div id="compra-items"></div><section class="compra-nuevo"><h4>Añadir producto manual</h4><div class="compra-nuevo-grid"><label>Producto<input id="compra-nuevo" placeholder="Producto" maxlength="180"></label><label>Cantidad<input id="compra-cantidad" inputmode="decimal" placeholder="Opcional"></label><label>Unidad<input id="compra-unidad" placeholder="g, ml, ud…"></label></div><button id="compra-add" class="boton">Añadir producto</button></section><div class="compra-herramientas"><button id="compra-copiar" class="texto">Copiar</button><button id="compra-compartir" class="texto">Compartir</button><button id="compra-imprimir" class="texto">Imprimir</button></div></div><div class="pie-filtros"><button id="compra-cerrar" class="texto">Cerrar</button><button id="compra-limpiar" class="texto">Vaciar lista</button></div></section>`;
+  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros compra-dialog" role="dialog" aria-modal="true" aria-label="Lista de la compra"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Lista de la compra</h3><i></i></div><p class="compra-intro">Los ingredientes se agrupan únicamente cuando coinciden el nombre y la unidad. Se conserva la receta de la que viene cada producto.</p><div id="compra-items"></div><section class="compra-nuevo"><h4>Añadir producto manual</h4><div class="compra-nuevo-grid"><label>Producto<input id="compra-nuevo" placeholder="Producto" maxlength="180"></label><label>Cantidad<input id="compra-cantidad" inputmode="decimal" placeholder="Opcional"></label><label>Unidad<input id="compra-unidad" placeholder="g, ml, ud…"></label></div><button id="compra-add" class="boton">Añadir producto</button></section><div class="compra-herramientas"><button id="compra-copiar" class="texto">Copiar</button><button id="compra-compartir" class="texto">Compartir</button><button id="compra-imprimir" class="texto">Imprimir</button></div></div><div class="pie-filtros"><button id="compra-cerrar" class="texto">Cerrar</button><button id="compra-limpiar" class="texto">Vaciar lista</button></div></section>`;
   document.body.append(overlay);document.body.classList.add('compra-abierta');
   const cont=overlay.querySelector('#compra-items');
   const fuentesTexto=i=>fuentesCompra(i).map(o=>`${o.receta||'Manual'}${o.grupo?' · '+o.grupo:''}`).filter(Boolean).join(' / ');
@@ -1009,7 +1008,6 @@ function esRecetaImportable(r, base) {
   if (Object.prototype.hasOwnProperty.call(base, 'categoria') && typeof r.categoria !== 'string') return false;
   if (Object.prototype.hasOwnProperty.call(base, 'ingredientes') && !Array.isArray(r.ingredientes)) return false;
   if (Object.prototype.hasOwnProperty.call(base, 'pasos') && !Array.isArray(r.pasos)) return false;
-  if (Object.prototype.hasOwnProperty.call(base, 'fuentes') && !Array.isArray(r.fuentes)) return false;
   if (Object.prototype.hasOwnProperty.call(r, 'etiquetas') && !Array.isArray(r.etiquetas)) return false;
   if (Object.prototype.hasOwnProperty.call(r, 'alergenos') && !Array.isArray(r.alergenos)) return false;
   if (Object.prototype.hasOwnProperty.call(r, 'imagenes') && !Array.isArray(r.imagenes)) return false;
@@ -1041,6 +1039,9 @@ async function importarJSON(e) {
       const digest = await calcularSHA256(JSON.stringify(contenido));
       if (digest !== backup.integrity.digest) throw new Error('La huella SHA-256 no coincide. El archivo puede estar incompleto o modificado; no se ha importado nada.');
     }
+    // Copias antiguas: se descartan los campos retirados de la aplicación (fuente, procedencia, origen…).
+    entrantes.forEach(limpiarObsoletos);
+    if (Array.isArray(backup.historial)) backup.historial.forEach(v => { if (v && v.receta) limpiarObsoletos(v.receta); });
     const idsArchivo = new Set();
     for (const r of entrantes) {
       const id = String(r.id);
@@ -1187,8 +1188,8 @@ function aplanarParaComparacion(valor, ruta = '', salida = {}, profundidad = 0) 
   return salida;
 }
 function resumirCambiosReceta(anterior, actual) {
-  const a = aplanarParaComparacion(anterior || {});
-  const b = aplanarParaComparacion(actual || {});
+  const a = aplanarParaComparacion(limpiarObsoletos(clonarDato(anterior || {})));
+  const b = aplanarParaComparacion(limpiarObsoletos(clonarDato(actual || {})));
   const claves = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => k !== 'fechaActualizacion').sort((x, y) => x.localeCompare(y, 'es'));
   return claves.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(k => ({
     campo: k,
@@ -1208,9 +1209,9 @@ function textoValorHistorial(valor) {
 function etiquetaCampoHistorial(campo) {
   const etiquetas = {
     titulo: 'Título', descripcion: 'Descripción', categoria: 'Categoría', volumen: 'Volumen',
-    imagen: 'Fotografía', raciones: 'Raciones', origen: 'Origen', tipo: 'Tipo',
-    ingredientes: 'Ingredientes', pasos: 'Elaboración', notas: 'Notas', fuentes: 'Fuentes',
-    fuente: 'Fuente heredada', etiquetas: 'Etiquetas', alergenos: 'Alérgenos', fechaActualizacion: 'Fecha de actualización'
+    imagen: 'Fotografía', raciones: 'Raciones', tipo: 'Tipo',
+    ingredientes: 'Ingredientes', pasos: 'Elaboración', notas: 'Notas',
+    etiquetas: 'Etiquetas', alergenos: 'Alérgenos', fechaActualizacion: 'Fecha de actualización'
   };
   const raiz = campo.split(/[.[]/)[0];
   return (etiquetas[raiz] || raiz) + (campo === raiz ? '' : ` · ${campo.slice(raiz.length).replace(/^\./, '')}`);
@@ -1277,7 +1278,7 @@ async function mostrarHistorial(r){
 
 
 /* ---------- Datos, sincronización preparada y uso sin conexión ---------- */
-// Recueil no se conecta a GitHub ni guarda credenciales. Esta sección compara el catálogo del repositorio con los cambios locales,
+// Las ediciones no se envían a GitHub (solo la eliminación de recetas, ver más abajo). Esta sección compara el catálogo del repositorio con los cambios locales,
 // detecta conflictos (el catálogo cambió después de editar aquí) y genera un recipes.json listo para subir manualmente.
 function trocearCatalogo(texto, esperados) {
   // El archivo está formateado con 2 espacios: cada receta es un bloque entre «  {» y «  }».
@@ -1301,7 +1302,7 @@ function catalogoParaRepositorio() {
     if (!actual) throw new Error('Falta la receta ' + id + ': la exportación se ha cancelado.');
     const candidata = paraAlmacen(actual);
     if (JSON.stringify(candidata) === JSON.stringify(orig)) { salida.push({ id, cambiada: false }); continue; }
-    const perdidas = Object.keys(orig).filter(k => !Object.prototype.hasOwnProperty.call(candidata, k));
+    const perdidas = Object.keys(orig).filter(k => !CAMPOS_OBSOLETOS.includes(k) && !Object.prototype.hasOwnProperty.call(candidata, k));
     if (perdidas.length) throw new Error(`La receta ${id} perdería campos (${perdidas.join(', ')}). Exportación cancelada para proteger los datos.`);
     salida.push({ id, cambiada: true, receta: candidata });
     modificadas.push(id);
@@ -1386,7 +1387,7 @@ async function mostrarDatos() {
   const focoPrevio = document.activeElement;
   const overlay = document.createElement('div');
   overlay.className = 'panel datos-overlay'; overlay.style.zIndex = '45';
-  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Todo se guarda en este dispositivo. Recueil no se conecta a GitHub: para sincronizar, descarga el catálogo con tus cambios y súbelo tú al repositorio.</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-acciones"><button id="datos-catalogo" class="boton" type="button">Descargar recipes.json con mis cambios</button><button id="datos-copia" class="texto" type="button">Descargar copia completa (con historial y compra)</button></div><div class="sec"><i></i><h3>Uso sin conexión</h3><i></i></div><p class="compra-intro">Las recetas y la lista funcionan sin conexión. Las fotografías solo se guardan cuando las ves; aquí puedes guardarlas todas de una vez. Las 19 imágenes externas de Camposanto no se incluyen en la caché sin conexión y pueden no estar disponibles sin red.</p><div class="datos-acciones"><button id="datos-imagenes" class="boton" type="button">Guardar fotografías para uso sin conexión</button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Antes de importar una copia se guarda un respaldo en este dispositivo (se conservan los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
+  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Todo se guarda en este dispositivo. Para publicar tus ediciones, descarga el catálogo con tus cambios y súbelo al repositorio. Eliminar una receta, en cambio, se sincroniza directamente con GitHub desde «Sincronización con GitHub».</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-acciones"><button id="datos-catalogo" class="boton" type="button">Descargar recipes.json con mis cambios</button><button id="datos-copia" class="texto" type="button">Descargar copia completa (con historial y compra)</button><button id="datos-github" class="texto" type="button">Sincronización con GitHub</button></div><div class="sec"><i></i><h3>Uso sin conexión</h3><i></i></div><p class="compra-intro">Las recetas y la lista funcionan sin conexión. Las fotografías solo se guardan cuando las ves; aquí puedes guardarlas todas de una vez. Las 19 imágenes externas de Camposanto no se incluyen en la caché sin conexión y pueden no estar disponibles sin red.</p><div class="datos-acciones"><button id="datos-imagenes" class="boton" type="button">Guardar fotografías para uso sin conexión</button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Antes de importar una copia se guarda un respaldo en este dispositivo (se conservan los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
   document.body.append(overlay);
   const alTeclear = ev => { if (ev.key === 'Escape') { const ds=[...document.querySelectorAll('[role="dialog"]')].filter(el=>el.getClientRects().length); if(ds[ds.length-1]!==overlay.querySelector('[role="dialog"]'))return; ev.preventDefault(); cerrar(); } };
   let restaurarAccesibilidad=()=>{};
@@ -1489,6 +1490,7 @@ async function mostrarDatos() {
     } catch (err) { alert('No se pudo generar el catálogo: ' + (err?.message || err)); }
   };
   overlay.querySelector('#datos-copia').onclick = exportarJSON;
+  overlay.querySelector('#datos-github').onclick = mostrarGitHub;
   const botonImg = overlay.querySelector('#datos-imagenes'), estadoImg = overlay.querySelector('#datos-imagenes-estado');
   botonImg.onclick = async () => {
     botonImg.disabled = true; estadoImg.textContent = 'Guardando…';
@@ -1518,3 +1520,221 @@ async function mostrarDatos() {
   try { await pintarRespaldos(); } catch (_) {}
 }
 if ($('#datos')) $('#datos').onclick = mostrarDatos;
+
+
+/* ---------- Eliminación de recetas y sincronización con GitHub ---------- */
+// La eliminación es real: se borra de recipes.json y del repositorio de GitHub (un único commit) y de este dispositivo.
+// El token se pide en pantalla, vive solo en la memoria del módulo github-sync.js y nunca se guarda en ningún almacenamiento.
+const GH_REPO = { owner: 'GeTSxNT9', repo: 'Recueil', rama: 'main' };
+const github = globalThis.RecueilGitHub ? globalThis.RecueilGitHub.crearCliente(GH_REPO) : null;
+const TUMBA_DIAS = 7;
+
+// GitHub Pages tarda en publicar el nuevo recipes.json (y los navegadores pueden guardarlo unos minutos).
+// Mientras tanto, una marca local impide que la receta eliminada vuelva a aparecer al recargar.
+async function ocultarEliminadas(data) {
+  let metas = [];
+  try {
+    metas = await Promise.race([dbAll('meta'), new Promise((_, no) => setTimeout(() => no(new Error('tiempo')), 2500))]);
+  } catch (_) { return data; }
+  const tumbas = (metas || []).filter(m => m && typeof m.key === 'string' && m.key.startsWith('eliminada:'));
+  if (!tumbas.length) return data;
+  const presentes = new Set(data.filter(r => r && r.id != null).map(r => String(r.id)));
+  const ocultas = new Set();
+  for (const t of tumbas) {
+    const caducada = !(Date.now() - new Date(t.fecha).getTime() < TUMBA_DIAS * 86400000);
+    // Se retira la marca cuando el catálogo publicado ya no contiene la receta (o si pasó demasiado tiempo).
+    if (!presentes.has(String(t.id)) || caducada) dbDelete('meta', t.key).catch(() => {});
+    else ocultas.add(String(t.id));
+  }
+  return ocultas.size ? data.filter(r => !(r && ocultas.has(String(r.id)))) : data;
+}
+
+function modalGH(clase, etiqueta, html) {
+  const focoPrevio = document.activeElement;
+  const overlay = document.createElement('div');
+  overlay.className = 'panel ' + clase; overlay.style.zIndex = '60';
+  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros gh-dialog" role="dialog" aria-modal="true" aria-label="${esc(etiqueta)}">${html}</section>`;
+  document.body.append(overlay);
+  let restaurar = () => {}, ocupado = false;
+  const alTeclear = ev => {
+    if (ev.key !== 'Escape') return;
+    const ds = [...document.querySelectorAll('[role="dialog"]')].filter(el => el.getClientRects().length);
+    if (ds[ds.length - 1] !== overlay.querySelector('[role="dialog"]')) return;
+    ev.preventDefault(); cerrarModal();
+  };
+  const cerrarModal = () => {
+    if (ocupado) return;
+    restaurar(); overlay.remove(); removeEventListener('keydown', alTeclear);
+    if (focoPrevio && focoPrevio.focus) focoPrevio.focus();
+  };
+  addEventListener('keydown', alTeclear);
+  restaurar = activarDialogoAccesible(overlay, cerrarModal);
+  overlay.querySelector('.velo').onclick = cerrarModal;
+  return { overlay, cerrar: cerrarModal, ocupado: v => { ocupado = v; } };
+}
+const mensajeGH = e => (globalThis.RecueilGitHub && e instanceof globalThis.RecueilGitHub.ErrorGitHub) ? e.message : 'Error inesperado. No se ha confirmado ningún cambio.';
+
+function formularioToken(cont, alConectar) {
+  cont.innerHTML = `<label class="campo">Token de acceso personal (fine-grained)<input id="gh-token" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"></label><p id="gh-msg" class="dlg-texto" role="status" aria-live="polite"></p><div class="datos-acciones"><button id="gh-conectar" class="boton solido" type="button">Conectar</button></div>`;
+  const campo = cont.querySelector('#gh-token'), msg = cont.querySelector('#gh-msg'), boton = cont.querySelector('#gh-conectar');
+  const intentar = async () => {
+    if (!campo.value.trim()) { msg.textContent = 'Introduce el token.'; return; }
+    boton.disabled = true; msg.textContent = 'Comprobando con GitHub…';
+    try {
+      await github.conectar(campo.value);
+      campo.value = ''; msg.textContent = '';   // el token no permanece en pantalla
+      alConectar();
+    } catch (e) {
+      campo.value = ''; msg.textContent = mensajeGH(e); boton.disabled = false;
+    }
+  };
+  boton.onclick = intentar;
+  campo.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); intentar(); } });
+  campo.focus();
+}
+
+function mostrarGitHub() {
+  if (!github) { alert('No se ha cargado github-sync.js. Recarga la aplicación.'); return; }
+  const m = modalGH('github-overlay', 'Sincronización con GitHub', `<div class="cuerpo-filtros"><div class="sec"><i></i><h3>Sincronización con GitHub</h3><i></i></div>
+    <p class="compra-intro">Permite que «Eliminar receta» borre la receta y sus fotografías exclusivas directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}), en un único commit. No se envía nada más a GitHub y no se usa ningún otro servicio.</p>
+    <p class="aviso-referencia-antigua" role="note"><b>Sobre la seguridad.</b> El token solo se guarda en la memoria de esta pestaña: no se escribe en el código, en el repositorio, ni en localStorage, sessionStorage o IndexedDB, y se pierde al recargar o al desconectar. Aun así, una aplicación web estática <b>no puede garantizar</b> que un token sea secreto: un script comprometido o una extensión maliciosa que se ejecute en esta página podría leerlo. Esta solución <b>no ofrece la misma seguridad</b> que un servidor intermediario. Para reducir el riesgo, usa un token de granularidad fina limitado a este repositorio, con caducidad corta, y revócalo en GitHub cuando termines.</p>
+    <div id="gh-estado" aria-live="polite"></div><div id="gh-zona"></div>
+    <details class="gh-ayuda"><summary>Cómo crear el token</summary><ol>
+      <li>En GitHub: Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+      <li><b>Repository access</b>: «Only select repositories» → <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b>.</li>
+      <li><b>Permissions</b> → Repository permissions: <b>Contents: Read and write</b> (Metadata: Read-only se añade solo).</li>
+      <li>Pon una caducidad corta (por ejemplo 7 días), genera el token, cópialo y pégalo aquí.</li></ol></details></div>
+    <div class="pie-filtros"><button class="texto" id="gh-cerrar" type="button">Cerrar</button></div>`);
+  const estado = m.overlay.querySelector('#gh-estado'), zona = m.overlay.querySelector('#gh-zona');
+  m.overlay.querySelector('#gh-cerrar').onclick = m.cerrar;
+  const pintar = () => {
+    if (github.conectado()) {
+      estado.innerHTML = `<p class="datos-resumen">Conectado a <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b>. El token no se muestra.</p>`;
+      zona.innerHTML = `<div class="datos-acciones"><button id="gh-desconectar" class="boton" type="button">Desconectar</button></div>`;
+      zona.querySelector('#gh-desconectar').onclick = () => { github.desconectar(); pintar(); };
+    } else {
+      estado.innerHTML = `<p class="datos-resumen">Sin conexión con GitHub.</p>`;
+      formularioToken(zona, pintar);
+    }
+  };
+  pintar();
+}
+
+function desvincularCompra(item, id, titulo) {
+  const prefijo = id + ':';
+  const aManual = n => { n.tipo = 'manual'; n.receta = 'Manual'; n.grupo = ''; n.origenes = [{ receta: 'Manual', grupo: '', ref: '' }]; return n; };
+  if (Array.isArray(item.origenes) && item.origenes.length) {
+    const resto = item.origenes.filter(o => !(typeof o?.ref === 'string' && o.ref.startsWith(prefijo)));
+    if (resto.length === item.origenes.length) return null;
+    const n = clonarDato(item);
+    if (!resto.length) return aManual(n);
+    n.origenes = resto;
+    n.receta = [...new Set(resto.map(o => o.receta).filter(Boolean))].join(', ');
+    n.grupo = resto.length === 1 ? (resto[0].grupo || '') : '';
+    return n;
+  }
+  return (item.tipo === 'receta' && item.receta === titulo) ? aManual(clonarDato(item)) : null;
+}
+
+async function limpiarLocalTrasEliminar(r, res) {
+  const id = String(r.id), avisos = [];
+  // 1. Marca anti-reaparición (GitHub Pages tarda en publicar el nuevo catálogo).
+  try { await dbPut('meta', { key: 'eliminada:' + id, id, fecha: new Date().toISOString(), commit: res.commit || null }); }
+  catch (_) { avisos.push('No se pudo guardar la marca que evita que la receta reaparezca: si recargas antes de que GitHub Pages publique el cambio, podría verse unos minutos.'); }
+  // 2. Memoria de la sesión.
+  recetas = recetas.filter(x => String(x.id) !== id);
+  idsCatalogoBase.delete(id); catalogoBase.delete(id); catalogoCrudo.delete(id); volumenBase.delete(id);
+  huellasCatalogoSesion.clear();
+  catalogoTexto = res.texto || '';
+  if (actual && String(actual.id) === id) actual = null;
+  [...selVol].forEach(v => { if (!recetas.some(x => String(x.id) !== id && String(x.volumen) === v)) selVol.delete(v); });
+  [...selCat].forEach(c => { if (!recetas.some(x => x.categoria === c)) selCat.delete(c); });
+  // 3. IndexedDB: versión local, historial, referencia de sincronización y referencias en la lista de la compra.
+  try {
+    await ejecutarTransaccion(['recetas', 'historial', 'meta', 'compra'], 'readwrite', tx => {
+      tx.objectStore('recetas').delete(r.id);
+      const hist = tx.objectStore('historial'), pedirH = hist.getAll();
+      pedirH.onsuccess = () => (pedirH.result || []).filter(v => String(v.id) === id).forEach(v => hist.delete(v.key));
+      tx.objectStore('meta').delete('base:' + id);
+      const compra = tx.objectStore('compra'), pedirC = compra.getAll();
+      pedirC.onsuccess = () => (pedirC.result || []).forEach(it => { const n = desvincularCompra(it, id, r.titulo); if (n) compra.put(n); });
+    });
+  } catch (_) { avisos.push('No se pudieron limpiar por completo los datos locales (historial o lista de la compra) de esta receta.'); }
+  try { localStorage.removeItem('checks:' + id); localStorage.removeItem('pasos:' + id); } catch (_) {}
+  // 4. Copias de las fotografías eliminadas en la caché sin conexión.
+  try {
+    if ('caches' in window && res.informe?.eliminadas?.length) {
+      const nombres = await caches.keys();
+      for (const n of nombres.filter(k => k.startsWith('recueil-'))) {
+        const c = await caches.open(n);
+        for (const ruta of res.informe.eliminadas) await c.delete(new URL(ruta, location.href).href, { ignoreSearch: true });
+      }
+    }
+  } catch (_) {}
+  // 5. Interfaz.
+  if (location.hash) location.hash = ''; else cerrar();
+  refrescar();
+  return avisos;
+}
+
+function eliminarRecetaUI(r) {
+  if (!github) { alert('No se ha cargado github-sync.js. Recarga la aplicación.'); return; }
+  if (!r || !esRecetaExistente(r)) return;
+  const titulo = esc(r.titulo), repoTxt = esc(GH_REPO.owner + '/' + GH_REPO.repo);
+  const m = modalGH('github-overlay', 'Eliminar receta', `<div class="cuerpo-filtros"><div class="sec"><i></i><h3>Eliminar receta</h3><i></i></div><div id="el-cuerpo"></div></div><div class="pie-filtros" id="el-pie"></div>`);
+  const cuerpo = m.overlay.querySelector('#el-cuerpo'), pie = m.overlay.querySelector('#el-pie');
+  const botonCancelar = () => { const b = pie.querySelector('#el-cancelar'); if (b) b.onclick = m.cerrar; };
+  const vistaConfirmar = () => {
+    if (!github.conectado()) {
+      cuerpo.innerHTML = `<p>Para eliminar «${titulo}» tienes que conectar antes con GitHub.</p><p class="dlg-texto">El token solo se guarda en la memoria de esta pestaña. Un token en una aplicación web estática no es completamente secreto frente a scripts comprometidos; usa uno limitado a este repositorio y con caducidad corta.</p><div id="el-token"></div>`;
+      pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cancelar</button>`;
+      botonCancelar(); formularioToken(cuerpo.querySelector('#el-token'), vistaConfirmar); return;
+    }
+    cuerpo.innerHTML = `<p class="el-titulo">«${titulo}»</p><p>Se eliminará de forma definitiva:</p><ul class="el-lista"><li><code>recipes.json</code> en GitHub (${repoTxt}).</li><li>Sus fotografías propias del repositorio. Las que use otra receta se conservan.</li><li>Sus cambios locales, historial y marcas en este dispositivo.</li></ul><p class="dlg-texto">Todo se envía en un único commit: si GitHub lo rechaza, no se elimina nada. Desde la aplicación no se puede deshacer (el commit sí queda en el historial de GitHub).</p>`;
+    pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cancelar</button><button class="boton peligro" id="el-confirmar" type="button">Eliminar receta</button>`;
+    botonCancelar();
+    const confirmar = pie.querySelector('#el-confirmar');
+    confirmar.onclick = ejecutar; confirmar.focus();
+  };
+  const vistaError = e => {
+    if (e && (e.codigo === 'token' || e.codigo === 'sin-sesion')) github.desconectar();
+    cuerpo.innerHTML = `<p class="gh-error" role="alert"><b>No se ha podido eliminar la receta.</b></p><p>${esc(mensajeGH(e))}</p><p class="dlg-texto">La aplicación no ha marcado «${titulo}» como eliminada. Puedes reintentarlo: si el cambio ya se había aplicado en GitHub, el reintento lo detectará.</p>`;
+    pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cerrar</button><button class="boton" id="el-reintentar" type="button">Volver a intentar</button>`;
+    botonCancelar(); pie.querySelector('#el-reintentar').onclick = vistaConfirmar; pie.querySelector('#el-reintentar').focus();
+  };
+  const vistaExito = (res, avisosLocales) => {
+    const i = res.informe || {}, lista = [];
+    if (res.yaEliminada) lista.push('La receta ya no estaba en GitHub; se ha limpiado en este dispositivo.');
+    else lista.push(`Commit creado en GitHub${res.commit ? ' (' + esc(res.commit.slice(0, 7)) + ')' : ''}${res.verificado ? ' y verificado' : ''}.`);
+    if (i.eliminadas?.length) lista.push(`${i.eliminadas.length} ${i.eliminadas.length === 1 ? 'fotografía eliminada' : 'fotografías eliminadas'} del repositorio.`);
+    if (i.conservadasPorCompartidas?.length) lista.push(`${i.conservadasPorCompartidas.length} fotografía(s) conservada(s) porque las usa otra receta.`);
+    if (i.ausentes?.length) lista.push(`${i.ausentes.length} fotografía(s) que la receta citaba no existían en el repositorio.`);
+    if (i.externas?.length) lista.push(`${i.externas.length} fotografía(s) alojada(s) en otra web: no se pueden borrar desde aquí.`);
+    lista.push('Las cantidades de la lista de la compra no se recalculan: si había productos de esta receta, quedan como productos manuales.');
+    const avisos = [...(res.advertencias || []), ...avisosLocales];
+    cuerpo.innerHTML = `<p><b>Receta eliminada.</b></p><ul class="el-lista">${lista.map(x => `<li>${x.startsWith('Commit') ? x : esc(x)}</li>`).join('')}</ul>${avisos.length ? `<div class="aviso-referencia-antigua" role="note">${avisos.map(esc).join('<br>')}</div>` : ''}<p class="dlg-texto">GitHub Pages puede tardar uno o dos minutos en publicar el nuevo catálogo. Mientras tanto, esta receta no volverá a aparecer en este dispositivo.</p>`;
+    pie.innerHTML = `<span></span><button class="boton solido" id="el-listo" type="button">Listo</button>`;
+    pie.querySelector('#el-listo').onclick = m.cerrar; pie.querySelector('#el-listo').focus();
+  };
+  const ejecutar = async () => {
+    m.ocupado(true);
+    cuerpo.innerHTML = `<p role="status" aria-live="polite">Eliminando «${titulo}» en GitHub…</p><p class="dlg-texto">No cierres esta ventana.</p>`;
+    pie.innerHTML = '';
+    let res;
+    try { res = await github.eliminarReceta(r.id); }
+    catch (e) { m.ocupado(false); vistaError(e); return; }
+    let avisos = [];
+    try { avisos = await limpiarLocalTrasEliminar(r, res); }
+    catch (e) { avisos = ['La receta se eliminó en GitHub, pero falló la limpieza local: recarga la aplicación.']; }
+    m.ocupado(false); vistaExito(res, avisos);
+  };
+  vistaConfirmar();
+}
+
+/* ---------- Menú «Más» de la cabecera ---------- */
+(function () {
+  const menu = $('#menu-mas'); if (!menu) return;
+  const cerrarMenu = () => { menu.open = false; };
+  document.addEventListener('click', e => { if (menu.open && (!menu.contains(e.target) || e.target.closest('.mas-menu button'))) cerrarMenu(); });
+  menu.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { cerrarMenu(); menu.querySelector('summary').focus(); } });
+})();

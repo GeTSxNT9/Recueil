@@ -1,10 +1,9 @@
-const CACHE = 'recueil-shell-v10';
+const CACHE = 'recueil-shell-v11';
 const IMAGE_CACHE = 'recueil-images-v1';
-const FONT_CACHE = 'recueil-fonts-v1';
 const MAX_RUNTIME_IMAGES = 250;
 const RED_TIMEOUT_MS = 4000;
 // Sin estos archivos la aplicación no funciona: si alguno falla, la instalación se cancela y sigue la versión anterior.
-const CRITICOS = ['./', './index.html', './styles.css', './bootstrap.js', './app.js', './recipes.json'];
+const CRITICOS = ['./', './index.html', './styles.css', './bootstrap.js', './github-sync.js', './app.js', './recipes.json'];
 // El resto es opcional: si alguno falta, no impide instalar la aplicación.
 const OPCIONALES = [
   './volumes.json', './manifest.webmanifest', './favicon.svg',
@@ -28,7 +27,7 @@ self.addEventListener('activate', event => {
     await Promise.all(claves
       .filter(k => (k.startsWith('recueil-shell-') && k !== CACHE) ||
         (k.startsWith('recueil-images-') && k !== IMAGE_CACHE) ||
-        (k.startsWith('recueil-fonts-') && k !== FONT_CACHE))
+        k.startsWith('recueil-fonts-'))   // tipografías de Google: ya no se usan
       .map(k => caches.delete(k)));
     await self.clients.claim();
   })());
@@ -54,7 +53,7 @@ async function redPrimero(request, alternativa) {
   try {
     const respuesta = await new Promise((resolve, reject) => {
       const t = copia ? setTimeout(() => reject(new Error('timeout')), RED_TIMEOUT_MS) : null;
-      fetch(request).then(r => { clearTimeout(t); resolve(r); }, e => { clearTimeout(t); reject(e); });
+      fetch(request, { cache: 'no-cache' }).then(r => { clearTimeout(t); resolve(r); }, e => { clearTimeout(t); reject(e); });
     });
     if (respuesta.ok) { await cache.put(request, respuesta.clone()); return respuesta; }
     return copia || respuesta;
@@ -68,21 +67,10 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
 
-  // Tipografías de Google: se guardan al usarlas para que se vean también sin conexión.
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    event.respondWith((async () => {
-      const cache = await caches.open(FONT_CACHE);
-      const guardada = await cache.match(request);
-      const red = fetch(request).then(async r => { if (r.ok || r.type === 'opaque') await cache.put(request, r.clone()); return r; }).catch(() => null);
-      if (guardada) { event.waitUntil(red); return guardada; }
-      return (await red) || Response.error();
-    })());
-    return;
-  }
   if (url.origin !== self.location.origin) return;
 
   const pathname = url.pathname;
-  const esShell = /\/(app\.js|bootstrap\.js|styles\.css|index\.html|manifest\.webmanifest)$/.test(pathname);
+  const esShell = /\/(app\.js|github-sync\.js|bootstrap\.js|styles\.css|index\.html|manifest\.webmanifest)$/.test(pathname);
   const esDatos = /\/(recipes|volumes)\.json$/.test(pathname);
   const esImagen = request.destination === 'image' || /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(pathname);
 

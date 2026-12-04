@@ -5,29 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Recueil</title>
 <meta name="description" content="Recueil: colección de recetas.">
-<meta name="theme-color" content="#FFFFFF">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#F5F5F7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Recueil">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="bootstrap.js"></script>
 <link rel="stylesheet" href="styles.css">
 
 </head>
 <body>
 <header class="top">
-  <nav class="acciones-top" aria-label="Herramientas"><button id="compra" class="texto">Lista de compra</button><button id="exportar" class="texto">Exportar</button><button id="importar" class="texto">Importar copia</button><button id="datos" class="texto">Datos</button><input id="archivo-importar" type="file" accept="application/json,.json" hidden></nav>
-  <button id="tema" class="texto" aria-label="Cambiar entre modo claro y oscuro"></button>
+  <nav class="acciones-top" aria-label="Herramientas">
+    <button id="compra" class="texto">Lista de compra</button>
+    <button id="datos" class="texto">Datos</button>
+    <details id="menu-mas" class="mas">
+      <summary aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></summary>
+      <div class="mas-menu">
+        <button id="exportar" class="texto">Exportar</button>
+        <button id="importar" class="texto">Importar copia</button>
+        <button id="github" class="texto">Sincronización con GitHub</button>
+        <button id="tema" class="texto" aria-label="Cambiar entre modo claro y oscuro"></button>
+      </div>
+    </details>
+    <input id="archivo-importar" type="file" accept="application/json,.json" hidden>
+  </nav>
 </header>
 <main>
   <section class="intro">
     <h1>Recueil</h1>
+    <p class="lema">Tu colección de recetas</p>
     <input id="buscar" type="search" placeholder="Busca por plato o ingrediente" aria-label="Buscar recetas" autocomplete="off">
   </section>
   <div class="filtros">
@@ -58,6 +68,7 @@
   </section>
 </div>
 <article id="detalle" class="detalle" hidden aria-modal="true" role="dialog"></article>
+<script src="github-sync.js"></script>
 <script src="app.js"></script>
 
 </body>
