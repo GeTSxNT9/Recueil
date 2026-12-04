@@ -23,9 +23,15 @@ function activarDialogoAccesible(overlay, cerrar) {
   const dialogo = overlay.querySelector('[role="dialog"]');
   if (!dialogo) return () => {};
   const anteriores = [...document.body.children].filter(el => el !== overlay).map(el => ({
-    el, inert: el.inert, ariaHidden: el.getAttribute('aria-hidden')
+    el, inert: el.inert, ariaHidden: el.getAttribute('aria-hidden'),
+    dialogos: [...el.querySelectorAll('[role="dialog"][aria-modal]')].map(d => ({ d, ariaModal: d.getAttribute('aria-modal') }))
   }));
-  anteriores.forEach(x => { x.el.inert = true; x.el.setAttribute('aria-hidden', 'true'); });
+  anteriores.forEach(x => {
+    x.el.inert = true;
+    x.el.setAttribute('aria-hidden', 'true');
+    // Un diálogo que queda detrás de otro modal deja de anunciarse como modal activo.
+    x.dialogos.forEach(v => v.d.setAttribute('aria-modal', 'false'));
+  });
   const selector = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
   const visibles = () => [...dialogo.querySelectorAll(selector)].filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
   const alTeclado = ev => {
@@ -57,6 +63,10 @@ function activarDialogoAccesible(overlay, cerrar) {
       x.el.inert = x.inert;
       if (x.ariaHidden === null) x.el.removeAttribute('aria-hidden');
       else x.el.setAttribute('aria-hidden', x.ariaHidden);
+      x.dialogos.forEach(v => {
+        if (v.ariaModal === null) v.d.removeAttribute('aria-modal');
+        else v.d.setAttribute('aria-modal', v.ariaModal);
+      });
     });
   };
 }
@@ -188,7 +198,7 @@ async function guardarRecetaLocal(r, previo) {
     ? crypto.randomUUID() : Math.random().toString(36).slice(2);
   const entrada = { key: `${r.id}:${Date.now()}:${sufijo}`, id: r.id, fecha, receta: copiaPrevia };
   // Referencia para sincronizar: huella de la versión del catálogo sobre la que empieza la edición local.
-  const metaBase = { key: 'base:' + r.id, id: r.id, baseHash: await huella(catalogoCrudo.get(String(r.id)) || ''), fecha };
+  const metaBase = { key: 'base:' + r.id, id: r.id, baseHash: await huellaCatalogoSesion(String(r.id)), fecha };
   await ejecutarTransaccion(['recetas', 'historial', 'meta'], 'readwrite', tx => {
     const storeHist = tx.objectStore('historial');
     const req = storeHist.getAll();
@@ -609,6 +619,8 @@ cargaCatalogoCompleta = Promise.all([
   (Array.isArray(vols) ? vols : []).forEach(v => { if (v && v.n != null) nombres[v.n] = v.nombre; });
   nombresVol = nombres;
   catalogoCrudo.clear(); volumenBase.clear(); catalogoBase.clear();
+  // El catálogo acaba de recargarse: descartar cualquier huella de la versión anterior.
+  huellasCatalogoSesion.clear();
   data.forEach(r => {
     if (!r || r.id == null) return;
     catalogoCrudo.set(String(r.id), JSON.stringify(r));
@@ -1329,11 +1341,11 @@ async function calcularEstadoSync() {
     let conflicto = false;
     let meta = metaPorId.get(id);
     let referenciaPendiente = false;
-    if (!meta) {
-      // Las ediciones anteriores a la v08 carecen de huella fiable: no se adopta la referencia sin revisión.
+    if (!meta || typeof meta.baseHash !== 'string' || !/^(?:sha256|fnv):[a-f0-9]+$/i.test(meta.baseHash)) {
+      // Las ediciones antiguas sin una huella válida no permiten reconstruir con seguridad la referencia original.
       referenciaPendiente = true;
     } else {
-      const alg = String(meta.baseHash || '').split(':')[0];
+      const alg = meta.baseHash.split(':')[0];
       const h = await huellaCatalogoSesion(id, alg);
       if (h === null) sinComprobar++; else conflicto = h !== meta.baseHash;
     }
@@ -1455,7 +1467,7 @@ async function mostrarDatos() {
     } else if (conservar) {
       const x = item(conservar.dataset.conservar); if (!x) return;
       if (!confirm('Se conservará tu versión y se tomará el catálogo actual como nueva referencia. No se modifica ninguna receta. ¿Continuar?')) return;
-      try { await dbPut('meta', { key: 'base:' + x.id, id: x.id, baseHash: await huella(catalogoCrudo.get(x.id)), fecha: new Date().toISOString() }); detalle.innerHTML = ''; await pintarEstado(); }
+      try { await dbPut('meta', { key: 'base:' + x.id, id: x.id, baseHash: await huellaCatalogoSesion(x.id), fecha: new Date().toISOString() }); detalle.innerHTML = ''; await pintarEstado(); }
       catch (err) { alert('No se pudo registrar la decisión: ' + err.message); }
     } else if (usarCat) {
       const x = item(usarCat.dataset.catalogo); if (!x) return;
@@ -1463,7 +1475,7 @@ async function mostrarDatos() {
       try {
         const actualReceta = recetas.find(r => String(r.id) === x.id);
         await guardarRecetaLocal(clonarDato(x.base), actualReceta);
-        await dbPut('meta', { key: 'base:' + x.id, id: x.id, baseHash: await huella(catalogoCrudo.get(x.id)), fecha: new Date().toISOString() });
+        await dbPut('meta', { key: 'base:' + x.id, id: x.id, baseHash: await huellaCatalogoSesion(x.id), fecha: new Date().toISOString() });
         detalle.innerHTML = ''; refrescarTrasGuardar(x.id); await pintarEstado();
       } catch (err) { alert('No se pudo aplicar el catálogo: ' + err.message); }
     }

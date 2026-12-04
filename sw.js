@@ -82,7 +82,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   const pathname = url.pathname;
-  const esShell = /\/(app\.js|styles\.css|index\.html|manifest\.webmanifest)$/.test(pathname);
+  const esShell = /\/(app\.js|bootstrap\.js|styles\.css|index\.html|manifest\.webmanifest)$/.test(pathname);
   const esDatos = /\/(recipes|volumes)\.json$/.test(pathname);
   const esImagen = request.destination === 'image' || /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(pathname);
 
