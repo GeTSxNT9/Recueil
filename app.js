@@ -338,15 +338,21 @@ function ordenadas(l) {
   else c.sort((a, b) => (b.fecha || '9999').localeCompare(a.fecha || '9999') || recetas.indexOf(b) - recetas.indexOf(a));
   return c;
 }
+const esVolumenRestaurantes = r => /^0(?:0)?(?:\.|$)/.test(String(r.volumen ?? ''));
+const nombreVolumen = r => String(r.volumen ?? '').replace(/^\d+\.\s*/, '').trim();
 const tarjeta = r => {
+  const restaurante = esVolumenRestaurantes(r);
   return `<a class="tarjeta" href="#${esc(r.id)}">${marco(r)}
     ${selloFicha(r)}
-    <h2>${esc(r.titulo)}</h2>${r.tipo ? `<p class="meta">${esc(r.tipo)}</p>` : ''}</a>`;
+    <h2>${esc(r.titulo)}</h2>${!restaurante && r.tipo ? `<p class="meta">${esc(r.tipo)}</p>` : ''}</a>`;
 };
 const fila = r => {
+  const restaurante = esVolumenRestaurantes(r);
   const sub = [r.categoria, r.tipo, ...(r.etiquetas || []).map(cap)].filter(Boolean).join(' / ');
   return `<a class="fila" href="#${esc(r.id)}"><span class="thumb">${r.imagen ? `<img src="${esc(r.imagen)}" alt="" loading="lazy">` : ''}</span>
-    <span class="txt"><span class="l1"><b>${esc(r.titulo)}</b></span><span class="l2">${esc(sub)}</span></span></a>`;
+    <span class="txt">${restaurante
+      ? `<span class="l1">${esc(r.categoria || '')}</span><span class="l2"><b>${esc(r.titulo)}</b></span>`
+      : `<span class="l1"><b>${esc(r.titulo)}</b></span><span class="l2">${esc(sub)}</span>`}</span></a>`;
 };
 function pintarRejilla() {
   const lista = ordenadas(filtradas());
