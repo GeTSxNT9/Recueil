@@ -18644,38 +18644,6 @@
     "notas": "Esta técnica no lleva huevo; la harina de garbanzo la hace más crujiente. La cantidad depende del producto a rebozar."
   },
   {
-    "id": "rebozado-a-la-romana",
-    "titulo": "Rebozado a la Romana",
-    "volumen": 17,
-    "categoria": "Rebozados y empanados",
-    "ingredientes": [
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Harina",
-        "nota": "cantidad suficiente",
-        "gusto": true
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Huevo",
-        "nota": "batido, cantidad suficiente",
-        "gusto": true
-      }
-    ],
-    "pasos": [
-      "Seca bien el producto y sálalo.",
-      "Pásalo por harina y sacude el exceso.",
-      "Pásalo por huevo batido y deja escurrir el sobrante.",
-      "Fríe enseguida en aceite caliente hasta que esté dorado."
-    ],
-    "raciones": 4,
-    "racionesEstimadas": false,
-    "imagen": "img/rebozado-a-la-romana.jpg",
-    "notas": "No hay proporciones fijas: usa la harina y el huevo batido necesarios para el producto."
-  },
-  {
     "id": "tempura",
     "titulo": "Tempura",
     "volumen": 17,
