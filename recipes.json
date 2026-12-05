@@ -18712,35 +18712,6 @@
     "notas": "Usa la masa recién hecha y el agua muy fría: la proporción habitual es 1 parte de harina por 2 a 3 de agua."
   },
   {
-    "id": "sifon-y-espumas",
-    "titulo": "Sifón y Espumas - (Nociones básicas)",
-    "categoria": "Espumas y sifón",
-    "volumen": 17,
-    "raciones": null,
-    "racionesEstimadas": false,
-    "ingredientes": [],
-    "pasos": [
-      "La cocina desestructurada son recetas con técnicas y texturas combinadas de otros países.",
-      "Sifón: Origen austriaco. Se empezó utilizando para montar nata. Actualmente se hace de muchos tipos y sabores, fríos, calientes, dulces, salados….",
-      "Para calentar el sifón no ha de llevarse a ebullición. Debe de estar entre 60-70 °C.",
-      "Las cargas pueden ser de dos tipos y para los siguientes elementos:.",
-      "Para bebida —> co2.",
-      "Para espumas —> n2o.",
-      {
-        "grupo": "Espumas"
-      },
-      "Las espumas pueden hacerse como si fuera una musse (nata montada/ clara montada). Un sifón con gas a presión para hacerlo al momento.",
-      "Para espumas sólidas utiliza cargas de n2o que dan como resultado una textura esponjosa. Hay distintos tipos de espumas:.",
-      "- espumas frías: Nata montada o merengue directo.",
-      "- espumas calientes: Necesitas una base más espesa. Por ejemplo: Un puré, bechamel, etc. Se sirven a unos 65 °C y mantienen su estructura con calor.",
-      "- espumas de base grasa: Con queso, mantequilla, aceite o yema. A veces necesita un gelificante.",
-      "- espuma con base de fécula: Ejemplo: Patata, maicena...",
-      "- espuma con base de huevo: puedes utilizar las claras o el."
-    ],
-    "fecha": "2026-11-15",
-    "imagen": "img/sifon-y-espumas.jpg"
-  },
-  {
     "id": "salsa-barbacoa-monasterio",
     "titulo": "Salsa Barbacoa",
     "categoria": "Monasterio de Piedra",
