@@ -18606,44 +18606,6 @@
     "imagen": "img/piruleta-galleta-crujiente-de-queso.jpg"
   },
   {
-    "id": "rebozado-a-la-andaluza",
-    "titulo": "Rebozado a la Andaluza",
-    "volumen": 17,
-    "categoria": "Rebozados y empanados",
-    "ingredientes": [
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Harina de trigo",
-        "nota": "a partes iguales con la de garbanzo",
-        "texto": "según necesidad"
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Harina de garbanzo",
-        "nota": "a partes iguales con la de trigo",
-        "texto": "según necesidad"
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Pimentón",
-        "nota": "al gusto",
-        "gusto": true
-      }
-    ],
-    "pasos": [
-      "Seca bien el pescado, el calamar o la gamba y sálalo.",
-      "Mezcla las harinas y el pimentón. Pasa el producto por la mezcla y sacude bien el exceso.",
-      "Fríe inmediatamente en aceite abundante y bien caliente, sin pasar por huevo."
-    ],
-    "raciones": 4,
-    "racionesEstimadas": false,
-    "imagen": "img/rebozado-a-la-andaluza.jpg",
-    "notas": "Esta técnica no lleva huevo; la harina de garbanzo la hace más crujiente. La cantidad depende del producto a rebozar."
-  },
-  {
     "id": "tempura",
     "titulo": "Tempura",
     "volumen": 17,
