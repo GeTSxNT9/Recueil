@@ -6327,46 +6327,6 @@
     "imagen": "img/brandada-de-bacalao.jpg"
   },
   {
-    "id": "carpaccio-de-gambas",
-    "titulo": "Carpaccio de Gambas",
-    "volumen": 8,
-    "categoria": "Mariscos y moluscos",
-    "ingredientes": [
-      {
-        "cantidad": 100.0,
-        "unidad": "g",
-        "nombre": "Colas de gambas congeladas"
-      },
-      {
-        "cantidad": 0.5,
-        "unidad": "ud",
-        "nombre": "Limón (zumo)"
-      },
-      {
-        "cantidad": 10.0,
-        "unidad": "cl",
-        "nombre": "Mayonesa de soja"
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Hiervas: Perejil, cilantro, pimienta molida…",
-        "gusto": true
-      }
-    ],
-    "pasos": [
-      "Pela las gambas y quítale el intestino.",
-      "Engrasa un papel de horno con aceite de oliva, coloca las gambas en el centro del papel haciendo un círculo y cúbrelo con otro papel de horno engrasado.",
-      "Colócalo en una base sólida y aplástalo hasta llegar al tamaño del plato en el que se vaya a emplatar y se introduce en el congelador.",
-      "Cuando se vaya a consumir, quita el papel superior, vuélcalo en el plato, retira el papel que falta y se aliña."
-    ],
-    "raciones": 2,
-    "racionesEstimadas": false,
-    "_old": 2,
-    "racionesCalculadas": true,
-    "imagen": "img/carpaccio-de-gambas.jpg"
-  },
-  {
     "id": "cazon-en-adobo",
     "titulo": "Cazón en Adobo",
     "volumen": 8,
