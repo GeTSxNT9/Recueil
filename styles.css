@@ -319,3 +319,50 @@ main{max-width:1180px;margin:0 auto;padding:0 1.25rem 6rem}
 @media print{.zona-borrar,.top,.mas{display:none!important}.detalle .ingredientes,.detalle .pasos,.detalle .notas{box-shadow:none!important;background:none!important;border-radius:0!important}.detalle .grande .in{box-shadow:none!important}.github-overlay{display:none!important}}
 .campo input:focus{outline-offset:-2px}
 @media(max-width:560px){.barra .texto{font-size:.88rem;letter-spacing:0;text-transform:none;padding:.45rem .8rem}}
+
+/* ===== Composición centrada ===== */
+.intro{text-align:center;padding:2rem 0 .75rem}
+.intro h1{font-size:clamp(2.8rem,11vw,4.6rem);letter-spacing:-.04em}
+.lema{font-size:1.1rem;margin:.4rem 0 1.5rem}
+#buscar{margin-inline:auto;max-width:620px;padding-block:.9rem;border-radius:999px;font-size:1.02rem}
+.filtros{justify-content:center;padding-top:1.25rem}
+.chips{justify-content:center}
+.herramientas{flex-direction:column;justify-content:center;gap:.9rem;padding:.75rem 0 1.25rem}
+.ctrl{justify-content:center}
+.cuenta{text-align:center}
+.rejilla.lista{margin-inline:auto}
+
+/* Tarjetas */
+.tarjeta{text-align:center}
+.tarjeta .sello{margin-top:1rem}
+.tarjeta h2{font-size:1.05rem;margin-top:.3rem}
+.tarjeta .meta{margin-bottom:0}
+.tarjeta>:last-child{margin-bottom:1.15rem}
+.rejilla .tarjeta:nth-child(n){animation:aparece-tarjeta .5s var(--ease) both}
+@keyframes aparece-tarjeta{from{opacity:0;transform:translateY(10px)}}
+
+/* Ficha */
+.ficha{text-align:center;padding-top:2rem}
+.ficha .sello{display:inline-block;margin:0 0 1rem;padding:.3rem .85rem;border-radius:999px;background:color-mix(in srgb,var(--acento) 11%,transparent);color:var(--acento);letter-spacing:.07em}
+.ficha h2{font-size:clamp(2.2rem,8vw,3.6rem);margin:0 auto .9rem;max-width:16ch}
+.ficha .datos{font-size:1rem;margin-bottom:.2rem}
+.ficha .descripcion{margin:1.25rem auto 0;font-size:1.12rem}
+.grande{margin-top:2rem}
+.grande .in{border-radius:28px;box-shadow:var(--sombra-alta)}
+.ficha .sec{text-align:center;margin:3rem 0 1.25rem}
+.ficha .sec h3{font-size:1.6rem;letter-spacing:-.025em}
+.escalador{margin-inline:auto;display:flex;width:max-content;max-width:100%}
+.ingredientes,.pasos,.notas{text-align:left}
+.notas p{margin-inline:auto}
+.zona-borrar{margin-top:4rem}
+
+/* Hojas y diálogos */
+.hoja-filtros .sec,.hoja-filtros .sec h3{text-align:center}
+.pie-filtros{justify-content:center;gap:.75rem}
+.pie-filtros .boton{min-width:9rem}
+.el-titulo{text-align:center}
+.cuerpo-filtros>.dlg-texto,.cuerpo-filtros>p{text-align:center}
+.el-lista{text-align:left;display:inline-block}
+.cuerpo-filtros .el-lista{display:block;max-width:26rem;margin-inline:auto}
+.datos-acciones{justify-content:center}
+.compra-intro{text-align:center}
