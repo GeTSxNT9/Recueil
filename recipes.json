@@ -1,59 +1,5 @@
 [
   {
-    "id": "berenjena-a-la-miel",
-    "titulo": "Berenjena a la Miel",
-    "volumen": 1,
-    "categoria": "Verduras salteadas, fritas y cocidas",
-    "ingredientes": [
-      {
-        "cantidad": 2.0,
-        "unidad": "ud",
-        "nombre": "Berenjena"
-      },
-      {
-        "cantidad": 0.25,
-        "unidad": "L",
-        "nombre": "Leche, gaseosa o agua con gas"
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Harina de trigo",
-        "gusto": true
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Aceite de oliva",
-        "gusto": true
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Sal",
-        "gusto": true
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Miel",
-        "gusto": true
-      }
-    ],
-    "pasos": [
-      "Lava las berenjenas y córtalas en láminas o en bastones.",
-      "Sumérgelas durante 30 minutos en la leche (para quitar la acidez de la berenjena) o en gaseosa con sal.",
-      "Escúrrelas y rebózalas con la harina.",
-      "Fríelas en aceite muy caliente, en pequeñas tandas.",
-      "Colócalas en un plato y echa un chorro de miel por encima, o sirve la miel aparte en un recipiente."
-    ],
-    "raciones": 2,
-    "racionesEstimadas": false,
-    "_old": 4,
-    "racionesCalculadas": true,
-    "imagen": "img/berenjena-a-la-miel.jpg"
-  },
-  {
     "id": "escalivada",
     "titulo": "Escalivada",
     "volumen": 1,
