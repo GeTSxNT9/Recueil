@@ -55,7 +55,7 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/escalivada.jpg",
-    "notas": "Sirve la escalivada a temperatura ambiente con un buen chorro de aceite de oliva virgen extra; está aún mejor al día siguiente. El tiempo de asado depende del tamaño de las verduras: están listas cuando la piel se ennegrece y la carne cede al pincharla."
+    "notas": "Sirve la escalivada a temperatura ambiente con un buen chorro de aceite de oliva virgen extra; está aún mejor al día siguiente. El tiempo de asado depende del tamaño de las verduras: están listas cuando la piel se ennegrece y la carne cede al pincharla"
   },
   {
     "id": "fritada",
@@ -112,7 +112,7 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/fritada.jpg",
-    "notas": "Fríe cada verdura por separado y escúrrela sobre papel absorbente: así conserva su textura y la fritada no queda aceitosa."
+    "notas": "Fríe cada verdura por separado y escúrrela sobre papel absorbente: así conserva su textura y la fritada no queda aceitosa"
   },
   {
     "id": "hamburguesa-de-soja-texturizada",
@@ -315,7 +315,7 @@
     "imagen": "img/kimchi.jpg",
     "_old": 6,
     "racionesCalculadas": true,
-    "notas": "Deja fermentar el kimchi a temperatura ambiente uno o dos días y guárdalo después en la nevera, en un bote bien cerrado: su sabor se intensifica con los días."
+    "notas": "Deja fermentar el kimchi a temperatura ambiente uno o dos días y guárdalo después en la nevera, en un bote bien cerrado: su sabor se intensifica con los días"
   },
   {
     "id": "menestra-de-verduras",
@@ -387,7 +387,7 @@
     "_old": 8,
     "racionesCalculadas": true,
     "imagen": "img/menestra-de-verduras.jpg",
-    "notas": "Cambia las verduras según la temporada. Puedes añadir caldo de carne o tomate triturado. Su equivalente francés es el panaché."
+    "notas": "Cambia las verduras según la temporada. Puedes añadir caldo de carne o tomate triturado. Su equivalente francés es el panaché"
   },
   {
     "id": "panache",
@@ -480,7 +480,7 @@
     "_old": 5,
     "racionesCalculadas": true,
     "imagen": "img/papas-arrugas-con-mojo-verde-y-mojo-picon.jpg",
-    "notas": "Agita la olla en lugar de remover, para que las patatas no se rompan. Sírvelas con mojo rojo y mojo verde (Volumen 16)."
+    "notas": "Agita la olla en lugar de remover, para que las patatas no se rompan. Sírvelas con mojo rojo y mojo verde (Volumen 16)"
   },
   {
     "id": "patatas-a-la-importancia",
@@ -569,7 +569,7 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/patatas-a-la-importancia.jpg",
-    "notas": "Receta tradicional de origen palentino. Muchas versiones añaden azafrán al caldo."
+    "notas": "Receta tradicional de origen palentino. Muchas versiones añaden azafrán al caldo"
   },
   {
     "id": "patatas-a-la-riojana",
@@ -777,7 +777,7 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/patatas-hasselback-con-creme-fraiche-sazonada.jpg",
-    "notas": "Apoya cada patata entre dos palillos o cucharas de madera antes de cortarla: así el cuchillo no atraviesa la base. El MSG es opcional."
+    "notas": "Apoya cada patata entre dos palillos o cucharas de madera antes de cortarla: así el cuchillo no atraviesa la base. El MSG es opcional"
   },
   {
     "id": "patatas-revolconas",
@@ -1004,7 +1004,7 @@
   },
   {
     "id": "tartiflette-o-tartifflette",
-    "titulo": "Tartiflette - (Gratinado de patata, bacon y queso)",
+    "titulo": "Tartiflette",
     "volumen": 1,
     "categoria": "Patatas",
     "ingredientes": [
@@ -1067,7 +1067,8 @@
     "_old": 7,
     "racionesCalculadas": true,
     "imagen": "img/tartiflette-o-tartifflette.jpg",
-    "notas": "Tradicionalmente se prepara con queso reblochon. Para que la patata quede bien tierna, puedes cocerla antes con piel y hornearla a 180-200 °C durante 20-30 minutos."
+    "notas": "Tradicionalmente se prepara con queso reblochon. Para que la patata quede bien tierna, puedes cocerla antes con piel y hornearla a 180-200 °C durante 20-30 minutos",
+    "descripcion": "Gratinado de patata, bacon y queso"
   },
   {
     "id": "tumbet",
@@ -1128,7 +1129,7 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/tumbet.jpg",
-    "notas": "Algunas versiones lo terminan en el horno."
+    "notas": "Algunas versiones lo terminan en el horno"
   },
   {
     "id": "alubias-estofadas-en-blanco",
@@ -1264,7 +1265,7 @@
   },
   {
     "id": "dhal-curri-de-lentejas-y-coco",
-    "titulo": "Dhal - (Curry de lentejas y coco)",
+    "titulo": "Dhal",
     "volumen": 2,
     "categoria": "Lentejas",
     "ingredientes": [
@@ -1329,7 +1330,8 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/dhal-curri-de-lentejas-y-coco.jpg"
+    "imagen": "img/dhal-curri-de-lentejas-y-coco.jpg",
+    "descripcion": "Curry de lentejas y coco"
   },
   {
     "id": "fabada-asturiana",
@@ -2095,7 +2097,7 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/arroz-a-la-zamorana.jpg",
-    "notas": "El arroz debe quedar con un punto gelatinoso. Puedes añadir también chorizo, salchichas, oreja y manitas."
+    "notas": "El arroz debe quedar con un punto gelatinoso. Puedes añadir también chorizo, salchichas, oreja y manitas"
   },
   {
     "id": "paella-valenciana",
@@ -2559,7 +2561,7 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/fideua-de-sepia-y-gambas.jpg",
-    "notas": "No remuevas la fideuá una vez añadido el caldo: así se forma la capa tostada de fideos de la superficie."
+    "notas": "No remuevas la fideuá una vez añadido el caldo: así se forma la capa tostada de fideos de la superficie"
   },
   {
     "id": "gnocchi",
@@ -2695,7 +2697,7 @@
     "_old": 4,
     "racionesCalculadas": false,
     "imagen": "img/padthai.jpg",
-    "notas": "Sirve el pad thai recién hecho. La salsa tradicional suele llevar tamarindo, salsa de pescado y azúcar."
+    "notas": "Sirve el pad thai recién hecho. La salsa tradicional suele llevar tamarindo, salsa de pescado y azúcar"
   },
   {
     "id": "pasta-casera",
@@ -2736,7 +2738,7 @@
     "_old": 1,
     "racionesCalculadas": true,
     "imagen": "img/pasta-casera.jpg",
-    "notas": "Deja reposar la masa tapada unos 30 minutos antes de estirarla: se vuelve más elástica y fácil de trabajar."
+    "notas": "Deja reposar la masa tapada unos 30 minutos antes de estirarla: se vuelve más elástica y fácil de trabajar"
   },
   {
     "id": "tofu-marinado-con-tallarines",
@@ -3040,7 +3042,7 @@
     "imagen": "img/salsa-carbonara.jpg",
     "_old": 4,
     "racionesCalculadas": true,
-    "notas": "Aparta la sartén del fuego antes de añadir el huevo para que no cuaje."
+    "notas": "Aparta la sartén del fuego antes de añadir el huevo para que no cuaje"
   },
   {
     "id": "albondigas-en-salsa-de-almendras",
@@ -3287,7 +3289,7 @@
     "_old": 9,
     "racionesCalculadas": true,
     "imagen": "img/albondigas-almondigas.jpg",
-    "notas": "Puedes añadir cebolla y zanahoria. Con setas y tocino curado se conoce como «a la cazadora»."
+    "notas": "Puedes añadir cebolla y zanahoria. Con setas y tocino curado se conoce como «a la cazadora»"
   },
   {
     "id": "cachopo-asturiano",
@@ -4794,7 +4796,7 @@
   },
   {
     "id": "blefl-sk",
-    "titulo": "Æbleflæsk - (Cerdo con manzana)",
+    "titulo": "Æbleflæsk",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
     "ingredientes": [
@@ -4848,7 +4850,8 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/blefl-sk.jpg"
+    "imagen": "img/blefl-sk.jpg",
+    "descripcion": "Cerdo con manzana"
   },
   {
     "id": "alitas-de-pollo-a-la-coca-cola",
@@ -4958,7 +4961,7 @@
     "imagen": "img/codorniz-a-la-naranja.jpg",
     "_old": 2,
     "racionesCalculadas": true,
-    "notas": "Calcula 2 codornices por persona."
+    "notas": "Calcula 2 codornices por persona"
   },
   {
     "id": "conejo-escabechado",
@@ -5051,7 +5054,7 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/conejo-escabechado.jpg",
-    "notas": "La cebolla es opcional: aporta agua y azúcar, y acorta la duración del escabeche; si la usas, cocínala bien."
+    "notas": "La cebolla es opcional: aporta agua y azúcar, y acorta la duración del escabeche; si la usas, cocínala bien"
   },
   {
     "id": "escabeche-suave-de-pollo-y-seta-de-chopo",
@@ -5489,7 +5492,7 @@
     "_old": 6,
     "racionesCalculadas": true,
     "imagen": "img/pollo-al-chilindron.jpg",
-    "notas": "Calcula 2 jamoncitos por persona."
+    "notas": "Calcula 2 jamoncitos por persona"
   },
   {
     "id": "pollo-al-limon",
@@ -5737,7 +5740,7 @@
     "imagen": "img/pollo-korma.jpg",
     "_old": 3,
     "racionesCalculadas": true,
-    "notas": "Añade el curry poco a poco y prueba: la cantidad de la receta es generosa y puede resultar intensa."
+    "notas": "Añade el curry poco a poco y prueba: la cantidad de la receta es generosa y puede resultar intensa"
   },
   {
     "id": "rulos-de-pollo-y-bacon",
@@ -6258,7 +6261,7 @@
     "racionesEstimadas": false,
     "imagen": "img/cazon-en-adobo.jpg",
     "racionesCalculadas": false,
-    "notas": "Deja macerar el cazón en el adobo en la nevera, tapado, durante varias horas antes de enharinarlo y freírlo."
+    "notas": "Deja macerar el cazón en el adobo en la nevera, tapado, durante varias horas antes de enharinarlo y freírlo"
   },
   {
     "id": "lubina-en-salsa-verde-de-borraja",
@@ -6414,7 +6417,7 @@
   },
   {
     "id": "merluza-a-la-vasca-o-koskera",
-    "titulo": "Merluza a la Vasca - (Koskera)",
+    "titulo": "Merluza a la Vasca",
     "volumen": 8,
     "categoria": "Pescados blancos",
     "ingredientes": [
@@ -6493,7 +6496,8 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/merluza-a-la-vasca-o-koskera.jpg"
+    "imagen": "img/merluza-a-la-vasca-o-koskera.jpg",
+    "descripcion": "Koskera"
   },
   {
     "id": "merluza-gratinada-con-alioli-en-salsa-de-piquillos",
@@ -6718,7 +6722,7 @@
     "_old": 5,
     "racionesCalculadas": true,
     "imagen": "img/tajine-de-sepia.jpg",
-    "notas": "El tajín es una olla de barro de forma cónica, con un orificio en la parte superior, típica de Marruecos. Se usa para guisar."
+    "notas": "El tajín es una olla de barro de forma cónica, con un orificio en la parte superior, típica de Marruecos. Se usa para guisar"
   },
   {
     "id": "trucha-en-escabeche-de-citricos",
@@ -7576,7 +7580,7 @@
     "_old": 10,
     "racionesCalculadas": true,
     "imagen": "img/ramen.jpg",
-    "notas": "Puedes completarlo con escamas de pescado, pato, panceta curada, lomo de cerdo, cebollino, brotes de bambú, pasta miso o naruto maki."
+    "notas": "Puedes completarlo con escamas de pescado, pato, panceta curada, lomo de cerdo, cebollino, brotes de bambú, pasta miso o naruto maki"
   },
   {
     "id": "salmorejo",
@@ -8049,7 +8053,7 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/ensalada-de-coliflor-y-naranja.jpg",
-    "notas": "Prepara la vinagreta con 3 partes de aceite por 1 de vinagre y aliña justo antes de servir."
+    "notas": "Prepara la vinagreta con 3 partes de aceite por 1 de vinagre y aliña justo antes de servir"
   },
   {
     "id": "ensalada-de-garbanzos-y-morcilla",
@@ -8274,7 +8278,7 @@
   },
   {
     "id": "kartoffelsalat",
-    "titulo": "Kartoffelsalat - (Ensalada alemana de patata)",
+    "titulo": "Kartoffelsalat",
     "volumen": 10,
     "categoria": "Ensaladas",
     "ingredientes": [
@@ -8336,11 +8340,12 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/kartoffelsalat.jpg"
+    "imagen": "img/kartoffelsalat.jpg",
+    "descripcion": "Ensalada alemana de patata"
   },
   {
     "id": "pipirana",
-    "titulo": "Pipirana - (Ensalada andaluza de tomate y pimiento)",
+    "titulo": "Pipirana",
     "volumen": 10,
     "categoria": "Ensaladas",
     "ingredientes": [
@@ -8400,11 +8405,12 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pipirana.jpg"
+    "imagen": "img/pipirana.jpg",
+    "descripcion": "Ensalada andaluza de tomate y pimiento"
   },
   {
     "id": "rin-ran-de-bacalao",
-    "titulo": "Rin Ran de Bacalao - (Ensalada de bacalao y ñoras)",
+    "titulo": "Rin Ran de Bacalao",
     "volumen": 10,
     "categoria": "Ensaladas",
     "ingredientes": [
@@ -8452,11 +8458,12 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/rin-ran-de-bacalao.jpg"
+    "imagen": "img/rin-ran-de-bacalao.jpg",
+    "descripcion": "Ensalada de bacalao y ñoras"
   },
   {
     "id": "tabule",
-    "titulo": "Tabulé - (Ensalada de cuscús)",
+    "titulo": "Tabulé",
     "volumen": 10,
     "categoria": "Ensaladas",
     "ingredientes": [
@@ -8517,11 +8524,12 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/tabule.jpg"
+    "imagen": "img/tabule.jpg",
+    "descripcion": "Ensalada de cuscús"
   },
   {
     "id": "zorongollo",
-    "titulo": "Zorongollo - (Ensalada extremeña de pimientos asados)",
+    "titulo": "Zorongollo",
     "volumen": 10,
     "categoria": "Ensaladas",
     "ingredientes": [
@@ -8582,7 +8590,8 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/zorongollo.jpg"
+    "imagen": "img/zorongollo.jpg",
+    "descripcion": "Ensalada extremeña de pimientos asados"
   },
   {
     "id": "bomba-de-patata",
@@ -9437,12 +9446,12 @@
     "_old": 12,
     "racionesCalculadas": true,
     "imagen": "img/pate-de-sardinas.jpg",
-    "notas": "Sirve el paté bien frío, sobre pan tostado.",
+    "notas": "Sirve el paté bien frío, sobre pan tostado",
     "tipo": "Entrantes y aperitivos / Aperitivos"
   },
   {
     "id": "pigs-in-a-blanket",
-    "titulo": "Pigs in a Blanket - (Salchichas envueltas en masa)",
+    "titulo": "Pigs in a Blanket",
     "volumen": 11,
     "categoria": "Fritos y bocaditos",
     "ingredientes": [
@@ -9505,7 +9514,8 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": true,
-    "imagen": "img/pigs-in-a-blanket.jpg"
+    "imagen": "img/pigs-in-a-blanket.jpg",
+    "descripcion": "Salchichas envueltas en masa"
   },
   {
     "id": "pimientos-rellenos-de-tortilla-de-patata",
@@ -9676,7 +9686,7 @@
     "imagen": "img/rollitos-de-primavera.jpg",
     "_old": 6,
     "racionesCalculadas": true,
-    "notas": "Puedes sustituir la pasta wonton por pasta filo."
+    "notas": "Puedes sustituir la pasta wonton por pasta filo"
   },
   {
     "id": "rollitos-vietnamitas",
@@ -9734,7 +9744,7 @@
     "_old": 3,
     "racionesCalculadas": true,
     "imagen": "img/rollitos-vietnamitas.jpg",
-    "notas": "Moja los papeles de arroz solo un minuto en agua fría: si se pasan, se rompen al enrollar."
+    "notas": "Moja los papeles de arroz solo un minuto en agua fría: si se pasan, se rompen al enrollar"
   },
   {
     "id": "tortilla-espanola",
@@ -9990,7 +10000,7 @@
   },
   {
     "id": "bobotie",
-    "titulo": "Bobotie - (Pastel de carne sudafricano)",
+    "titulo": "Bobotie",
     "volumen": 12,
     "categoria": "Quiches y tartas saladas",
     "ingredientes": [
@@ -10065,7 +10075,8 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/bobotie.jpg"
+    "imagen": "img/bobotie.jpg",
+    "descripcion": "Pastel de carne sudafricano"
   },
   {
     "id": "coca",
@@ -10104,7 +10115,7 @@
     "_old": 3,
     "racionesCalculadas": true,
     "imagen": "img/coca.jpg",
-    "notas": "Si la haces con masa madre, usa 600 g de masa madre y 20 g de sal."
+    "notas": "Si la haces con masa madre, usa 600 g de masa madre y 20 g de sal"
   },
   {
     "id": "crepes-de-trigueros-con-jamon",
@@ -10417,7 +10428,7 @@
   },
   {
     "id": "pan-prenao",
-    "titulo": "Pan Preñao - (Pan relleno de chorizo)",
+    "titulo": "Pan Preñao",
     "volumen": 12,
     "categoria": "Panes y crepes rellenos",
     "ingredientes": [
@@ -10459,11 +10470,12 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pan-prenao.jpg"
+    "imagen": "img/pan-prenao.jpg",
+    "descripcion": "Pan relleno de chorizo"
   },
   {
     "id": "pastela",
-    "titulo": "Pastela - (Pastel marroquí de pollo y almendras)",
+    "titulo": "Pastela",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
     "ingredientes": [
@@ -10549,7 +10561,8 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/pastela.jpg"
+    "imagen": "img/pastela.jpg",
+    "descripcion": "Pastel marroquí de pollo y almendras"
   },
   {
     "id": "pastelillo-de-pollo-a-la-aragonesa",
@@ -10725,7 +10738,7 @@
   },
   {
     "id": "spanakopita",
-    "titulo": "Spanakopita - (Pastel griego de espinacas y queso feta)",
+    "titulo": "Spanakopita",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
     "ingredientes": [
@@ -10806,11 +10819,12 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/spanakopita.jpg",
-    "notas": "Escurre bien las espinacas, apretándolas con las manos, para que la masa no quede húmeda."
+    "notas": "Escurre bien las espinacas, apretándolas con las manos, para que la masa no quede húmeda",
+    "descripcion": "Pastel griego de espinacas y queso feta"
   },
   {
     "id": "arepas",
-    "titulo": "Arepas - (Tortas de maíz)",
+    "titulo": "Arepas",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
     "ingredientes": [
@@ -10846,7 +10860,8 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/arepas.jpg"
+    "imagen": "img/arepas.jpg",
+    "descripcion": "Tortas de maíz"
   },
   {
     "id": "baguette",
@@ -11258,7 +11273,7 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/hojaldre.jpg",
-    "notas": "Porcentajes sobre la masa: harina 41 %, sal 0,5 %, agua 25,5 % y margarina 33 %. Margarina = vegetal; mantequilla = animal; manteca = cerdo."
+    "notas": "Porcentajes sobre la masa: harina 41 %, sal 0,5 %, agua 25,5 % y margarina 33 %. Margarina = vegetal; mantequilla = animal; manteca = cerdo"
   },
   {
     "id": "masa-de-empanada",
@@ -11313,7 +11328,7 @@
     "_old": 8,
     "racionesCalculadas": true,
     "imagen": "img/masa-de-empanada.jpg",
-    "notas": "Si la masa queda blanda, reduce un poco el agua."
+    "notas": "Si la masa queda blanda, reduce un poco el agua"
   },
   {
     "id": "masa-de-gyoza",
@@ -11398,7 +11413,7 @@
   },
   {
     "id": "masa-de-pizza-napolitana-65-hidr",
-    "titulo": "Masa de Pizza Napolitana - (65 % de hidratación)",
+    "titulo": "Masa de Pizza Napolitana",
     "volumen": 13,
     "categoria": "Pizzas y focaccias",
     "ingredientes": [
@@ -11444,7 +11459,8 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/masa-de-pizza-napolitana-65-hidr.jpg"
+    "imagen": "img/masa-de-pizza-napolitana-65-hidr.jpg",
+    "descripcion": "65 % de hidratación"
   },
   {
     "id": "masa-quebrada-sablee",
@@ -11838,7 +11854,7 @@
   },
   {
     "id": "totopos",
-    "titulo": "Totopos - (Chips de maíz)",
+    "titulo": "Totopos",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
     "ingredientes": [
@@ -11895,7 +11911,8 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/totopos.jpg"
+    "imagen": "img/totopos.jpg",
+    "descripcion": "Chips de maíz"
   },
   {
     "id": "almendras-garrapinadas",
@@ -12542,7 +12559,7 @@
     "_old": 3,
     "racionesCalculadas": true,
     "imagen": "img/bizcocho-de-sifon.jpg",
-    "notas": "El bizcocho se cuece en vasos de plástico, que sirven de molde."
+    "notas": "El bizcocho se cuece en vasos de plástico, que sirven de molde"
   },
   {
     "id": "bizcocho",
@@ -12737,7 +12754,7 @@
   },
   {
     "id": "briouats-de-frutos-secos",
-    "titulo": "Briouats de Frutos Secos - (Pastelitos marroquíes)",
+    "titulo": "Briouats de Frutos Secos",
     "volumen": 14,
     "categoria": "Confitería y dulces",
     "ingredientes": [
@@ -12790,7 +12807,8 @@
     "racionesEstimadas": false,
     "imagen": "img/briouats-de-frutos-secos.jpg",
     "_old": 4,
-    "racionesCalculadas": true
+    "racionesCalculadas": true,
+    "descripcion": "Pastelitos marroquíes"
   },
   {
     "id": "brownie",
@@ -13088,11 +13106,11 @@
     "_old": 12,
     "racionesCalculadas": true,
     "imagen": "img/carrot-cake.jpg",
-    "notas": "Deja enfriar el bizcocho por completo antes de cubrirlo con el frosting para que no se derrita."
+    "notas": "Deja enfriar el bizcocho por completo antes de cubrirlo con el frosting para que no se derrita"
   },
   {
     "id": "casadiellas",
-    "titulo": "Casadiellas - (Empanadillas dulces asturianas de nueces)",
+    "titulo": "Casadiellas",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
     "ingredientes": [
@@ -13174,7 +13192,8 @@
     "racionesEstimadas": false,
     "imagen": "img/casadiellas.jpg",
     "_old": 8,
-    "racionesCalculadas": true
+    "racionesCalculadas": true,
+    "descripcion": "Empanadillas dulces asturianas de nueces"
   },
   {
     "id": "chantilly",
@@ -13585,7 +13604,7 @@
     "imagen": "img/crema-inglesa.jpg",
     "_old": 4,
     "racionesCalculadas": true,
-    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela."
+    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela"
   },
   {
     "id": "crema-pastelera",
@@ -13631,7 +13650,7 @@
     "imagen": "img/crema-pastelera.jpg",
     "_old": 4,
     "racionesCalculadas": true,
-    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela."
+    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela"
   },
   {
     "id": "crepes",
@@ -13760,7 +13779,7 @@
   },
   {
     "id": "dorayaki",
-    "titulo": "Dorayaki - (Pastelitos japoneses rellenos de judía dulce)",
+    "titulo": "Dorayaki",
     "volumen": 14,
     "categoria": "Bollería y galletas",
     "ingredientes": [
@@ -13836,7 +13855,8 @@
     "racionesEstimadas": false,
     "imagen": "img/dorayaki.jpg",
     "_old": 6,
-    "racionesCalculadas": true
+    "racionesCalculadas": true,
+    "descripcion": "Pastelitos japoneses rellenos de judía dulce"
   },
   {
     "id": "dulce-real",
@@ -13922,7 +13942,7 @@
   },
   {
     "id": "filloas",
-    "titulo": "Filloas - (Crepes gallegos)",
+    "titulo": "Filloas",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
     "ingredientes": [
@@ -13967,7 +13987,8 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": false,
-    "imagen": "img/filloas.jpg"
+    "imagen": "img/filloas.jpg",
+    "descripcion": "Crepes gallegos"
   },
   {
     "id": "flan-de-huevo",
@@ -14058,7 +14079,7 @@
     "imagen": "img/flan-de-huevo-y-nata.jpg",
     "_old": 7,
     "racionesCalculadas": true,
-    "notas": "Deja enfriar el flan y guárdalo varias horas en la nevera antes de desmoldar; pasa un cuchillo fino por el borde del molde para despegarlo."
+    "notas": "Deja enfriar el flan y guárdalo varias horas en la nevera antes de desmoldar; pasa un cuchillo fino por el borde del molde para despegarlo"
   },
   {
     "id": "flan-de-queso",
@@ -14109,11 +14130,11 @@
     "imagen": "img/flan-de-queso.jpg",
     "_old": 6,
     "racionesCalculadas": true,
-    "notas": "Deja enfriar el flan y guárdalo varias horas en la nevera antes de desmoldar; pasa un cuchillo fino por el borde del molde para despegarlo."
+    "notas": "Deja enfriar el flan y guárdalo varias horas en la nevera antes de desmoldar; pasa un cuchillo fino por el borde del molde para despegarlo"
   },
   {
     "id": "flao-ibicenco",
-    "titulo": "Flaó Ibicenco - (Tarta ibicenca de queso)",
+    "titulo": "Flaó Ibicenco",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
     "ingredientes": [
@@ -14189,11 +14210,12 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/flao-ibicenco.jpg"
+    "imagen": "img/flao-ibicenco.jpg",
+    "descripcion": "Tarta ibicenca de queso"
   },
   {
     "id": "hotteok",
-    "titulo": "Hotteok - (Tortitas rellenas coreanas)",
+    "titulo": "Hotteok",
     "volumen": 14,
     "categoria": "Bollería y galletas",
     "ingredientes": [
@@ -14296,11 +14318,12 @@
     "racionesEstimadas": false,
     "_old": 9,
     "racionesCalculadas": true,
-    "imagen": "img/hotteok.jpg"
+    "imagen": "img/hotteok.jpg",
+    "descripcion": "Tortitas rellenas coreanas"
   },
   {
     "id": "intxaursaltsa",
-    "titulo": "Intxaursaltsa - (Crema vasca de nueces)",
+    "titulo": "Intxaursaltsa",
     "volumen": 14,
     "categoria": "Confitería y dulces",
     "ingredientes": [
@@ -14335,7 +14358,8 @@
     "racionesEstimadas": false,
     "imagen": "img/intxaursaltsa.jpg",
     "_old": 11,
-    "racionesCalculadas": true
+    "racionesCalculadas": true,
+    "descripcion": "Crema vasca de nueces"
   },
   {
     "id": "leche-frita",
@@ -14408,7 +14432,7 @@
   },
   {
     "id": "lemon-curd",
-    "titulo": "Lemon Curd - (Crema de limón)",
+    "titulo": "Lemon Curd",
     "volumen": 14,
     "categoria": "Cremas dulces",
     "ingredientes": [
@@ -14443,7 +14467,8 @@
     "racionesEstimadas": false,
     "imagen": "img/lemon-curd.jpg",
     "_old": 2,
-    "racionesCalculadas": true
+    "racionesCalculadas": true,
+    "descripcion": "Crema de limón"
   },
   {
     "id": "magdalenas-naturales",
@@ -14612,7 +14637,7 @@
     "imagen": "img/merengue-frances.jpg",
     "_old": 2,
     "racionesCalculadas": true,
-    "notas": "Unas gotas de limón, de vinagre o un poco de cremor tártaro estabilizan las claras y mejoran el merengue."
+    "notas": "Unas gotas de limón, de vinagre o un poco de cremor tártaro estabilizan las claras y mejoran el merengue"
   },
   {
     "id": "merengue-italiano",
@@ -14685,11 +14710,11 @@
     "imagen": "img/merengue-suizo.jpg",
     "_old": 2,
     "racionesCalculadas": true,
-    "notas": "Unas gotas de limón, de vinagre o un poco de cremor tártaro estabilizan las claras y mejoran el merengue."
+    "notas": "Unas gotas de limón, de vinagre o un poco de cremor tártaro estabilizan las claras y mejoran el merengue"
   },
   {
     "id": "mochis",
-    "titulo": "Mochis - (Dulces japoneses de arroz glutinoso)",
+    "titulo": "Mochis",
     "volumen": 14,
     "categoria": "Confitería y dulces",
     "ingredientes": [
@@ -14726,7 +14751,8 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/mochis.jpg"
+    "imagen": "img/mochis.jpg",
+    "descripcion": "Dulces japoneses de arroz glutinoso"
   },
   {
     "id": "mousse-limon",
@@ -14782,7 +14808,7 @@
     "_old": 12,
     "racionesCalculadas": true,
     "imagen": "img/mousse-limon.jpg",
-    "notas": "Incorpora la nata montada con movimientos envolventes para que no pierda aire.",
+    "notas": "Incorpora la nata montada con movimientos envolventes para que no pierda aire",
     "tipo": "Postres y repostería / Mousses"
   },
   {
@@ -14834,7 +14860,7 @@
     "_old": 12,
     "racionesCalculadas": true,
     "imagen": "img/mousse-tiramisu.jpg",
-    "notas": "Para convertirla en un tiramisú clásico, sirve la mousse sobre bizcocho empapado en café.",
+    "notas": "Para convertirla en un tiramisú clásico, sirve la mousse sobre bizcocho empapado en café",
     "tipo": "Postres y repostería / Mousses"
   },
   {
@@ -14876,7 +14902,7 @@
     "imagen": "img/natillas.jpg",
     "_old": 9,
     "racionesCalculadas": true,
-    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela."
+    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela"
   },
   {
     "id": "oreo-milk-shake",
@@ -15042,7 +15068,7 @@
     "imagen": "img/pancakes.jpg",
     "_old": 3,
     "racionesCalculadas": true,
-    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela."
+    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela"
   },
   {
     "id": "pancakes-con-sifon",
@@ -15474,7 +15500,7 @@
     "_old": 12,
     "racionesCalculadas": true,
     "imagen": "img/salsa-inglesa.jpg",
-    "notas": "Cocina la crema a 82-84 °C: es el punto en que cubre la cuchara. Si pasa de esa temperatura, se corta.",
+    "notas": "Cocina la crema a 82-84 °C: es el punto en que cubre la cuchara. Si pasa de esa temperatura, se corta",
     "tipo": "Postres y repostería / Cremas dulces"
   },
   {
@@ -16175,7 +16201,7 @@
   },
   {
     "id": "zabaione",
-    "titulo": "Zabaione - (Crema italiana de yema y marsala)",
+    "titulo": "Zabaione",
     "volumen": 14,
     "categoria": "Cremas dulces",
     "ingredientes": [
@@ -16210,7 +16236,8 @@
     "racionesEstimadas": false,
     "imagen": "img/zabaione.jpg",
     "_old": 2,
-    "racionesCalculadas": true
+    "racionesCalculadas": true,
+    "descripcion": "Crema italiana de yema y marsala"
   },
   {
     "id": "bandeja-paisa",
@@ -16297,7 +16324,7 @@
   },
   {
     "id": "causa-limena",
-    "titulo": "Causa Limeña - (Pastel frío de patata y atún)",
+    "titulo": "Causa Limeña",
     "volumen": 15,
     "categoria": "Cocina latinoamericana",
     "ingredientes": [
@@ -16364,7 +16391,8 @@
     "racionesEstimadas": false,
     "_old": 7,
     "racionesCalculadas": true,
-    "imagen": "img/causa-limena.jpg"
+    "imagen": "img/causa-limena.jpg",
+    "descripcion": "Pastel frío de patata y atún"
   },
   {
     "id": "couscous-de-verduras",
@@ -16562,11 +16590,11 @@
     "_old": 4,
     "racionesCalculadas": true,
     "imagen": "img/cuscus.jpg",
-    "notas": "Acompaña con cilantro, perejil, ras el hanout o kefta."
+    "notas": "Acompaña con cilantro, perejil, ras el hanout o kefta"
   },
   {
     "id": "duelos-y-quebrantos",
-    "titulo": "Duelos y Quebrantos - (Huevos con chorizo y tocino)",
+    "titulo": "Duelos y Quebrantos",
     "volumen": 15,
     "categoria": "Cocina regional española",
     "ingredientes": [
@@ -16620,11 +16648,12 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/duelos-y-quebrantos.jpg"
+    "imagen": "img/duelos-y-quebrantos.jpg",
+    "descripcion": "Huevos con chorizo y tocino"
   },
   {
     "id": "farinetas",
-    "titulo": "Farinetas - (Gachas de harina de maíz y trigo)",
+    "titulo": "Farinetas",
     "volumen": 15,
     "categoria": "Cocina regional española",
     "ingredientes": [
@@ -16671,11 +16700,12 @@
     "imagen": "img/farinetas.jpg",
     "_old": 5,
     "racionesCalculadas": true,
-    "notas": "Puedes acompañarlas con longaniza, lomo, chorizo, huevo frito o setas."
+    "notas": "Puedes acompañarlas con longaniza, lomo, chorizo, huevo frito o setas",
+    "descripcion": "Gachas de harina de maíz y trigo"
   },
   {
     "id": "matoke",
-    "titulo": "Matoke - (Guiso ugandés de plátano verde y pollo)",
+    "titulo": "Matoke",
     "volumen": 15,
     "categoria": "Cocina africana",
     "ingredientes": [
@@ -16766,7 +16796,8 @@
     "_old": 2,
     "racionesCalculadas": true,
     "imagen": "img/matoke.jpg",
-    "notas": "El matoke es un puré de plátanos verdes cocidos que se mezcla con carne, especias y verdura. Es un buen acompañamiento."
+    "notas": "El matoke es un puré de plátanos verdes cocidos que se mezcla con carne, especias y verdura. Es un buen acompañamiento",
+    "descripcion": "Guiso ugandés de plátano verde y pollo"
   },
   {
     "id": "migas-al-pastor",
@@ -16829,11 +16860,11 @@
     "imagen": "img/migas-al-pastor.jpg",
     "racionesEstimadas": false,
     "racionesCalculadas": false,
-    "notas": "Puedes acompañar las migas con pimiento, uvas, sardinas, naranja, manzana, piña, chocolate o huevo frito."
+    "notas": "Puedes acompañar las migas con pimiento, uvas, sardinas, naranja, manzana, piña, chocolate o huevo frito"
   },
   {
     "id": "morteruelo",
-    "titulo": "Morteruelo - (Paté de caza manchego)",
+    "titulo": "Morteruelo",
     "volumen": 15,
     "categoria": "Cocina regional española",
     "ingredientes": [
@@ -16915,11 +16946,12 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/morteruelo.jpg"
+    "imagen": "img/morteruelo.jpg",
+    "descripcion": "Paté de caza manchego"
   },
   {
     "id": "shakshuka",
-    "titulo": "Shakshuka - (Huevos en salsa de tomate y pimiento)",
+    "titulo": "Shakshuka",
     "volumen": 15,
     "categoria": "Cocina árabe",
     "ingredientes": [
@@ -17002,7 +17034,8 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/shakshuka.jpg"
+    "imagen": "img/shakshuka.jpg",
+    "descripcion": "Huevos en salsa de tomate y pimiento"
   },
   {
     "id": "sushi",
@@ -17277,7 +17310,7 @@
     "_old": 12,
     "racionesCalculadas": true,
     "imagen": "img/chutney-de-melocoton.jpg",
-    "notas": "Puedes utilizar cualquier otra fruta. Es una especie de mermelada: compota de fruta con otros vegetales, vinagre, picante y especias. No se tritura y es una buena conserva."
+    "notas": "Puedes utilizar cualquier otra fruta. Es una especie de mermelada: compota de fruta con otros vegetales, vinagre, picante y especias. No se tritura y es una buena conserva"
   },
   {
     "id": "guacamole",
@@ -17340,7 +17373,7 @@
     "imagen": "img/guacamole.jpg",
     "_old": 6,
     "racionesCalculadas": true,
-    "notas": "Para evitar que se oxide, cubre la superficie del guacamole con un papel de cocina humedecido, pegado a la piel, y tapa además con film transparente. Guárdalo en la nevera y consúmelo en 24 horas."
+    "notas": "Para evitar que se oxide, cubre la superficie del guacamole con un papel de cocina humedecido, pegado a la piel, y tapa además con film transparente. Guárdalo en la nevera y consúmelo en 24 horas"
   },
   {
     "id": "mojo-rojo",
@@ -17509,7 +17542,7 @@
   },
   {
     "id": "pico-de-gallo",
-    "titulo": "Pico de Gallo - (Salsa fresca mexicana)",
+    "titulo": "Pico de Gallo",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
     "ingredientes": [
@@ -17552,11 +17585,12 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pico-de-gallo.jpg"
+    "imagen": "img/pico-de-gallo.jpg",
+    "descripcion": "Salsa fresca mexicana"
   },
   {
     "id": "salmorreta",
-    "titulo": "Salmorreta - (Salsa de ñoras y tomate)",
+    "titulo": "Salmorreta",
     "volumen": 16,
     "categoria": "Salsas calientes y bases",
     "ingredientes": [
@@ -17595,7 +17629,8 @@
     "racionesEstimadas": false,
     "imagen": "img/salmorreta.jpg",
     "_old": 10,
-    "racionesCalculadas": true
+    "racionesCalculadas": true,
+    "descripcion": "Salsa de ñoras y tomate"
   },
   {
     "id": "salsa-agridulce",
@@ -17758,7 +17793,7 @@
     "imagen": "img/salsa-barbacoa.jpg",
     "_old": 6,
     "racionesCalculadas": true,
-    "notas": "Una pizca de café soluble en el caramelo aporta profundidad y un punto amargo."
+    "notas": "Una pizca de café soluble en el caramelo aporta profundidad y un punto amargo"
   },
   {
     "id": "salsa-bechamel",
@@ -17809,7 +17844,7 @@
     "imagen": "img/salsa-bechamel.jpg",
     "_old": 12,
     "racionesCalculadas": true,
-    "notas": "Puedes sustituir la harina por maicena para conseguir una bechamel más clara."
+    "notas": "Puedes sustituir la harina por maicena para conseguir una bechamel más clara"
   },
   {
     "id": "salsa-brava",
@@ -18242,7 +18277,7 @@
   },
   {
     "id": "tzatziki",
-    "titulo": "Tzatziki - (Salsa griega de yogur y pepino)",
+    "titulo": "Tzatziki",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
     "ingredientes": [
@@ -18292,7 +18327,8 @@
     "racionesEstimadas": false,
     "imagen": "img/tzatziki.jpg",
     "_old": 2,
-    "racionesCalculadas": true
+    "racionesCalculadas": true,
+    "descripcion": "Salsa griega de yogur y pepino"
   },
   {
     "id": "coral",
@@ -18369,7 +18405,7 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/empanado.jpg",
-    "notas": "Orden clásico: harina, huevo y pan rallado. Para un empanado más grueso, repite el paso de huevo y pan rallado."
+    "notas": "Orden clásico: harina, huevo y pan rallado. Para un empanado más grueso, repite el paso de huevo y pan rallado"
   },
   {
     "id": "enharinado",
@@ -18393,7 +18429,7 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/enharinado.jpg",
-    "notas": "No hay proporciones fijas: usa la harina necesaria para cubrir el producto."
+    "notas": "No hay proporciones fijas: usa la harina necesaria para cubrir el producto"
   },
   {
     "id": "espuma-de-pure-de-patatas-con-sifon",
@@ -18449,7 +18485,7 @@
     "_old": 10,
     "racionesCalculadas": true,
     "imagen": "img/espuma-de-pure-de-patatas-con-sifon.jpg",
-    "notas": "Opcional: cura 2 yemas cubriéndolas con una mezcla de 3 partes de sal y 2 de azúcar, y ponlas encima de la espuma de patata."
+    "notas": "Opcional: cura 2 yemas cubriéndolas con una mezcla de 3 partes de sal y 2 de azúcar, y ponlas encima de la espuma de patata"
   },
   {
     "id": "pasta-orly",
@@ -18502,7 +18538,7 @@
   },
   {
     "id": "piruleta-galleta-crujiente-de-queso",
-    "titulo": "Crujiente de Queso - (Piruleta o galleta)",
+    "titulo": "Crujiente de Queso",
     "volumen": 17,
     "categoria": "Decoraciones y crujientes",
     "ingredientes": [
@@ -18535,7 +18571,8 @@
     "racionesEstimadas": false,
     "_old": 11,
     "racionesCalculadas": true,
-    "imagen": "img/piruleta-galleta-crujiente-de-queso.jpg"
+    "imagen": "img/piruleta-galleta-crujiente-de-queso.jpg",
+    "descripcion": "Piruleta o galleta"
   },
   {
     "id": "tempura",
@@ -18571,7 +18608,7 @@
     "imagen": "img/tempura.jpg",
     "_old": 4,
     "racionesCalculadas": true,
-    "notas": "Usa la masa recién hecha y el agua muy fría: la proporción habitual es 1 parte de harina por 2 a 3 de agua."
+    "notas": "Usa la masa recién hecha y el agua muy fría: la proporción habitual es 1 parte de harina por 2 a 3 de agua"
   },
   {
     "id": "salsa-barbacoa-monasterio",
@@ -18689,7 +18726,7 @@
       "Une el sofrito con el caramelo, el tomate frito, la salsa BBQ, el agua y la sal.",
       "Lleva a ebullición y rectifica de sal."
     ],
-    "notas": "Es una receta de producción: usa el escalador de raciones para reducirla a la cantidad que necesites."
+    "notas": "Es una receta de producción: usa el escalador de raciones para reducirla a la cantidad que necesites"
   },
   {
     "id": "argentinas-de-pulled-pork",
@@ -18836,7 +18873,7 @@
       "Hornea a 180 °C de 13 a 15 minutos, hasta que el hojaldre esté dorado y crujiente.",
       "Carga una jeringa con la salsa de mostaza y miel e inyéctala en cada empanada caliente, delante del cliente."
     ],
-    "notas": "Asegura un sellado hermético en el cierre de la empanada para evitar fugas de queso fundido durante el horneado. Mantén el relleno frío antes del montaje: facilita el sellado y evita que el hojaldre se humedezca. Sirve con los palitos orientados hacia el mismo lado."
+    "notas": "Asegura un sellado hermético en el cierre de la empanada para evitar fugas de queso fundido durante el horneado. Mantén el relleno frío antes del montaje: facilita el sellado y evita que el hojaldre se humedezca. Sirve con los palitos orientados hacia el mismo lado"
   },
   {
     "id": "argentinas-vegetarianas",
@@ -18938,7 +18975,7 @@
       "Pon en un vaso batidor el aceite, los piñones, la albahaca y una pizca de sal. Procesa a velocidad media hasta obtener una salsa fina y fluida.",
       "Carga una jeringa con el pesto e inyéctalo en el corazón de cada empanada, delante del comensal."
     ],
-    "notas": "Escurre ligeramente el tomate tras picarlo para que el exceso de jugo no humedezca el hojaldre antes del horneado."
+    "notas": "Escurre ligeramente el tomate tras picarlo para que el exceso de jugo no humedezca el hojaldre antes del horneado"
   },
   {
     "id": "bibimbap-con-vegetales-aragoneses",
@@ -19073,7 +19110,7 @@
       "Lleva a la mesa, sobre una bandeja, las verduras salteadas, la ternera marinada y la yema.",
       "Delante del cliente, añade las verduras, la ternera y la yema sobre el arroz ardiente. Agrega la salsa gochujang al gusto y mezcla con energía, para que el calor de la piedra cocine la carne y la yema."
     ],
-    "notas": "El secreto del plato está en calentar el dolsot hasta que el arroz del fondo forme una capa dorada y crujiente, el nurungji. Sirve el dolsot muy caliente y advierte al comensal de su temperatura."
+    "notas": "El secreto del plato está en calentar el dolsot hasta que el arroz del fondo forme una capa dorada y crujiente, el nurungji. Sirve el dolsot muy caliente y advierte al comensal de su temperatura"
   },
   {
     "id": "bombones-de-mi-cuit-de-foie-gras",
@@ -19166,7 +19203,7 @@
       "Dibuja sobre una bandeja plana rectangular blanca la bandera de Aragón: 5 barras amarillas de mermelada de melocotón alternadas con 4 barras rojas de reducción de Garnacha.",
       "Desmolda los bombones congelados y dispón 5 alineados sobre el plato. Decora con sal negra y acompaña con tostas de pan a la parrilla."
     ],
-    "notas": "Desmolda los bombones directamente congelados para mantener la precisión del relieve. Para comensales celíacos, sustituye el pan por yuca frita crujiente."
+    "notas": "Desmolda los bombones directamente congelados para mantener la precisión del relieve. Para comensales celíacos, sustituye el pan por yuca frita crujiente"
   },
   {
     "id": "brownie-sorpresa",
@@ -19297,7 +19334,7 @@
       "Haz un hueco circular en el centro de cada brownie y rellénalo con una porción generosa de arroz con leche frío.",
       "Coloca el brownie en un recipiente metálico curvo y un molde cilíndrico abierto encima. Vierte la cobertura caliente dentro y cubre con nueces picadas. Retira el cilindro delante del cliente para que fluya el chocolate."
     ],
-    "notas": "Controla el tiempo de horneado a 140 °C para que el brownie quede tierno y húmedo en los bordes. Prepara el arroz con leche con antelación y enfríalo rápidamente en un recipiente poco profundo."
+    "notas": "Controla el tiempo de horneado a 140 °C para que el brownie quede tierno y húmedo en los bordes. Prepara el arroz con leche con antelación y enfríalo rápidamente en un recipiente poco profundo"
   },
   {
     "id": "canastas-de-cochinita-pibil",
@@ -19428,7 +19465,7 @@
       "Fríe las hojas de borraja limpias y secas en aceite a 180 °C de 20 a 30 segundos, hasta que queden crujientes y traslúcidas. Escúrrelas sobre papel absorbente.",
       "Rellena las canastas calientes con la cochinita, corona con la cebolla encurtida, inserta una hoja de borraja frita y termina con un hilo de salsa LOU."
     ],
-    "notas": "Seca perfectamente las hojas de borraja antes de freírlas para evitar salpicaduras y conseguir un crujiente uniforme. Fríe las canastas justo antes del pase para conservar su textura."
+    "notas": "Seca perfectamente las hojas de borraja antes de freírlas para evitar salpicaduras y conseguir un crujiente uniforme. Fríe las canastas justo antes del pase para conservar su textura"
   },
   {
     "id": "ceviche-de-altura",
@@ -19549,7 +19586,7 @@
       "Corta el plátano macho en trozos finos y fríelo hasta obtener chips crujientes.",
       "Dispón las verduras cocidas y crudas en la base de un plato hondo, combinando volúmenes. Vierte la leche de tigre muy fría por el contorno y corona con los chips de plátano macho en vertical."
     ],
-    "notas": "Mantén la leche de tigre a 2 °C hasta el momento de servir: así resalta su carácter cítrico."
+    "notas": "Mantén la leche de tigre a 2 °C hasta el momento de servir: así resalta su carácter cítrico"
   },
   {
     "id": "chuleton-vertico",
@@ -19643,7 +19680,7 @@
       "Separa el hueso con un cuchillo de trinchar y corta el lomo en tiras de 1,5 cm de grosor.",
       "Sobre una pizarra caliente, apoya el hueso en forma de L, dispón los cortes en abanico y coloca las patatas y el escabeche en el extremo opuesto. Corona el hueso con los chicharrones de grasa madurada."
     ],
-    "notas": "Respeta los 3 minutos de reposo tras el asado para que la carne no suelte sus jugos sobre la piedra de servicio. El tiempo de parrilla depende del grosor de la pieza y de la intensidad del fuego: usa una sonda si lo necesitas."
+    "notas": "Respeta los 3 minutos de reposo tras el asado para que la carne no suelte sus jugos sobre la piedra de servicio. El tiempo de parrilla depende del grosor de la pieza y de la intensidad del fuego: usa una sonda si lo necesitas"
   },
   {
     "id": "chupa-chups-de-pollo-en-crema-de-borraja",
@@ -19808,7 +19845,7 @@
       "Pasa los muslitos por panko y fríelos a 170 °C de 1 a 2 minutos, hasta que doren y se recalienten por completo.",
       "Sirve la crema de borraja tibia en cuencos individuales y coloca encima los muslitos de pie, en vertical."
     ],
-    "notas": "Limpia bien el extremo del hueso para lograr el acabado de chupa-chups. Comprueba que el interior del pollo alcanza una temperatura segura tras la fritura."
+    "notas": "Limpia bien el extremo del hueso para lograr el acabado de chupa-chups. Comprueba que el interior del pollo alcanza una temperatura segura tras la fritura"
   },
   {
     "id": "churro-gosi-a-3-chocolates",
@@ -19882,11 +19919,11 @@
       "Ensarta los 4 churro-gosi en una brocheta o espada sujeta a un soporte de mesa, con la pieza más pequeña arriba y la más grande en la base.",
       "Pon en el plato base metálico una capa de chocolate con leche fundido y encima otra de chocolate blanco. Sirve en mesa junto a una jarrita con el chocolate rubí caliente, para verterlo desde arriba y que discurra por toda la torre."
     ],
-    "notas": "Respeta el orden decreciente de tamaño al ensartar: así el hilo continuo de chocolate rubí baña todas las esferas."
+    "notas": "Respeta el orden decreciente de tamaño al ensartar: así el hilo continuo de chocolate rubí baña todas las esferas"
   },
   {
     "id": "el-origen",
-    "titulo": "El Origen - (Mini hamburguesas de Black Angus y trufa)",
+    "titulo": "El Origen",
     "categoria": "Vértico",
     "volumen": 0,
     "raciones": 1,
@@ -19989,7 +20026,8 @@
       "Sobre la base del pan, pon una cucharada de salsa de shiitake, la hamburguesa con el queso, el huevo de codorniz frito y trufa negra rallada por encima.",
       "Presenta las dos minihamburguesas semiabiertas, para que se vea el interior."
     ],
-    "notas": "Corta el pan perfectamente paralelo para que no se incline al emplatar. No presiones la carne durante la cocción: así conserva sus jugos."
+    "notas": "Corta el pan perfectamente paralelo para que no se incline al emplatar. No presiones la carne durante la cocción: así conserva sus jugos",
+    "descripcion": "Mini hamburguesas de Black Angus y trufa"
   },
   {
     "id": "el-secreto-de-teruel",
@@ -20084,7 +20122,7 @@
       "Trincha el secreto en 8 lonchas oblicuas.",
       "Extiende el puré en un extremo del plato y haz un hueco central para la bola de helado de tomate, como si fuera un huevo frito. Coloca al lado las lonchas de secreto con sal negra, la rodaja de pomelo marcada en la parrilla y las hojas de menta."
     ],
-    "notas": "No prolongues la maceración más de lo necesario: la acidez del pomelo puede modificar la textura de la carne. Mantén el puré caliente y coloca la bola de helado en el último instante, para crear contraste térmico."
+    "notas": "No prolongues la maceración más de lo necesario: la acidez del pomelo puede modificar la textura de la carne. Mantén el puré caliente y coloca la bola de helado en el último instante, para crear contraste térmico"
   },
   {
     "id": "fantasia-de-atun-rojo",
@@ -20153,7 +20191,7 @@
       "Dispón las lonchas de tataki en un lateral de un plato redondo y coloca en el centro una quenelle o bola de helado de wasabi.",
       "Reparte el alga wakame en semicírculo, añade cucharadas del aire de soja y sazona el atún con escamas de sal negra."
     ],
-    "notas": "El tiempo de sellado no debe superar 1 minuto en total, para conservar el marmoleado graso del corte. Mantén el atún refrigerado hasta el momento de marcarlo."
+    "notas": "El tiempo de sellado no debe superar 1 minuto en total, para conservar el marmoleado graso del corte. Mantén el atún refrigerado hasta el momento de marcarlo"
   },
   {
     "id": "lasana-trufada-anjali-mudra",
@@ -20311,7 +20349,7 @@
       "Fríe el papadum en aceite muy caliente solo 5 segundos por lado y escúrrelo sobre papel absorbente.",
       "Retira el aro y emplata en un plato hondo de ala ancha. Cubre con bechamel trufada, coloca 5 lascas de trufa de Teruel e inserta el papadum en vertical. En sala, el camarero lo rompe delante del comensal."
     ],
-    "notas": "Para la versión de lasaña de azafrán, infusiona la leche con 10 hebras de azafrán en lugar del aroma de trufa. Prepara por separado las dos bechameles y etiquétalas para evitar confusiones en el pase.",
+    "notas": "Para la versión de lasaña de azafrán, infusiona la leche con 10 hebras de azafrán en lugar del aroma de trufa. Prepara por separado las dos bechameles y etiquétalas para evitar confusiones en el pase",
     "imagenes": [
       "img/lasana-trufada-anjali-mudra-2.jpg"
     ]
@@ -20369,7 +20407,7 @@
       "Coloca las tres bolas sobre el lecho de galleta, formando un triángulo estable.",
       "Pon un mini cucurucho invertido sobre cada bola, imitando el sombrero alargado de los cabezudos aragoneses. Sirve de inmediato."
     ],
-    "notas": "Para comensales celíacos, sustituye la bola de Trenza de Almudévar por una segunda de guirlache o de melocotón, y usa cucuruchos sin gluten. Comprueba también la composición de la galleta."
+    "notas": "Para comensales celíacos, sustituye la bola de Trenza de Almudévar por una segunda de guirlache o de melocotón, y usa cucuruchos sin gluten. Comprueba también la composición de la galleta"
   },
   {
     "id": "manitas-viajeras",
@@ -20534,7 +20572,7 @@
       "Corta los cilindros en medallones, pásalos por huevo batido y pan rallado y fríelos a 180 °C hasta que doren.",
       "Emplata los medallones sobre un espejo de salsa korma, coloca encima la gelatina y derrítela con soplete delante del cliente."
     ],
-    "notas": "Enfría por completo los cilindros antes de cortarlos para que no se desarmen, y mantén la gelatina bien fría antes de cortarla en bloques. El garam masala casero se prepara tostando y triturando cilantro, clavo, canela, cardamomo, comino, pimienta negra, hinojo y laurel."
+    "notas": "Enfría por completo los cilindros antes de cortarlos para que no se desarmen, y mantén la gelatina bien fría antes de cortarla en bloques. El garam masala casero se prepara tostando y triturando cilantro, clavo, canela, cardamomo, comino, pimienta negra, hinojo y laurel"
   },
   {
     "id": "nigiri-de-kimchi",
@@ -20675,7 +20713,7 @@
       "Forma cilindros rectangulares con la bechamel fría, imitando bolas de arroz de nigiri, y pásalos por harina, huevo y panko. Fríelos a 180 °C.",
       "Decora el plato rectangular con líneas de mayonesa de chile, coloca encima las croquetas y, sobre cada una, una tira de trucha con la piel hacia arriba. Espolvorea con cebolla crujiente."
     ],
-    "notas": "Para comensales que no quieran picante, sustituye la mayonesa de chile por salsa teriyaki reducida. Extiende la bechamel en una capa uniforme para facilitar el formado."
+    "notas": "Para comensales que no quieran picante, sustituye la mayonesa de chile por salsa teriyaki reducida. Extiende la bechamel en una capa uniforme para facilitar el formado"
   },
   {
     "id": "perla-de-tiramisu",
@@ -20751,11 +20789,11 @@
       "En un plato plano cuadrado blanco, traza una V con la galleta Lotus y el pistacho, ayudándote de una plantilla.",
       "Coloca la perla en una esquina, dispón gotas de mermelada de tamaño decreciente y los cubos de gelatina de café en un lateral."
     ],
-    "notas": "Dibuja la V de galleta con una regla o una espátula de repostería para que el trazo quede geométrico."
+    "notas": "Dibuja la V de galleta con una regla o una espátula de repostería para que el trazo quede geométrico"
   },
   {
     "id": "saam-de-panceta-iberica",
-    "titulo": "Saam de Panceta Ibérica - (Panceta en hoja de lechuga)",
+    "titulo": "Saam de Panceta Ibérica",
     "categoria": "Vértico",
     "volumen": 0,
     "raciones": 3,
@@ -20810,7 +20848,8 @@
       "Lava y seca las tres hojas de cogollo y alinéalas sobre un plato rectangular blanco.",
       "Coloca un corte de panceta en un lateral de cada hoja y una minibola de helado de cebolla al lado. Espolvorea con perejil y decora con líneas de mahonesa de kimchi, sin manchar el plato."
     ],
-    "notas": "Indica al cliente que coma el saam envolviendo la hoja de lechuga con las manos, como un taco. Si no se sirve enseguida, enfría la panceta con rapidez tras la cocción a baja temperatura."
+    "notas": "Indica al cliente que coma el saam envolviendo la hoja de lechuga con las manos, como un taco. Si no se sirve enseguida, enfría la panceta con rapidez tras la cocción a baja temperatura",
+    "descripcion": "Panceta en hoja de lechuga"
   },
   {
     "id": "ternasco-en-llamas",
@@ -20912,7 +20951,7 @@
       "Coloca la fritada y la crema de shiitake en el centro del plato. Apoya las 5 costillas sobre sus huesos, formando una estructura en forma de tipi.",
       "Aplica una gota de gel flambeador con jeringa en la cúspide y enciéndela con soplete 3 segundos antes de llegar a la mesa."
     ],
-    "notas": "Usa solo gel flambeador alimentario homologado, en cantidad mínima, lejos de materiales combustibles y por personal formado. Nunca añadas alcohol directamente en la mesa."
+    "notas": "Usa solo gel flambeador alimentario homologado, en cantidad mínima, lejos de materiales combustibles y por personal formado. Nunca añadas alcohol directamente en la mesa"
   },
   {
     "id": "tesoros-de-graus",
@@ -21080,7 +21119,7 @@
       "Pica y mezcla los aguacates, el cilantro, la cebolla, el jalapeño, el zumo de lima, el aceite y la sal. Rellena una manga pastelera.",
       "Cubre el fondo del cofre de madera con alubias negras secas. Rellena 6 vasos de chupito con salsa roja y coloca una croqueta sobre cada uno, con una roseta de guacamole. Activa el hielo seco con agua caliente en un tubo lateral y cierra el cofre antes de servir."
     ],
-    "notas": "Enfría los bombones formados antes de empanarlos para reducir el riesgo de que se abran. Abre el cofre delante del cliente para liberar el humo del hielo seco; manipula el hielo seco con un protocolo específico y nunca lo ingieras."
+    "notas": "Enfría los bombones formados antes de empanarlos para reducir el riesgo de que se abran. Abre el cofre delante del cliente para liberar el humo del hielo seco; manipula el hielo seco con un protocolo específico y nunca lo ingieras"
   },
   {
     "id": "tortillitas-de-camaron-y-gamba-roja",
@@ -21248,7 +21287,7 @@
       "Mezcla los aguacates con el cilantro, la cebolla, el jalapeño, el zumo de lima y la sal.",
       "Dispón 3 tortillitas bien escurridas en un plato plano blanco. Coloca encima los cuerpos de gamba marinados, cucharadas de aguachile y rosetas de guacamole, y corona cada una con una cabeza de gamba erguida."
     ],
-    "notas": "Fríe las tortillitas en porciones pequeñas para conseguir bordes finos y crujientes, y escúrrelas bien antes de emplatar. Recomienda al cliente presionar primero la cabeza de la gamba para extraer sus jugos sobre el guacamole."
+    "notas": "Fríe las tortillitas en porciones pequeñas para conseguir bordes finos y crujientes, y escúrrelas bien antes de emplatar. Recomienda al cliente presionar primero la cabeza de la gamba para extraer sus jugos sobre el guacamole"
   },
   {
     "id": "camposanto-somos-bien-tradicionales",
@@ -21320,7 +21359,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Preparar como máximo 10 min antes del pase y proteger con film a contacto. Mantener la rabaneta fría y seca. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Preparar como máximo 10 min antes del pase y proteger con film a contacto. Mantener la rabaneta fría y seca",
     "alergenos": [
       "Cacahuetes"
     ],
@@ -21433,7 +21472,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "No hervir en exceso los mejillones. La xantana es opcional; sin ella, reducir el escabeche a jarabe ligero. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "No hervir en exceso los mejillones. La xantana es opcional; sin ella, reducir el escabeche a jarabe ligero",
     "alergenos": [
       "Moluscos",
       "Sulfitos"
@@ -21524,7 +21563,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Mantener el chicharrón separado hasta el pase. Para piel crujiente extra, dar un golpe de horno a 210 °C durante 5 min. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Mantener el chicharrón separado hasta el pase. Para piel crujiente extra, dar un golpe de horno a 210 °C durante 5 min",
     "alergenos": [
       "Sin alérgenos declarables según receta base"
     ],
@@ -21593,7 +21632,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Fundir el queso a fuego bajo para evitar que se separe la grasa de la proteína. Verificar que el molcajete soporte choque térmico. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Fundir el queso a fuego bajo para evitar que se separe la grasa de la proteína. Verificar que el molcajete soporte choque térmico",
     "alergenos": [
       "Lácteos"
     ],
@@ -21679,7 +21718,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Servir inmediatamente para no perder el crujiente y evitar bajar la temperatura del aceite. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Servir inmediatamente para no perder el crujiente y evitar bajar la temperatura del aceite",
     "alergenos": [
       "Verificar adobo comercial; sin alérgenos directos declarables"
     ],
@@ -21755,7 +21794,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Mantener el relleno completamente frío antes de montar para no humedecer la masa. Adaptar el relleno a la oferta semanal. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Mantener el relleno completamente frío antes de montar para no humedecer la masa. Adaptar el relleno a la oferta semanal",
     "alergenos": [
       "Gluten",
       "Huevo"
@@ -21864,7 +21903,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Montar los totopos justo en el pase. Servir la salsa cheddar a 55-60 °C. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Montar los totopos justo en el pase. Servir la salsa cheddar a 55-60 °C",
     "alergenos": [
       "Lácteos"
     ],
@@ -21957,7 +21996,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Regenerar el pulled pork con parte de su salsa concentrada para asegurar jugosidad sin ablandar los totopos. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Regenerar el pulled pork con parte de su salsa concentrada para asegurar jugosidad sin ablandar los totopos",
     "alergenos": [
       "Lácteos",
       "Sulfitos"
@@ -22053,7 +22092,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Colocar el helado en el último instante para garantizar el contraste frío-caliente. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Colocar el helado en el último instante para garantizar el contraste frío-caliente",
     "alergenos": [
       "Lácteos",
       "Huevo (yemas opcionales)"
@@ -22109,7 +22148,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Respetar la identidad del queso Patamulo de oveja; fundir con calor suave o salamandra sin sustituir por pasta hilada. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Respetar la identidad del queso Patamulo de oveja; fundir con calor suave o salamandra sin sustituir por pasta hilada",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -22186,7 +22225,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "El contramuslo aporta mayor jugosidad que la pechuga. Añadir la albahaca al final. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "El contramuslo aporta mayor jugosidad que la pechuga. Añadir la albahaca al final",
     "alergenos": [
       "Gluten",
       "Lácteos"
@@ -22252,7 +22291,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Mantener la salsa de chipotle en recipiente aparte para que el comensal decida el nivel de untado. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Mantener la salsa de chipotle en recipiente aparte para que el comensal decida el nivel de untado",
     "alergenos": [
       "Gluten",
       "Lácteos"
@@ -22316,7 +22355,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Conservar la jugosidad del secreto evitando la sobrecocción; temperatura central orientativa de 65 °C con reposo. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Conservar la jugosidad del secreto evitando la sobrecocción; temperatura central orientativa de 65 °C con reposo",
     "alergenos": [
       "Gluten"
     ],
@@ -22393,7 +22432,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Limpiar meticulosamente los cartílagos al deshuesar el rabo en caliente. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Limpiar meticulosamente los cartílagos al deshuesar el rabo en caliente",
     "alergenos": [
       "Gluten",
       "Soja",
@@ -22471,7 +22510,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "La carrillera debe ceder al tenedor. Equilibrar el mole con fondo de cocción para que resulte untuoso y no pesado. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "La carrillera debe ceder al tenedor. Equilibrar el mole con fondo de cocción para que resulte untuoso y no pesado",
     "alergenos": [
       "Gluten",
       "Frutos de cáscara",
@@ -22542,7 +22581,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Reducir el fondo de huesos hasta consistencia de jarabe denso natural sin usar almidones añadidos. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Reducir el fondo de huesos hasta consistencia de jarabe denso natural sin usar almidones añadidos",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -22612,7 +22651,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "La tortilla de maíz azul es un requisito obligatorio de carta por perfil visual y de sabor. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "La tortilla de maíz azul es un requisito obligatorio de carta por perfil visual y de sabor",
     "alergenos": [
       "Huevo"
     ],
@@ -22676,7 +22715,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Marcar el foie inmediatamente antes del pase para servirlo caliente sin que pierda volumen. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Marcar el foie inmediatamente antes del pase para servirlo caliente sin que pierda volumen",
     "alergenos": [
       "Gluten",
       "Sulfitos"
@@ -22745,7 +22784,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Conservar la cochinita en sus propios jugos de cocción para evitar que se reseque al regenerar. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Conservar la cochinita en sus propios jugos de cocción para evitar que se reseque al regenerar",
     "alergenos": [
       "Sulfitos"
     ],
@@ -22816,7 +22855,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "No prolongar el marinado del atún en cítricos para no cocer en exceso la proteína ni perder textura. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "No prolongar el marinado del atún en cítricos para no cocer en exceso la proteína ni perder textura",
     "alergenos": [
       "Pescado",
       "Soja",
@@ -22828,10 +22867,10 @@
   },
   {
     "id": "camposanto-taco-gobernador",
-    "titulo": "Taco gobernador (camarones, vieira, queso, calamares y mahonesa de piquillos de Lodosa)",
+    "titulo": "Taco gobernador",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Mariscos salteados con queso Oaxaca fundido y mahonesa de pimientos del piquillo de Lodosa en tortilla de trigo.",
+    "descripcion": "Mariscos salteados con queso Oaxaca fundido y mahonesa de pimientos del piquillo de Lodosa en tortilla de trigo. — camarones, vieira, queso, calamares y mahonesa de piquillos de Lodosa",
     "ingredientes": [
       {
         "cantidad": 90,
@@ -22890,7 +22929,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Controlar la cocción de vieiras y calamar a fuego vivo y breve para mantener una textura tierna. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Controlar la cocción de vieiras y calamar a fuego vivo y breve para mantener una textura tierna",
     "alergenos": [
       "Crustáceos",
       "Moluscos",
@@ -22962,7 +23001,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "notas": "No sobrecargar de salsa interna para evitar que la tortilla se rompa al sellar. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "No sobrecargar de salsa interna para evitar que la tortilla se rompa al sellar",
     "alergenos": [
       "Gluten",
       "Lácteos"
@@ -23027,7 +23066,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "notas": "Escurrir el exceso de jugo del rabo antes de montar para mantener firme el burrito. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Escurrir el exceso de jugo del rabo antes de montar para mantener firme el burrito",
     "alergenos": [
       "Gluten",
       "Lácteos"
@@ -23110,7 +23149,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "notas": "Freír los rejos justo al servir para que no pierdan textura crujiente con el vapor del arroz meloso. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Freír los rejos justo al servir para que no pierdan textura crujiente con el vapor del arroz meloso",
     "alergenos": [
       "Moluscos",
       "Pescado",
@@ -23182,7 +23221,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "notas": "Retirar el exceso de grasa fundida del magret para que el arroz mantenga la melosidad sin resultar pesado. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Retirar el exceso de grasa fundida del magret para que el arroz mantenga la melosidad sin resultar pesado",
     "alergenos": [
       "Pato/Ave",
       "Sulfitos"
@@ -23274,7 +23313,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "El formato “de suiza” demanda baño cremoso y queso gratinado. Colocar el helado al pase sin que toque el gratinado caliente. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "El formato “de suiza” demanda baño cremoso y queso gratinado. Colocar el helado al pase sin que toque el gratinado caliente",
     "alergenos": [
       "Lácteos",
       "Huevo"
@@ -23350,7 +23389,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "El mole reposado 24 horas en frío gana madurez y redondez de sabores. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "El mole reposado 24 horas en frío gana madurez y redondez de sabores",
     "alergenos": [
       "Frutos de cáscara",
       "Cacahuetes",
@@ -23418,7 +23457,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "No lavar los champiñones con agua directa para no restar dorado y sabor al salteado. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "No lavar los champiñones con agua directa para no restar dorado y sabor al salteado",
     "alergenos": [
       "Lácteos"
     ],
@@ -23494,7 +23533,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Añadir las petazetas en el último segundo y alejadas de la humedad para mantener la efervescencia. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "Añadir las petazetas en el último segundo y alejadas de la humedad para mantener la efervescencia",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -23589,7 +23628,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "notas": "No batir en exceso el relleno de queso para prevenir grietas al hornear. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "No batir en exceso el relleno de queso para prevenir grietas al hornear",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -23648,7 +23687,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "El tequila actúa como anticongelante; no superar la dosis para mantener la consistencia del sorbete. Las cantidades y procedimientos de esta ficha son propuestas técnicas desarrolladas a partir de la carta; no constituyen una ficha oficial de cocina verificada por el restaurante.",
+    "notas": "El tequila actúa como anticongelante; no superar la dosis para mantener la consistencia del sorbete",
     "alergenos": [
       "Sin alérgenos directos obligatorios (verificar estabilizante)"
     ],

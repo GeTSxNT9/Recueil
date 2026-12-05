@@ -6,7 +6,7 @@ const es = (a, b) => String(a ?? '').localeCompare(String(b ?? ''), 'es', { nume
 const leer = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
 const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
-let recetas = [], selVol = new Set(), selCat = new Set(), selEtq = new Set(), busqueda = '', actual = null, raciones = 0, cocina = false, wake = null;
+let recetas = [], selVol = new Set(), selCat = new Set(), selEtq = new Set(), busqueda = '', actual = null, raciones = 0;
 let orden = leer('orden', 'volumen'), vista = leer('vista', 'rejilla');
 // IDs permitidos: únicamente los que llegan en el catálogo oficial.
 const idsCatalogoBase = new Set();
@@ -200,41 +200,22 @@ async function guardarRecetaLocal(r, previo) {
   const copiaNueva = clonarDato(r);
   const aGuardar = paraAlmacen(copiaNueva);
   const fecha = new Date().toISOString();
-  const sufijo = (typeof crypto !== 'undefined' && crypto.randomUUID)
-    ? crypto.randomUUID() : Math.random().toString(36).slice(2);
-  const entrada = { key: `${r.id}:${Date.now()}:${sufijo}`, id: r.id, fecha, receta: copiaPrevia };
-  // Referencia para sincronizar: huella de la versión del catálogo sobre la que empieza la edición local.
   const metaBase = { key: 'base:' + r.id, id: r.id, baseHash: await huellaCatalogoSesion(String(r.id)), fecha };
-  await ejecutarTransaccion(['recetas', 'historial', 'meta'], 'readwrite', tx => {
-    const storeHist = tx.objectStore('historial');
-    const req = storeHist.getAll();
-    req.onerror = () => { try { tx.abort(); } catch (_) {} };
-    req.onsuccess = () => {
-      try {
-        const anteriores = (req.result || [])
-          .filter(v => String(v.id) === String(r.id))
-          .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
-        storeHist.put(entrada);
-        for (const v of anteriores.slice(19)) storeHist.delete(v.key);
-        tx.objectStore('recetas').put(aGuardar);
-        const metaStore = tx.objectStore('meta');
-        const gm = metaStore.get(metaBase.key);
-        gm.onsuccess = () => { if (!gm.result) metaStore.put(metaBase); };
-      } catch (_) {
-        try { tx.abort(); } catch (_) {}
-      }
-    };
+  await ejecutarTransaccion(['recetas', 'meta'], 'readwrite', tx => {
+    tx.objectStore('recetas').put(aGuardar);
+    const metaStore = tx.objectStore('meta');
+    const gm = metaStore.get(metaBase.key);
+    gm.onsuccess = () => { if (!gm.result) metaStore.put(metaBase); };
   });
-  // Verificación posterior: lo leído de IndexedDB debe coincidir con lo que se quería guardar.
   const leidas = (await dbAll('recetas')).filter(x => String(x.id) === String(r.id));
   const guardada = leidas[0];
   if (!guardada || JSON.stringify(guardada) !== JSON.stringify(aGuardar)) {
     throw new Error('La comprobación posterior al guardado ha fallado. La receta en pantalla no se ha modificado; vuelve a intentarlo.');
   }
-  // Actualizar memoria únicamente después de confirmar y verificar toda la operación.
   recetas[indice] = copiaNueva;
   reconciliarMarcas(copiaPrevia, copiaNueva);
 }
+
 async function calcularSHA256(texto) {
   if (!globalThis.crypto?.subtle || !globalThis.TextEncoder) return null;
   const bytes = new TextEncoder().encode(texto);
@@ -358,10 +339,9 @@ function ordenadas(l) {
   return c;
 }
 const tarjeta = r => {
-  const meta = r.raciones ? r.raciones + (r.raciones === 1 ? ' ración' : ' raciones') : '';
   return `<a class="tarjeta" href="#${esc(r.id)}">${marco(r)}
     ${selloFicha(r)}
-    <h2>${esc(r.titulo)}</h2>${r.tipo ? `<p class="meta">${esc(r.tipo)}</p>` : ''}${meta ? `<p class="meta">${esc(meta)}</p>` : ''}</a>`;
+    <h2>${esc(r.titulo)}</h2>${r.tipo ? `<p class="meta">${esc(r.tipo)}</p>` : ''}</a>`;
 };
 const fila = r => {
   const sub = [r.categoria, r.tipo, ...(r.etiquetas || []).map(cap)].filter(Boolean).join(' / ');
@@ -480,34 +460,13 @@ function leerPasosMarcados(id) {
 function pasosHTML(pasos) {
   const secs = []; let cur = { titulo: null, items: [] };
   for (const p of pasos || []) {
-    if (p && typeof p === 'object') {
-      if (cur.items.length) secs.push(cur);
-      cur = { titulo: p.grupo || '', items: [] };
-    } else cur.items.push(p);
+    if (p && typeof p === 'object') { if (cur.items.length) secs.push(cur); cur = { titulo: p.grupo || '', items: [] }; }
+    else cur.items.push(p);
   }
   secs.push(cur);
-  const marcados = leerPasosMarcados(actual.id);
-  let indice = 0;
-  const total = secs.reduce((n, s) => n + s.items.length, 0);
-  const contenido = secs.filter(s => s.items.length).map(s =>
-    (s.titulo ? sec(s.titulo) : '') +
-    `<ol class="pasos">${s.items.map(p => {
-      const i = indice++;
-      return `<li><label class="paso-check"><input type="checkbox" data-step-check="${i}" aria-label="Marcar paso ${i + 1} como completado" ${marcados[i] ? 'checked' : ''}><span class="sr">Paso ${i + 1} completado</span></label><span class="paso-text">${esc(p)}</span></li>`;
-    }).join('')}</ol>`
+  return secs.filter(s => s.items.length).map(s =>
+    (s.titulo ? sec(s.titulo) : '') + `<ol class="pasos">${s.items.map(p => `<li><span class="paso-text">${esc(p)}</span></li>`).join('')}</ol>`
   ).join('');
-  return total
-    ? `<div class="progreso-cocina" id="progreso-cocina"><div class="progreso-cocina-texto"><strong id="progreso-cocina-label">0 de ${total} pasos completados</strong><span>Progreso de preparación</span></div><progress id="progreso-cocina-barra" max="${total}" value="${Array.from({ length: total }, (_, i) => !!marcados[i]).filter(Boolean).length}">0%</progress></div>${contenido}`
-    : contenido;
-}
-function actualizarProgresoCocina() {
-  const checks = [...document.querySelectorAll('#detalle input[data-step-check]')];
-  const total = checks.length;
-  const hechos = checks.filter(c => c.checked).length;
-  const label = $('#progreso-cocina-label');
-  const barra = $('#progreso-cocina-barra');
-  if (label) label.textContent = `${hechos} de ${total} pasos completados`;
-  if (barra) { barra.max = total || 1; barra.value = hechos; }
 }
 const sec = t => `<div class="sec"><i></i><h3>${esc(t)}</h3><i></i></div>`;
 
@@ -532,7 +491,7 @@ function abrir(r) {
   d.innerHTML = `
     <div class="barra">
       <button id="cerrar" class="texto">← Volver</button>
-      <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="ver-compra-receta" class="texto">Ver lista de compra</button><button id="editar" class="texto">Editar</button><button id="historial" class="texto">Historial</button><button id="compartir-receta" class="texto">Compartir</button><button id="imprimir-receta" class="texto">Imprimir</button><button id="cocina" class="texto" aria-pressed="false">Modo cocina</button>
+      <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="ver-compra-receta" class="texto">Ver lista de compra</button><button id="editar" class="texto">Editar</button><button id="compartir-receta" class="texto">Compartir</button><button id="imprimir-receta" class="texto">Imprimir</button>
     </div>
     <div class="ficha">
       ${selloFicha(r)}
@@ -562,26 +521,12 @@ function abrir(r) {
   }
   $('#cerrar').onclick = () => { location.hash = ''; };
   $('#editar').onclick=()=>editarReceta(r);
-  $('#historial').onclick=()=>mostrarHistorial(r);
   $('#imprimir-receta').onclick=()=>window.print();
   $('#compartir-receta').onclick=()=>compartirReceta(r);
   $('#anadir-compra').onclick=()=>anadirCompra(r);
   $('#ver-compra-receta').onclick=mostrarCompra;
-  $('#cocina').onclick = alternarCocina;
   $('#eliminar').onclick = () => eliminarRecetaUI(r);
-  d.querySelectorAll('.pasos').forEach(lista => {
-    lista.addEventListener('change', e => {
-      const input = e.target.closest('input[data-step-check]');
-      if (!input) return;
-      const estado = leerPasosMarcados(r.id);
-      estado[input.dataset.stepCheck] = input.checked;
-      guardar('pasos:' + r.id, JSON.stringify(estado));
-      actualizarProgresoCocina();
-    });
-  });
-  const botonCocina = $('#cocina');
-  if (botonCocina && cocina) { botonCocina.setAttribute('aria-pressed', 'true'); botonCocina.textContent = 'Salir del modo cocina'; }
-  actualizarProgresoCocina();
+
 }
 async function compartirReceta(r){
   const url=location.href.split('#')[0]+'#'+encodeURIComponent(r.id);
@@ -591,7 +536,6 @@ async function compartirReceta(r){
 function cerrar() {
   $('#detalle').hidden = true;
   document.body.classList.remove('bloqueado');
-  if (cocina) alternarCocina();
 }
 function idDesdeHash() {
   const crudo = location.hash.slice(1);
@@ -607,27 +551,6 @@ addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (document.querySelector('.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay,.github-overlay')) return;
   if (!$('#panel').hidden) cerrarPanel(); else if (!$('#detalle').hidden) location.hash = '';
-});
-
-/* ---------- Modo cocina ---------- */
-async function pedirWake() {
-  try { if ('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); } catch (e) {}
-}
-async function alternarCocina() {
-  cocina = !cocina;
-  document.documentElement.classList.toggle('modo-cocina', cocina);
-  document.documentElement.style.setProperty('--base', cocina ? '1.3rem' : '');
-  const b = $('#cocina');
-  if (b) {
-    b.setAttribute('aria-pressed', String(cocina));
-    b.textContent = cocina ? 'Salir del modo cocina' : 'Modo cocina';
-  }
-  actualizarProgresoCocina();
-  if (cocina) await pedirWake();
-  else if (wake) { try { await wake.release(); } catch (e) {} wake = null; }
-}
-document.addEventListener('visibilitychange', () => {
-  if (cocina && document.visibilityState === 'visible') pedirWake();
 });
 
 /* ---------- Inicio ---------- */
@@ -710,7 +633,7 @@ function editarReceta(r) {
   overlay.className = 'editor-overlay';
   overlay.innerHTML = `
     <section class="editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editor-titulo">
-      <header class="editor-header"><div><span class="editor-kicker">RECUEIL · EDICIÓN</span><h2 id="editor-titulo">Editar receta</h2><p>Los cambios se guardan en este dispositivo. La receta original se conserva en el historial.</p></div><button type="button" class="editor-close" data-editor-close aria-label="Cerrar">×</button></header>
+      <header class="editor-header"><div><span class="editor-kicker">RECUEIL · EDICIÓN</span><h2 id="editor-titulo">Editar receta</h2><p>Los cambios se guardan en este dispositivo. La receta original del catálogo se mantiene como referencia.</p></div><button type="button" class="editor-close" data-editor-close aria-label="Cerrar">×</button></header>
       <form id="editor-form" class="editor-form">
         <section class="editor-section"><h3>Información general</h3>
           <div class="editor-grid"><label class="editor-field editor-wide">Título<input name="titulo" required maxlength="240"></label>
@@ -1168,115 +1091,6 @@ async function importarJSON(e) {
     alert('No se pudo importar la copia: ' + (err?.message || err));
   }
 }
-function aplanarParaComparacion(valor, ruta = '', salida = {}, profundidad = 0) {
-  if (profundidad > 8) {
-    salida[ruta || 'contenido'] = '[estructura profunda]';
-    return salida;
-  }
-  if (valor === null || typeof valor !== 'object') {
-    salida[ruta || 'valor'] = valor;
-    return salida;
-  }
-  if (Array.isArray(valor)) {
-    if (!valor.length) salida[ruta || 'valor'] = [];
-    valor.forEach((item, i) => aplanarParaComparacion(item, `${ruta}[${i + 1}]`, salida, profundidad + 1));
-    return salida;
-  }
-  const claves = Object.keys(valor).sort((a, b) => a.localeCompare(b, 'es'));
-  if (!claves.length) salida[ruta || 'valor'] = {};
-  claves.forEach(k => aplanarParaComparacion(valor[k], ruta ? `${ruta}.${k}` : k, salida, profundidad + 1));
-  return salida;
-}
-function resumirCambiosReceta(anterior, actual) {
-  const a = aplanarParaComparacion(limpiarObsoletos(clonarDato(anterior || {})));
-  const b = aplanarParaComparacion(limpiarObsoletos(clonarDato(actual || {})));
-  const claves = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => k !== 'fechaActualizacion').sort((x, y) => x.localeCompare(y, 'es'));
-  return claves.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(k => ({
-    campo: k,
-    antes: Object.prototype.hasOwnProperty.call(a, k) ? a[k] : undefined,
-    despues: Object.prototype.hasOwnProperty.call(b, k) ? b[k] : undefined,
-    añadido: !Object.prototype.hasOwnProperty.call(a, k),
-    eliminado: !Object.prototype.hasOwnProperty.call(b, k)
-  }));
-}
-function textoValorHistorial(valor) {
-  if (valor === undefined) return '—';
-  if (valor === null) return 'null';
-  if (typeof valor === 'string') return valor || '(vacío)';
-  if (typeof valor === 'object') return JSON.stringify(valor);
-  return String(valor);
-}
-function etiquetaCampoHistorial(campo) {
-  const etiquetas = {
-    titulo: 'Título', descripcion: 'Descripción', categoria: 'Categoría', volumen: 'Volumen',
-    imagen: 'Fotografía', raciones: 'Raciones', tipo: 'Tipo',
-    ingredientes: 'Ingredientes', pasos: 'Elaboración', notas: 'Notas',
-    etiquetas: 'Etiquetas', alergenos: 'Alérgenos', fechaActualizacion: 'Fecha de actualización'
-  };
-  const raiz = campo.split(/[.[]/)[0];
-  return (etiquetas[raiz] || raiz) + (campo === raiz ? '' : ` · ${campo.slice(raiz.length).replace(/^\./, '')}`);
-}
-async function mostrarHistorial(r){
-  if (!r || !esRecetaExistente(r)) return;
-  const versiones=(await dbAll('historial'))
-    .filter(v=>String(v.id)===String(r.id) && v.receta && String(v.receta.id)===String(r.id))
-    .sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));
-  const baseCatalogo=catalogoBase.get(String(r.id));
-  const diferenciasConCatalogo=baseCatalogo?resumirCambiosReceta(baseCatalogo,r).length:0;
-  const focoPrevio=document.activeElement;
-  const overlay=document.createElement('div');overlay.className='panel historial-overlay';overlay.style.zIndex='50';
-  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros historial-dialog" role="dialog" aria-modal="true" aria-label="Historial de receta"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Historial · ${esc(r.titulo)}</h3><i></i></div><p class="historial-intro">Se conservan hasta 20 versiones anteriores. Puedes comparar cada una con la receta actual antes de restaurarla.</p><div class="historial-actual"><div><span class="historial-kicker">VERSIÓN ACTUAL</span><strong>${esc(r.titulo)}</strong><small>Estado guardado actualmente</small></div><span class="historial-badge">Actual</span></div>${diferenciasConCatalogo>0?`<div class="historial-original"><small>${diferenciasConCatalogo} ${diferenciasConCatalogo===1?'campo difiere':'campos difieren'} de la receta original del catálogo.</small><button class="texto" id="hist-original" type="button">Restaurar original del catálogo</button></div>`:''}<div id="hist-list"></div><div id="hist-comparacion" class="historial-comparacion" aria-live="polite"><p class="dlg-texto">Selecciona «Comparar» en una versión para revisar sus diferencias.</p></div></div><div class="pie-filtros"><button class="texto" id="hist-cerrar">Cerrar</button></div></section>`;
-  document.body.append(overlay);
-  const cont=overlay.querySelector('#hist-list');
-  const comparacion=overlay.querySelector('#hist-comparacion');
-  const fecha=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?'Fecha desconocida':d.toLocaleString('es-ES');};
-  cont.innerHTML=versiones.map((v,i)=>{
-    const cambios=resumirCambiosReceta(v.receta,r);
-    const cantidad=cambios.length;
-    return `<article class="fila-historial-avanzada"><div class="fila-historial-info"><span class="historial-kicker">VERSIÓN ANTERIOR ${versiones.length-i}</span><strong>${esc(fecha(v.fecha))}</strong><small>${cantidad===0?'Sin diferencias detectadas':`${cantidad} ${cantidad===1?'campo modificado':'campos modificados'} respecto a la versión actual`}</small></div><div class="fila-historial-acciones"><button class="texto" data-comparar="${i}" type="button">Comparar</button><button class="texto" data-restaurar="${i}" type="button">Restaurar</button></div></article>`;
-  }).join('')||'<p class="dlg-texto">Todavía no hay versiones anteriores guardadas. Cuando edites una receta, su versión previa aparecerá aquí.</p>';
-  const alTeclear=ev=>{if(ev.key==='Escape'){const ds=[...document.querySelectorAll('[role="dialog"]')].filter(el=>el.getClientRects().length);if(ds[ds.length-1]!==overlay.querySelector('[role="dialog"]'))return;ev.preventDefault();cerrar();}};
-  let restaurarAccesibilidad=()=>{};
-  const cerrar=()=>{restaurarAccesibilidad();overlay.remove();removeEventListener('keydown',alTeclear);if(focoPrevio&&focoPrevio.focus)focoPrevio.focus();};
-  addEventListener('keydown',alTeclear);
-  restaurarAccesibilidad=activarDialogoAccesible(overlay,cerrar);
-  overlay.querySelector('.velo').onclick=cerrar;
-  overlay.querySelector('#hist-cerrar').onclick=cerrar;
-  overlay.querySelector('#hist-cerrar').focus();
-  const botonOriginal=overlay.querySelector('#hist-original');
-  if(botonOriginal)botonOriginal.onclick=async()=>{
-    if(!confirm('Se restaurará la receta original del catálogo. Tu versión actual se guardará como una nueva entrada del historial y no se perderá. ¿Continuar?'))return;
-    try{
-      await guardarRecetaLocal(clonarDato(baseCatalogo),r);
-      cerrar();refrescarTrasGuardar(r.id);
-    }catch(err){alert('No se pudo restaurar el original: '+err.message);}
-  };
-  cont.onclick=async ev=>{
-    const comparar=ev.target.closest('[data-comparar]');
-    if(comparar){
-      const v=versiones[Number(comparar.dataset.comparar)];
-      if(!v)return;
-      const cambios=resumirCambiosReceta(v.receta,r);
-      comparacion.innerHTML=`<div class="historial-comparacion-head"><div><span class="historial-kicker">COMPARACIÓN</span><h4>Versión anterior frente a versión actual</h4><p>${esc(fecha(v.fecha))} → Actual</p></div><span class="historial-total">${cambios.length} cambios</span></div>${cambios.length?`<div class="historial-cambios">${cambios.slice(0,100).map(c=>`<article class="historial-cambio"><strong>${esc(etiquetaCampoHistorial(c.campo))}</strong><div class="historial-valores"><div><small>${c.añadido?'No existía':'Antes'}</small><p>${esc(textoValorHistorial(c.antes).slice(0,700))}</p></div><div><small>${c.eliminado?'Ya no existe':'Ahora'}</small><p>${esc(textoValorHistorial(c.despues).slice(0,700))}</p></div></div></article>`).join('')}</div>${cambios.length>100?'<p class="historial-mas">Se muestran los primeros 100 cambios. La comparación completa sigue disponible en la copia exportada.</p>':''}`:'<p class="dlg-texto">No se han detectado diferencias entre esta versión y la actual.</p>'}`;
-      comparacion.scrollIntoView({behavior:'smooth',block:'nearest'});
-      return;
-    }
-    const restaurar=ev.target.closest('[data-restaurar]');
-    if(!restaurar)return;
-    const v=versiones[Number(restaurar.dataset.restaurar)];
-    if(!v || !v.receta || String(v.receta.id)!==String(r.id))return;
-    if(!confirm(`Se restaurará la versión del ${fecha(v.fecha)}. La versión actual se guardará como una nueva entrada del historial. Las versiones posteriores no se eliminarán. ¿Continuar?`))return;
-    try{
-      // Restauración fiel: la versión guardada completa (con sus campos desconocidos), no una mezcla con la actual.
-      const restaurada={...clonarDato(v.receta),id:r.id,fechaActualizacion:new Date().toISOString()};
-      await guardarRecetaLocal(restaurada,r);
-      cerrar();
-      refrescarTrasGuardar(r.id);
-    }catch(err){alert('No se pudo restaurar: '+err.message);}
-  };
-}
-
-
 /* ---------- Datos, sincronización preparada y uso sin conexión ---------- */
 // Las ediciones no se envían a GitHub (solo la eliminación de recetas, ver más abajo). Esta sección compara el catálogo del repositorio con los cambios locales,
 // detecta conflictos (el catálogo cambió después de editar aquí) y genera un recipes.json listo para subir manualmente.
