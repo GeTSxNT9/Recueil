@@ -54,51 +54,6 @@
     "imagen": "img/berenjena-a-la-miel.jpg"
   },
   {
-    "id": "bisaltos",
-    "titulo": "Bisaltos - (Guisantes tiernos)",
-    "volumen": 1,
-    "categoria": "Verduras salteadas, fritas y cocidas",
-    "ingredientes": [
-      {
-        "cantidad": 800.0,
-        "unidad": "g",
-        "nombre": "Bisaltos"
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Agua para cocer",
-        "gusto": true
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Aceite",
-        "gusto": true
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Vinagre",
-        "gusto": true
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Sal",
-        "gusto": true
-      }
-    ],
-    "pasos": [
-      "Pon a hervir agua con sal.",
-      "Cuando hierva, echa los bisaltos lavados y, cuando recupere el hervor, cuécelos 8 minutos.",
-      "Escúrrelos y aliña con el aceite, el vinagre y la sal."
-    ],
-    "raciones": 4,
-    "imagen": "img/bisaltos.jpg",
-    "racionesEstimadas": false
-  },
-  {
     "id": "escalivada",
     "titulo": "Escalivada",
     "volumen": 1,
