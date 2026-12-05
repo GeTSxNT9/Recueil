@@ -834,44 +834,6 @@
     "notas": "Apoya cada patata entre dos palillos o cucharas de madera antes de cortarla: así el cuchillo no atraviesa la base. El MSG es opcional."
   },
   {
-    "id": "patatas-puente-nuevo",
-    "titulo": "Patatas Puente Nuevo",
-    "volumen": 1,
-    "categoria": "Patatas",
-    "ingredientes": [
-      {
-        "cantidad": 2.0,
-        "unidad": "ud",
-        "nombre": "Patata"
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Aceite de oliva",
-        "gusto": true
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Sal",
-        "gusto": true
-      }
-    ],
-    "pasos": [
-      "Corta la patata con piel para darle forma de rectángulo y haz tres cortes verticales.",
-      "Túmbala y haz otros tres cortes para obtener bastones de 1 cm de lado.",
-      "Sumerge los bastones en agua fría durante 15 minutos.",
-      "Llena una sartén con aceite de oliva y calienta a 180 °C. Mantén el fuego a esta temperatura hasta que agrega las patatas, baja a 140 °C y cocínalas hasta que estén tiernas por dentro.",
-      "Una vez que estén blanditas por dentro, sácalas de la sartén y aumenta nuevamente la temperatura del aceite. Fríe las patatas por tandas para que queden crujientes por fuera.",
-      "Para servir, monta las patatas en el plato formando la figura de un puente."
-    ],
-    "raciones": 2,
-    "racionesEstimadas": false,
-    "_old": 4,
-    "racionesCalculadas": true,
-    "imagen": "img/patatas-puente-nuevo.jpg"
-  },
-  {
     "id": "patatas-revolconas",
     "titulo": "Patatas Revolconas",
     "volumen": 1,
