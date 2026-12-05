@@ -6146,62 +6146,6 @@
     "imagen": "img/bonito-encebollado.jpg"
   },
   {
-    "id": "boquerones-rellenos-de-bacon-y-queso",
-    "titulo": "Boquerones Rellenos de Bacon y Queso",
-    "volumen": 8,
-    "categoria": "Pescados azules",
-    "ingredientes": [
-      {
-        "cantidad": 2.0,
-        "unidad": "ud",
-        "nombre": "Huevo"
-      },
-      {
-        "cantidad": 24.0,
-        "unidad": "ud",
-        "nombre": "Anchoa"
-      },
-      {
-        "cantidad": 6.0,
-        "unidad": "lonchas",
-        "nombre": "Bacon"
-      },
-      {
-        "cantidad": 6.0,
-        "unidad": "lonchas",
-        "nombre": "Queso"
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Aceite de girasol",
-        "gusto": true
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Harina",
-        "gusto": true
-      },
-      {
-        "cantidad": null,
-        "unidad": "",
-        "nombre": "Sal",
-        "gusto": true
-      }
-    ],
-    "pasos": [
-      "Limpia la anchoa de tripas, espinas y cabeza, sazónala. Corta tiras de bacon y queso del tamaño del boquerón. Rellena las anchoas y ciérralas como si estuvieran vivas.",
-      "Pasa las anchoas por harina, huevo y fríelas en aceite muy caliente hasta que estén crujientes.",
-      "Si las anchoas son pequeñas, puedes rellenarlas abiertas en mariposa, haciendo un sándwich con dos anchoas."
-    ],
-    "raciones": 3,
-    "racionesEstimadas": false,
-    "_old": 4,
-    "racionesCalculadas": true,
-    "imagen": "img/boquerones-rellenos-de-bacon-y-queso.jpg"
-  },
-  {
     "id": "brandada-de-bacalao",
     "titulo": "Brandada de Bacalao",
     "volumen": 8,
