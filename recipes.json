@@ -54,7 +54,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/escalivada.jpg",
+    "imagen": "img/volumen-01-verduras-y-hortalizas/escalivada.jpg",
     "notas": "Sirve la escalivada a temperatura ambiente con un buen chorro de aceite de oliva virgen extra; está aún mejor al día siguiente. El tiempo de asado depende del tamaño de las verduras: están listas cuando la piel se ennegrece y la carne cede al pincharla"
   },
   {
@@ -111,7 +111,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/fritada.jpg",
+    "imagen": "img/volumen-01-verduras-y-hortalizas/fritada.jpg",
     "notas": "Fríe cada verdura por separado y escúrrela sobre papel absorbente: así conserva su textura y la fritada no queda aceitosa"
   },
   {
@@ -173,7 +173,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/hamburguesa-de-soja-texturizada.jpg"
+    "imagen": "img/volumen-01-verduras-y-hortalizas/hamburguesa-de-soja-texturizada.jpg"
   },
   {
     "id": "judias-verdes-con-kimchi",
@@ -233,7 +233,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/judias-verdes-con-kimchi.jpg"
+    "imagen": "img/volumen-01-verduras-y-hortalizas/judias-verdes-con-kimchi.jpg"
   },
   {
     "id": "kimchi",
@@ -312,7 +312,7 @@
     ],
     "raciones": 20,
     "racionesEstimadas": false,
-    "imagen": "img/kimchi.jpg",
+    "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/kimchi.jpg",
     "_old": 6,
     "racionesCalculadas": true,
     "notas": "Deja fermentar el kimchi a temperatura ambiente uno o dos días y guárdalo después en la nevera, en un bote bien cerrado: su sabor se intensifica con los días"
@@ -386,7 +386,7 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/menestra-de-verduras.jpg",
+    "imagen": "img/volumen-01-verduras-y-hortalizas/menestra-de-verduras.jpg",
     "notas": "Cambia las verduras según la temporada. Puedes añadir caldo de carne o tomate triturado. Su equivalente francés es el panaché"
   },
   {
@@ -445,7 +445,7 @@
     "racionesEstimadas": false,
     "_old": 10,
     "racionesCalculadas": true,
-    "imagen": "img/panache.jpg"
+    "imagen": "img/volumen-01-verduras-y-hortalizas/panache.jpg"
   },
   {
     "id": "papas-arrugas-con-mojo-verde-y-mojo-picon",
@@ -479,7 +479,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/papas-arrugas-con-mojo-verde-y-mojo-picon.jpg",
+    "imagen": "img/volumen-01-verduras-y-hortalizas/papas-arrugas-con-mojo-verde-y-mojo-picon.jpg",
     "notas": "Agita la olla en lugar de remover, para que las patatas no se rompan. Sírvelas con mojo rojo y mojo verde (Volumen 16)"
   },
   {
@@ -568,7 +568,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/patatas-a-la-importancia.jpg",
+    "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-a-la-importancia.jpg",
     "notas": "Receta tradicional de origen palentino. Muchas versiones añaden azafrán al caldo"
   },
   {
@@ -637,7 +637,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/patatas-a-la-riojana.jpg"
+    "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-a-la-riojana.jpg"
   },
   {
     "id": "patatas-a-lo-pobre",
@@ -693,7 +693,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/patatas-a-lo-pobre.jpg"
+    "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-a-lo-pobre.jpg"
   },
   {
     "id": "patatas-hasselback-con-creme-fraiche-sazonada",
@@ -776,7 +776,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/patatas-hasselback-con-creme-fraiche-sazonada.jpg",
+    "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-hasselback-con-creme-fraiche-sazonada.jpg",
     "notas": "Apoya cada patata entre dos palillos o cucharas de madera antes de cortarla: así el cuchillo no atraviesa la base. El MSG es opcional"
   },
   {
@@ -836,7 +836,7 @@
       "Emplata decorando con los torreznos y el perejil."
     ],
     "raciones": 4,
-    "imagen": "img/patatas-revolconas.jpg",
+    "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-revolconas.jpg",
     "racionesEstimadas": false
   },
   {
@@ -904,7 +904,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pisto-manchego.jpg"
+    "imagen": "img/volumen-01-verduras-y-hortalizas/pisto-manchego.jpg"
   },
   {
     "id": "pure-de-patata",
@@ -949,7 +949,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/pure-de-patata.jpg"
+    "imagen": "img/volumen-01-verduras-y-hortalizas/pure-de-patata.jpg"
   },
   {
     "id": "revuelto-de-judias-verdes-con-jamon",
@@ -1000,7 +1000,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/revuelto-de-judias-verdes-con-jamon.jpg"
+    "imagen": "img/volumen-01-verduras-y-hortalizas/revuelto-de-judias-verdes-con-jamon.jpg"
   },
   {
     "id": "tartiflette-o-tartifflette",
@@ -1066,7 +1066,7 @@
     "racionesEstimadas": false,
     "_old": 7,
     "racionesCalculadas": true,
-    "imagen": "img/tartiflette-o-tartifflette.jpg",
+    "imagen": "img/volumen-01-verduras-y-hortalizas/tartiflette-o-tartifflette.jpg",
     "notas": "Tradicionalmente se prepara con queso reblochon. Para que la patata quede bien tierna, puedes cocerla antes con piel y hornearla a 180-200 °C durante 20-30 minutos",
     "descripcion": "Gratinado de patata, bacon y queso"
   },
@@ -1128,7 +1128,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/tumbet.jpg",
+    "imagen": "img/volumen-01-verduras-y-hortalizas/tumbet.jpg",
     "notas": "Algunas versiones lo terminan en el horno"
   },
   {
@@ -1184,7 +1184,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/alubias-estofadas-en-blanco.jpg"
+    "imagen": "img/volumen-02-legumbres/alubias-estofadas-en-blanco.jpg"
   },
   {
     "id": "cocido",
@@ -1261,7 +1261,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/cocido.jpg"
+    "imagen": "img/volumen-02-legumbres/cocido.jpg"
   },
   {
     "id": "dhal-curri-de-lentejas-y-coco",
@@ -1330,7 +1330,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/dhal-curri-de-lentejas-y-coco.jpg",
+    "imagen": "img/volumen-02-legumbres/dhal-curri-de-lentejas-y-coco.jpg",
     "descripcion": "Curry de lentejas y coco"
   },
   {
@@ -1396,7 +1396,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/fabada-asturiana.jpg"
+    "imagen": "img/volumen-02-legumbres/fabada-asturiana.jpg"
   },
   {
     "id": "falafel",
@@ -1466,7 +1466,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/falafel.jpg"
+    "imagen": "img/volumen-02-legumbres/falafel.jpg"
   },
   {
     "id": "garbanzos-al-curry",
@@ -1546,7 +1546,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/garbanzos-al-curry.jpg"
+    "imagen": "img/volumen-02-legumbres/garbanzos-al-curry.jpg"
   },
   {
     "id": "garbanzos-provenzales",
@@ -1629,7 +1629,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/garbanzos-provenzales.jpg"
+    "imagen": "img/volumen-02-legumbres/garbanzos-provenzales.jpg"
   },
   {
     "id": "hummus",
@@ -1687,7 +1687,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/hummus.jpg"
+    "imagen": "img/volumen-02-legumbres/hummus.jpg"
   },
   {
     "id": "lentejas",
@@ -1790,7 +1790,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/lentejas.jpg"
+    "imagen": "img/volumen-02-legumbres/lentejas.jpg"
   },
   {
     "id": "lentejas-con-chipirones",
@@ -1860,7 +1860,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/lentejas-con-chipirones.jpg"
+    "imagen": "img/volumen-02-legumbres/lentejas-con-chipirones.jpg"
   },
   {
     "id": "lentejas-con-chorizo",
@@ -1932,7 +1932,7 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/lentejas-con-chorizo.jpg"
+    "imagen": "img/volumen-02-legumbres/lentejas-con-chorizo.jpg"
   },
   {
     "id": "lentejas-lionesas",
@@ -1994,7 +1994,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/lentejas-lionesas.jpg"
+    "imagen": "img/volumen-02-legumbres/lentejas-lionesas.jpg"
   },
   {
     "id": "arroz-a-la-zamorana",
@@ -2096,7 +2096,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/arroz-a-la-zamorana.jpg",
+    "imagen": "img/volumen-03-arroces-y-paellas/arroz-a-la-zamorana.jpg",
     "notas": "El arroz debe quedar con un punto gelatinoso. Puedes añadir también chorizo, salchichas, oreja y manitas"
   },
   {
@@ -2177,7 +2177,7 @@
     ],
     "raciones": 6,
     "racionesEstimadas": false,
-    "imagen": "img/paella-valenciana.jpg",
+    "imagen": "img/volumen-03-arroces-y-paellas/paella-valenciana.jpg",
     "_old": 5,
     "racionesCalculadas": true
   },
@@ -2257,7 +2257,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/risotto.jpg",
+    "imagen": "img/volumen-03-arroces-y-paellas/risotto.jpg",
     "_old": 5,
     "racionesCalculadas": true
   },
@@ -2324,7 +2324,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/risotto-de-pera-y-gorgonzola.jpg",
+    "imagen": "img/volumen-03-arroces-y-paellas/risotto-de-pera-y-gorgonzola.jpg",
     "_old": 5,
     "racionesCalculadas": true
   },
@@ -2385,7 +2385,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/tres-delicias.jpg",
+    "imagen": "img/volumen-03-arroces-y-paellas/tres-delicias.jpg",
     "_old": 5,
     "racionesCalculadas": true
   },
@@ -2480,7 +2480,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/canelones-de-panceta-asada-y-setas.jpg"
+    "imagen": "img/volumen-04-pastas/canelones-de-panceta-asada-y-setas.jpg"
   },
   {
     "id": "fideua-de-sepia-y-gambas",
@@ -2560,7 +2560,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/fideua-de-sepia-y-gambas.jpg",
+    "imagen": "img/volumen-04-pastas/fideua-de-sepia-y-gambas.jpg",
     "notas": "No remuevas la fideuá una vez añadido el caldo: así se forma la capa tostada de fideos de la superficie"
   },
   {
@@ -2601,7 +2601,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/gnocchi.jpg"
+    "imagen": "img/volumen-04-pastas/gnocchi.jpg"
   },
   {
     "id": "padthai",
@@ -2696,7 +2696,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": false,
-    "imagen": "img/padthai.jpg",
+    "imagen": "img/volumen-04-pastas/padthai.jpg",
     "notas": "Sirve el pad thai recién hecho. La salsa tradicional suele llevar tamarindo, salsa de pescado y azúcar"
   },
   {
@@ -2737,7 +2737,7 @@
     "racionesEstimadas": false,
     "_old": 1,
     "racionesCalculadas": true,
-    "imagen": "img/pasta-casera.jpg",
+    "imagen": "img/volumen-04-pastas/pasta-casera.jpg",
     "notas": "Deja reposar la masa tapada unos 30 minutos antes de estirarla: se vuelve más elástica y fácil de trabajar"
   },
   {
@@ -2804,7 +2804,7 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": true,
-    "imagen": "img/tofu-marinado-con-tallarines.jpg"
+    "imagen": "img/volumen-04-pastas/tofu-marinado-con-tallarines.jpg"
   },
   {
     "id": "pesto",
@@ -2847,7 +2847,7 @@
     ],
     "raciones": 3,
     "racionesEstimadas": false,
-    "imagen": "img/pesto.jpg",
+    "imagen": "img/volumen-05-salsas-para-pasta/pesto.jpg",
     "_old": 3,
     "racionesCalculadas": true
   },
@@ -2901,7 +2901,7 @@
     ],
     "raciones": 7,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-arrabbiata.jpg",
+    "imagen": "img/volumen-05-salsas-para-pasta/salsa-arrabbiata.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -2988,7 +2988,7 @@
     ],
     "raciones": 11,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-bolonesa.jpg",
+    "imagen": "img/volumen-05-salsas-para-pasta/salsa-bolonesa.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -3039,7 +3039,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-carbonara.jpg",
+    "imagen": "img/volumen-05-salsas-para-pasta/salsa-carbonara.jpg",
     "_old": 4,
     "racionesCalculadas": true,
     "notas": "Aparta la sartén del fuego antes de añadir el huevo para que no cuaje"
@@ -3143,7 +3143,7 @@
     ],
     "raciones": 7,
     "racionesEstimadas": false,
-    "imagen": "img/albondigas-en-salsa-de-almendras.jpg",
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/albondigas-en-salsa-de-almendras.jpg",
     "_old": 7,
     "racionesCalculadas": true
   },
@@ -3288,7 +3288,7 @@
     "racionesEstimadas": false,
     "_old": 9,
     "racionesCalculadas": true,
-    "imagen": "img/albondigas-almondigas.jpg",
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/albondigas-almondigas.jpg",
     "notas": "Puedes añadir cebolla y zanahoria. Con setas y tocino curado se conoce como «a la cazadora»"
   },
   {
@@ -3351,7 +3351,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/cachopo-asturiano.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/cachopo-asturiano.jpg"
   },
   {
     "id": "carbonada-flamenca",
@@ -3416,7 +3416,7 @@
     "racionesEstimadas": false,
     "_old": 7,
     "racionesCalculadas": true,
-    "imagen": "img/carbonada-flamenca.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/carbonada-flamenca.jpg"
   },
   {
     "id": "churrasco",
@@ -3491,7 +3491,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/churrasco.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/churrasco.jpg"
   },
   {
     "id": "costilla-carnosa-con-miel-y-mostaza",
@@ -3547,7 +3547,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/costilla-carnosa-con-miel-y-mostaza.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/costilla-carnosa-con-miel-y-mostaza.jpg"
   },
   {
     "id": "dados-de-lomo-en-salsa-de-lima-y-nata",
@@ -3609,7 +3609,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/dados-de-lomo-en-salsa-de-lima-y-nata.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/dados-de-lomo-en-salsa-de-lima-y-nata.jpg"
   },
   {
     "id": "falda-de-ternera-a-baja-temperatura",
@@ -3674,7 +3674,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/falda-de-ternera-a-baja-temperatura.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/falda-de-ternera-a-baja-temperatura.jpg"
   },
   {
     "id": "flamenquines",
@@ -3739,7 +3739,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/flamenquines.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/flamenquines.jpg"
   },
   {
     "id": "goulash",
@@ -3824,7 +3824,7 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": true,
-    "imagen": "img/goulash.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/goulash.jpg"
   },
   {
     "id": "guiso-de-lomo-con-patatas",
@@ -3904,7 +3904,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/guiso-de-lomo-con-patatas.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/guiso-de-lomo-con-patatas.jpg"
   },
   {
     "id": "lomo-al-pedro-ximenez",
@@ -3981,7 +3981,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/lomo-al-pedro-ximenez.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/lomo-al-pedro-ximenez.jpg"
   },
   {
     "id": "lomo-de-cerdo-con-melocoton-asado",
@@ -4046,7 +4046,7 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": true,
-    "imagen": "img/lomo-de-cerdo-con-melocoton-asado.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/lomo-de-cerdo-con-melocoton-asado.jpg"
   },
   {
     "id": "magras-con-tomate",
@@ -4111,7 +4111,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/magras-con-tomate.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/magras-con-tomate.jpg"
   },
   {
     "id": "manitas-de-cerdo-a-la-charcutera",
@@ -4178,7 +4178,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/manitas-de-cerdo-a-la-charcutera.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/manitas-de-cerdo-a-la-charcutera.jpg"
   },
   {
     "id": "papada-de-cerdo-a-baja-temperatura",
@@ -4255,7 +4255,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/papada-de-cerdo-a-baja-temperatura.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/papada-de-cerdo-a-baja-temperatura.jpg"
   },
   {
     "id": "papada-en-dos-cocciones",
@@ -4312,7 +4312,7 @@
     "racionesEstimadas": false,
     "_old": 7,
     "racionesCalculadas": true,
-    "imagen": "img/papada-en-dos-cocciones.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/papada-en-dos-cocciones.jpg"
   },
   {
     "id": "parmentier-de-carrillera-de-ternera-con-pina-caramelizada",
@@ -4440,7 +4440,7 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": true,
-    "imagen": "img/parmentier-de-carrillera-de-ternera-con-pina-caramelizada.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/parmentier-de-carrillera-de-ternera-con-pina-caramelizada.jpg"
   },
   {
     "id": "rancho-de-ternasco",
@@ -4520,7 +4520,7 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/rancho-de-ternasco.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/rancho-de-ternasco.jpg"
   },
   {
     "id": "steak-tartar",
@@ -4593,7 +4593,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/steak-tartar.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/steak-tartar.jpg"
   },
   {
     "id": "ternasco-asado",
@@ -4644,7 +4644,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/ternasco-asado.jpg",
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/ternasco-asado.jpg",
     "_old": 2,
     "racionesCalculadas": true
   },
@@ -4715,7 +4715,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/vitello-tonnato.jpg"
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/vitello-tonnato.jpg"
   },
   {
     "id": "zurrapa-con-manteca-colorada",
@@ -4791,7 +4791,7 @@
       "Puedes comer al momento untada en pan tostado o dejar que solidifique en frío. Es una receta que se conserva en buenas condiciones durante mucho tiempo."
     ],
     "raciones": 4,
-    "imagen": "img/zurrapa-con-manteca-colorada.jpg",
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/zurrapa-con-manteca-colorada.jpg",
     "racionesEstimadas": false
   },
   {
@@ -4850,7 +4850,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/blefl-sk.jpg",
+    "imagen": "img/volumen-06-carnes-rojas-y-asados/blefl-sk.jpg",
     "descripcion": "Cerdo con manzana"
   },
   {
@@ -4911,7 +4911,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/alitas-de-pollo-a-la-coca-cola.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/alitas-de-pollo-a-la-coca-cola.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -4958,7 +4958,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "imagen": "img/codorniz-a-la-naranja.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/codorniz-a-la-naranja.jpg",
     "_old": 2,
     "racionesCalculadas": true,
     "notas": "Calcula 2 codornices por persona"
@@ -5053,7 +5053,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/conejo-escabechado.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/conejo-escabechado.jpg",
     "notas": "La cebolla es opcional: aporta agua y azúcar, y acorta la duración del escabeche; si la usas, cocínala bien"
   },
   {
@@ -5136,7 +5136,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "imagen": "img/escabeche-suave-de-pollo-y-seta-de-chopo.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/escabeche-suave-de-pollo-y-seta-de-chopo.jpg",
     "_old": 2,
     "racionesCalculadas": true
   },
@@ -5240,7 +5240,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "imagen": "img/palomitas-de-pollo.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/palomitas-de-pollo.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -5325,7 +5325,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "imagen": "img/pechugas-villaroy.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/pechugas-villaroy.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -5399,7 +5399,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pollo-a-la-naranja.jpg"
+    "imagen": "img/volumen-07-aves-y-caza/pollo-a-la-naranja.jpg"
   },
   {
     "id": "pollo-al-chilindron",
@@ -5491,7 +5491,7 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": true,
-    "imagen": "img/pollo-al-chilindron.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/pollo-al-chilindron.jpg",
     "notas": "Calcula 2 jamoncitos por persona"
   },
   {
@@ -5565,7 +5565,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "imagen": "img/pollo-al-limon.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/pollo-al-limon.jpg",
     "_old": 2,
     "racionesCalculadas": true
   },
@@ -5648,7 +5648,7 @@
       "Decora con la clara de huevo picada."
     ],
     "raciones": 6,
-    "imagen": "img/pollo-en-pepitoria.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/pollo-en-pepitoria.jpg",
     "racionesEstimadas": false
   },
   {
@@ -5737,7 +5737,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "imagen": "img/pollo-korma.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/pollo-korma.jpg",
     "_old": 3,
     "racionesCalculadas": true,
     "notas": "Añade el curry poco a poco y prueba: la cantidad de la receta es generosa y puede resultar intensa"
@@ -5780,7 +5780,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "imagen": "img/rulos-de-pollo-y-bacon.jpg",
+    "imagen": "img/volumen-07-aves-y-caza/rulos-de-pollo-y-bacon.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -5851,7 +5851,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/albondigas-de-bacalao.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/albondigas-de-bacalao.jpg"
   },
   {
     "id": "bacalao-al-pil-pil",
@@ -5908,7 +5908,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/bacalao-al-pil-pil.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/bacalao-al-pil-pil.jpg"
   },
   {
     "id": "bacalao-benedictina",
@@ -5935,7 +5935,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/bacalao-benedictina.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/bacalao-benedictina.jpg"
   },
   {
     "id": "bacalao-orly-en-salsa-de-pimientos-gratinado-con-alioli",
@@ -6068,7 +6068,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/bacalao-orly-en-salsa-de-pimientos-gratinado-con-alioli.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/bacalao-orly-en-salsa-de-pimientos-gratinado-con-alioli.jpg"
   },
   {
     "id": "bonito-encebollado",
@@ -6146,7 +6146,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/bonito-encebollado.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/bonito-encebollado.jpg"
   },
   {
     "id": "brandada-de-bacalao",
@@ -6191,7 +6191,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/brandada-de-bacalao.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/brandada-de-bacalao.jpg"
   },
   {
     "id": "cazon-en-adobo",
@@ -6259,7 +6259,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/cazon-en-adobo.jpg",
+    "imagen": "img/volumen-08-pescados-y-mariscos/cazon-en-adobo.jpg",
     "racionesCalculadas": false,
     "notas": "Deja macerar el cazón en el adobo en la nevera, tapado, durante varias horas antes de enharinarlo y freírlo"
   },
@@ -6334,7 +6334,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/lubina-en-salsa-verde-de-borraja.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/lubina-en-salsa-verde-de-borraja.jpg"
   },
   {
     "id": "marmitako",
@@ -6413,7 +6413,7 @@
     "racionesEstimadas": false,
     "_old": 10,
     "racionesCalculadas": true,
-    "imagen": "img/marmitako.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/marmitako.jpg"
   },
   {
     "id": "merluza-a-la-vasca-o-koskera",
@@ -6496,7 +6496,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/merluza-a-la-vasca-o-koskera.jpg",
+    "imagen": "img/volumen-08-pescados-y-mariscos/merluza-a-la-vasca-o-koskera.jpg",
     "descripcion": "Koskera"
   },
   {
@@ -6607,7 +6607,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/merluza-gratinada-con-alioli-en-salsa-de-piquillos.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/merluza-gratinada-con-alioli-en-salsa-de-piquillos.jpg"
   },
   {
     "id": "pescadilla-a-la-sal",
@@ -6641,7 +6641,7 @@
     "racionesEstimadas": false,
     "_old": 10,
     "racionesCalculadas": true,
-    "imagen": "img/pescadilla-a-la-sal.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/pescadilla-a-la-sal.jpg"
   },
   {
     "id": "tajine-de-sepia",
@@ -6721,7 +6721,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/tajine-de-sepia.jpg",
+    "imagen": "img/volumen-08-pescados-y-mariscos/tajine-de-sepia.jpg",
     "notas": "El tajín es una olla de barro de forma cónica, con un orificio en la parte superior, típica de Marruecos. Se usa para guisar"
   },
   {
@@ -6807,7 +6807,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/trucha-en-escabeche-de-citricos.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/trucha-en-escabeche-de-citricos.jpg"
   },
   {
     "id": "vasito-de-pulpo-a-feira",
@@ -6847,7 +6847,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/vasito-de-pulpo-a-feira.jpg"
+    "imagen": "img/volumen-08-pescados-y-mariscos/vasito-de-pulpo-a-feira.jpg"
   },
   {
     "id": "ajoblanco",
@@ -6893,7 +6893,7 @@
     ],
     "raciones": 3,
     "racionesEstimadas": false,
-    "imagen": "img/ajoblanco.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/ajoblanco.jpg",
     "_old": 3,
     "racionesCalculadas": true
   },
@@ -6973,7 +6973,7 @@
     "racionesEstimadas": false,
     "_old": 11,
     "racionesCalculadas": true,
-    "imagen": "img/ajoblanco-suave-de-coco.jpg",
+    "imagen": "img/monasterio-de-piedra/ajoblanco-suave-de-coco.jpg",
     "tipo": "Sopas, cremas y purés salados / Sopas frías"
   },
   {
@@ -7016,7 +7016,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/crema-conde.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-conde.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -7094,7 +7094,7 @@
     ],
     "raciones": 6,
     "racionesEstimadas": false,
-    "imagen": "img/crema-de-curry-con-shiitake-y-gambas.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-curry-con-shiitake-y-gambas.jpg",
     "_old": 6,
     "racionesCalculadas": true
   },
@@ -7139,7 +7139,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/crema-de-esparragos-trigueros.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-esparragos-trigueros.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -7211,7 +7211,7 @@
     ],
     "raciones": 9,
     "racionesEstimadas": false,
-    "imagen": "img/crema-de-pollo.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-pollo.jpg",
     "_old": 5,
     "racionesCalculadas": true
   },
@@ -7272,7 +7272,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/crema-de-zanahoria-y-naranja.jpg",
+    "imagen": "img/monasterio-de-piedra/crema-de-zanahoria-y-naranja.jpg",
     "tipo": "Sopas, cremas y purés salados / Cremas"
   },
   {
@@ -7323,7 +7323,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/crema-esau.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-esau.jpg",
     "_old": 3,
     "racionesCalculadas": true
   },
@@ -7367,7 +7367,7 @@
     ],
     "raciones": 9,
     "racionesEstimadas": false,
-    "imagen": "img/crema-reina.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-reina.jpg",
     "_old": 8,
     "racionesCalculadas": true
   },
@@ -7427,7 +7427,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/gazpacho.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/gazpacho.jpg",
     "_old": 3,
     "racionesCalculadas": true
   },
@@ -7491,7 +7491,7 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/purrusalda-o-porrusalda-vizcaina.jpg"
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/purrusalda-o-porrusalda-vizcaina.jpg"
   },
   {
     "id": "ramen",
@@ -7579,7 +7579,7 @@
     "racionesEstimadas": false,
     "_old": 10,
     "racionesCalculadas": true,
-    "imagen": "img/ramen.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/ramen.jpg",
     "notas": "Puedes completarlo con escamas de pescado, pato, panceta curada, lomo de cerdo, cebollino, brotes de bambú, pasta miso o naruto maki"
   },
   {
@@ -7638,7 +7638,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/salmorejo.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/salmorejo.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -7708,7 +7708,7 @@
     ],
     "raciones": 6,
     "racionesEstimadas": false,
-    "imagen": "img/sopa-de-cebolla.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/sopa-de-cebolla.jpg",
     "_old": 6,
     "racionesCalculadas": true
   },
@@ -7775,7 +7775,7 @@
       "En ese momento escalfa un huevo por ración o bátelo y remueve en la sopa o caldo."
     ],
     "raciones": 4,
-    "imagen": "img/sopa-de-patata-y-comino.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/sopa-de-patata-y-comino.jpg",
     "racionesEstimadas": false
   },
   {
@@ -7841,7 +7841,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/sopa-de-patata-y-salmon.jpg"
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/sopa-de-patata-y-salmon.jpg"
   },
   {
     "id": "vichysoisse",
@@ -7883,7 +7883,7 @@
     ],
     "raciones": 10,
     "racionesEstimadas": false,
-    "imagen": "img/vichysoisse.jpg",
+    "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/vichysoisse.jpg",
     "_old": 10,
     "racionesCalculadas": true
   },
@@ -7951,7 +7951,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/ensalada-de-alubias-y-atun.jpg"
+    "imagen": "img/volumen-10-ensaladas/ensalada-de-alubias-y-atun.jpg"
   },
   {
     "id": "ensalada-de-coliflor-y-naranja",
@@ -8052,7 +8052,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/ensalada-de-coliflor-y-naranja.jpg",
+    "imagen": "img/volumen-10-ensaladas/ensalada-de-coliflor-y-naranja.jpg",
     "notas": "Prepara la vinagreta con 3 partes de aceite por 1 de vinagre y aliña justo antes de servir"
   },
   {
@@ -8121,7 +8121,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/ensalada-de-garbanzos-y-morcilla.jpg"
+    "imagen": "img/volumen-10-ensaladas/ensalada-de-garbanzos-y-morcilla.jpg"
   },
   {
     "id": "ensalada-nicoise",
@@ -8212,7 +8212,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/ensalada-nicoise.jpg"
+    "imagen": "img/volumen-10-ensaladas/ensalada-nicoise.jpg"
   },
   {
     "id": "ensaladilla-rusa",
@@ -8274,7 +8274,7 @@
     "racionesEstimadas": false,
     "_old": 7,
     "racionesCalculadas": true,
-    "imagen": "img/ensaladilla-rusa.jpg"
+    "imagen": "img/volumen-10-ensaladas/ensaladilla-rusa.jpg"
   },
   {
     "id": "kartoffelsalat",
@@ -8340,7 +8340,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/kartoffelsalat.jpg",
+    "imagen": "img/volumen-10-ensaladas/kartoffelsalat.jpg",
     "descripcion": "Ensalada alemana de patata"
   },
   {
@@ -8405,7 +8405,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pipirana.jpg",
+    "imagen": "img/volumen-10-ensaladas/pipirana.jpg",
     "descripcion": "Ensalada andaluza de tomate y pimiento"
   },
   {
@@ -8458,7 +8458,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/rin-ran-de-bacalao.jpg",
+    "imagen": "img/volumen-10-ensaladas/rin-ran-de-bacalao.jpg",
     "descripcion": "Ensalada de bacalao y ñoras"
   },
   {
@@ -8524,7 +8524,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/tabule.jpg",
+    "imagen": "img/volumen-10-ensaladas/tabule.jpg",
     "descripcion": "Ensalada de cuscús"
   },
   {
@@ -8590,7 +8590,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/zorongollo.jpg",
+    "imagen": "img/volumen-10-ensaladas/zorongollo.jpg",
     "descripcion": "Ensalada extremeña de pimientos asados"
   },
   {
@@ -8672,7 +8672,7 @@
     "racionesEstimadas": false,
     "_old": 10,
     "racionesCalculadas": true,
-    "imagen": "img/bomba-de-patata.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/bomba-de-patata.jpg"
   },
   {
     "id": "croquetas-de-jamon",
@@ -8769,7 +8769,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/croquetas-de-jamon.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/croquetas-de-jamon.jpg"
   },
   {
     "id": "croquetas-de-pollo",
@@ -8844,7 +8844,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/croquetas-de-pollo.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/croquetas-de-pollo.jpg"
   },
   {
     "id": "esferas-de-parmesano",
@@ -8887,7 +8887,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/esferas-de-parmesano.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/esferas-de-parmesano.jpg"
   },
   {
     "id": "latkes-con-creme-fraiche-y-salsa-de-manzana",
@@ -8956,7 +8956,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/latkes-con-creme-fraiche-y-salsa-de-manzana.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/latkes-con-creme-fraiche-y-salsa-de-manzana.jpg"
   },
   {
     "id": "montadito-de-bonito-y-anchoa",
@@ -8999,7 +8999,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/montadito-de-bonito-y-anchoa.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/montadito-de-bonito-y-anchoa.jpg"
   },
   {
     "id": "montadito-de-huevo",
@@ -9072,7 +9072,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/montadito-de-huevo.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/montadito-de-huevo.jpg"
   },
   {
     "id": "montadito-de-morcilla-manzana-queso-de-cabra-y-membrillo",
@@ -9120,7 +9120,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/montadito-de-morcilla-manzana-queso-de-cabra-y-membrillo.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/montadito-de-morcilla-manzana-queso-de-cabra-y-membrillo.jpg"
   },
   {
     "id": "montaditos-de-croissant-mixto",
@@ -9159,7 +9159,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/montaditos-de-croissant-mixto.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/montaditos-de-croissant-mixto.jpg"
   },
   {
     "id": "nachos-mexicanos",
@@ -9335,7 +9335,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/nachos-mexicanos.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/nachos-mexicanos.jpg"
   },
   {
     "id": "palitos-de-pizza",
@@ -9380,7 +9380,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/palitos-de-pizza.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/palitos-de-pizza.jpg"
   },
   {
     "id": "pate-de-sardinas",
@@ -9445,7 +9445,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/pate-de-sardinas.jpg",
+    "imagen": "img/monasterio-de-piedra/pate-de-sardinas.jpg",
     "notas": "Sirve el paté bien frío, sobre pan tostado",
     "tipo": "Entrantes y aperitivos / Aperitivos"
   },
@@ -9514,7 +9514,7 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": true,
-    "imagen": "img/pigs-in-a-blanket.jpg",
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/pigs-in-a-blanket.jpg",
     "descripcion": "Salchichas envueltas en masa"
   },
   {
@@ -9567,7 +9567,7 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": true,
-    "imagen": "img/pimientos-rellenos-de-tortilla-de-patata.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/pimientos-rellenos-de-tortilla-de-patata.jpg"
   },
   {
     "id": "pincho-de-pollo-bacon-y-queso",
@@ -9627,7 +9627,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pincho-de-pollo-bacon-y-queso.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/pincho-de-pollo-bacon-y-queso.jpg"
   },
   {
     "id": "rollitos-de-primavera",
@@ -9683,7 +9683,7 @@
     ],
     "raciones": 16,
     "racionesEstimadas": false,
-    "imagen": "img/rollitos-de-primavera.jpg",
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/rollitos-de-primavera.jpg",
     "_old": 6,
     "racionesCalculadas": true,
     "notas": "Puedes sustituir la pasta wonton por pasta filo"
@@ -9743,7 +9743,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/rollitos-vietnamitas.jpg",
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/rollitos-vietnamitas.jpg",
     "notas": "Moja los papeles de arroz solo un minuto en agua fría: si se pasan, se rompen al enrollar"
   },
   {
@@ -9794,7 +9794,7 @@
       "Añade otra cucharada de aceite a la sartén y vuelca la tortilla para cocinar el otro lado. Puedes darle la vuelta unas cuantas veces más para cocinarla según nuestro gusto."
     ],
     "raciones": 6,
-    "imagen": "img/tortilla-espanola.jpg",
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/tortilla-espanola.jpg",
     "racionesEstimadas": false
   },
   {
@@ -9857,7 +9857,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/tostada-canibal.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/tostada-canibal.jpg"
   },
   {
     "id": "tostadas-coronation-chicken",
@@ -9939,7 +9939,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/tostadas-coronation-chicken.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/tostadas-coronation-chicken.jpg"
   },
   {
     "id": "tostadas-de-ricotta",
@@ -9996,7 +9996,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/tostadas-de-ricotta.jpg"
+    "imagen": "img/volumen-11-entrantes-y-aperitivos/tostadas-de-ricotta.jpg"
   },
   {
     "id": "bobotie",
@@ -10075,7 +10075,7 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/bobotie.jpg",
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/bobotie.jpg",
     "descripcion": "Pastel de carne sudafricano"
   },
   {
@@ -10114,7 +10114,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/coca.jpg",
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/coca.jpg",
     "notas": "Si la haces con masa madre, usa 600 g de masa madre y 20 g de sal"
   },
   {
@@ -10200,7 +10200,7 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": true,
-    "imagen": "img/crepes-de-trigueros-con-jamon.jpg"
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/crepes-de-trigueros-con-jamon.jpg"
   },
   {
     "id": "empanada",
@@ -10308,7 +10308,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/empanada.jpg"
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada.jpg"
   },
   {
     "id": "empanada-de-verduras",
@@ -10361,7 +10361,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/empanada-de-verduras.jpg"
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada-de-verduras.jpg"
   },
   {
     "id": "empanadillas",
@@ -10424,7 +10424,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/empanadillas.jpg"
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas.jpg"
   },
   {
     "id": "pan-prenao",
@@ -10470,7 +10470,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pan-prenao.jpg",
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/pan-prenao.jpg",
     "descripcion": "Pan relleno de chorizo"
   },
   {
@@ -10561,7 +10561,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/pastela.jpg",
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/pastela.jpg",
     "descripcion": "Pastel marroquí de pollo y almendras"
   },
   {
@@ -10671,7 +10671,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pastelillo-de-pollo-a-la-aragonesa.jpg"
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/pastelillo-de-pollo-a-la-aragonesa.jpg"
   },
   {
     "id": "quiche-lorraine",
@@ -10734,7 +10734,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/quiche-lorraine.jpg"
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/quiche-lorraine.jpg"
   },
   {
     "id": "spanakopita",
@@ -10818,7 +10818,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/spanakopita.jpg",
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/spanakopita.jpg",
     "notas": "Escurre bien las espinacas, apretándolas con las manos, para que la masa no quede húmeda",
     "descripcion": "Pastel griego de espinacas y queso feta"
   },
@@ -10860,7 +10860,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/arepas.jpg",
+    "imagen": "img/volumen-13-masas-y-panaderia/arepas.jpg",
     "descripcion": "Tortas de maíz"
   },
   {
@@ -10912,7 +10912,7 @@
     "racionesEstimadas": false,
     "_old": 7,
     "racionesCalculadas": true,
-    "imagen": "img/baguette.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/baguette.jpg"
   },
   {
     "id": "bizcocho-base",
@@ -10991,7 +10991,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/bizcocho-base.jpg",
+    "imagen": "img/volumen-13-masas-y-panaderia/bizcocho-base.jpg",
     "_old": 8,
     "racionesCalculadas": true
   },
@@ -11037,7 +11037,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/bizcocho-soletilla.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/bizcocho-soletilla.jpg"
   },
   {
     "id": "bollo-berlin",
@@ -11087,7 +11087,7 @@
     "racionesEstimadas": false,
     "_old": 7,
     "racionesCalculadas": true,
-    "imagen": "img/bollo-berlin.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/bollo-berlin.jpg"
   },
   {
     "id": "chapata",
@@ -11140,7 +11140,7 @@
     "racionesEstimadas": false,
     "_old": 9,
     "racionesCalculadas": true,
-    "imagen": "img/chapata.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/chapata.jpg"
   },
   {
     "id": "focaccia",
@@ -11186,7 +11186,7 @@
     "racionesEstimadas": false,
     "_old": 7,
     "racionesCalculadas": true,
-    "imagen": "img/focaccia.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/focaccia.jpg"
   },
   {
     "id": "hogaza-de-masa-madre",
@@ -11229,7 +11229,7 @@
     "racionesEstimadas": false,
     "_old": 11,
     "racionesCalculadas": true,
-    "imagen": "img/hogaza-de-masa-madre.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/hogaza-de-masa-madre.jpg"
   },
   {
     "id": "hojaldre",
@@ -11272,7 +11272,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/hojaldre.jpg",
+    "imagen": "img/volumen-13-masas-y-panaderia/hojaldre.jpg",
     "notas": "Porcentajes sobre la masa: harina 41 %, sal 0,5 %, agua 25,5 % y margarina 33 %. Margarina = vegetal; mantequilla = animal; manteca = cerdo"
   },
   {
@@ -11327,7 +11327,7 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/masa-de-empanada.jpg",
+    "imagen": "img/volumen-13-masas-y-panaderia/masa-de-empanada.jpg",
     "notas": "Si la masa queda blanda, reduce un poco el agua"
   },
   {
@@ -11365,7 +11365,7 @@
     "racionesEstimadas": false,
     "_old": 9,
     "racionesCalculadas": true,
-    "imagen": "img/masa-de-gyoza.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/masa-de-gyoza.jpg"
   },
   {
     "id": "masa-de-pizza",
@@ -11409,7 +11409,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/masa-de-pizza.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/masa-de-pizza.jpg"
   },
   {
     "id": "masa-de-pizza-napolitana-65-hidr",
@@ -11459,7 +11459,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/masa-de-pizza-napolitana-65-hidr.jpg",
+    "imagen": "img/volumen-13-masas-y-panaderia/masa-de-pizza-napolitana-65-hidr.jpg",
     "descripcion": "65 % de hidratación"
   },
   {
@@ -11498,7 +11498,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/masa-quebrada-sablee.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/masa-quebrada-sablee.jpg"
   },
   {
     "id": "masa-quebrada-sucree",
@@ -11541,7 +11541,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/masa-quebrada-sucree.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/masa-quebrada-sucree.jpg"
   },
   {
     "id": "pan-bao",
@@ -11593,7 +11593,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pan-bao.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/pan-bao.jpg"
   },
   {
     "id": "pan-brioche",
@@ -11650,7 +11650,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/pan-brioche.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/pan-brioche.jpg"
   },
   {
     "id": "pan-de-hamburguesa",
@@ -11717,7 +11717,7 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/pan-de-hamburguesa.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/pan-de-hamburguesa.jpg"
   },
   {
     "id": "pan-pita",
@@ -11766,7 +11766,7 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/pan-pita.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/pan-pita.jpg"
   },
   {
     "id": "porras",
@@ -11811,7 +11811,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/porras.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/porras.jpg"
   },
   {
     "id": "tortillas-de-trigo",
@@ -11850,7 +11850,7 @@
     "racionesEstimadas": false,
     "_old": 11,
     "racionesCalculadas": true,
-    "imagen": "img/tortillas-de-trigo.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/tortillas-de-trigo.jpg"
   },
   {
     "id": "totopos",
@@ -11911,7 +11911,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/totopos.jpg",
+    "imagen": "img/volumen-13-masas-y-panaderia/totopos.jpg",
     "descripcion": "Chips de maíz"
   },
   {
@@ -11943,7 +11943,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/almendras-garrapinadas.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/almendras-garrapinadas.jpg",
     "_old": 3,
     "racionesCalculadas": true
   },
@@ -12033,7 +12033,7 @@
     "racionesEstimadas": false,
     "_old": 5,
     "racionesCalculadas": true,
-    "imagen": "img/apple-crumble.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/apple-crumble.jpg"
   },
   {
     "id": "arroz-con-leche",
@@ -12080,7 +12080,7 @@
     ],
     "raciones": 13,
     "racionesEstimadas": false,
-    "imagen": "img/arroz-con-leche.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/arroz-con-leche.jpg",
     "_old": 12,
     "racionesCalculadas": true
   },
@@ -12136,7 +12136,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/arroz-con-leche-de-coco.jpg",
+    "imagen": "img/monasterio-de-piedra/arroz-con-leche-de-coco.jpg",
     "tipo": "Postres y repostería / Postres lácteos"
   },
   {
@@ -12214,7 +12214,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "imagen": "img/baba-al-ron.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/baba-al-ron.jpg",
     "_old": 6,
     "racionesCalculadas": true
   },
@@ -12285,7 +12285,7 @@
     "racionesEstimadas": false,
     "_old": 10,
     "racionesCalculadas": true,
-    "imagen": "img/baklava.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/baklava.jpg"
   },
   {
     "id": "banana-cream-pie",
@@ -12432,7 +12432,7 @@
     "racionesEstimadas": false,
     "_old": 10,
     "racionesCalculadas": true,
-    "imagen": "img/banana-cream-pie.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/banana-cream-pie.jpg"
   },
   {
     "id": "bizcocho-de-calabaza-con-sopa-de-chocolate-blanco",
@@ -12514,7 +12514,7 @@
     "racionesEstimadas": false,
     "_old": 9,
     "racionesCalculadas": true,
-    "imagen": "img/bizcocho-de-calabaza-con-sopa-de-chocolate-blanco.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/bizcocho-de-calabaza-con-sopa-de-chocolate-blanco.jpg"
   },
   {
     "id": "bizcocho-de-sifon",
@@ -12558,7 +12558,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/bizcocho-de-sifon.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/bizcocho-de-sifon.jpg",
     "notas": "El bizcocho se cuece en vasos de plástico, que sirven de molde"
   },
   {
@@ -12628,7 +12628,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/bizcocho.jpg",
+    "imagen": "img/monasterio-de-piedra/bizcocho.jpg",
     "tipo": "Postres y repostería / Bizcochos"
   },
   {
@@ -12686,7 +12686,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "imagen": "img/bizcocho-marmolado.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/bizcocho-marmolado.jpg",
     "_old": 6,
     "racionesCalculadas": true
   },
@@ -12748,7 +12748,7 @@
     ],
     "raciones": 3,
     "racionesEstimadas": false,
-    "imagen": "img/bollycao.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/bollycao.jpg",
     "_old": 3,
     "racionesCalculadas": true
   },
@@ -12805,7 +12805,7 @@
     ],
     "raciones": 12,
     "racionesEstimadas": false,
-    "imagen": "img/briouats-de-frutos-secos.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/briouats-de-frutos-secos.jpg",
     "_old": 4,
     "racionesCalculadas": true,
     "descripcion": "Pastelitos marroquíes"
@@ -12855,7 +12855,7 @@
     ],
     "raciones": 9,
     "racionesEstimadas": false,
-    "imagen": "img/brownie.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/brownie.jpg",
     "_old": 7,
     "racionesCalculadas": true
   },
@@ -12907,7 +12907,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/bunuelos-de-viento.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/bunuelos-de-viento.jpg",
     "_old": 3,
     "racionesCalculadas": true
   },
@@ -13105,7 +13105,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/carrot-cake.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/carrot-cake.jpg",
     "notas": "Deja enfriar el bizcocho por completo antes de cubrirlo con el frosting para que no se derrita"
   },
   {
@@ -13190,7 +13190,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "imagen": "img/casadiellas.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/casadiellas.jpg",
     "_old": 8,
     "racionesCalculadas": true,
     "descripcion": "Empanadillas dulces asturianas de nueces"
@@ -13224,7 +13224,7 @@
     ],
     "raciones": 9,
     "racionesEstimadas": false,
-    "imagen": "img/chantilly.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/chantilly.jpg",
     "_old": 9,
     "racionesCalculadas": true
   },
@@ -13330,7 +13330,7 @@
     ],
     "raciones": 15,
     "racionesEstimadas": false,
-    "imagen": "img/cinnamon-rolls.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/cinnamon-rolls.jpg",
     "_old": 12,
     "racionesCalculadas": true
   },
@@ -13401,7 +13401,7 @@
     ],
     "raciones": 15,
     "racionesEstimadas": false,
-    "imagen": "img/cookies.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/cookies.jpg",
     "_old": 12,
     "racionesCalculadas": true
   },
@@ -13458,7 +13458,7 @@
     ],
     "raciones": 6,
     "racionesEstimadas": false,
-    "imagen": "img/copa-danone.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/copa-danone.jpg",
     "_old": 6,
     "racionesCalculadas": true
   },
@@ -13513,7 +13513,7 @@
     ],
     "raciones": 9,
     "racionesEstimadas": false,
-    "imagen": "img/coulant-jordi-roca.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/coulant-jordi-roca.jpg",
     "_old": 8,
     "racionesCalculadas": true
   },
@@ -13563,7 +13563,7 @@
     ],
     "raciones": 11,
     "racionesEstimadas": false,
-    "imagen": "img/crema-catalana.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/crema-catalana.jpg",
     "_old": 10,
     "racionesCalculadas": true
   },
@@ -13601,7 +13601,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/crema-inglesa.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/crema-inglesa.jpg",
     "_old": 4,
     "racionesCalculadas": true,
     "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela"
@@ -13647,7 +13647,7 @@
     ],
     "raciones": 7,
     "racionesEstimadas": false,
-    "imagen": "img/crema-pastelera.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/crema-pastelera.jpg",
     "_old": 4,
     "racionesCalculadas": true,
     "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela"
@@ -13701,7 +13701,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/crepes.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/crepes.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -13773,7 +13773,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "imagen": "img/crespillos-de-borraja.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/crespillos-de-borraja.jpg",
     "_old": 7,
     "racionesCalculadas": true
   },
@@ -13853,7 +13853,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "imagen": "img/dorayaki.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/dorayaki.jpg",
     "_old": 6,
     "racionesCalculadas": true,
     "descripcion": "Pastelitos japoneses rellenos de judía dulce"
@@ -13938,7 +13938,7 @@
     "racionesEstimadas": false,
     "_old": 9,
     "racionesCalculadas": true,
-    "imagen": "img/dulce-real.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/dulce-real.jpg"
   },
   {
     "id": "filloas",
@@ -13987,7 +13987,7 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": false,
-    "imagen": "img/filloas.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/filloas.jpg",
     "descripcion": "Crepes gallegos"
   },
   {
@@ -14026,7 +14026,7 @@
     ],
     "raciones": 13,
     "racionesEstimadas": false,
-    "imagen": "img/flan-de-huevo.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/flan-de-huevo.jpg",
     "_old": 9,
     "racionesCalculadas": true
   },
@@ -14076,7 +14076,7 @@
     ],
     "raciones": 11,
     "racionesEstimadas": false,
-    "imagen": "img/flan-de-huevo-y-nata.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/flan-de-huevo-y-nata.jpg",
     "_old": 7,
     "racionesCalculadas": true,
     "notas": "Deja enfriar el flan y guárdalo varias horas en la nevera antes de desmoldar; pasa un cuchillo fino por el borde del molde para despegarlo"
@@ -14127,7 +14127,7 @@
     ],
     "raciones": 9,
     "racionesEstimadas": false,
-    "imagen": "img/flan-de-queso.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/flan-de-queso.jpg",
     "_old": 6,
     "racionesCalculadas": true,
     "notas": "Deja enfriar el flan y guárdalo varias horas en la nevera antes de desmoldar; pasa un cuchillo fino por el borde del molde para despegarlo"
@@ -14210,7 +14210,7 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/flao-ibicenco.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/flao-ibicenco.jpg",
     "descripcion": "Tarta ibicenca de queso"
   },
   {
@@ -14318,7 +14318,7 @@
     "racionesEstimadas": false,
     "_old": 9,
     "racionesCalculadas": true,
-    "imagen": "img/hotteok.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/hotteok.jpg",
     "descripcion": "Tortitas rellenas coreanas"
   },
   {
@@ -14356,7 +14356,7 @@
     ],
     "raciones": 12,
     "racionesEstimadas": false,
-    "imagen": "img/intxaursaltsa.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/intxaursaltsa.jpg",
     "_old": 11,
     "racionesCalculadas": true,
     "descripcion": "Crema vasca de nueces"
@@ -14426,7 +14426,7 @@
     ],
     "raciones": 12,
     "racionesEstimadas": false,
-    "imagen": "img/leche-frita.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/leche-frita.jpg",
     "_old": 11,
     "racionesCalculadas": true
   },
@@ -14465,7 +14465,7 @@
     ],
     "raciones": 3,
     "racionesEstimadas": false,
-    "imagen": "img/lemon-curd.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/lemon-curd.jpg",
     "_old": 2,
     "racionesCalculadas": true,
     "descripcion": "Crema de limón"
@@ -14549,7 +14549,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/magdalenas-naturales.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/magdalenas-naturales.jpg"
   },
   {
     "id": "manjar-blanco",
@@ -14600,7 +14600,7 @@
     ],
     "raciones": 10,
     "racionesEstimadas": false,
-    "imagen": "img/manjar-blanco.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/manjar-blanco.jpg",
     "_old": 9,
     "racionesCalculadas": true
   },
@@ -14634,7 +14634,7 @@
     ],
     "raciones": 3,
     "racionesEstimadas": false,
-    "imagen": "img/merengue-frances.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/merengue-frances.jpg",
     "_old": 2,
     "racionesCalculadas": true,
     "notas": "Unas gotas de limón, de vinagre o un poco de cremor tártaro estabilizan las claras y mejoran el merengue"
@@ -14667,7 +14667,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/merengue-italiano.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/merengue-italiano.jpg",
     "_old": 2,
     "racionesCalculadas": true
   },
@@ -14707,7 +14707,7 @@
     ],
     "raciones": 3,
     "racionesEstimadas": false,
-    "imagen": "img/merengue-suizo.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/merengue-suizo.jpg",
     "_old": 2,
     "racionesCalculadas": true,
     "notas": "Unas gotas de limón, de vinagre o un poco de cremor tártaro estabilizan las claras y mejoran el merengue"
@@ -14751,7 +14751,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/mochis.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/mochis.jpg",
     "descripcion": "Dulces japoneses de arroz glutinoso"
   },
   {
@@ -14807,7 +14807,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/mousse-limon.jpg",
+    "imagen": "img/monasterio-de-piedra/mousse-limon.jpg",
     "notas": "Incorpora la nata montada con movimientos envolventes para que no pierda aire",
     "tipo": "Postres y repostería / Mousses"
   },
@@ -14859,7 +14859,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/mousse-tiramisu.jpg",
+    "imagen": "img/monasterio-de-piedra/mousse-tiramisu.jpg",
     "notas": "Para convertirla en un tiramisú clásico, sirve la mousse sobre bizcocho empapado en café",
     "tipo": "Postres y repostería / Mousses"
   },
@@ -14899,7 +14899,7 @@
     ],
     "raciones": 11,
     "racionesEstimadas": false,
-    "imagen": "img/natillas.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/natillas.jpg",
     "_old": 9,
     "racionesCalculadas": true,
     "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela"
@@ -14958,7 +14958,7 @@
     ],
     "raciones": 10,
     "racionesEstimadas": false,
-    "imagen": "img/oreo-milk-shake.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/oreo-milk-shake.jpg",
     "_old": 9,
     "racionesCalculadas": true
   },
@@ -15012,7 +15012,7 @@
     ],
     "raciones": 22,
     "racionesEstimadas": false,
-    "imagen": "img/pain-perdu.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/pain-perdu.jpg",
     "_old": 5,
     "racionesCalculadas": true
   },
@@ -15065,7 +15065,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/pancakes.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/pancakes.jpg",
     "_old": 3,
     "racionesCalculadas": true,
     "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela"
@@ -15113,7 +15113,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "imagen": "img/pancakes-con-sifon.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/pancakes-con-sifon.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -15175,7 +15175,7 @@
     "racionesEstimadas": false,
     "_old": 9,
     "racionesCalculadas": true,
-    "imagen": "img/pasta-frola-con-dulce-de-leche.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/pasta-frola-con-dulce-de-leche.jpg"
   },
   {
     "id": "pave-de-cacau",
@@ -15229,7 +15229,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pave-de-cacau.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/pave-de-cacau.jpg"
   },
   {
     "id": "polvorones",
@@ -15292,7 +15292,7 @@
     "racionesEstimadas": false,
     "_old": 6,
     "racionesCalculadas": true,
-    "imagen": "img/polvorones.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/polvorones.jpg"
   },
   {
     "id": "quesada-pasiega",
@@ -15352,7 +15352,7 @@
     "racionesEstimadas": false,
     "_old": 7,
     "racionesCalculadas": true,
-    "imagen": "img/quesada-pasiega.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/quesada-pasiega.jpg"
   },
   {
     "id": "refollaus",
@@ -15402,7 +15402,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/refollaus.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/refollaus.jpg",
     "_old": 4,
     "racionesCalculadas": true
   },
@@ -15453,7 +15453,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/salsa-de-chocolate.jpg",
+    "imagen": "img/monasterio-de-piedra/salsa-de-chocolate.jpg",
     "tipo": "Postres y repostería / Tartas y pasteles"
   },
   {
@@ -15499,7 +15499,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/salsa-inglesa.jpg",
+    "imagen": "img/monasterio-de-piedra/salsa-inglesa.jpg",
     "notas": "Cocina la crema a 82-84 °C: es el punto en que cubre la cuchara. Si pasa de esa temperatura, se corta",
     "tipo": "Postres y repostería / Cremas dulces"
   },
@@ -15555,7 +15555,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/smoothie-de-melocoton.jpg",
+    "imagen": "img/monasterio-de-piedra/smoothie-de-melocoton.jpg",
     "tipo": "Postres y repostería / Batidos y smoothies"
   },
   {
@@ -15604,7 +15604,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/smoothie-de-oreo.jpg",
+    "imagen": "img/monasterio-de-piedra/smoothie-de-oreo.jpg",
     "tipo": "Postres y repostería / Batidos y smoothies"
   },
   {
@@ -15676,7 +15676,7 @@
     ],
     "raciones": 11,
     "racionesEstimadas": false,
-    "imagen": "img/suspiros-de-amante-de-teruel.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/suspiros-de-amante-de-teruel.jpg",
     "_old": 3,
     "racionesCalculadas": true
   },
@@ -15743,7 +15743,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/tarta-de-3-chocolates.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/tarta-de-3-chocolates.jpg"
   },
   {
     "id": "tarta-de-queso-cremosa",
@@ -15793,7 +15793,7 @@
     "racionesEstimadas": false,
     "_old": 9,
     "racionesCalculadas": true,
-    "imagen": "img/tarta-de-queso-cremosa.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/tarta-de-queso-cremosa.jpg"
   },
   {
     "id": "tarta-pavlova",
@@ -15841,7 +15841,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/tarta-pavlova.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/tarta-pavlova.jpg"
   },
   {
     "id": "tarta-san-marcos",
@@ -15915,7 +15915,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/tarta-san-marcos.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/tarta-san-marcos.jpg"
   },
   {
     "id": "tarta-tatin",
@@ -15956,7 +15956,7 @@
     "racionesEstimadas": false,
     "_old": 9,
     "racionesCalculadas": true,
-    "imagen": "img/tarta-tatin.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/tarta-tatin.jpg"
   },
   {
     "id": "tartaletas-de-almendras-garrapinadas",
@@ -16022,7 +16022,7 @@
     "racionesEstimadas": false,
     "_old": 8,
     "racionesCalculadas": true,
-    "imagen": "img/tartaletas-de-almendras-garrapinadas.jpg"
+    "imagen": "img/volumen-14-postres-y-reposteria/tartaletas-de-almendras-garrapinadas.jpg"
   },
   {
     "id": "tiramisu-jordi-roca",
@@ -16095,7 +16095,7 @@
     ],
     "raciones": 14,
     "racionesEstimadas": false,
-    "imagen": "img/tiramisu-jordi-roca.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/tiramisu-jordi-roca.jpg",
     "_old": 12,
     "racionesCalculadas": true
   },
@@ -16161,7 +16161,7 @@
     ],
     "raciones": 10,
     "racionesEstimadas": false,
-    "imagen": "img/torrijas.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/torrijas.jpg",
     "_old": 9,
     "racionesCalculadas": true
   },
@@ -16195,7 +16195,7 @@
     ],
     "raciones": 27,
     "racionesEstimadas": false,
-    "imagen": "img/yogur.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/yogur.jpg",
     "_old": 12,
     "racionesCalculadas": true
   },
@@ -16234,7 +16234,7 @@
     ],
     "raciones": 3,
     "racionesEstimadas": false,
-    "imagen": "img/zabaione.jpg",
+    "imagen": "img/volumen-14-postres-y-reposteria/zabaione.jpg",
     "_old": 2,
     "racionesCalculadas": true,
     "descripcion": "Crema italiana de yema y marsala"
@@ -16320,7 +16320,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/bandeja-paisa.jpg"
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/bandeja-paisa.jpg"
   },
   {
     "id": "causa-limena",
@@ -16391,7 +16391,7 @@
     "racionesEstimadas": false,
     "_old": 7,
     "racionesCalculadas": true,
-    "imagen": "img/causa-limena.jpg",
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/causa-limena.jpg",
     "descripcion": "Pastel frío de patata y atún"
   },
   {
@@ -16474,7 +16474,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/couscous-de-verduras.jpg"
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/couscous-de-verduras.jpg"
   },
   {
     "id": "cuscus",
@@ -16589,7 +16589,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/cuscus.jpg",
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/cuscus.jpg",
     "notas": "Acompaña con cilantro, perejil, ras el hanout o kefta"
   },
   {
@@ -16648,7 +16648,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/duelos-y-quebrantos.jpg",
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/duelos-y-quebrantos.jpg",
     "descripcion": "Huevos con chorizo y tocino"
   },
   {
@@ -16697,7 +16697,7 @@
     ],
     "raciones": 3,
     "racionesEstimadas": false,
-    "imagen": "img/farinetas.jpg",
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/farinetas.jpg",
     "_old": 5,
     "racionesCalculadas": true,
     "notas": "Puedes acompañarlas con longaniza, lomo, chorizo, huevo frito o setas",
@@ -16795,7 +16795,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/matoke.jpg",
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/matoke.jpg",
     "notas": "El matoke es un puré de plátanos verdes cocidos que se mezcla con carne, especias y verdura. Es un buen acompañamiento",
     "descripcion": "Guiso ugandés de plátano verde y pollo"
   },
@@ -16857,7 +16857,7 @@
       "Sirve con un huevo frito."
     ],
     "raciones": 4,
-    "imagen": "img/migas-al-pastor.jpg",
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/migas-al-pastor.jpg",
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "notas": "Puedes acompañar las migas con pimiento, uvas, sardinas, naranja, manzana, piña, chocolate o huevo frito"
@@ -16946,7 +16946,7 @@
     "racionesEstimadas": false,
     "_old": 3,
     "racionesCalculadas": true,
-    "imagen": "img/morteruelo.jpg",
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/morteruelo.jpg",
     "descripcion": "Paté de caza manchego"
   },
   {
@@ -17034,7 +17034,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/shakshuka.jpg",
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/shakshuka.jpg",
     "descripcion": "Huevos en salsa de tomate y pimiento"
   },
   {
@@ -17074,7 +17074,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/sushi.jpg"
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/sushi.jpg"
   },
   {
     "id": "tacos",
@@ -17164,7 +17164,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/tacos.jpg"
+    "imagen": "img/volumen-15-cocina-tradicional-e-internacional/tacos.jpg"
   },
   {
     "id": "chutney-de-mango",
@@ -17234,7 +17234,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/chutney-de-mango.jpg"
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/chutney-de-mango.jpg"
   },
   {
     "id": "chutney-de-melocoton",
@@ -17309,7 +17309,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/chutney-de-melocoton.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/chutney-de-melocoton.jpg",
     "notas": "Puedes utilizar cualquier otra fruta. Es una especie de mermelada: compota de fruta con otros vegetales, vinagre, picante y especias. No se tritura y es una buena conserva"
   },
   {
@@ -17370,7 +17370,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/guacamole.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/guacamole.jpg",
     "_old": 6,
     "racionesCalculadas": true,
     "notas": "Para evitar que se oxide, cubre la superficie del guacamole con un papel de cocina humedecido, pegado a la piel, y tapa además con film transparente. Guárdalo en la nevera y consúmelo en 24 horas"
@@ -17432,7 +17432,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/mojo-rojo.jpg"
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/mojo-rojo.jpg"
   },
   {
     "id": "mojo-verde",
@@ -17485,7 +17485,7 @@
     "racionesEstimadas": false,
     "_old": 2,
     "racionesCalculadas": true,
-    "imagen": "img/mojo-verde.jpg"
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/mojo-verde.jpg"
   },
   {
     "id": "pesto-de-nueces",
@@ -17537,7 +17537,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/pesto-de-nueces.jpg",
+    "imagen": "img/monasterio-de-piedra/pesto-de-nueces.jpg",
     "tipo": "Salsas para pasta / Pestos"
   },
   {
@@ -17585,7 +17585,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/pico-de-gallo.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/pico-de-gallo.jpg",
     "descripcion": "Salsa fresca mexicana"
   },
   {
@@ -17627,7 +17627,7 @@
     ],
     "raciones": 30,
     "racionesEstimadas": false,
-    "imagen": "img/salmorreta.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/salmorreta.jpg",
     "_old": 10,
     "racionesCalculadas": true,
     "descripcion": "Salsa de ñoras y tomate"
@@ -17686,7 +17686,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-agridulce.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-agridulce.jpg",
     "_old": 6,
     "racionesCalculadas": true
   },
@@ -17790,7 +17790,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-barbacoa.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-barbacoa.jpg",
     "_old": 6,
     "racionesCalculadas": true,
     "notas": "Una pizca de café soluble en el caramelo aporta profundidad y un punto amargo"
@@ -17841,7 +17841,7 @@
     ],
     "raciones": 20,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-bechamel.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-bechamel.jpg",
     "_old": 12,
     "racionesCalculadas": true,
     "notas": "Puedes sustituir la harina por maicena para conseguir una bechamel más clara"
@@ -17903,7 +17903,7 @@
     ],
     "raciones": 11,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-brava.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-brava.jpg",
     "_old": 5,
     "racionesCalculadas": true
   },
@@ -17951,7 +17951,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-de-yogur.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-de-yogur.jpg",
     "_old": 2,
     "racionesCalculadas": true
   },
@@ -18000,7 +18000,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-de-zanahoria.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-de-zanahoria.jpg",
     "_old": 9,
     "racionesCalculadas": true
   },
@@ -18038,7 +18038,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/salsa-mantequilla.jpg",
+    "imagen": "img/monasterio-de-piedra/salsa-mantequilla.jpg",
     "tipo": "Salsas generales y fondos / Salsas calientes y bases"
   },
   {
@@ -18088,7 +18088,7 @@
     "racionesEstimadas": false,
     "_old": 12,
     "racionesCalculadas": true,
-    "imagen": "img/salsa-meuniere.jpg",
+    "imagen": "img/monasterio-de-piedra/salsa-meuniere.jpg",
     "tipo": "Salsas generales y fondos / Salsas calientes y bases"
   },
   {
@@ -18168,7 +18168,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/salsa-romescu.jpg"
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-romescu.jpg"
   },
   {
     "id": "salsa-rosa",
@@ -18217,7 +18217,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-rosa.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-rosa.jpg",
     "_old": 7,
     "racionesCalculadas": true
   },
@@ -18271,7 +18271,7 @@
     ],
     "raciones": 6,
     "racionesEstimadas": false,
-    "imagen": "img/salsa-tartara.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-tartara.jpg",
     "_old": 7,
     "racionesCalculadas": true
   },
@@ -18325,7 +18325,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "imagen": "img/tzatziki.jpg",
+    "imagen": "img/volumen-16-salsas-generales-y-fondos/tzatziki.jpg",
     "_old": 2,
     "racionesCalculadas": true,
     "descripcion": "Salsa griega de yogur y pepino"
@@ -18364,7 +18364,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "imagen": "img/coral.jpg",
+    "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/coral.jpg",
     "_old": 3,
     "racionesCalculadas": true
   },
@@ -18404,7 +18404,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/empanado.jpg",
+    "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/empanado.jpg",
     "notas": "Orden clásico: harina, huevo y pan rallado. Para un empanado más grueso, repite el paso de huevo y pan rallado"
   },
   {
@@ -18428,7 +18428,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "imagen": "img/enharinado.jpg",
+    "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/enharinado.jpg",
     "notas": "No hay proporciones fijas: usa la harina necesaria para cubrir el producto"
   },
   {
@@ -18484,7 +18484,7 @@
     "racionesEstimadas": false,
     "_old": 10,
     "racionesCalculadas": true,
-    "imagen": "img/espuma-de-pure-de-patatas-con-sifon.jpg",
+    "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/espuma-de-pure-de-patatas-con-sifon.jpg",
     "notas": "Opcional: cura 2 yemas cubriéndolas con una mezcla de 3 partes de sal y 2 de azúcar, y ponlas encima de la espuma de patata"
   },
   {
@@ -18532,7 +18532,7 @@
     ],
     "raciones": 3,
     "racionesEstimadas": false,
-    "imagen": "img/pasta-orly.jpg",
+    "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/pasta-orly.jpg",
     "_old": 5,
     "racionesCalculadas": true
   },
@@ -18571,7 +18571,7 @@
     "racionesEstimadas": false,
     "_old": 11,
     "racionesCalculadas": true,
-    "imagen": "img/piruleta-galleta-crujiente-de-queso.jpg",
+    "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/piruleta-galleta-crujiente-de-queso.jpg",
     "descripcion": "Piruleta o galleta"
   },
   {
@@ -18605,7 +18605,7 @@
     ],
     "raciones": 5,
     "racionesEstimadas": false,
-    "imagen": "img/tempura.jpg",
+    "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/tempura.jpg",
     "_old": 4,
     "racionesCalculadas": true,
     "notas": "Usa la masa recién hecha y el agua muy fría: la proporción habitual es 1 parte de harina por 2 a 3 de agua"
@@ -18619,7 +18619,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "fecha": "2026-11-20",
-    "imagen": "img/salsa-barbacoa-monasterio.jpg",
+    "imagen": "img/monasterio-de-piedra/salsa-barbacoa-monasterio.jpg",
     "tipo": "Salsas generales y fondos / Salsas picantes y agridulces",
     "ingredientes": [
       {
@@ -18737,7 +18737,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/argentinas-de-pulled-pork.jpg",
+    "imagen": "img/vertico/argentinas-de-pulled-pork.jpg",
     "alergenos": [
       "Gluten",
       "Huevos",
@@ -18884,7 +18884,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/argentinas-vegetarianas.jpg",
+    "imagen": "img/vertico/argentinas-vegetarianas.jpg",
     "alergenos": [
       "Gluten",
       "Huevos",
@@ -18986,7 +18986,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/bibimbap-con-vegetales-aragoneses.jpg",
+    "imagen": "img/vertico/bibimbap-con-vegetales-aragoneses.jpg",
     "alergenos": [
       "Huevos",
       "Soja",
@@ -19121,7 +19121,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/bombones-de-mi-cuit-de-foie-gras.jpg",
+    "imagen": "img/vertico/bombones-de-mi-cuit-de-foie-gras.jpg",
     "alergenos": [
       "Gluten",
       "Lácteos (en la versión con pan)"
@@ -19214,7 +19214,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/brownie-sorpresa.jpg",
+    "imagen": "img/vertico/brownie-sorpresa.jpg",
     "alergenos": [
       "Gluten",
       "Huevos",
@@ -19345,7 +19345,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/canastas-de-cochinita-pibil.jpg",
+    "imagen": "img/vertico/canastas-de-cochinita-pibil.jpg",
     "alergenos": [
       "Soja (puede contener gluten)"
     ],
@@ -19476,7 +19476,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/ceviche-de-altura.jpg",
+    "imagen": "img/vertico/ceviche-de-altura.jpg",
     "alergenos": [
       "Soja",
       "Sésamo (apto para celíacos)"
@@ -19597,7 +19597,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/chuleton-vertico.jpg",
+    "imagen": "img/vertico/chuleton-vertico.jpg",
     "alergenos": [
       "Ninguno (apto para celíacos)"
     ],
@@ -19691,7 +19691,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/chupa-chups-de-pollo-en-crema-de-borraja.jpg",
+    "imagen": "img/vertico/chupa-chups-de-pollo-en-crema-de-borraja.jpg",
     "alergenos": [
       "Gluten",
       "Frutos secos",
@@ -19856,7 +19856,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/churro-gosi-a-3-chocolates.jpg",
+    "imagen": "img/vertico/churro-gosi-a-3-chocolates.jpg",
     "alergenos": [
       "Gluten",
       "Huevo",
@@ -19930,7 +19930,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/el-origen.jpg",
+    "imagen": "img/vertico/el-origen.jpg",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -20038,7 +20038,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/el-secreto-de-teruel.jpg",
+    "imagen": "img/vertico/el-secreto-de-teruel.jpg",
     "alergenos": [
       "Lácteos",
       "Mostaza",
@@ -20133,7 +20133,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/fantasia-de-atun-rojo.jpg",
+    "imagen": "img/vertico/fantasia-de-atun-rojo.jpg",
     "alergenos": [
       "Pescado",
       "Soja",
@@ -20202,7 +20202,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/lasana-trufada-anjali-mudra.jpg",
+    "imagen": "img/vertico/lasana-trufada-anjali-mudra.jpg",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -20351,7 +20351,7 @@
     ],
     "notas": "Para la versión de lasaña de azafrán, infusiona la leche con 10 hebras de azafrán en lugar del aroma de trufa. Prepara por separado las dos bechameles y etiquétalas para evitar confusiones en el pase",
     "imagenes": [
-      "img/lasana-trufada-anjali-mudra-2.jpg"
+      "img/vertico/lasana-trufada-anjali-mudra-2.jpg"
     ]
   },
   {
@@ -20363,7 +20363,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/los-3-cabezudos.jpg",
+    "imagen": "img/vertico/los-3-cabezudos.jpg",
     "alergenos": [
       "Lácteos",
       "Frutos secos",
@@ -20418,7 +20418,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/manitas-viajeras.jpg",
+    "imagen": "img/vertico/manitas-viajeras.jpg",
     "alergenos": [
       "Gluten",
       "Huevos",
@@ -20583,7 +20583,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/nigiri-de-kimchi.jpg",
+    "imagen": "img/vertico/nigiri-de-kimchi.jpg",
     "alergenos": [
       "Gluten",
       "Huevos",
@@ -20724,7 +20724,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/perla-de-tiramisu.jpg",
+    "imagen": "img/vertico/perla-de-tiramisu.jpg",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -20800,7 +20800,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/saam-de-panceta-iberica.jpg",
+    "imagen": "img/vertico/saam-de-panceta-iberica.jpg",
     "alergenos": [
       "Lácteos",
       "Huevo",
@@ -20860,7 +20860,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/ternasco-en-llamas.jpg",
+    "imagen": "img/vertico/ternasco-en-llamas.jpg",
     "alergenos": [
       "Ninguno (apto para celíacos)"
     ],
@@ -20962,7 +20962,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/tesoros-de-graus.jpg",
+    "imagen": "img/vertico/tesoros-de-graus.jpg",
     "alergenos": [
       "Gluten",
       "Frutos secos",
@@ -21130,7 +21130,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
-    "imagen": "img/tortillitas-de-camaron-y-gamba-roja.jpg",
+    "imagen": "img/vertico/tortillitas-de-camaron-y-gamba-roja.jpg",
     "alergenos": [
       "Gluten",
       "Mariscos",
@@ -21478,7 +21478,7 @@
       "Sulfitos"
     ],
     "tipo": "Guacamoles",
-    "imagen": "https://axwwgrkdco.cloudimg.io/v7/__gmpics3__/d3c3581cf9ce489ba2bf07a3f255656d.jpeg?width=1000"
+    "imagen": "img/camposanto/camposanto-aguacate-piparra-mejillon.jpg"
   },
   {
     "id": "camposanto-chicharron-soriano",
@@ -21568,7 +21568,7 @@
       "Sin alérgenos declarables según receta base"
     ],
     "tipo": "Guacamoles",
-    "imagen": "https://cdn.shopify.com/s/files/1/0725/3911/1726/files/20240522014802-andy-20cooks-20-20chicharron-20and-20guacamole.jpg?height=900&v=1716342484&width=1600"
+    "imagen": "img/camposanto/camposanto-chicharron-soriano.jpg"
   },
   {
     "id": "camposanto-molcajete-choriqueso",
@@ -21637,7 +21637,7 @@
       "Lácteos"
     ],
     "tipo": "¡Quema un chingo!",
-    "imagen": "https://cdn01.s4shops.com/skytabweb/uploads/05102c99-be81-ef11-8473-6045bd780c6c/e03c0f1c-cd81-ef11-8473-6045bd780c6c.jpg"
+    "imagen": "img/camposanto/camposanto-molcajete-choriqueso.jpg"
   },
   {
     "id": "camposanto-alitas-adobo-secreto",
@@ -21723,7 +21723,7 @@
       "Verificar adobo comercial; sin alérgenos directos declarables"
     ],
     "tipo": "¡Quema un chingo!",
-    "imagen": "https://images.mrcook.app/recipe-image/0194e5d0-c53e-7b83-87c8-43d8aba42356?cacheKey=U2F0LCAwOCBGZWIgMjAyNSAxMzo0NzozNCBHTVQ%3D"
+    "imagen": "img/camposanto/camposanto-alitas-adobo-secreto.jpg"
   },
   {
     "id": "camposanto-empanadillas-caseras",
@@ -21800,7 +21800,7 @@
       "Huevo"
     ],
     "tipo": "¡Quema un chingo!",
-    "imagen": "https://images.food52.com/3eUImJAF4VtWVxa2Z_WyjzGmWEg%3D/a1370b04-6fad-4712-83df-001c9c358ddd--2023-0404_empanadas-de-rajas_3x2_mj-kroeger-182.jpg?q=75&w=1080"
+    "imagen": "img/camposanto/camposanto-empanadillas-caseras.jpg"
   },
   {
     "id": "camposanto-nostalgia-quebradora",
@@ -22001,7 +22001,7 @@
       "Lácteos",
       "Sulfitos"
     ],
-    "imagen": "https://glovo.dhmedia.io/image/global-menu-service/GV_ES/vendor/884110/product/41914141733/08146a95-c2c3-425a-adda-7ee326a9c303.jpg?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+    "imagen": "img/camposanto/camposanto-sonora-pulled-pork.jpg",
     "tipo": "Nachos"
   },
   {
@@ -22098,7 +22098,7 @@
       "Huevo (yemas opcionales)"
     ],
     "tipo": "Nachos",
-    "imagen": "https://fotografias.larazon.es/clipping/cmsimages02/2025/01/26/3361F557-5FB4-41DA-A92C-90793F945D9B/nublo-correccion-narrativa-culinaria_98.jpg?crop=1200%2C675%2Cx0%2Cy536&format=webply&height=1069&optimize=low&width=1900"
+    "imagen": "img/camposanto/camposanto-multiquesos-polen-abejas.jpg"
   },
   {
     "id": "camposanto-churrasco-res-gallega",
@@ -22721,7 +22721,7 @@
       "Sulfitos"
     ],
     "tipo": "Taquería fusión",
-    "imagen": "https://estaticos-cdn.prensaiberica.es/clip/c5359a27-6f8f-473c-82ba-485d09adb5b6_alta-libre-aspect-ratio_default_0.jpg"
+    "imagen": "img/camposanto/camposanto-lomo-vaca-manzana-foie.jpg"
   },
   {
     "id": "camposanto-cochinita-pibil",
@@ -22863,7 +22863,7 @@
       "Gluten"
     ],
     "tipo": "Taquería fusión",
-    "imagen": "https://resizer.otstatic.com/v4/photos/69119622-3?height=640&width=640"
+    "imagen": "img/camposanto/camposanto-taco-atun-acevichado-wakame.jpg"
   },
   {
     "id": "camposanto-taco-gobernador",
@@ -23007,7 +23007,7 @@
       "Lácteos"
     ],
     "tipo": "Burritos",
-    "imagen": "https://www.thecreativebite.com/wp-content/uploads/2022/08/Pulled-Pork-Burrito-Feature-1024x1024.jpg"
+    "imagen": "img/camposanto/camposanto-burrito-quebradora.jpg"
   },
   {
     "id": "camposanto-burrito-camposanto",
@@ -23072,7 +23072,7 @@
       "Lácteos"
     ],
     "tipo": "Burritos",
-    "imagen": "https://i5-mx.walmartimages.com/gr/images/product-images/img_large/00750302374188L3.jpg?odnBg=FFFFFF&odnHeight=612&odnWidth=612"
+    "imagen": "img/camposanto/camposanto-burrito-camposanto.jpg"
   },
   {
     "id": "camposanto-arroz-pulpo-achiote-rejos-burrata",
@@ -23157,7 +23157,7 @@
       "Gluten (verificar fritura compartida)"
     ],
     "tipo": "Cazuelas de arroz meloso",
-    "imagen": "https://static.tagme.com.br/pubimg/thumbs/MenuItem/89b77be0-3560-11ee-b549-cba590e30d04.jpg?ims=filters%3Aquality%2870%29%3Aformat%28webp%29"
+    "imagen": "img/camposanto/camposanto-arroz-pulpo-achiote-rejos-burrata.jpg"
   },
   {
     "id": "camposanto-arroz-pato-foie-maiz-trigueros",
@@ -23227,7 +23227,7 @@
       "Sulfitos"
     ],
     "tipo": "Cazuelas de arroz meloso",
-    "imagen": "https://slevomat.sgcdn.cz/images/t/2000/26/aa/019c4c9e-ab8f-7065-9bf8-2bb9c75baa26-ijnvudsp5d.webp"
+    "imagen": "img/camposanto/camposanto-arroz-pato-foie-maiz-trigueros.jpg"
   },
   {
     "id": "camposanto-enchiladas-rojas-suiza",
@@ -23319,7 +23319,7 @@
       "Huevo"
     ],
     "tipo": "Enchiladas",
-    "imagen": "https://cdn7.kiwilimon.com/recetaimagen/40614/54264.jpg"
+    "imagen": "img/camposanto/camposanto-enchiladas-rojas-suiza.jpg"
   },
   {
     "id": "camposanto-enmoladas",
@@ -23398,7 +23398,7 @@
       "Gluten"
     ],
     "tipo": "Enchiladas",
-    "imagen": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/casa_don_diegos_enchilada_de_mole.jpg"
+    "imagen": "img/camposanto/camposanto-enmoladas.jpg"
   },
   {
     "id": "camposanto-enchiladas-vegetales",
@@ -23462,7 +23462,7 @@
       "Lácteos"
     ],
     "tipo": "Enchiladas",
-    "imagen": "https://itsonly.recipes/images/recipeimages/smoky-chipotle-mushroom-enchiladas.webp"
+    "imagen": "img/camposanto/camposanto-enchiladas-vegetales.jpg"
   },
   {
     "id": "camposanto-torrija-croissant-caramelo-salado",
@@ -23541,7 +23541,7 @@
       "Soja (posible en petazetas/chocolate)"
     ],
     "tipo": "Laminerías",
-    "imagen": "https://www.restaurantdemeuresdecampagne-orleans.fr/i/restaurant-demeures-de-campagne-chemins-de-sologne-655263/3/5/4/3/8/5/1/5/1/0/4/7/8/1716537986_374/599eb8e6b9e84eecda6c061941175b2c.website.jpg"
+    "imagen": "img/camposanto/camposanto-torrija-croissant-caramelo-salado.jpg"
   },
   {
     "id": "camposanto-tarta-queso-tamarindo",
@@ -23634,7 +23634,7 @@
       "Lácteos",
       "Huevo"
     ],
-    "imagen": "https://glovo.dhmedia.io/image/menus-glovo/products/826650e021801b455a976a0e4dad5de8758082f41b193639e30969386c31ee7d?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+    "imagen": "img/camposanto/camposanto-tarta-queso-tamarindo.jpg",
     "tipo": "Laminerías"
   },
   {
@@ -23692,6 +23692,6 @@
       "Sin alérgenos directos obligatorios (verificar estabilizante)"
     ],
     "tipo": "Laminerías",
-    "imagen": "https://www.bofrost.it/dw/image/v2/BGLH_PRD/on/demandware.static/-/Sites-IT-master-catalog/default/dwa00d71c2/images/17023-LA-SORBETTOSERIA-POMPELMO-ROSA-R.JPG?sh=500&sw=845"
+    "imagen": "img/camposanto/camposanto-sorbete-pomelo-tequila.jpg"
   }
 ]
