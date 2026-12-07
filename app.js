@@ -361,10 +361,9 @@ function nivelVisible() {
   if (nivel === 'recetas' && !selVol.size && !selCat.size && !selEtq.size && !busqueda.trim()) nivel = 'volumenes';
   return busqueda.trim() ? 'recetas' : nivel;
 }
-// Orden alfabético de las recetas del grupo; en las tarjetas «Todas» se empieza por el final para no repetir la portada de la primera categoría.
-const portadasDe = (lista, inverso) => [...new Set([...lista].sort((a, b) => (inverso ? -1 : 1) * es(a.titulo, b.titulo)).map(r => r.imagen).filter(Boolean))].slice(0, 8);
+const portadasDe = lista => [...new Set([...lista].sort((a, b) => es(a.titulo, b.titulo)).map(r => r.imagen).filter(Boolean))].slice(0, 8);
 const tarjetaFiltro = (nav, valor, titulo, meta, lista) =>
-  `<button type="button" class="tarjeta tarjeta-filtro" data-nav="${nav}" data-v="${esc(valor)}" data-portadas="${esc(JSON.stringify(portadasDe(lista, nav === 'vol-todas')))}" aria-label="${esc(titulo + ', ' + meta)}">` +
+  `<button type="button" class="tarjeta tarjeta-filtro" data-nav="${nav}" data-v="${esc(valor)}" data-portadas="${esc(JSON.stringify(portadasDe(lista)))}" aria-label="${esc(titulo + ', ' + meta)}">` +
   `<div class="marco"><div class="in"><div class="ph">${esc(titulo)}</div></div></div><h2>${esc(titulo)}</h2><p class="meta">${esc(meta)}</p></button>`;
 // La portada de cada tarjeta es la primera fotografía que cargue de las recetas del grupo (si ninguna carga, se queda el marcador con el nombre).
 function cargarPortadas() {
@@ -421,7 +420,8 @@ function pintarRejilla() {
       g.innerHTML = [...grupos.keys()].sort(es).map(v => tarjetaFiltro('vol', v, sinNumero(v), nRecetas(grupos.get(v).length), grupos.get(v))).join('');
     } else {
       const v = [...selVol][0], lista = recetas.filter(r => String(r.volumen) === v), grupos = agrupar(lista, r => r.categoria);
-      g.innerHTML = tarjetaFiltro('vol-todas', '', 'Todas', nRecetas(lista.length), lista) +
+      // Botón bajo y alargado para ver todas las recetas del volumen; debajo, las tarjetas de categorías.
+      g.innerHTML = `<button type="button" class="todas-barra" data-nav="vol-todas" aria-label="Todas las recetas, ${esc(nRecetas(lista.length))}"><span>Todas las recetas</span><span class="n">${lista.length}</span></button>` +
         [...grupos.keys()].sort(es).map(c => tarjetaFiltro('cat', c, c, nRecetas(grupos.get(c).length), grupos.get(c))).join('');
     }
     cargarPortadas();

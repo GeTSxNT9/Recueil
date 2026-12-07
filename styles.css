@@ -385,3 +385,7 @@ main{max-width:1180px;margin:0 auto;padding:0 1.25rem 6rem}
 .sub-nivel{font-size:.85rem;color:var(--suave);margin:0}
 button.tarjeta{width:100%;padding:0;border:0;font:inherit;text-align:center}
 .nav-nivel[hidden],.filtros[hidden],.herramientas[hidden]{display:none!important}
+.todas-barra{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;padding:.75rem 1rem;background:var(--superficie);color:var(--texto);box-shadow:var(--sombra);font-size:.95rem;font-weight:600;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.todas-barra:hover{box-shadow:var(--sombra-alta)}
+.todas-barra:active{transform:scale(.99)}
+.todas-barra .n{font-weight:500;color:var(--suave)}
