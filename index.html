@@ -39,16 +39,14 @@
     <h1>Recueil</h1>
     <input id="buscar" type="search" placeholder="Busca por plato o ingrediente" aria-label="Buscar recetas" autocomplete="off">
   </section>
-  <div class="filtros">
+  <div id="nav" class="nav-nivel" hidden></div>
+  <div class="filtros" hidden>
     <button id="abrir-filtros" class="boton"></button>
     <div id="chips" class="chips"></div>
   </div>
   <div class="herramientas">
     <span id="cuenta" class="cuenta"></span>
     <div class="ctrl">
-      <label><span class="sr">Ordenar por</span>
-        <select id="orden"><option value="volumen">Por volumen</option><option value="az">Nombre A–Z</option><option value="nuevas">Últimas añadidas</option></select>
-      </label>
       <div class="vista"><button id="v-rejilla" class="texto" aria-pressed="true">Cuadrícula</button><button id="v-lista" class="texto" aria-pressed="false">Lista</button></div>
     </div>
   </div>

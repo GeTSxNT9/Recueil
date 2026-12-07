@@ -7,7 +7,8 @@ const leer = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) 
 const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
 let recetas = [], selVol = new Set(), selCat = new Set(), selEtq = new Set(), busqueda = '', actual = null, raciones = 0;
-let orden = leer('orden', 'volumen'), vista = leer('vista', 'rejilla');
+let vista = leer('vista', 'rejilla');
+let nivel = 'volumenes';   // pantalla de tarjetas de filtros: 'volumenes' → 'categorias' → 'recetas'
 // IDs permitidos: únicamente los que llegan en el catálogo oficial.
 const idsCatalogoBase = new Set();
 const catalogoCrudo = new Map();   // id -> JSON exacto de recipes.json (antes de cualquier transformación)
@@ -80,7 +81,6 @@ function limpiarObsoletos(r) {
 function esRecetaExistente(r) {
   return !!r && r.id != null && idsCatalogoBase.has(String(r.id));
 }
-if (!['volumen', 'az', 'nuevas'].includes(orden)) orden = 'az';
 if (!['rejilla', 'lista'].includes(vista)) vista = 'rejilla';
 
 /* ---------- Persistencia local-first ---------- */
@@ -331,12 +331,9 @@ function filtradas() {
     [...selEtq].every(t => (r.etiquetas || []).includes(t)) &&
     (!q || norm(r.titulo).includes(q) || (r.ingredientes || []).some(i => i.nombre && norm(i.nombre).includes(q))));
 }
+// Orden fijo: por volumen, después por categoría y por título.
 function ordenadas(l) {
-  const c = [...l];
-  if (orden === 'volumen') c.sort((a, b) => es(a.volumen, b.volumen) || es(a.categoria, b.categoria) || es(a.titulo, b.titulo));
-  else if (orden === 'az') c.sort((a, b) => es(a.titulo, b.titulo));
-  else c.sort((a, b) => (b.fecha || '9999').localeCompare(a.fecha || '9999') || recetas.indexOf(b) - recetas.indexOf(a));
-  return c;
+  return [...l].sort((a, b) => es(a.volumen, b.volumen) || es(a.categoria, b.categoria) || es(a.titulo, b.titulo));
 }
 const esVolumenRestaurantes = r => /^0(?:0)?(?:\.|$)/.test(String(r.volumen ?? ''));
 const nombreVolumen = r => String(r.volumen ?? '').replace(/^\d+\.\s*/, '').trim();
@@ -354,7 +351,83 @@ const fila = r => {
       ? `<span class="l1">${esc(r.categoria || '')}</span><span class="l2"><b>${esc(r.titulo)}</b></span>`
       : `<span class="l1"><b>${esc(r.titulo)}</b></span><span class="l2">${esc(sub)}</span>`}</span></a>`;
 };
+/* ---------- Tarjetas de filtros: volúmenes → categorías → recetas ---------- */
+const sinNumero = s => String(s ?? '').replace(/^\d+\.\s*/, '').trim();
+const nRecetas = n => `${n} ${n === 1 ? 'receta' : 'recetas'}`;
+// Nivel que se muestra: una búsqueda siempre enseña recetas; si el volumen elegido ya no existe se vuelve al inicio.
+function nivelVisible() {
+  if (nivel === 'categorias' && selVol.size !== 1) nivel = 'volumenes';
+  // Sin ningún filtro ni búsqueda no se enseña la lista completa: se vuelve a las tarjetas.
+  if (nivel === 'recetas' && !selVol.size && !selCat.size && !selEtq.size && !busqueda.trim()) nivel = 'volumenes';
+  return busqueda.trim() ? 'recetas' : nivel;
+}
+// Orden alfabético de las recetas del grupo; en las tarjetas «Todas» se empieza por el final para no repetir la portada de la primera categoría.
+const portadasDe = (lista, inverso) => [...new Set([...lista].sort((a, b) => (inverso ? -1 : 1) * es(a.titulo, b.titulo)).map(r => r.imagen).filter(Boolean))].slice(0, 8);
+const tarjetaFiltro = (nav, valor, titulo, meta, lista) =>
+  `<button type="button" class="tarjeta tarjeta-filtro" data-nav="${nav}" data-v="${esc(valor)}" data-portadas="${esc(JSON.stringify(portadasDe(lista, nav === 'vol-todas')))}" aria-label="${esc(titulo + ', ' + meta)}">` +
+  `<div class="marco"><div class="in"><div class="ph">${esc(titulo)}</div></div></div><h2>${esc(titulo)}</h2><p class="meta">${esc(meta)}</p></button>`;
+// La portada de cada tarjeta es la primera fotografía que cargue de las recetas del grupo (si ninguna carga, se queda el marcador con el nombre).
+function cargarPortadas() {
+  document.querySelectorAll('#rejilla .tarjeta-filtro').forEach(el => {
+    let cand = [];
+    try { cand = JSON.parse(el.dataset.portadas || '[]'); } catch (_) {}
+    const hueco = el.querySelector('.in');
+    const probar = i => {
+      if (i >= cand.length || !el.isConnected) return;
+      const sonda = new Image();
+      sonda.onload = () => {
+        if (!el.isConnected) return;
+        const img = document.createElement('img');
+        img.className = 'foto'; img.alt = ''; img.src = cand[i];
+        hueco.replaceChildren(img);
+      };
+      sonda.onerror = () => probar(i + 1);
+      sonda.src = cand[i];
+    };
+    probar(0);
+  });
+}
+function pintarNav(nv) {
+  const nav = $('#nav'), q = busqueda.trim();
+  let titulo = '', sub = '', atras = '';
+  if (nv === 'categorias') {
+    const v = [...selVol][0], lista = recetas.filter(r => String(r.volumen) === v);
+    const n = new Set(lista.map(r => r.categoria).filter(Boolean)).size;
+    titulo = sinNumero(v); atras = 'Volúmenes';
+    const nombre = lista.some(esVolumenRestaurantes) ? (n === 1 ? 'restaurante' : 'restaurantes') : (n === 1 ? 'categoría' : 'categorías');
+    sub = `${n} ${nombre} · ${nRecetas(lista.length)}`;
+  } else if (nv === 'recetas') {
+    if (q) titulo = 'Resultados';
+    else {
+      titulo = selCat.size === 1 ? [...selCat][0] : selVol.size === 1 ? sinNumero([...selVol][0]) : 'Recetas';
+      atras = selVol.size === 1 ? (selCat.size === 1 ? sinNumero([...selVol][0]) : 'Categorías') : 'Volúmenes';
+    }
+  }
+  nav.hidden = !titulo;
+  nav.innerHTML = titulo
+    ? `${atras ? `<button type="button" class="texto atras" data-nav="atras">‹ ${esc(atras)}</button>` : ''}<h2 class="titulo-nivel" tabindex="-1">${esc(titulo)}</h2>${sub ? `<p class="sub-nivel">${esc(sub)}</p>` : ''}`
+    : '';
+}
 function pintarRejilla() {
+  const nv = nivelVisible();
+  pintarNav(nv);
+  const herramientas = document.querySelector('.herramientas');
+  if (nv !== 'recetas') {
+    herramientas.hidden = true; $('#vacio').hidden = true;
+    const g = $('#rejilla'); g.className = 'rejilla';
+    const agrupar = (lista, clave) => { const m = new Map(); lista.forEach(r => { const k = clave(r); if (k) (m.get(k) || m.set(k, []).get(k)).push(r); }); return m; };
+    if (nv === 'volumenes') {
+      const grupos = agrupar(recetas, r => String(r.volumen));
+      g.innerHTML = [...grupos.keys()].sort(es).map(v => tarjetaFiltro('vol', v, sinNumero(v), nRecetas(grupos.get(v).length), grupos.get(v))).join('');
+    } else {
+      const v = [...selVol][0], lista = recetas.filter(r => String(r.volumen) === v), grupos = agrupar(lista, r => r.categoria);
+      g.innerHTML = tarjetaFiltro('vol-todas', '', 'Todas', nRecetas(lista.length), lista) +
+        [...grupos.keys()].sort(es).map(c => tarjetaFiltro('cat', c, c, nRecetas(grupos.get(c).length), grupos.get(c))).join('');
+    }
+    cargarPortadas();
+    return;
+  }
+  herramientas.hidden = false;
   const lista = ordenadas(filtradas());
   $('#vacio').hidden = lista.length > 0;
   $('#cuenta').textContent = `${lista.length} ${lista.length === 1 ? 'receta' : 'recetas'}`;
@@ -363,17 +436,46 @@ function pintarRejilla() {
 }
 const chip = (k, v) => `<button data-k="${k}" data-v="${esc(v)}" aria-label="Quitar filtro ${esc(v)}">${esc(k === 'v' ? v.replace(/^\d+\.\s*/, '') : cap(v))}</button>`;
 function pintarFiltros() {
-  const n = selVol.size + selCat.size + selEtq.size;
-  $('#abrir-filtros').textContent = 'Filtrar' + (n ? ` (${n})` : '');
-  $('#chips').innerHTML = [...[...selVol].map(v => chip('v', v)), ...[...selCat].map(c => chip('c', c)), ...[...selEtq].map(t => chip('e', t))].join('');
+  const nv = nivelVisible();
+  // El botón queda solo para las etiquetas (si alguna receta las tiene); volumen y categoría se eligen con las tarjetas.
+  const verBoton = nv === 'recetas' && recetas.some(r => (r.etiquetas || []).length);
+  const verChips = nv === 'recetas' && (selEtq.size > 0 || selVol.size > 1 || selCat.size > 1);
+  const boton = $('#abrir-filtros');
+  boton.hidden = !verBoton;
+  boton.textContent = 'Etiquetas' + (selEtq.size ? ` (${selEtq.size})` : '');
+  $('#chips').innerHTML = verChips ? [...[...selVol].map(v => chip('v', v)), ...[...selCat].map(c => chip('c', c)), ...[...selEtq].map(t => chip('e', t))].join('') : '';
+  document.querySelector('.filtros').hidden = !(verBoton || verChips);
 }
-$('#buscar').oninput = e => { busqueda = e.target.value; pintarRejilla(); };
+$('#buscar').oninput = e => { busqueda = e.target.value; pintarFiltros(); pintarRejilla(); };
 $('#chips').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  (b.dataset.k === 'v' ? selVol : b.dataset.k === 'c' ? selCat : selEtq).delete(b.dataset.v); pintarFiltros(); pintarRejilla();
+  (b.dataset.k === 'v' ? selVol : b.dataset.k === 'c' ? selCat : selEtq).delete(b.dataset.v);
+  if (!selVol.size && !selCat.size && !selEtq.size) nivel = 'volumenes';
+  pintarFiltros(); pintarRejilla();
 };
-$('#orden').value = orden;
-$('#orden').onchange = e => { orden = e.target.value; guardar('orden', orden); pintarRejilla(); };
+// Navegación con las tarjetas de filtros y el botón «atrás».
+function irArriba() {
+  window.scrollTo(0, 0);
+  const t = $('#nav .titulo-nivel');
+  if (t) t.focus({ preventScroll: true });
+}
+function atras() {
+  if (nivel === 'recetas' && selVol.size === 1) { selCat.clear(); selEtq.clear(); nivel = 'categorias'; }
+  else { selVol.clear(); selCat.clear(); selEtq.clear(); nivel = 'volumenes'; }
+}
+$('#rejilla').addEventListener('click', e => {
+  const b = e.target.closest('button[data-nav]'); if (!b) return;
+  const k = b.dataset.nav, v = b.dataset.v;
+  if (k === 'vol') { selVol.clear(); selVol.add(v); selCat.clear(); selEtq.clear(); nivel = 'categorias'; }
+  else if (k === 'vol-todas') { selCat.clear(); nivel = 'recetas'; }
+  else if (k === 'cat') { selCat.clear(); selCat.add(v); nivel = 'recetas'; }
+  else return;
+  refrescar(); irArriba();
+});
+$('#nav').addEventListener('click', e => {
+  if (!e.target.closest('[data-nav="atras"]')) return;
+  atras(); refrescar(); irArriba();
+});
 function pintarVista() {
   $('#v-rejilla').setAttribute('aria-pressed', vista === 'rejilla');
   $('#v-lista').setAttribute('aria-pressed', vista === 'lista');
