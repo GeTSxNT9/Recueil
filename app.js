@@ -668,6 +668,7 @@ cargaCatalogoCompleta = Promise.all([
 ]).then(async ([data, vols]) => {
   if (!Array.isArray(data)) throw new Error('recipes.json no contiene una lista de recetas válida.');
   data = await ocultarEliminadas(data);
+  data = await aplicarRenombradas(data);
   const nombres = {};
   (Array.isArray(vols) ? vols : []).forEach(v => { if (v && v.n != null) nombres[v.n] = v.nombre; });
   nombresVol = nombres;
@@ -755,7 +756,7 @@ function editarReceta(r) {
         <section class="editor-section"><div class="editor-section-head"><h3>Ingredientes</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-ingredient>+ Añadir ingrediente</button><button type="button" class="editor-add" data-add-ingredient-group>+ Añadir grupo</button></div></div><p class="editor-help">Se conservan los campos adicionales de cada ingrediente, aunque no estén representados aquí.</p><div id="editor-ingredients"></div></section>
         <section class="editor-section"><div class="editor-section-head"><h3>Elaboración</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-step>+ Añadir paso</button><button type="button" class="editor-add" data-add-group>+ Añadir grupo</button></div></div><div id="editor-steps"></div></section>
         <section class="editor-section"><h3>Notas y consejos</h3><label class="editor-field editor-wide"><textarea name="notas" rows="4" placeholder="Consejos, conservación, presentación…"></textarea></label></section>
-        <footer class="editor-footer"><span>El identificador de la receta no se puede modificar.</span><div><button type="button" class="editor-cancel" data-editor-close>Cancelar</button><button type="submit" class="editor-save">Guardar cambios</button></div></footer>
+        <footer class="editor-footer"><span>El identificador solo cambia si renombras la receta con GitHub conectado.</span><div><button type="button" class="editor-cancel" data-editor-close>Cancelar</button><button type="submit" class="editor-save">Guardar cambios</button></div></footer>
       </form>
     </section>`;
   document.body.append(overlay);
@@ -774,33 +775,41 @@ function editarReceta(r) {
   const renderIngredients=()=>{ingBox.innerHTML=ingredientes.map((v,i)=>{const x=v&&typeof v==='object'?v:{nombre:String(v??'')};const marker=!!(x.grupo&&!x.nombre&&!x.texto&&x.cantidad==null&&!x.unidad);return `<article class="editor-item editor-ingredient" data-index="${i}" data-group-marker="${marker}"><div class="editor-item-head"><b>${marker?'Grupo de ingredientes':'Ingrediente'} ${i+1}</b><div><button type="button" data-up="ingredient" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="ingredient" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="ingredient" data-index="${i}" aria-label="Eliminar">×</button></div></div>${marker?`<label class="editor-field editor-wide">Nombre del grupo<input data-field="grupo" value="${esc(x.grupo)}"></label>`:`<div class="editor-grid"><label class="editor-field editor-wide">Nombre<input data-field="nombre" value="${esc(x.nombre??'')}"></label><label class="editor-field">Cantidad<input data-field="cantidad" inputmode="decimal" value="${esc(x.cantidad??'')}"></label><label class="editor-field">Unidad<input data-field="unidad" value="${esc(x.unidad??'')}"></label><label class="editor-field">Texto original<input data-field="texto" value="${esc(x.texto??'')}"></label><label class="editor-field">Grupo<input data-field="grupo" value="${esc(x.grupo??'')}"></label><label class="editor-field editor-wide">Nota<input data-field="nota" value="${esc(x.nota??'')}"></label><label class="editor-check"><input type="checkbox" data-field="gusto" ${x.gusto?'checked':''}> Al gusto</label><label class="editor-check"><input type="checkbox" data-field="opcional" ${x.opcional?'checked':''}> Opcional</label><label class="editor-check"><input type="checkbox" data-field="escalable" ${x.escalable?'checked':''}> Escalable</label><label class="editor-check"><input type="checkbox" data-field="estimada" ${x.estimada?'checked':''}> Cantidad estimada</label></div>`}</article>`;}).join('')||'<p class="editor-empty">Todavía no hay ingredientes.</p>';};
   const renderSteps=()=>{stepBox.innerHTML=pasos.map((v,i)=>{const isGroup=v&&typeof v==='object';const value=isGroup?(v.grupo??''):String(v??'');return `<article class="editor-item editor-step" data-index="${i}" data-group="${isGroup}"><div class="editor-item-head"><b>${isGroup?'Grupo':'Paso'} ${i+1}</b><div><button type="button" data-up="step" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="step" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="step" data-index="${i}" aria-label="Eliminar">×</button></div></div><label class="editor-field editor-wide">${isGroup?'Nombre del grupo':'Instrucción'}${isGroup?`<input data-step-value value="${esc(value)}">`:`<textarea data-step-value rows="2">${esc(value)}</textarea>`}</label></article>`;}).join('')||'<p class="editor-empty">Todavía no hay pasos.</p>';};
   renderIngredients();renderSteps();
-  // Al cambiar el título, ofrece renombrar también la fotografía (el archivo vive en GitHub, así que hace falta conexión).
+  // Al cambiar el título, ofrece renombrar también el identificador y la fotografía (viven en GitHub, así que hace falta conexión).
   const filaFoto = overlay.querySelector('#editor-foto');
   const campoTitulo = form.elements.namedItem('titulo'), campoImagen = form.elements.namedItem('imagen');
-  let fotoRenombrada = null, quiereRenombrar = true, claveFila = '';
+  let renombrado = null, quiereRenombrar = true, claveFila = '';   // renombrado: resultado de GitHub ya aplicado (por si falla el guardado local y se reintenta)
   const nombreArchivo = p => String(p).split('/').pop();
-  const propuestaFoto = () => {
-    if (!github || fotoRenombrada) return null;
-    const titulo = campoTitulo.value.trim();
+  const idLibre = base => { let id = base, n = 2; while (recetas.some(x => String(x.id) === id && String(x.id) !== String(original.id))) id = base + '-' + n++; return id; };
+  const propuestaCambios = () => {
+    if (!github || renombrado) return null;
+    const RG = globalThis.RecueilGitHub, titulo = campoTitulo.value.trim();
     if (!titulo || titulo === String(original.titulo ?? '').trim()) return null;
-    if (campoImagen.value.trim() !== String(original.imagen ?? '').trim()) return null;   // si has cambiado la ruta a mano, se respeta
-    const de = globalThis.RecueilGitHub.rutaImagenRepositorio(original.imagen);
-    const a = de && globalThis.RecueilGitHub.nombreFotoDesdeTitulo(de, titulo);
-    return a && a !== de ? a : null;
+    const sugerido = RG.nuevoIdDesdeTitulo(original.id, original.titulo, titulo);
+    const idCambia = !!sugerido && sugerido !== String(original.id);
+    const nuevoId = idCambia ? idLibre(sugerido) : null;
+    const fotoSinTocar = campoImagen.value.trim() === String(original.imagen ?? '').trim();   // si has cambiado la ruta a mano, se respeta
+    const de = fotoSinTocar ? RG.rutaImagenRepositorio(original.imagen) : null;
+    const a = de ? RG.rutaFotoParaId(de, nuevoId || String(original.id)) : null;
+    const fotoCambia = !!a && a !== de;
+    if (!idCambia && !fotoCambia) return null;
+    return { nuevoId, de, a: fotoCambia ? a : null };
   };
   const pintarFilaFoto = () => {
-    const a = propuestaFoto(), conectado = !!(github && github.conectado());
-    const clave = a ? a + '|' + conectado : '';
+    const p = propuestaCambios(), conectado = !!(github && github.conectado());
+    const clave = p ? [p.nuevoId, p.a, conectado].join('|') : '';
     if (clave === claveFila) return;
     claveFila = clave;
-    if (!a) { filaFoto.hidden = true; filaFoto.innerHTML = ''; return; }
-    const de = globalThis.RecueilGitHub.rutaImagenRepositorio(original.imagen);
+    if (!p) { filaFoto.hidden = true; filaFoto.innerHTML = ''; return; }
+    const lineas = [];
+    if (p.nuevoId) lineas.push(`Identificador: <code>${esc(original.id)}</code> → <code>${esc(p.nuevoId)}</code>`);
+    if (p.a) lineas.push(`Foto: <code>${esc(nombreArchivo(p.de))}</code> → <code>${esc(nombreArchivo(p.a))}</code>`);
     filaFoto.hidden = false;
     if (conectado) {
-      filaFoto.innerHTML = `<label class="editor-check"><input type="checkbox" name="renombrarFoto" ${quiereRenombrar ? 'checked' : ''}><span>Renombrar también la foto en GitHub al guardar<br><code>${esc(nombreArchivo(de))}</code> → <code>${esc(nombreArchivo(a))}</code></span></label>`;
+      filaFoto.innerHTML = `<label class="editor-check"><input type="checkbox" name="renombrarGH" ${quiereRenombrar ? 'checked' : ''}><span>Renombrar también en GitHub al guardar<br>${lineas.join('<br>')}</span></label>`;
       filaFoto.querySelector('input').onchange = ev => { quiereRenombrar = ev.target.checked; };
     } else {
-      filaFoto.innerHTML = `<p class="editor-nota">La foto <code>${esc(nombreArchivo(de))}</code> lleva el nombre de la receta. Para renombrarla a <code>${esc(nombreArchivo(a))}</code> al guardar hay que conectar antes con GitHub.</p><div class="editor-gh"></div><button type="button" class="texto" data-gh-conectar>Conectar con GitHub</button>`;
+      filaFoto.innerHTML = `<p class="editor-nota">Con el título nuevo, ${lineas.join(' y ').replace(/<br>/g, ' ')}. Para renombrarlos al guardar hay que conectar antes con GitHub.</p><div class="editor-gh"></div><button type="button" class="texto" data-gh-conectar>Conectar con GitHub</button>`;
       const zona = filaFoto.querySelector('.editor-gh'), boton = filaFoto.querySelector('[data-gh-conectar]');
       boton.onclick = () => { boton.hidden = true; formularioToken(zona, () => { claveFila = ''; pintarFilaFoto(); }); };
     }
@@ -933,37 +942,50 @@ function editarReceta(r) {
       nuevo.fechaActualizacion = new Date().toISOString();
       botonGuardar.disabled = true; botonGuardar.textContent = 'Guardando…';
       const avisos = [];
-      if (fotoRenombrada) nuevo.imagen = fotoRenombrada.a;   // ya renombrada en un intento anterior de esta misma edición
-      else {
-        const destinoFoto = propuestaFoto();
-        if (destinoFoto && github.conectado() && form.elements.namedItem('renombrarFoto')?.checked) {
-          botonGuardar.textContent = 'Renombrando la foto…';
+      let migracion = renombrado;   // si ya se renombró en GitHub en un intento anterior de esta edición, solo falta el guardado local
+      if (!migracion) {
+        const prop = propuestaCambios();
+        if (prop && github.conectado() && form.elements.namedItem('renombrarGH')?.checked) {
+          botonGuardar.textContent = 'Renombrando en GitHub…';
           let res = null;
           try {
-            res = await github.renombrarFoto({ id: original.id, de: original.imagen, a: destinoFoto, titulo: nuevo.titulo });
+            res = await github.renombrarReceta({ id: original.id, nuevoId: prop.nuevoId, de: prop.de, titulo: nuevo.titulo });
           } catch (e) {
-            if (!confirm('No se ha podido renombrar la foto en GitHub.\n\n' + mensajeGH(e) + '\n\n¿Guardar igualmente los cambios sin renombrar la foto?')) {
+            if (!confirm('No se ha podido renombrar en GitHub.\n\n' + mensajeGH(e) + '\n\n¿Guardar igualmente los cambios sin renombrar la receta ni su foto?')) {
               botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios'; return;
             }
           }
-          if (res && res.renombrada) {
-            fotoRenombrada = { de: res.de, a: res.a };
-            nuevo.imagen = res.a;
-            await adoptarRutaFotoCatalogo(original.id, res.de, res.a);
-            avisos.push('Foto renombrada en GitHub: ' + nombreArchivo(res.de) + ' → ' + nombreArchivo(res.a) + '. GitHub Pages puede tardar uno o dos minutos en publicarla; hasta entonces puede verse el marcador de foto vacía.', ...(res.advertencias || []));
-          } else if (res) {
-            const motivos = { 'ausente': 'todavía no está en GitHub (ese archivo no se ha subido)', 'compartida': 'la usan otras recetas', 'distinta': 'en GitHub esta receta usa una foto distinta a la de este dispositivo', 'receta-ausente': 'GitHub no encuentra esta receta en recipes.json' };
-            if (motivos[res.motivo]) avisos.push('La foto no se ha renombrado porque ' + motivos[res.motivo] + '. El resto de cambios sí se han guardado.');
+          if (res && res.renombrada) { renombrado = migracion = res; }
+          else if (res) {
+            const motivos = { 'receta-ausente': 'GitHub no encuentra esta receta en recipes.json', 'compartida': 'la foto la usan otras recetas', 'distinta': 'en GitHub esta receta usa una foto distinta a la de este dispositivo' };
+            if (motivos[res.motivo]) avisos.push('No se ha renombrado en GitHub porque ' + motivos[res.motivo] + '. El resto de cambios sí se han guardado.');
           }
           botonGuardar.textContent = 'Guardando…';
         }
       }
-      await guardarRecetaLocal(nuevo, original);
-      editorModificado = false; close(true);
-      refrescarTrasGuardar(original.id);
+      if (migracion) {
+        await aplicarRenombrado(original, nuevo, migracion);
+        const cambioId = String(migracion.id) !== String(original.id);
+        const l = ['Receta renombrada en GitHub:'];
+        if (cambioId) l.push('· Identificador: ' + original.id + ' → ' + migracion.id);
+        if (migracion.a) l.push('· Foto: ' + nombreArchivo(migracion.de) + ' → ' + nombreArchivo(migracion.a));
+        const motivosFoto = { 'ausente': 'La foto todavía no está subida a GitHub: solo se ha cambiado su ruta. Cuando la subas, guárdala como ' + (migracion.a || '') + '.',
+          'ocupada': 'No se ha cambiado la ruta de la foto porque ya existe otro archivo con el nombre nuevo.', 'compartida': 'La foto no se ha renombrado porque la usan otras recetas.',
+          'distinta': 'La foto no se ha renombrado porque en GitHub esta receta usa otra foto distinta a la de este dispositivo.' };
+        if (motivosFoto[migracion.motivoFoto]) l.push(motivosFoto[migracion.motivoFoto]);
+        l.push('GitHub Pages puede tardar uno o dos minutos en publicarlo; hasta entonces puede verse el marcador de foto vacía.' + (cambioId ? ' Los enlaces antiguos a esta receta (#' + original.id + ') dejarán de funcionar.' : ''));
+        avisos.unshift(l.join('\n'), ...(migracion.advertencias || []));
+        editorModificado = false; close(true);
+        if (cambioId) { try { history.replaceState(null, '', '#' + encodeURIComponent(migracion.id)); } catch (_) {} }
+        refrescarTrasGuardar(migracion.id);
+      } else {
+        await guardarRecetaLocal(nuevo, original);
+        editorModificado = false; close(true);
+        refrescarTrasGuardar(original.id);
+      }
       if (avisos.length) setTimeout(() => alert(avisos.join('\n\n')), 60);
     } catch (err) {
-      alert('No se han guardado los cambios: ' + err.message + (fotoRenombrada ? '\n\nLa foto ya se renombró en GitHub (' + nombreArchivo(fotoRenombrada.a) + '). Si vuelves a pulsar «Guardar cambios» se usará ese nombre.' : ''));
+      alert('No se han guardado los cambios: ' + err.message + (renombrado ? '\n\nGitHub ya se actualizó (' + (String(renombrado.id) !== String(original.id) ? 'identificador ' + original.id + ' → ' + renombrado.id : 'foto renombrada') + '). Si vuelves a pulsar «Guardar cambios» solo se reintentará el guardado en este dispositivo.' : ''));
       botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios';
     }
   };
@@ -1445,7 +1467,7 @@ async function mostrarDatos() {
         revisadasLegacy.add(x.id);
         estado.querySelectorAll('[data-adoptar]').forEach(b=>{if(b.dataset.adoptar===x.id)b.disabled=false;});
       }
-      detalle.innerHTML = `<div class="historial-comparacion-head"><div><span class="historial-kicker">${x.conflicto ? 'DIFERENCIAS CON EL CATÁLOGO ACTUAL' : 'CAMBIOS RESPECTO AL CATÁLOGO'}</span><h4>${esc(x.receta.titulo)}</h4></div><span class="historial-total">${x.cambios.length} cambios</span></div>${pintarCambios(x.cambios)}`;
+      detalle.innerHTML = `<div class="historial-comparacion-head"><div><span class="historial-kicker">${x.conflicto ? 'DIFERENCIAS CON EL CATÁLOGO ACTUAL' : 'CAMBIOS RESPECTO AL CATÁLOGO'}</span><h4>${esc(x.receta.titulo)}</h4></div><span class="historial-total">${x.cambios.length} ${x.cambios.length === 1 ? 'cambio' : 'cambios'}</span></div>${pintarCambios(x.cambios)}`;
       detalle.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } else if (conservar) {
       const x = item(conservar.dataset.conservar); if (!x) return;
@@ -1554,27 +1576,180 @@ function modalGH(clase, etiqueta, html) {
   overlay.querySelector('.velo').onclick = cerrarModal;
   return { overlay, cerrar: cerrarModal, ocupado: v => { ocupado = v; } };
 }
-// Tras renombrar una foto en GitHub, el recipes.json publicado tendrá la ruta nueva: se actualiza la referencia del catálogo
-// de esta sesión (y su huella, si no había ya un cambio pendiente) para que no aparezca un falso aviso de «catálogo modificado».
-async function adoptarRutaFotoCatalogo(id, de, a) {
-  const clave = String(id), crudo = catalogoCrudo.get(clave);
-  if (crudo == null) return;
-  let obj; try { obj = JSON.parse(crudo); } catch (_) { return; }
-  let tocado = false;
-  const cambiar = x => (x === de ? (tocado = true, a) : x);
-  obj.imagen = cambiar(obj.imagen);
-  if (Array.isArray(obj.imagenes)) obj.imagenes = obj.imagenes.map(cambiar);
-  if (!tocado) return;
-  const antes = await huellaCatalogoSesion(clave);
-  catalogoCrudo.set(clave, JSON.stringify(obj));
-  const b = catalogoBase.get(clave);
-  if (b) { b.imagen = cambiar(b.imagen); if (Array.isArray(b.imagenes)) b.imagenes = b.imagenes.map(cambiar); }
-  huellasCatalogoSesion.clear();
-  const despues = await huellaCatalogoSesion(clave);
+// Mueve una clave conservando el orden de inserción (el orden de las recetas debe coincidir con el de recipes.json).
+function reemplazarClave(coleccion, viejo, nuevo, transformar) {
+  if (coleccion instanceof Set) { const v = [...coleccion]; coleccion.clear(); v.forEach(x => coleccion.add(x === viejo ? nuevo : x)); return; }
+  const e = [...coleccion.entries()]; coleccion.clear();
+  e.forEach(([k, v]) => (k === viejo ? coleccion.set(nuevo, transformar ? transformar(v) : v) : coleccion.set(k, v)));
+}
+// Tras renombrar una receta en GitHub (nuevo id y/o foto), este dispositivo debe quedar coherente: la edición local, la referencia del
+// catálogo, el historial, la lista de la compra y las marcas de pasos/ingredientes pasan al id nuevo. Si algo falla antes de terminar,
+// no se modifica nada de la memoria de la sesión (y la transacción de IndexedDB es atómica).
+async function aplicarRenombrado(original, nuevo, res) {
+  const viejo = String(original.id), nid = String(res.id);
+  const cambiarRuta = x => (res.de && res.a && x === res.de ? res.a : x);
+  nuevo.id = nid;
+  if (typeof nuevo.imagen === 'string') nuevo.imagen = cambiarRuta(nuevo.imagen);
+  if (Array.isArray(nuevo.imagenes)) nuevo.imagenes = nuevo.imagenes.map(cambiarRuta);
+  const indice = recetas.findIndex(x => String(x.id) === viejo);
+  if (indice < 0 || !esRecetaExistente(recetas[indice])) throw new Error('Operación bloqueada: solo se pueden modificar recetas que ya existen en el catálogo original.');
+  if (viejo !== nid && recetas.some(x => String(x.id) === nid)) throw new Error('Ya existe otra receta con el identificador «' + nid + '» en este dispositivo.');
+  // Referencia del catálogo tal como quedará cuando GitHub Pages publique el cambio.
+  const crudoViejo = catalogoCrudo.get(viejo);
+  let crudoNuevo;
   try {
-    const m = (await dbAll('meta')).find(x => x && x.key === 'base:' + clave);
-    if (m && m.baseHash === antes) await dbPut('meta', { ...m, baseHash: despues });
-  } catch (_) {}
+    const o = JSON.parse(crudoViejo); o.id = nid;
+    if (typeof o.imagen === 'string') o.imagen = cambiarRuta(o.imagen);
+    if (Array.isArray(o.imagenes)) o.imagenes = o.imagenes.map(cambiarRuta);
+    crudoNuevo = JSON.stringify(o);
+  } catch (_) { throw new Error('No se pudo preparar la referencia del catálogo para la receta renombrada.'); }
+  const metas = await dbAll('meta');
+  const metaViejo = metas.find(m => m && m.key === 'base:' + viejo);
+  const alg = metaViejo && typeof metaViejo.baseHash === 'string' ? metaViejo.baseHash.split(':')[0] : undefined;
+  const hViejo = await huella(crudoViejo, alg), hNuevo = await huella(crudoNuevo, alg);
+  const fecha = new Date().toISOString();
+  const aGuardar = paraAlmacen(clonarDato(nuevo));
+  // Si había un cambio pendiente respecto al catálogo (huella distinta), se conserva tal cual; si no, la huella nueva evita un falso conflicto.
+  const nuevaBase = metaViejo
+    ? { ...metaViejo, key: 'base:' + nid, id: nid, baseHash: metaViejo.baseHash === hViejo ? hNuevo : metaViejo.baseHash }
+    : { key: 'base:' + nid, id: nid, baseHash: hNuevo, fecha };
+  // Marca anti-desfase: mientras GitHub Pages sirva el catálogo anterior, la app aplica el cambio al leerlo (ver aplicarRenombradas).
+  const alias = { key: 'renombrada:' + viejo, id: viejo, nuevoId: nid, imagenAntigua: res.de || null, imagenNueva: res.a || null, fecha, commit: res.commit || null };
+  await ejecutarTransaccion(['recetas', 'historial', 'meta', 'compra'], 'readwrite', tx => {
+    const st = tx.objectStore('recetas');
+    if (viejo !== nid) st.delete(viejo);
+    st.put(aGuardar);
+    const meta = tx.objectStore('meta');
+    if (viejo !== nid) meta.delete('base:' + viejo);
+    meta.put(nuevaBase); meta.put(alias);
+    const hist = tx.objectStore('historial'), pH = hist.getAll();
+    pH.onsuccess = () => (pH.result || []).filter(v => String(v.id) === viejo).forEach(v => {
+      const receta = v.receta && typeof v.receta === 'object' ? clonarDato(v.receta) : v.receta;
+      if (receta && typeof receta === 'object') {
+        receta.id = nid;
+        if (typeof receta.imagen === 'string') receta.imagen = cambiarRuta(receta.imagen);
+        if (Array.isArray(receta.imagenes)) receta.imagenes = receta.imagenes.map(cambiarRuta);
+      }
+      if (viejo === nid) { hist.put({ ...v, receta }); return; }
+      hist.delete(v.key);
+      hist.put({ ...v, key: String(v.key).startsWith(viejo + ':') ? nid + String(v.key).slice(viejo.length) : nid + ':' + v.key, id: nid, receta });
+    });
+    if (viejo !== nid) {
+      const compra = tx.objectStore('compra'), pC = compra.getAll();
+      pC.onsuccess = () => (pC.result || []).forEach(it => {
+        if (!Array.isArray(it.origenes)) return;
+        let tocado = false;
+        const origenes = it.origenes.map(o => (o && typeof o.ref === 'string' && o.ref.startsWith(viejo + ':') ? (tocado = true, { ...o, ref: nid + o.ref.slice(viejo.length) }) : o));
+        if (tocado) compra.put({ ...it, origenes });
+      });
+    }
+  });
+  const leidas = await dbAll('recetas');
+  const guardada = leidas.find(x => String(x.id) === nid);
+  if (!guardada || JSON.stringify(guardada) !== JSON.stringify(aGuardar) || (viejo !== nid && leidas.some(x => String(x.id) === viejo))) {
+    throw new Error('La comprobación posterior al guardado ha fallado. La receta en pantalla no se ha modificado; vuelve a intentarlo.');
+  }
+  // A partir de aquí solo memoria de la sesión y marcas del navegador (no pueden fallar a medias de forma relevante).
+  if (viejo !== nid) {
+    try { for (const p of ['checks:', 'pasos:']) { const v = localStorage.getItem(p + viejo); if (v != null) { localStorage.setItem(p + nid, v); localStorage.removeItem(p + viejo); } } } catch (_) {}
+  }
+  const base = catalogoBase.get(viejo);
+  if (base) { base.id = nid; if (typeof base.imagen === 'string') base.imagen = cambiarRuta(base.imagen); if (Array.isArray(base.imagenes)) base.imagenes = base.imagenes.map(cambiarRuta); }
+  if (viejo !== nid) {
+    reemplazarClave(idsCatalogoBase, viejo, nid); reemplazarClave(catalogoBase, viejo, nid);
+    reemplazarClave(catalogoCrudo, viejo, nid); reemplazarClave(volumenBase, viejo, nid);
+  }
+  catalogoCrudo.set(nid, crudoNuevo);
+  huellasCatalogoSesion.clear();
+  if (res.texto) catalogoTexto = res.texto;
+  const copiaNueva = clonarDato(nuevo);
+  recetas[indice] = copiaNueva;
+  if (actual && String(actual.id) === viejo) actual = copiaNueva;
+  reconciliarMarcas(original, copiaNueva);
+}
+
+// El catálogo que sirve GitHub Pages puede ir uno o dos minutos por detrás de un renombrado: mientras tanto se aplica el cambio al leerlo,
+// para que la app vea lo mismo que verá cuando se publique. La marca se retira sola cuando el catálogo publicado ya lo incluye.
+async function aplicarRenombradas(data) {
+  let metas = [];
+  try {
+    metas = await Promise.race([dbAll('meta'), new Promise((_, no) => setTimeout(() => no(new Error('tiempo')), 2500))]);
+  } catch (_) { return data; }
+  const marcas = (metas || []).filter(m => m && typeof m.key === 'string' && m.key.startsWith('renombrada:'));
+  for (const a of marcas) {
+    const caducada = !(Date.now() - new Date(a.fecha).getTime() < TUMBA_DIAS * 86400000);
+    const idViejo = String(a.id), idNuevo = String(a.nuevoId ?? a.id);
+    const cambiarRuta = x => (a.imagenAntigua && a.imagenNueva && x === a.imagenAntigua ? a.imagenNueva : x);
+    const r = data.find(x => x && String(x.id) === idViejo);
+    const publicada = idNuevo !== idViejo
+      ? data.some(x => x && String(x.id) === idNuevo)
+      : !!r && (!a.imagenNueva || r.imagen === a.imagenNueva || (Array.isArray(r.imagenes) && r.imagenes.includes(a.imagenNueva)));
+    if (publicada || caducada || !r) { dbDelete('meta', a.key).catch(() => {}); continue; }
+    const textoAntes = catalogoTexto;
+    try {
+      const RG = globalThis.RecueilGitHub;
+      if (RG && catalogoTexto) {
+        const m = RG.modificarRecetaEnTexto(catalogoTexto, idViejo, { nuevoId: idNuevo !== idViejo ? idNuevo : undefined, de: a.imagenAntigua || undefined, a: a.imagenNueva || undefined });
+        if (m.modificada) catalogoTexto = m.texto;
+      }
+    } catch (_) { catalogoTexto = textoAntes; }
+    if (idNuevo !== idViejo) r.id = idNuevo;
+    if (typeof r.imagen === 'string') r.imagen = cambiarRuta(r.imagen);
+    if (Array.isArray(r.imagenes)) r.imagenes = r.imagenes.map(cambiarRuta);
+  }
+  return data;
+}
+
+/* ---------- Comparación catálogo ↔ versión local (Datos) ---------- */
+const revisadasLegacy = new Set();   // ediciones antiguas cuya referencia se ha revisado en esta sesión
+const CAMPOS_SIN_COMPARAR = new Set(['fechaActualizacion']);
+function resumirCambiosReceta(base, receta) {
+  const cambios = [], a = base || {}, b = receta || {};
+  const tiene = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const objeto = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const recorrer = (campo, antes, despues) => {
+    if (JSON.stringify(antes) === JSON.stringify(despues)) return;
+    if (Array.isArray(antes) && Array.isArray(despues)) {
+      for (let i = 0; i < Math.max(antes.length, despues.length); i++) {
+        if (i >= antes.length) cambios.push({ campo: `${campo}[${i}]`, antes: undefined, despues: despues[i], añadido: true });
+        else if (i >= despues.length) cambios.push({ campo: `${campo}[${i}]`, antes: antes[i], despues: undefined, eliminado: true });
+        else recorrer(`${campo}[${i}]`, antes[i], despues[i]);
+      }
+    } else if (objeto(antes) && objeto(despues)) {
+      for (const k of new Set([...Object.keys(antes), ...Object.keys(despues)])) {
+        if (!tiene(antes, k)) cambios.push({ campo: `${campo}.${k}`, antes: undefined, despues: despues[k], añadido: true });
+        else if (!tiene(despues, k)) cambios.push({ campo: `${campo}.${k}`, antes: antes[k], despues: undefined, eliminado: true });
+        else recorrer(`${campo}.${k}`, antes[k], despues[k]);
+      }
+    } else cambios.push({ campo, antes, despues });
+  };
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (CAMPOS_SIN_COMPARAR.has(k)) continue;
+    if (!tiene(a, k)) cambios.push({ campo: k, antes: undefined, despues: b[k], añadido: true });
+    else if (!tiene(b, k)) cambios.push({ campo: k, antes: a[k], despues: undefined, eliminado: true });
+    else recorrer(k, a[k], b[k]);
+  }
+  return cambios;
+}
+const ETIQUETAS_CAMPO = { id: 'Identificador', titulo: 'Título', descripcion: 'Descripción', categoria: 'Categoría', volumen: 'Volumen', tipo: 'Tipo',
+  imagen: 'Fotografía', imagenes: 'Fotografías', raciones: 'Raciones', racionesEstimadas: 'Raciones estimadas', racionesCalculadas: 'Raciones calculadas',
+  etiquetas: 'Etiquetas', alergenos: 'Alérgenos', ingredientes: 'Ingredientes', pasos: 'Pasos', notas: 'Notas', fecha: 'Fecha' };
+function etiquetaCampoHistorial(campo) {
+  const c = String(campo ?? ''), top = c.split(/[.[]/)[0];
+  const partes = [...c.slice(top.length).matchAll(/\[(\d+)\]|\.([^.[\]]+)/g)].map(m => (m[1] != null ? `n.º ${Number(m[1]) + 1}` : m[2]));
+  return [ETIQUETAS_CAMPO[top] || top, ...partes].join(' · ');
+}
+function textoValorHistorial(v) {
+  if (v === undefined || v === null) return '—';
+  if (typeof v === 'string') return v.trim() === '' ? '(vacío)' : v;
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  if (Array.isArray(v)) return v.length ? v.map(textoValorHistorial).join(' · ') : '(vacío)';
+  if (typeof v === 'object') {
+    if (typeof v.grupo === 'string' && Object.keys(v).length === 1) return 'Grupo: ' + v.grupo;
+    if (typeof v.nombre === 'string') return [v.cantidad, v.unidad, v.nombre, v.texto, v.gusto ? '(' + v.gusto + ')' : ''].filter(x => x !== undefined && x !== null && x !== '').join(' ');
+    return JSON.stringify(v);
+  }
+  return String(v);
 }
 const mensajeGH = e => (globalThis.RecueilGitHub && e instanceof globalThis.RecueilGitHub.ErrorGitHub) ? e.message : 'Error inesperado. No se ha confirmado ningún cambio.';
 
@@ -1600,7 +1775,7 @@ function formularioToken(cont, alConectar) {
 function mostrarGitHub() {
   if (!github) { alert('No se ha cargado github-sync.js. Recarga la aplicación.'); return; }
   const m = modalGH('github-overlay', 'Sincronización con GitHub', `<div class="cuerpo-filtros"><div class="sec"><i></i><h3>Sincronización con GitHub</h3><i></i></div>
-    <p class="compra-intro">Permite (1) que «Eliminar receta» borre la receta y sus fotografías exclusivas y (2) que, al cambiar el título de una receta en el editor, se renombre también su fotografía; todo directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}), cada acción en un único commit. No se envía nada más a GitHub y no se usa ningún otro servicio.</p>
+    <p class="compra-intro">Permite (1) que «Eliminar receta» borre la receta y sus fotografías exclusivas y (2) que, al cambiar el título de una receta en el editor, se renombren también su identificador y su fotografía; todo directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}), cada acción en un único commit. No se envía nada más a GitHub y no se usa ningún otro servicio.</p>
     <p class="aviso-referencia-antigua" role="note"><b>Sobre la seguridad.</b> El token solo se guarda en la memoria de esta pestaña: no se escribe en el código, en el repositorio, ni en localStorage, sessionStorage o IndexedDB, y se pierde al recargar o al desconectar. Aun así, una aplicación web estática <b>no puede garantizar</b> que un token sea secreto: un script comprometido o una extensión maliciosa que se ejecute en esta página podría leerlo. Esta solución <b>no ofrece la misma seguridad</b> que un servidor intermediario. Para reducir el riesgo, usa un token de granularidad fina limitado a este repositorio, con caducidad corta, y revócalo en GitHub cuando termines.</p>
     <div id="gh-estado" aria-live="polite"></div><div id="gh-zona"></div>
     <details class="gh-ayuda"><summary>Cómo crear el token</summary><ol>
