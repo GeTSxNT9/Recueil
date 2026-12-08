@@ -748,6 +748,7 @@ function editarReceta(r) {
           <label class="editor-field editor-wide">Descripción<textarea name="descripcion" rows="2"></textarea></label>
           <label class="editor-field">Categoría<input name="categoria"></label><label class="editor-field">Volumen<input name="volumen"></label>
           <label class="editor-field">Fotografía (ruta)<input name="imagen" placeholder="img/archivo.jpg"></label><label class="editor-field">Raciones<input name="raciones" type="number" min="0" step="any"></label>
+          <div id="editor-foto" class="editor-wide editor-foto" hidden></div>
           <label class="editor-field">Tipo<input name="tipo"></label>
           <label class="editor-field">Etiquetas<input name="etiquetas" placeholder="Separadas por comas"></label><label class="editor-field">Alérgenos<input name="alergenos" placeholder="Separados por comas"></label></div>
         </section>
@@ -773,6 +774,38 @@ function editarReceta(r) {
   const renderIngredients=()=>{ingBox.innerHTML=ingredientes.map((v,i)=>{const x=v&&typeof v==='object'?v:{nombre:String(v??'')};const marker=!!(x.grupo&&!x.nombre&&!x.texto&&x.cantidad==null&&!x.unidad);return `<article class="editor-item editor-ingredient" data-index="${i}" data-group-marker="${marker}"><div class="editor-item-head"><b>${marker?'Grupo de ingredientes':'Ingrediente'} ${i+1}</b><div><button type="button" data-up="ingredient" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="ingredient" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="ingredient" data-index="${i}" aria-label="Eliminar">×</button></div></div>${marker?`<label class="editor-field editor-wide">Nombre del grupo<input data-field="grupo" value="${esc(x.grupo)}"></label>`:`<div class="editor-grid"><label class="editor-field editor-wide">Nombre<input data-field="nombre" value="${esc(x.nombre??'')}"></label><label class="editor-field">Cantidad<input data-field="cantidad" inputmode="decimal" value="${esc(x.cantidad??'')}"></label><label class="editor-field">Unidad<input data-field="unidad" value="${esc(x.unidad??'')}"></label><label class="editor-field">Texto original<input data-field="texto" value="${esc(x.texto??'')}"></label><label class="editor-field">Grupo<input data-field="grupo" value="${esc(x.grupo??'')}"></label><label class="editor-field editor-wide">Nota<input data-field="nota" value="${esc(x.nota??'')}"></label><label class="editor-check"><input type="checkbox" data-field="gusto" ${x.gusto?'checked':''}> Al gusto</label><label class="editor-check"><input type="checkbox" data-field="opcional" ${x.opcional?'checked':''}> Opcional</label><label class="editor-check"><input type="checkbox" data-field="escalable" ${x.escalable?'checked':''}> Escalable</label><label class="editor-check"><input type="checkbox" data-field="estimada" ${x.estimada?'checked':''}> Cantidad estimada</label></div>`}</article>`;}).join('')||'<p class="editor-empty">Todavía no hay ingredientes.</p>';};
   const renderSteps=()=>{stepBox.innerHTML=pasos.map((v,i)=>{const isGroup=v&&typeof v==='object';const value=isGroup?(v.grupo??''):String(v??'');return `<article class="editor-item editor-step" data-index="${i}" data-group="${isGroup}"><div class="editor-item-head"><b>${isGroup?'Grupo':'Paso'} ${i+1}</b><div><button type="button" data-up="step" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="step" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="step" data-index="${i}" aria-label="Eliminar">×</button></div></div><label class="editor-field editor-wide">${isGroup?'Nombre del grupo':'Instrucción'}${isGroup?`<input data-step-value value="${esc(value)}">`:`<textarea data-step-value rows="2">${esc(value)}</textarea>`}</label></article>`;}).join('')||'<p class="editor-empty">Todavía no hay pasos.</p>';};
   renderIngredients();renderSteps();
+  // Al cambiar el título, ofrece renombrar también la fotografía (el archivo vive en GitHub, así que hace falta conexión).
+  const filaFoto = overlay.querySelector('#editor-foto');
+  const campoTitulo = form.elements.namedItem('titulo'), campoImagen = form.elements.namedItem('imagen');
+  let fotoRenombrada = null, quiereRenombrar = true, claveFila = '';
+  const nombreArchivo = p => String(p).split('/').pop();
+  const propuestaFoto = () => {
+    if (!github || fotoRenombrada) return null;
+    const titulo = campoTitulo.value.trim();
+    if (!titulo || titulo === String(original.titulo ?? '').trim()) return null;
+    if (campoImagen.value.trim() !== String(original.imagen ?? '').trim()) return null;   // si has cambiado la ruta a mano, se respeta
+    const de = globalThis.RecueilGitHub.rutaImagenRepositorio(original.imagen);
+    const a = de && globalThis.RecueilGitHub.nombreFotoDesdeTitulo(de, titulo);
+    return a && a !== de ? a : null;
+  };
+  const pintarFilaFoto = () => {
+    const a = propuestaFoto(), conectado = !!(github && github.conectado());
+    const clave = a ? a + '|' + conectado : '';
+    if (clave === claveFila) return;
+    claveFila = clave;
+    if (!a) { filaFoto.hidden = true; filaFoto.innerHTML = ''; return; }
+    const de = globalThis.RecueilGitHub.rutaImagenRepositorio(original.imagen);
+    filaFoto.hidden = false;
+    if (conectado) {
+      filaFoto.innerHTML = `<label class="editor-check"><input type="checkbox" name="renombrarFoto" ${quiereRenombrar ? 'checked' : ''}><span>Renombrar también la foto en GitHub al guardar<br><code>${esc(nombreArchivo(de))}</code> → <code>${esc(nombreArchivo(a))}</code></span></label>`;
+      filaFoto.querySelector('input').onchange = ev => { quiereRenombrar = ev.target.checked; };
+    } else {
+      filaFoto.innerHTML = `<p class="editor-nota">La foto <code>${esc(nombreArchivo(de))}</code> lleva el nombre de la receta. Para renombrarla a <code>${esc(nombreArchivo(a))}</code> al guardar hay que conectar antes con GitHub.</p><div class="editor-gh"></div><button type="button" class="texto" data-gh-conectar>Conectar con GitHub</button>`;
+      const zona = filaFoto.querySelector('.editor-gh'), boton = filaFoto.querySelector('[data-gh-conectar]');
+      boton.onclick = () => { boton.hidden = true; formularioToken(zona, () => { claveFila = ''; pintarFilaFoto(); }); };
+    }
+  };
+  campoTitulo.addEventListener('input', pintarFilaFoto); campoImagen.addEventListener('input', pintarFilaFoto);
   const focoAnterior = document.activeElement;
   let editorModificado = false;
   const antesDeSalir = ev => { if (editorModificado) { ev.preventDefault(); ev.returnValue = ''; } };
@@ -899,11 +932,38 @@ function editarReceta(r) {
       }
       nuevo.fechaActualizacion = new Date().toISOString();
       botonGuardar.disabled = true; botonGuardar.textContent = 'Guardando…';
+      const avisos = [];
+      if (fotoRenombrada) nuevo.imagen = fotoRenombrada.a;   // ya renombrada en un intento anterior de esta misma edición
+      else {
+        const destinoFoto = propuestaFoto();
+        if (destinoFoto && github.conectado() && form.elements.namedItem('renombrarFoto')?.checked) {
+          botonGuardar.textContent = 'Renombrando la foto…';
+          let res = null;
+          try {
+            res = await github.renombrarFoto({ id: original.id, de: original.imagen, a: destinoFoto, titulo: nuevo.titulo });
+          } catch (e) {
+            if (!confirm('No se ha podido renombrar la foto en GitHub.\n\n' + mensajeGH(e) + '\n\n¿Guardar igualmente los cambios sin renombrar la foto?')) {
+              botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios'; return;
+            }
+          }
+          if (res && res.renombrada) {
+            fotoRenombrada = { de: res.de, a: res.a };
+            nuevo.imagen = res.a;
+            await adoptarRutaFotoCatalogo(original.id, res.de, res.a);
+            avisos.push('Foto renombrada en GitHub: ' + nombreArchivo(res.de) + ' → ' + nombreArchivo(res.a) + '. GitHub Pages puede tardar uno o dos minutos en publicarla; hasta entonces puede verse el marcador de foto vacía.', ...(res.advertencias || []));
+          } else if (res) {
+            const motivos = { 'ausente': 'todavía no está en GitHub (ese archivo no se ha subido)', 'compartida': 'la usan otras recetas', 'distinta': 'en GitHub esta receta usa una foto distinta a la de este dispositivo', 'receta-ausente': 'GitHub no encuentra esta receta en recipes.json' };
+            if (motivos[res.motivo]) avisos.push('La foto no se ha renombrado porque ' + motivos[res.motivo] + '. El resto de cambios sí se han guardado.');
+          }
+          botonGuardar.textContent = 'Guardando…';
+        }
+      }
       await guardarRecetaLocal(nuevo, original);
       editorModificado = false; close(true);
       refrescarTrasGuardar(original.id);
+      if (avisos.length) setTimeout(() => alert(avisos.join('\n\n')), 60);
     } catch (err) {
-      alert('No se han guardado los cambios: ' + err.message);
+      alert('No se han guardado los cambios: ' + err.message + (fotoRenombrada ? '\n\nLa foto ya se renombró en GitHub (' + nombreArchivo(fotoRenombrada.a) + '). Si vuelves a pulsar «Guardar cambios» se usará ese nombre.' : ''));
       botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios';
     }
   };
@@ -1494,6 +1554,28 @@ function modalGH(clase, etiqueta, html) {
   overlay.querySelector('.velo').onclick = cerrarModal;
   return { overlay, cerrar: cerrarModal, ocupado: v => { ocupado = v; } };
 }
+// Tras renombrar una foto en GitHub, el recipes.json publicado tendrá la ruta nueva: se actualiza la referencia del catálogo
+// de esta sesión (y su huella, si no había ya un cambio pendiente) para que no aparezca un falso aviso de «catálogo modificado».
+async function adoptarRutaFotoCatalogo(id, de, a) {
+  const clave = String(id), crudo = catalogoCrudo.get(clave);
+  if (crudo == null) return;
+  let obj; try { obj = JSON.parse(crudo); } catch (_) { return; }
+  let tocado = false;
+  const cambiar = x => (x === de ? (tocado = true, a) : x);
+  obj.imagen = cambiar(obj.imagen);
+  if (Array.isArray(obj.imagenes)) obj.imagenes = obj.imagenes.map(cambiar);
+  if (!tocado) return;
+  const antes = await huellaCatalogoSesion(clave);
+  catalogoCrudo.set(clave, JSON.stringify(obj));
+  const b = catalogoBase.get(clave);
+  if (b) { b.imagen = cambiar(b.imagen); if (Array.isArray(b.imagenes)) b.imagenes = b.imagenes.map(cambiar); }
+  huellasCatalogoSesion.clear();
+  const despues = await huellaCatalogoSesion(clave);
+  try {
+    const m = (await dbAll('meta')).find(x => x && x.key === 'base:' + clave);
+    if (m && m.baseHash === antes) await dbPut('meta', { ...m, baseHash: despues });
+  } catch (_) {}
+}
 const mensajeGH = e => (globalThis.RecueilGitHub && e instanceof globalThis.RecueilGitHub.ErrorGitHub) ? e.message : 'Error inesperado. No se ha confirmado ningún cambio.';
 
 function formularioToken(cont, alConectar) {
@@ -1518,7 +1600,7 @@ function formularioToken(cont, alConectar) {
 function mostrarGitHub() {
   if (!github) { alert('No se ha cargado github-sync.js. Recarga la aplicación.'); return; }
   const m = modalGH('github-overlay', 'Sincronización con GitHub', `<div class="cuerpo-filtros"><div class="sec"><i></i><h3>Sincronización con GitHub</h3><i></i></div>
-    <p class="compra-intro">Permite que «Eliminar receta» borre la receta y sus fotografías exclusivas directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}), en un único commit. No se envía nada más a GitHub y no se usa ningún otro servicio.</p>
+    <p class="compra-intro">Permite (1) que «Eliminar receta» borre la receta y sus fotografías exclusivas y (2) que, al cambiar el título de una receta en el editor, se renombre también su fotografía; todo directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}), cada acción en un único commit. No se envía nada más a GitHub y no se usa ningún otro servicio.</p>
     <p class="aviso-referencia-antigua" role="note"><b>Sobre la seguridad.</b> El token solo se guarda en la memoria de esta pestaña: no se escribe en el código, en el repositorio, ni en localStorage, sessionStorage o IndexedDB, y se pierde al recargar o al desconectar. Aun así, una aplicación web estática <b>no puede garantizar</b> que un token sea secreto: un script comprometido o una extensión maliciosa que se ejecute en esta página podría leerlo. Esta solución <b>no ofrece la misma seguridad</b> que un servidor intermediario. Para reducir el riesgo, usa un token de granularidad fina limitado a este repositorio, con caducidad corta, y revócalo en GitHub cuando termines.</p>
     <div id="gh-estado" aria-live="polite"></div><div id="gh-zona"></div>
     <details class="gh-ayuda"><summary>Cómo crear el token</summary><ol>

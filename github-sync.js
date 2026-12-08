@@ -1,4 +1,4 @@
-/* Recueil · Sincronización con GitHub (solo eliminación de recetas).
+/* Recueil · Sincronización con GitHub (eliminar recetas y renombrar la foto de una receta).
  *
  * Este módulo no toca la interfaz: solo habla con la API REST de GitHub.
  * El token vive únicamente en una variable privada de este módulo (memoria de la sesión):
@@ -84,6 +84,63 @@
       throw new ErrorGitHub('La verificación del nuevo recipes.json ha fallado; no se ha enviado nada.', 'verificacion');
     }
     return { encontrada: true, receta, texto: nuevo, restantes: esperado };
+  }
+
+  // Nombre de archivo de una foto a partir del título de la receta, en la misma carpeta y con la misma extensión:
+  // ('img/volumen-02-legumbres/fritada.jpg', 'Fritada aragonesa') -> 'img/volumen-02-legumbres/fritada-aragonesa.jpg'
+  function nombreFotoDesdeTitulo(ruta, titulo) {
+    const p = rutaImagenRepositorio(ruta);
+    if (!p) return null;
+    const i = p.lastIndexOf('/'), carpeta = p.slice(0, i + 1), archivo = p.slice(i + 1);
+    const m = /\.[A-Za-z0-9]+$/.exec(archivo), ext = m ? m[0].toLowerCase() : '.jpg';
+    const base = String(titulo == null ? '' : titulo).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
+    return base ? carpeta + base + ext : null;
+  }
+  function conSufijo(ruta, n) {
+    const m = /(\.[A-Za-z0-9]+)$/.exec(ruta);
+    return m ? ruta.slice(0, -m[1].length) + '-' + n + m[1] : ruta + '-' + n;
+  }
+
+  // Cambia la ruta de una fotografía en recipes.json tocando solo el bloque de esa receta (Git solo verá esa línea).
+  // Devuelve { encontrada, modificada, compartida, receta, texto }.
+  function cambiarImagenEnTexto(texto, id, de, a) {
+    const lista = JSON.parse(texto);
+    if (!Array.isArray(lista)) throw new ErrorGitHub('recipes.json no contiene una lista de recetas.', 'formato');
+    const idx = lista.findIndex(r => r && String(r.id) === String(id));
+    if (idx < 0) return { encontrada: false, modificada: false, compartida: false, receta: null, texto };
+    const receta = lista[idx];
+    const usa = r => imagenesDeReceta(r).some(x => rutaImagenRepositorio(x) === de);
+    const compartida = lista.some((r, i) => i !== idx && usa(r));
+    if (!usa(receta)) return { encontrada: true, modificada: false, compartida, receta, texto };
+    const nuevaReceta = JSON.parse(JSON.stringify(receta));
+    if (typeof nuevaReceta.imagen === 'string' && rutaImagenRepositorio(nuevaReceta.imagen) === de) nuevaReceta.imagen = a;
+    if (Array.isArray(nuevaReceta.imagenes)) nuevaReceta.imagenes = nuevaReceta.imagenes.map(x => (typeof x === 'string' && rutaImagenRepositorio(x) === de ? a : x));
+    const esperado = lista.map((r, i) => (i === idx ? nuevaReceta : r));
+    const lineas = texto.split('\n'), bloques = [];
+    let cur = null;
+    for (const l of lineas) {
+      if (cur === null) { if (l === '  {') cur = [l]; continue; }
+      cur.push(l);
+      if (l === '  }' || l === '  },') { bloques.push(cur.join('\n').replace(/,$/, '')); cur = null; }
+    }
+    let nuevo = null;
+    if (cur === null && bloques.length === lista.length) {
+      try {
+        if (bloques.every((b, i) => JSON.stringify(JSON.parse(b)) === JSON.stringify(lista[i]))) {
+          const viejo = JSON.stringify(de), nuevoTxt = JSON.stringify(a);
+          if (bloques[idx].includes(viejo)) {
+            const copia = bloques.slice();
+            copia[idx] = bloques[idx].split(viejo).join(nuevoTxt);
+            nuevo = '[\n' + copia.join(',\n') + '\n]' + (texto.endsWith('\n') ? '\n' : '');
+          }
+        }
+      } catch (_) { nuevo = null; }
+    }
+    const coincide = t => { try { return JSON.stringify(JSON.parse(t)) === JSON.stringify(esperado); } catch (_) { return false; } };
+    if (nuevo === null || !coincide(nuevo)) nuevo = JSON.stringify(esperado, null, 2) + (texto.endsWith('\n') ? '\n' : '');
+    if (!coincide(nuevo)) throw new ErrorGitHub('La verificación del nuevo recipes.json ha fallado; no se ha enviado nada.', 'verificacion');
+    return { encontrada: true, modificada: true, compartida, receta, texto: nuevo };
   }
 
   /* ---------- Cliente ---------- */
@@ -264,10 +321,100 @@
       throw new ErrorGitHub('Error inesperado: ' + limpiar(ultimo && ultimo.message), 'inesperado');
     }
 
-    return Object.freeze({ conectar, desconectar, conectado, eliminarReceta, repositorio: owner + '/' + repo, rama });
+    /* ----- Renombrar la fotografía de una receta (un único commit: mover el archivo + actualizar su ruta en recipes.json) ----- */
+    async function intentoRenombrar(id, de, aDeseada, tituloReceta) {
+      const ref = await pedir('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
+      const cabeza = ref.object.sha;
+      const commit = await pedir('GET', rutaRepo + '/git/commits/' + cabeza);
+      const arbolBase = commit.tree.sha;
+      const arbol = await pedir('GET', rutaRepo + '/git/trees/' + arbolBase + '?recursive=1');
+      if (arbol.truncated) throw new ErrorGitHub('El repositorio es demasiado grande para listarlo de una vez; no se ha cambiado nada.', 'formato');
+      const entradas = new Map(arbol.tree.filter(e => e.type === 'blob').map(e => [e.path, e]));
+      const origen = entradas.get(de);
+      if (!origen) return { renombrada: false, motivo: 'ausente' };
+      if (aDeseada === de) return { renombrada: false, motivo: 'sin-cambios' };
+      let destino = aDeseada, n = 1;
+      while (entradas.has(destino)) {   // nunca se pisa otro archivo: se añade -2, -3…
+        n++;
+        if (n > 99) throw new ErrorGitHub('Ya existen demasiados archivos con ese nombre en el repositorio.', 'rechazada');
+        destino = conSufijo(aDeseada, n);
+      }
+      const cat = entradas.get(archivoCatalogo);
+      if (!cat) throw new ErrorGitHub('No existe ' + archivoCatalogo + ' en la rama ' + rama + '.', 'no-encontrado');
+      const cambio = cambiarImagenEnTexto(await leerBlobTexto(cat.sha), id, de, destino);
+      if (!cambio.encontrada) return { renombrada: false, motivo: 'receta-ausente' };
+      if (!cambio.modificada) return { renombrada: false, motivo: 'distinta' };
+      if (cambio.compartida) return { renombrada: false, motivo: 'compartida' };
+
+      const advertencias = [];
+      const otros = [...entradas.values()].filter(e => /^[^/]+\.json$/.test(e.path) && e.path !== archivoCatalogo &&
+        e.path !== 'manifest.webmanifest' && (e.size == null || e.size < 1024 * 1024));
+      for (const e of otros) {
+        try { if ((await leerBlobTexto(e.sha)).includes(de)) advertencias.push('El archivo ' + e.path + ' todavía menciona ' + de + '; revísalo a mano.'); }
+        catch (_) { advertencias.push('No se pudo revisar ' + e.path + ' en busca de referencias.'); }
+      }
+
+      const blob = await pedir('POST', rutaRepo + '/git/blobs', { content: aBase64(cambio.texto), encoding: 'base64' });
+      const elementos = [
+        { path: archivoCatalogo, mode: cat.mode || '100644', type: 'blob', sha: blob.sha },
+        { path: destino, mode: origen.mode || '100644', type: 'blob', sha: origen.sha },
+        { path: de, mode: origen.mode || '100644', type: 'blob', sha: null }];
+      const nuevoArbol = await pedir('POST', rutaRepo + '/git/trees', { base_tree: arbolBase, tree: elementos });
+      const nuevoCommit = await pedir('POST', rutaRepo + '/git/commits', {
+        message: 'Renombrar foto: ' + de + ' -> ' + destino + '\n\nReceta: ' + (tituloReceta || id) + ' (' + id + ')',
+        tree: nuevoArbol.sha,
+        parents: [cabeza]
+      });
+      try {
+        await pedir('PATCH', rutaRepo + '/git/refs/heads/' + encodeURIComponent(rama), { sha: nuevoCommit.sha, force: false });
+      } catch (e) {
+        if (e.codigo === 'rechazada' || e.codigo === 'conflicto') throw new ErrorGitHub('La rama cambió mientras se preparaba el commit.', 'carrera');
+        throw e;
+      }
+      return { renombrada: true, de, a: destino, commit: nuevoCommit.sha, arbol: nuevoArbol.sha, blob: blob.sha, shaFoto: origen.sha, advertencias };
+    }
+
+    async function verificarRenombrado(r) {
+      const ref = await pedir('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
+      const aceptado = ref.object.sha === r.commit ||
+        (await pedir('GET', rutaRepo + '/compare/' + r.commit + '...' + ref.object.sha)).status !== 'diverged';
+      if (!aceptado) return false;
+      const arbol = await pedir('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
+      const mapa = new Map(arbol.tree.map(e => [e.path, e.sha]));
+      return mapa.get(archivoCatalogo) === r.blob && mapa.get(r.a) === r.shaFoto && !mapa.has(r.de);
+    }
+
+    async function renombrarFoto(datos) {
+      const id = datos && datos.id, de = rutaImagenRepositorio(datos && datos.de), a = rutaImagenRepositorio(datos && datos.a);
+      if (!id) throw new ErrorGitHub('Falta el identificador de la receta.', 'sin-id');
+      if (!de || !a) throw new ErrorGitHub('La foto debe ser un archivo de la carpeta img/ del repositorio.', 'ruta');
+      let ultimo = null;
+      for (let n = 1; n <= MAX_REINTENTOS; n++) {
+        try {
+          const r = await intentoRenombrar(String(id), de, a, datos.titulo);
+          if (!r.renombrada) return r;
+          let verificado = false;
+          try { verificado = await verificarRenombrado(r); } catch (_) { verificado = null; }
+          if (verificado === false) throw new ErrorGitHub('GitHub no confirma que el cambio esté en la rama. No se ha modificado nada en este dispositivo; vuelve a intentarlo.', 'sin-confirmar');
+          const advertencias = r.advertencias.slice();
+          if (verificado === null) advertencias.push('El commit fue aceptado, pero no se pudo releer para confirmarlo por una incidencia de red.');
+          return { renombrada: true, de: r.de, a: r.a, commit: r.commit, verificado: verificado === true, advertencias };
+        } catch (e) {
+          ultimo = e;
+          if (!(e instanceof ErrorGitHub) || e.codigo !== 'carrera') break;
+        }
+      }
+      if (ultimo instanceof ErrorGitHub && ultimo.codigo === 'carrera') {
+        throw new ErrorGitHub('La rama de GitHub sigue cambiando (' + MAX_REINTENTOS + ' intentos). No se ha renombrado nada; vuelve a intentarlo.', 'carrera');
+      }
+      if (ultimo instanceof ErrorGitHub) { ultimo.message = limpiar(ultimo.message); throw ultimo; }
+      throw new ErrorGitHub('Error inesperado: ' + limpiar(ultimo && ultimo.message), 'inesperado');
+    }
+
+    return Object.freeze({ conectar, desconectar, conectado, eliminarReceta, renombrarFoto, repositorio: owner + '/' + repo, rama });
   }
 
-  const api = { crearCliente, ErrorGitHub, quitarRecetaDelTexto, rutaImagenRepositorio, imagenesDeReceta, aBase64, deBase64 };
+  const api = { crearCliente, ErrorGitHub, quitarRecetaDelTexto, cambiarImagenEnTexto, nombreFotoDesdeTitulo, rutaImagenRepositorio, imagenesDeReceta, aBase64, deBase64 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.RecueilGitHub = Object.freeze(api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);
