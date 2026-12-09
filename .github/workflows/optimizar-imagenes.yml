@@ -37,7 +37,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check Pillow==12.3.0
       - name: Validar catálogo antes de procesar imágenes
         run: python scripts/validar_catalogo.py
-      - name: Convertir imágenes nuevas o modificadas y limpiar variantes seguras
+      - name: Convertir imágenes y revisar referencias retiradas sin borrar archivos
         env:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
