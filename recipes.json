@@ -58,7 +58,7 @@
     "notas": "Sirve la escalivada a temperatura ambiente con un buen chorro de aceite de oliva virgen extra; está aún mejor al día siguiente. El tiempo de asado depende del tamaño de las verduras: están listas cuando la piel se ennegrece y la carne cede al pincharla"
   },
   {
-    "id": "fritada",
+    "id": "fritada-aragonesa",
     "titulo": "Fritada",
     "volumen": 1,
     "categoria": "Verduras salteadas, fritas y cocidas",
@@ -111,7 +111,7 @@
     "racionesEstimadas": false,
     "_old": 4,
     "racionesCalculadas": true,
-    "imagen": "img/volumen-01-verduras-y-hortalizas/fritada.jpg",
+    "imagen": "img/volumen-01-verduras-y-hortalizas/fritada-aragonesa.jpg",
     "notas": "Fríe cada verdura por separado y escúrrela sobre papel absorbente: así conserva su textura y la fritada no queda aceitosa"
   },
   {
