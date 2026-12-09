@@ -1,3 +1,9 @@
+// Evita el zoom accidental por doble toque o gesto de pellizco en dispositivos táctiles.
+document.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
+document.addEventListener('gesturechange', event => event.preventDefault(), { passive: false });
+document.addEventListener('gestureend', event => event.preventDefault(), { passive: false });
+document.documentElement.style.touchAction = 'pan-x pan-y';
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -570,14 +576,11 @@ function secciones(ings) {
 }
 function pintarIngredientes() {
   const k = actual.raciones ? raciones / actual.raciones : 1;
-  const checks = leer('checks:'+actual.id, '{}'); let marcados={}; try{marcados=JSON.parse(checks)}catch(e){}
-  let indice=0;
   $('#ings').innerHTML = secciones(actual.ingredientes).map((s, n) => (n ? sec(s.titulo) : '') + '<ul class="ingredientes">' + s.items.map(i => {
-    const idx=indice++, c = i.cantidad == null ? null : i.cantidad * k;
+    const c = i.cantidad == null ? null : i.cantidad * k;
     const q = c == null ? (i.texto || (i.pendiente ? 'por confirmar' : 'al gusto')) : fmt(c, i.unidad) + (i.unidad ? ' ' + unidad(i.unidad, c) : '');
-    return `<li><label><input type="checkbox" data-check="${idx}" ${marcados[idx]?'checked':''}><span class="n">${esc(cap(i.nombre || i.texto || 'Ingrediente'))}</span><i class="l"></i><b>${esc(q)}</b></label></li>`;
+    return `<li><span class="n">${esc(cap(i.nombre || i.texto || 'Ingrediente'))}</span><i class="l"></i><b>${esc(q)}</b></li>`;
   }).join('') + '</ul>').join('');
-  $('#ings').onchange=e=>{const el=e.target.closest('input[data-check]');if(!el)return;marcados[el.dataset.check]=el.checked;guardar('checks:'+actual.id,JSON.stringify(marcados));};
   const n = $('#n'); if (n) n.textContent = raciones;
 }
 function leerPasosMarcados(id) {
@@ -1076,13 +1079,24 @@ async function anadirCompra(r) {
 async function mostrarCompra(){
   const items=(await dbAll('compra')).sort((a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0));
   const overlay=document.createElement('div');overlay.className='panel compra-overlay';overlay.style.zIndex='40';
-  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros compra-dialog" role="dialog" aria-modal="true" aria-label="Lista de la compra"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Lista de la compra</h3><i></i></div><p class="compra-intro">Los ingredientes se agrupan únicamente cuando coinciden el nombre y la unidad. Se conserva la receta de la que viene cada producto.</p><div id="compra-items"></div><section class="compra-nuevo"><h4>Añadir producto manual</h4><div class="compra-nuevo-grid"><label>Producto<input id="compra-nuevo" placeholder="Producto" maxlength="180"></label><label>Cantidad<input id="compra-cantidad" inputmode="decimal" placeholder="Opcional"></label><label>Unidad<input id="compra-unidad" placeholder="g, ml, ud…"></label></div><button id="compra-add" class="boton">Añadir producto</button></section><div class="compra-herramientas"><button id="compra-copiar" class="texto">Copiar</button><button id="compra-compartir" class="texto">Compartir</button><button id="compra-imprimir" class="texto">Imprimir</button></div></div><div class="pie-filtros"><button id="compra-cerrar" class="texto">Cerrar</button><button id="compra-limpiar" class="texto">Vaciar lista</button></div></section>`;
+  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros compra-dialog" role="dialog" aria-modal="true" aria-label="Lista de la compra"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Lista de la compra</h3><i></i></div><p class="compra-intro">Los ingredientes están organizados por receta. Si un producto pertenece a varias recetas, aparecerá en cada grupo correspondiente.</p><div id="compra-items"></div><section class="compra-nuevo"><h4>Añadir producto manual</h4><div class="compra-nuevo-grid"><label>Producto<input id="compra-nuevo" placeholder="Producto" maxlength="180"></label><label>Cantidad<input id="compra-cantidad" inputmode="decimal" placeholder="Opcional"></label><label>Unidad<input id="compra-unidad" placeholder="g, ml, ud…"></label></div><button id="compra-add" class="boton">Añadir producto</button></section><div class="compra-herramientas"><button id="compra-copiar" class="texto">Copiar</button><button id="compra-compartir" class="texto">Compartir</button><button id="compra-imprimir" class="texto">Imprimir</button></div></div><div class="pie-filtros"><button id="compra-cerrar" class="texto">Cerrar</button><button id="compra-limpiar" class="texto">Vaciar lista</button></div></section>`;
   document.body.append(overlay);document.body.classList.add('compra-abierta');
   const cont=overlay.querySelector('#compra-items');
-  const fuentesTexto=i=>fuentesCompra(i).map(o=>`${o.receta||'Manual'}${o.grupo?' · '+o.grupo:''}`).filter(Boolean).join(' / ');
   const render=()=>{
     items.sort((a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0));
-    cont.innerHTML=items.map((i,n)=>`<article class="compra-fila ${i.comprado?'esta-comprado':''}" data-item="${esc(i.id)}"><div class="compra-fila-check"><input type="checkbox" data-check="${esc(i.id)}" aria-label="Marcar ${esc(i.nombre)} como comprado" ${i.comprado?'checked':''}></div><div class="compra-fila-contenido"><input class="compra-editar-nombre" data-name="${esc(i.id)}" aria-label="Nombre del producto" value="${esc(i.nombre)}" maxlength="180"><div class="compra-cantidades"><label>Cantidad<input data-quantity="${esc(i.id)}" inputmode="decimal" aria-label="Cantidad de ${esc(i.nombre)}" value="${i.cantidad==null?'':esc(Math.round(Number(i.cantidad)*10000)/10000)}" placeholder="—"></label><label>Unidad<input data-unit="${esc(i.id)}" aria-label="Unidad de ${esc(i.nombre)}" value="${esc(i.unidad||'')}" placeholder="—"></label></div><small>${esc(fuentesTexto(i))}</small></div><div class="compra-fila-acciones"><button type="button" data-move="up" data-id="${esc(i.id)}" aria-label="Subir producto" ${n===0?'disabled':''}>↑</button><button type="button" data-move="down" data-id="${esc(i.id)}" aria-label="Bajar producto" ${n===items.length-1?'disabled':''}>↓</button><button type="button" data-del="${esc(i.id)}" aria-label="Eliminar producto">×</button></div></article>`).join('')||'<p class="dlg-texto">La lista está vacía.</p>';
+    const grupos=new Map();
+    items.forEach(item=>{
+      const origenes=fuentesCompra(item);
+      const nombres=[...new Set(origenes.map(o=>String(o.receta||'Manual').trim()||'Manual'))];
+      (nombres.length?nombres:['Manual']).forEach(nombre=>{
+        if(!grupos.has(nombre))grupos.set(nombre,[]);
+        grupos.get(nombre).push(item);
+      });
+    });
+    cont.innerHTML=[...grupos.entries()].map(([receta,productos])=>`<section class="compra-grupo"><div class="sec"><i></i><h3>${esc(receta)}: ${productos.length} ${productos.length===1?'ingrediente':'ingredientes'}</h3><i></i></div>${productos.map(i=>{
+      const n=items.indexOf(i);
+      return `<article class="compra-fila ${i.comprado?'esta-comprado':''}" data-item="${esc(i.id)}"><div class="compra-fila-check"><input type="checkbox" data-check="${esc(i.id)}" aria-label="Marcar ${esc(i.nombre)} como comprado" ${i.comprado?'checked':''}></div><div class="compra-fila-contenido"><input class="compra-editar-nombre" data-name="${esc(i.id)}" aria-label="Nombre del producto" value="${esc(i.nombre)}" maxlength="180"><div class="compra-cantidades"><label>Cantidad<input data-quantity="${esc(i.id)}" inputmode="decimal" aria-label="Cantidad de ${esc(i.nombre)}" value="${i.cantidad==null?'':esc(Math.round(Number(i.cantidad)*10000)/10000)}" placeholder="—"></label><label>Unidad<input data-unit="${esc(i.id)}" aria-label="Unidad de ${esc(i.nombre)}" value="${esc(i.unidad||'')}" placeholder="—"></label></div></div><div class="compra-fila-acciones"><button type="button" data-move="up" data-id="${esc(i.id)}" aria-label="Subir producto" ${n===0?'disabled':''}>↑</button><button type="button" data-move="down" data-id="${esc(i.id)}" aria-label="Bajar producto" ${n===items.length-1?'disabled':''}>↓</button><button type="button" data-del="${esc(i.id)}" aria-label="Eliminar producto">×</button></div></article>`;
+    }).join('')}</section>`).join('')||'<p class="dlg-texto">La lista está vacía.</p>';
   };
   const persistirOrden=async()=>{
     items.forEach((item,i)=>{item.orden=i;});
