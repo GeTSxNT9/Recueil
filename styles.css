@@ -389,10 +389,13 @@ button.tarjeta{width:100%;padding:0;border:0;font:inherit;text-align:center}
 .todas-barra:hover{box-shadow:var(--sombra-alta)}
 .todas-barra:active{transform:scale(.99)}
 .todas-barra .n{font-weight:500;color:var(--suave)}
-/* Renombrar la foto desde el editor */
-.editor-foto{padding:.1rem 0 .2rem}
-.editor-check{display:flex;gap:.6rem;align-items:flex-start;font-size:.85rem;line-height:1.5;font-weight:500;cursor:pointer}
-.editor-check input{margin-top:.25rem;width:auto;flex:none}
-.editor-foto code{font-size:.8rem;background:var(--superficie-2);padding:.05rem .3rem;word-break:break-all}
-.editor-nota{font-size:.82rem;line-height:1.5;color:var(--suave);margin:.1rem 0 .4rem}
-.editor-gh{margin-top:.4rem}
+/* Estado de la conexión con GitHub */
+.gh-estado{display:flex;gap:.7rem;align-items:flex-start;padding:.85rem 1rem;margin:.6rem 0;background:var(--superficie-2);font-size:.92rem;line-height:1.45;text-align:left}
+.gh-estado>div{color:var(--texto)}
+.gh-estado small{display:block;margin-top:.2rem;font-size:.8rem;font-weight:400;color:var(--suave)}
+.gh-punto{display:inline-block;width:.65rem;height:.65rem;margin-top:.4rem;border-radius:50%;background:currentColor;flex:none}
+.gh-ok{color:#2e9e4d}.gh-aviso{color:#c77d00}.gh-error{color:#d0382f}.gh-no{color:var(--suave)}
+.gh-chip{display:inline-flex;align-items:center;gap:.35rem;margin-left:.45rem;font-size:.78rem;font-weight:600}
+.gh-chip::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor}
+.gh-opcion{display:flex;gap:.6rem;align-items:flex-start;margin:.8rem 0;font-size:.85rem;line-height:1.5;cursor:pointer;text-align:left}
+.gh-opcion input{margin-top:.25rem;width:auto;flex:none}

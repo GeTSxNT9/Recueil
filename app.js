@@ -749,14 +749,13 @@ function editarReceta(r) {
           <label class="editor-field editor-wide">Descripción<textarea name="descripcion" rows="2"></textarea></label>
           <label class="editor-field">Categoría<input name="categoria"></label><label class="editor-field">Volumen<input name="volumen"></label>
           <label class="editor-field">Fotografía (ruta)<input name="imagen" placeholder="img/archivo.jpg"></label><label class="editor-field">Raciones<input name="raciones" type="number" min="0" step="any"></label>
-          <div id="editor-foto" class="editor-wide editor-foto" hidden></div>
           <label class="editor-field">Tipo<input name="tipo"></label>
           <label class="editor-field">Etiquetas<input name="etiquetas" placeholder="Separadas por comas"></label><label class="editor-field">Alérgenos<input name="alergenos" placeholder="Separados por comas"></label></div>
         </section>
         <section class="editor-section"><div class="editor-section-head"><h3>Ingredientes</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-ingredient>+ Añadir ingrediente</button><button type="button" class="editor-add" data-add-ingredient-group>+ Añadir grupo</button></div></div><p class="editor-help">Se conservan los campos adicionales de cada ingrediente, aunque no estén representados aquí.</p><div id="editor-ingredients"></div></section>
         <section class="editor-section"><div class="editor-section-head"><h3>Elaboración</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-step>+ Añadir paso</button><button type="button" class="editor-add" data-add-group>+ Añadir grupo</button></div></div><div id="editor-steps"></div></section>
         <section class="editor-section"><h3>Notas y consejos</h3><label class="editor-field editor-wide"><textarea name="notas" rows="4" placeholder="Consejos, conservación, presentación…"></textarea></label></section>
-        <footer class="editor-footer"><span>El identificador solo cambia si renombras la receta con GitHub conectado.</span><div><button type="button" class="editor-cancel" data-editor-close>Cancelar</button><button type="submit" class="editor-save">Guardar cambios</button></div></footer>
+        <footer class="editor-footer"><span>Con GitHub conectado, al cambiar el título también se renombran su identificador y su foto.</span><div><button type="button" class="editor-cancel" data-editor-close>Cancelar</button><button type="submit" class="editor-save">Guardar cambios</button></div></footer>
       </form>
     </section>`;
   document.body.append(overlay);
@@ -775,10 +774,9 @@ function editarReceta(r) {
   const renderIngredients=()=>{ingBox.innerHTML=ingredientes.map((v,i)=>{const x=v&&typeof v==='object'?v:{nombre:String(v??'')};const marker=!!(x.grupo&&!x.nombre&&!x.texto&&x.cantidad==null&&!x.unidad);return `<article class="editor-item editor-ingredient" data-index="${i}" data-group-marker="${marker}"><div class="editor-item-head"><b>${marker?'Grupo de ingredientes':'Ingrediente'} ${i+1}</b><div><button type="button" data-up="ingredient" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="ingredient" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="ingredient" data-index="${i}" aria-label="Eliminar">×</button></div></div>${marker?`<label class="editor-field editor-wide">Nombre del grupo<input data-field="grupo" value="${esc(x.grupo)}"></label>`:`<div class="editor-grid"><label class="editor-field editor-wide">Nombre<input data-field="nombre" value="${esc(x.nombre??'')}"></label><label class="editor-field">Cantidad<input data-field="cantidad" inputmode="decimal" value="${esc(x.cantidad??'')}"></label><label class="editor-field">Unidad<input data-field="unidad" value="${esc(x.unidad??'')}"></label><label class="editor-field">Texto original<input data-field="texto" value="${esc(x.texto??'')}"></label><label class="editor-field">Grupo<input data-field="grupo" value="${esc(x.grupo??'')}"></label><label class="editor-field editor-wide">Nota<input data-field="nota" value="${esc(x.nota??'')}"></label><label class="editor-check"><input type="checkbox" data-field="gusto" ${x.gusto?'checked':''}> Al gusto</label><label class="editor-check"><input type="checkbox" data-field="opcional" ${x.opcional?'checked':''}> Opcional</label><label class="editor-check"><input type="checkbox" data-field="escalable" ${x.escalable?'checked':''}> Escalable</label><label class="editor-check"><input type="checkbox" data-field="estimada" ${x.estimada?'checked':''}> Cantidad estimada</label></div>`}</article>`;}).join('')||'<p class="editor-empty">Todavía no hay ingredientes.</p>';};
   const renderSteps=()=>{stepBox.innerHTML=pasos.map((v,i)=>{const isGroup=v&&typeof v==='object';const value=isGroup?(v.grupo??''):String(v??'');return `<article class="editor-item editor-step" data-index="${i}" data-group="${isGroup}"><div class="editor-item-head"><b>${isGroup?'Grupo':'Paso'} ${i+1}</b><div><button type="button" data-up="step" data-index="${i}" aria-label="Subir">↑</button><button type="button" data-down="step" data-index="${i}" aria-label="Bajar">↓</button><button type="button" data-remove="step" data-index="${i}" aria-label="Eliminar">×</button></div></div><label class="editor-field editor-wide">${isGroup?'Nombre del grupo':'Instrucción'}${isGroup?`<input data-step-value value="${esc(value)}">`:`<textarea data-step-value rows="2">${esc(value)}</textarea>`}</label></article>`;}).join('')||'<p class="editor-empty">Todavía no hay pasos.</p>';};
   renderIngredients();renderSteps();
-  // Al cambiar el título, ofrece renombrar también el identificador y la fotografía (viven en GitHub, así que hace falta conexión).
-  const filaFoto = overlay.querySelector('#editor-foto');
+  // Si GitHub está conectado, al guardar con el título cambiado se renombran también el identificador y la foto (se desactiva en «Sincronización con GitHub»).
   const campoTitulo = form.elements.namedItem('titulo'), campoImagen = form.elements.namedItem('imagen');
-  let renombrado = null, quiereRenombrar = true, claveFila = '';   // renombrado: resultado de GitHub ya aplicado (por si falla el guardado local y se reintenta)
+  let renombrado = null;   // resultado de GitHub ya aplicado (por si falla el guardado local y se reintenta)
   const nombreArchivo = p => String(p).split('/').pop();
   const idLibre = base => { let id = base, n = 2; while (recetas.some(x => String(x.id) === id && String(x.id) !== String(original.id))) id = base + '-' + n++; return id; };
   const propuestaCambios = () => {
@@ -795,26 +793,6 @@ function editarReceta(r) {
     if (!idCambia && !fotoCambia) return null;
     return { nuevoId, de, a: fotoCambia ? a : null };
   };
-  const pintarFilaFoto = () => {
-    const p = propuestaCambios(), conectado = !!(github && github.conectado());
-    const clave = p ? [p.nuevoId, p.a, conectado].join('|') : '';
-    if (clave === claveFila) return;
-    claveFila = clave;
-    if (!p) { filaFoto.hidden = true; filaFoto.innerHTML = ''; return; }
-    const lineas = [];
-    if (p.nuevoId) lineas.push(`Identificador: <code>${esc(original.id)}</code> → <code>${esc(p.nuevoId)}</code>`);
-    if (p.a) lineas.push(`Foto: <code>${esc(nombreArchivo(p.de))}</code> → <code>${esc(nombreArchivo(p.a))}</code>`);
-    filaFoto.hidden = false;
-    if (conectado) {
-      filaFoto.innerHTML = `<label class="editor-check"><input type="checkbox" name="renombrarGH" ${quiereRenombrar ? 'checked' : ''}><span>Renombrar también en GitHub al guardar<br>${lineas.join('<br>')}</span></label>`;
-      filaFoto.querySelector('input').onchange = ev => { quiereRenombrar = ev.target.checked; };
-    } else {
-      filaFoto.innerHTML = `<p class="editor-nota">Con el título nuevo, ${lineas.join(' y ').replace(/<br>/g, ' ')}. Para renombrarlos al guardar hay que conectar antes con GitHub.</p><div class="editor-gh"></div><button type="button" class="texto" data-gh-conectar>Conectar con GitHub</button>`;
-      const zona = filaFoto.querySelector('.editor-gh'), boton = filaFoto.querySelector('[data-gh-conectar]');
-      boton.onclick = () => { boton.hidden = true; formularioToken(zona, () => { claveFila = ''; pintarFilaFoto(); }); };
-    }
-  };
-  campoTitulo.addEventListener('input', pintarFilaFoto); campoImagen.addEventListener('input', pintarFilaFoto);
   const focoAnterior = document.activeElement;
   let editorModificado = false;
   const antesDeSalir = ev => { if (editorModificado) { ev.preventDefault(); ev.returnValue = ''; } };
@@ -945,17 +923,18 @@ function editarReceta(r) {
       let migracion = renombrado;   // si ya se renombró en GitHub en un intento anterior de esta edición, solo falta el guardado local
       if (!migracion) {
         const prop = propuestaCambios();
-        if (prop && github.conectado() && form.elements.namedItem('renombrarGH')?.checked) {
+        if (prop && github.conectado() && autoRenombrarGH()) {
           botonGuardar.textContent = 'Renombrando en GitHub…';
           let res = null;
           try {
             res = await github.renombrarReceta({ id: original.id, nuevoId: prop.nuevoId, de: prop.de, titulo: nuevo.titulo });
           } catch (e) {
+            if (e && e.codigo === 'token') fijarEstadoGH('invalido', mensajeGH(e));
             if (!confirm('No se ha podido renombrar en GitHub.\n\n' + mensajeGH(e) + '\n\n¿Guardar igualmente los cambios sin renombrar la receta ni su foto?')) {
               botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios'; return;
             }
           }
-          if (res && res.renombrada) { renombrado = migracion = res; }
+          if (res && res.renombrada) { renombrado = migracion = res; fijarEstadoGH('ok'); }
           else if (res) {
             const motivos = { 'receta-ausente': 'GitHub no encuentra esta receta en recipes.json', 'compartida': 'la foto la usan otras recetas', 'distinta': 'en GitHub esta receta usa una foto distinta a la de este dispositivo' };
             if (motivos[res.motivo]) avisos.push('No se ha renombrado en GitHub porque ' + motivos[res.motivo] + '. El resto de cambios sí se han guardado.');
@@ -1391,7 +1370,7 @@ async function mostrarDatos() {
   const focoPrevio = document.activeElement;
   const overlay = document.createElement('div');
   overlay.className = 'panel datos-overlay'; overlay.style.zIndex = '45';
-  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Todo se guarda en este dispositivo. Para publicar tus ediciones, descarga el catálogo con tus cambios y súbelo al repositorio. Eliminar una receta, en cambio, se sincroniza directamente con GitHub desde «Sincronización con GitHub».</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-acciones"><button id="datos-catalogo" class="boton" type="button">Descargar recipes.json con mis cambios</button><button id="datos-copia" class="texto" type="button">Descargar copia completa (con historial y compra)</button><button id="datos-github" class="texto" type="button">Sincronización con GitHub</button></div><div class="sec"><i></i><h3>Uso sin conexión</h3><i></i></div><p class="compra-intro">Las recetas y la lista funcionan sin conexión. Las fotografías solo se guardan cuando las ves; aquí puedes guardarlas todas de una vez. Las 19 imágenes externas de Camposanto no se incluyen en la caché sin conexión y pueden no estar disponibles sin red.</p><div class="datos-acciones"><button id="datos-imagenes" class="boton" type="button">Guardar fotografías para uso sin conexión</button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Antes de importar una copia se guarda un respaldo en este dispositivo (se conservan los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
+  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Todo se guarda en este dispositivo. Para publicar tus ediciones, descarga el catálogo con tus cambios y súbelo al repositorio. Eliminar o renombrar una receta, en cambio, se sincroniza directamente con GitHub (ver «Sincronización con GitHub»).</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-acciones"><button id="datos-catalogo" class="boton" type="button">Descargar recipes.json con mis cambios</button><button id="datos-copia" class="texto" type="button">Descargar copia completa (con historial y compra)</button><button id="datos-github" class="texto" type="button">Sincronización con GitHub <span id="datos-gh-chip" class="gh-chip"></span></button></div><div class="sec"><i></i><h3>Uso sin conexión</h3><i></i></div><p class="compra-intro">Las recetas y la lista funcionan sin conexión. Las fotografías solo se guardan cuando las ves; aquí puedes guardarlas todas de una vez.</p><div class="datos-acciones"><button id="datos-imagenes" class="boton" type="button">Guardar fotografías para uso sin conexión</button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Antes de importar una copia se guarda un respaldo en este dispositivo (se conservan los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
   document.body.append(overlay);
   const alTeclear = ev => { if (ev.key === 'Escape') { const ds=[...document.querySelectorAll('[role="dialog"]')].filter(el=>el.getClientRects().length); if(ds[ds.length-1]!==overlay.querySelector('[role="dialog"]'))return; ev.preventDefault(); cerrar(); } };
   let restaurarAccesibilidad=()=>{};
@@ -1495,6 +1474,11 @@ async function mostrarDatos() {
   };
   overlay.querySelector('#datos-copia').onclick = exportarJSON;
   overlay.querySelector('#datos-github').onclick = mostrarGitHub;
+  const chipGH = overlay.querySelector('#datos-gh-chip');
+  const pintarChipGH = () => { if (!overlay.isConnected) { bajaChipGH(); return; } const i = infoEstadoGH(); chipGH.className = 'gh-chip ' + i.clase; chipGH.textContent = i.corto; };
+  const bajaChipGH = alEstadoGH(pintarChipGH);
+  pintarChipGH();
+  if (github && github.conectado() && estadoGitHub !== 'ok' && estadoGitHub !== 'comprobando') comprobarConexionGH();
   const botonImg = overlay.querySelector('#datos-imagenes'), estadoImg = overlay.querySelector('#datos-imagenes-estado');
   botonImg.onclick = async () => {
     botonImg.disabled = true; estadoImg.textContent = 'Guardando…';
@@ -1531,6 +1515,88 @@ if ($('#datos')) $('#datos').onclick = mostrarDatos;
 // El token se pide en pantalla, vive solo en la memoria del módulo github-sync.js y nunca se guarda en ningún almacenamiento.
 const GH_REPO = { owner: 'GeTSxNT9', repo: 'Recueil', rama: 'main' };
 const github = globalThis.RecueilGitHub ? globalThis.RecueilGitHub.crearCliente(GH_REPO) : null;
+
+/* ---------- Conexión con GitHub: se mantiene hasta que se pulse «Desconectar» ---------- */
+// El token se guarda cifrado (AES-GCM con una clave no extraíble de WebCrypto) en una base IndexedDB propia, separada de los datos de la app:
+// no entra en las copias que se descargan ni se ve en claro en las herramientas del navegador.
+const BD_CONEXION = 'recueil-conexion';
+function bdConexion(modo, fn) {
+  return new Promise((ok, no) => {
+    const q = indexedDB.open(BD_CONEXION, 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('k');
+    q.onerror = () => no(q.error);
+    q.onsuccess = () => {
+      const bd = q.result; let res;
+      const tx = bd.transaction('k', modo);
+      tx.oncomplete = () => { bd.close(); ok(res); };
+      tx.onerror = tx.onabort = () => { bd.close(); no(tx.error || new Error('transacción cancelada')); };
+      const r = fn(tx.objectStore('k'));
+      if (r && 'onsuccess' in r) r.onsuccess = () => { res = r.result; };
+    };
+  });
+}
+const conexionSoportada = () => !!(globalThis.indexedDB && globalThis.crypto && crypto.subtle);
+async function guardarConexionGH(token) {
+  if (!conexionSoportada()) return false;
+  try {
+    const clave = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const cif = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, clave, new TextEncoder().encode(token));
+    await bdConexion('readwrite', st => st.put({ clave, iv, cif, repo: GH_REPO.owner + '/' + GH_REPO.repo, fecha: new Date().toISOString() }, 'github'));
+    return true;
+  } catch (_) { return false; }
+}
+async function leerConexionGH() {
+  if (!conexionSoportada()) return null;
+  try {
+    const r = await bdConexion('readonly', st => st.get('github'));
+    if (!r || r.repo !== GH_REPO.owner + '/' + GH_REPO.repo) return null;
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: r.iv }, r.clave, r.cif));
+  } catch (_) { return null; }
+}
+async function borrarConexionGH() { try { await bdConexion('readwrite', st => st.delete('github')); } catch (_) {} }
+
+let estadoGitHub = 'no', detalleGitHub = '', conexionPersistente = true;   // estados: no | comprobando | ok | sin-red | invalido
+const oyentesGH = new Set();
+function fijarEstadoGH(estado, detalle = '') {
+  estadoGitHub = estado; detalleGitHub = detalle;
+  [...oyentesGH].forEach(f => { try { f(); } catch (_) {} });
+}
+const alEstadoGH = f => { oyentesGH.add(f); return () => oyentesGH.delete(f); };
+function infoEstadoGH() {
+  switch (estadoGitHub) {
+    case 'ok': return { clase: 'gh-ok', corto: 'Conectado', largo: 'Conectado' };
+    case 'comprobando': return { clase: 'gh-ok', corto: 'Conectado', largo: 'Conectado · comprobando con GitHub…' };
+    case 'sin-red': return { clase: 'gh-aviso', corto: 'Conectado', largo: 'Conectado · sin conexión para comprobarlo ahora' };
+    case 'invalido': return { clase: 'gh-error', corto: 'Token no válido', largo: 'El token guardado no funciona' };
+    default: return { clase: 'gh-no', corto: 'No conectado', largo: 'No conectado' };
+  }
+}
+async function comprobarConexionGH() {
+  if (!github || !github.conectado()) return;
+  fijarEstadoGH('comprobando');
+  try { await github.verificar(); fijarEstadoGH('ok'); }
+  catch (e) { const c = e && e.codigo; fijarEstadoGH(c === 'token' || c === 'permisos' ? 'invalido' : 'sin-red', mensajeGH(e)); }
+}
+async function conectadoGH(token) {   // se llama tras conectar con éxito: la conexión queda guardada
+  conexionPersistente = await guardarConexionGH(token);
+  fijarEstadoGH('ok');
+}
+async function desconectarGH() {
+  if (github) github.desconectar();
+  await borrarConexionGH();
+  conexionPersistente = true;
+  fijarEstadoGH('no');
+}
+async function restaurarConexionGH() {
+  if (!github) return;
+  const t = await leerConexionGH();
+  if (!t || !github.restaurar(t)) return;
+  await comprobarConexionGH();
+}
+const autoRenombrarGH = () => { try { return localStorage.getItem('ghRenombrarAuto') !== '0'; } catch (_) { return true; } };
+addEventListener('online', () => { if (estadoGitHub === 'sin-red') comprobarConexionGH(); });
+restaurarConexionGH();
 const TUMBA_DIAS = 7;
 
 // GitHub Pages tarda en publicar el nuevo recipes.json (y los navegadores pueden guardarlo unos minutos).
@@ -1760,7 +1826,9 @@ function formularioToken(cont, alConectar) {
     if (!campo.value.trim()) { msg.textContent = 'Introduce el token.'; return; }
     boton.disabled = true; msg.textContent = 'Comprobando con GitHub…';
     try {
-      await github.conectar(campo.value);
+      const tok = campo.value.trim();
+      await github.conectar(tok);
+      await conectadoGH(tok);
       campo.value = ''; msg.textContent = '';   // el token no permanece en pantalla
       alConectar();
     } catch (e) {
@@ -1775,8 +1843,8 @@ function formularioToken(cont, alConectar) {
 function mostrarGitHub() {
   if (!github) { alert('No se ha cargado github-sync.js. Recarga la aplicación.'); return; }
   const m = modalGH('github-overlay', 'Sincronización con GitHub', `<div class="cuerpo-filtros"><div class="sec"><i></i><h3>Sincronización con GitHub</h3><i></i></div>
-    <p class="compra-intro">Permite (1) que «Eliminar receta» borre la receta y sus fotografías exclusivas y (2) que, al cambiar el título de una receta en el editor, se renombren también su identificador y su fotografía; todo directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}), cada acción en un único commit. No se envía nada más a GitHub y no se usa ningún otro servicio.</p>
-    <p class="aviso-referencia-antigua" role="note"><b>Sobre la seguridad.</b> El token solo se guarda en la memoria de esta pestaña: no se escribe en el código, en el repositorio, ni en localStorage, sessionStorage o IndexedDB, y se pierde al recargar o al desconectar. Aun así, una aplicación web estática <b>no puede garantizar</b> que un token sea secreto: un script comprometido o una extensión maliciosa que se ejecute en esta página podría leerlo. Esta solución <b>no ofrece la misma seguridad</b> que un servidor intermediario. Para reducir el riesgo, usa un token de granularidad fina limitado a este repositorio, con caducidad corta, y revócalo en GitHub cuando termines.</p>
+    <p class="compra-intro">Permite (1) que «Eliminar receta» borre la receta y sus fotografías exclusivas y (2) que, al cambiar el título de una receta en el editor, se renombren automáticamente su identificador y su fotografía; todo directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}), cada acción en un único commit. No se envía nada más a GitHub y no se usa ningún otro servicio.</p>
+    <p class="aviso-referencia-antigua" role="note"><b>Sobre la seguridad.</b> Al conectar, el token se guarda <b>cifrado en este dispositivo</b> (en una base de datos propia del navegador, fuera de las copias de datos que descargas) y la conexión se mantiene hasta que pulses «Desconectar». El cifrado evita verlo en claro en las herramientas del navegador, pero una aplicación web estática <b>no puede garantizar</b> que un token sea secreto: un script comprometido o una extensión maliciosa que se ejecute en esta página podría usarlo. Esta solución <b>no ofrece la misma seguridad</b> que un servidor intermediario. Para reducir el riesgo, usa un token de granularidad fina limitado a este repositorio y con caducidad, y revócalo en GitHub si pierdes el dispositivo.</p>
     <div id="gh-estado" aria-live="polite"></div><div id="gh-zona"></div>
     <details class="gh-ayuda"><summary>Cómo crear el token</summary><ol>
       <li>En GitHub: Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
@@ -1786,16 +1854,29 @@ function mostrarGitHub() {
     <div class="pie-filtros"><button class="texto" id="gh-cerrar" type="button">Cerrar</button></div>`);
   const estado = m.overlay.querySelector('#gh-estado'), zona = m.overlay.querySelector('#gh-zona');
   m.overlay.querySelector('#gh-cerrar').onclick = m.cerrar;
+  const repoTxt = esc(GH_REPO.owner + '/' + GH_REPO.repo);
   const pintar = () => {
-    if (github.conectado()) {
-      estado.innerHTML = `<p class="datos-resumen">Conectado a <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b>. El token no se muestra.</p>`;
-      zona.innerHTML = `<div class="datos-acciones"><button id="gh-desconectar" class="boton" type="button">Desconectar</button></div>`;
-      zona.querySelector('#gh-desconectar').onclick = () => { github.desconectar(); pintar(); };
+    if (!m.overlay.isConnected) { baja(); return; }
+    const i = infoEstadoGH(), conectado = github.conectado();
+    const sub = !conectado ? 'Introduce un token para conectar. Quedará conectado en este dispositivo hasta que pulses «Desconectar».'
+      : estadoGitHub === 'invalido' ? esc(detalleGitHub || 'GitHub no lo acepta.') + ' Sigue guardado hasta que pulses «Desconectar»; puedes sustituirlo por uno nuevo.'
+      : estadoGitHub === 'sin-red' ? 'Sigue conectado; se comprobará de nuevo cuando haya conexión.'
+      : (conexionPersistente ? 'La conexión se mantiene en este dispositivo hasta que pulses «Desconectar». El token no se muestra.' : 'Este navegador no permite guardar la conexión: se perderá al cerrar la aplicación.');
+    estado.innerHTML = `<div class="gh-estado ${i.clase}" role="status"><span class="gh-punto" aria-hidden="true"></span><div><b>${esc(i.largo)}</b>${conectado && estadoGitHub !== 'invalido' ? ' en <b>' + repoTxt + '</b>' : ''}<small>${sub}</small></div></div>
+      <label class="gh-opcion"><input type="checkbox" id="gh-auto" ${autoRenombrarGH() ? 'checked' : ''}><span>Al cambiar el título de una receta, renombrar también su identificador y su foto en GitHub</span></label>`;
+    estado.querySelector('#gh-auto').onchange = ev => { try { localStorage.setItem('ghRenombrarAuto', ev.target.checked ? '1' : '0'); } catch (_) {} };
+    if (!conectado || estadoGitHub === 'invalido') {
+      formularioToken(zona, () => {});
+      if (conectado) zona.insertAdjacentHTML('beforeend', `<div class="datos-acciones"><button id="gh-desconectar" class="boton" type="button">Desconectar</button></div>`);
     } else {
-      estado.innerHTML = `<p class="datos-resumen">Sin conexión con GitHub.</p>`;
-      formularioToken(zona, pintar);
+      zona.innerHTML = `<div class="datos-acciones"><button id="gh-desconectar" class="boton" type="button">Desconectar</button></div>`;
     }
+    const d = zona.querySelector('#gh-desconectar');
+    if (d) d.onclick = () => { desconectarGH(); };
   };
+  const baja = alEstadoGH(pintar);
+  pintar();
+  if (github.conectado() && estadoGitHub !== 'ok' && estadoGitHub !== 'comprobando') comprobarConexionGH();
   pintar();
 }
 
@@ -1864,8 +1945,8 @@ function eliminarRecetaUI(r) {
   const cuerpo = m.overlay.querySelector('#el-cuerpo'), pie = m.overlay.querySelector('#el-pie');
   const botonCancelar = () => { const b = pie.querySelector('#el-cancelar'); if (b) b.onclick = m.cerrar; };
   const vistaConfirmar = () => {
-    if (!github.conectado()) {
-      cuerpo.innerHTML = `<p>Para eliminar «${titulo}» tienes que conectar antes con GitHub.</p><p class="dlg-texto">El token solo se guarda en la memoria de esta pestaña. Un token en una aplicación web estática no es completamente secreto frente a scripts comprometidos; usa uno limitado a este repositorio y con caducidad corta.</p><div id="el-token"></div>`;
+    if (!github.conectado() || estadoGitHub === 'invalido') {
+      cuerpo.innerHTML = `<p>${estadoGitHub === 'invalido' ? 'El token guardado ya no funciona. Introduce uno nuevo para eliminar' : 'Para eliminar'} «${titulo}»${estadoGitHub === 'invalido' ? '.' : ' tienes que conectar antes con GitHub.'}</p><p class="dlg-texto">El token se guarda cifrado en este dispositivo hasta que pulses «Desconectar» en «Sincronización con GitHub». Un token en una aplicación web estática no es completamente secreto frente a scripts comprometidos; usa uno limitado a este repositorio y con caducidad corta.</p><div id="el-token"></div>`;
       pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cancelar</button>`;
       botonCancelar(); formularioToken(cuerpo.querySelector('#el-token'), vistaConfirmar); return;
     }
@@ -1876,7 +1957,7 @@ function eliminarRecetaUI(r) {
     confirmar.onclick = ejecutar; confirmar.focus();
   };
   const vistaError = e => {
-    if (e && (e.codigo === 'token' || e.codigo === 'sin-sesion')) github.desconectar();
+    if (e && e.codigo === 'token') fijarEstadoGH('invalido', mensajeGH(e));
     cuerpo.innerHTML = `<p class="gh-error" role="alert"><b>No se ha podido eliminar la receta.</b></p><p>${esc(mensajeGH(e))}</p><p class="dlg-texto">La aplicación no ha marcado «${titulo}» como eliminada. Puedes reintentarlo: si el cambio ya se había aplicado en GitHub, el reintento lo detectará.</p>`;
     pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cerrar</button><button class="boton" id="el-reintentar" type="button">Volver a intentar</button>`;
     botonCancelar(); pie.querySelector('#el-reintentar').onclick = vistaConfirmar; pie.querySelector('#el-reintentar').focus();

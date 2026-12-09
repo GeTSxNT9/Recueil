@@ -173,7 +173,7 @@
     const owner = opciones.owner, repo = opciones.repo, rama = opciones.rama || 'main';
     const fetchImpl = opciones.fetch || ((...a) => global.fetch(...a));
     const archivoCatalogo = opciones.archivoCatalogo || 'recipes.json';
-    let token = null;   // única copia del token: memoria de esta sesión
+    let token = null;   // el módulo solo lo guarda en memoria; si debe persistir, lo decide y lo cifra la aplicación
 
     const limpiar = t => {
       let s = String(t == null ? '' : t);
@@ -204,7 +204,7 @@
       if (resp.ok) return datos;
       const detalle = limpiar(datos && datos.message ? datos.message : '');
       const estado = resp.status;
-      if (estado === 401) throw new ErrorGitHub('GitHub ha rechazado el token (no es válido o ha caducado). Desconecta e introduce uno nuevo.', 'token', { estado });
+      if (estado === 401) throw new ErrorGitHub('GitHub ha rechazado el token (no es válido o ha caducado). Introduce uno nuevo.', 'token', { estado });
       if (estado === 403 || estado === 429) {
         const limite = resp.headers && resp.headers.get && resp.headers.get('x-ratelimit-remaining') === '0';
         throw new ErrorGitHub(limite || estado === 429
@@ -219,22 +219,37 @@
 
     const rutaRepo = '/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo);
 
+    // Comprueba con GitHub que el token actual sirve para leer y escribir en el repositorio.
+    async function verificarActual() {
+      const info = await pedir('GET', rutaRepo);
+      if (info && info.permissions && info.permissions.push === false) {
+        throw new ErrorGitHub('El token puede ver el repositorio pero no escribir en él. Necesita «Contents: Read and write».', 'permisos');
+      }
+      await pedir('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
+      return { repositorio: owner + '/' + repo, rama };
+    }
     async function conectar(nuevo) {
       const t = String(nuevo || '').trim();
       if (!t) throw new ErrorGitHub('Introduce un token.', 'sin-token');
       const anterior = token;
       token = t;
       try {
-        const info = await pedir('GET', rutaRepo);
-        if (info && info.permissions && info.permissions.push === false) {
-          throw new ErrorGitHub('El token puede ver el repositorio pero no escribir en él. Necesita «Contents: Read and write».', 'permisos');
-        }
-        await pedir('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
-        return { repositorio: owner + '/' + repo, rama };
+        return await verificarActual();
       } catch (e) {
         token = anterior;
         throw e;
       }
+    }
+    // Recupera un token guardado por la aplicación sin llamar a GitHub (se comprobará después con verificar()).
+    function restaurar(guardado) {
+      const t = String(guardado || '').trim();
+      if (!t) return false;
+      token = t;
+      return true;
+    }
+    async function comprobarConexion() {
+      if (!token) throw new ErrorGitHub('No hay una conexión con GitHub.', 'sin-sesion');
+      return verificarActual();
     }
     function desconectar() { token = null; }
     function conectado() { return !!token; }
@@ -474,7 +489,7 @@
       throw new ErrorGitHub('Error inesperado: ' + limpiar(ultimo && ultimo.message), 'inesperado');
     }
 
-    return Object.freeze({ conectar, desconectar, conectado, eliminarReceta, renombrarReceta, repositorio: owner + '/' + repo, rama });
+    return Object.freeze({ conectar, restaurar, verificar: comprobarConexion, desconectar, conectado, eliminarReceta, renombrarReceta, repositorio: owner + '/' + repo, rama });
   }
 
   const api = { crearCliente, ErrorGitHub, quitarRecetaDelTexto, modificarRecetaEnTexto, nuevoIdDesdeTitulo, rutaFotoParaId, slugTitulo, rutaImagenRepositorio, imagenesDeReceta, aBase64, deBase64 };
