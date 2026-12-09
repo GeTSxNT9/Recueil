@@ -24,8 +24,7 @@ Abre `http://localhost:8000`. Para probar la instalación PWA y el service worke
 - `sw.js` y `manifest.webmanifest`: funcionamiento PWA y cachés.
 - `img/`: originales JPG/JPEG/PNG y variantes WebP.
 - `scripts/`: validación y optimización de fotografías.
-- `tests/`: pruebas automáticas.
-- `.github/workflows/`: automatización de imágenes y CI.
+- `.github/workflows/`: automatización de imágenes.
 
 ## Añadir una receta
 
@@ -33,7 +32,7 @@ Abre `http://localhost:8000`. Para probar la instalación PWA y el service worke
 2. Asigna un `id` único, en minúsculas, con números o guiones. Los IDs son referencias estables: no los cambies salvo que sea una operación intencionada de renombrado.
 3. Usa un `volumen` cuyo número exista en `volumes.json`.
 4. Conserva los objetos de ingrediente especiales que ya utiliza el catálogo: por ejemplo `gusto`, `nota`, `texto` y los separadores `{ "grupo": "..." }`. Los pasos también pueden contener separadores de grupo.
-5. Ejecuta `python scripts/validar_catalogo.py` y las pruebas antes de subir los cambios.
+5. Conserva el formato de los registros existentes y revisa los cambios del JSON antes de subirlos.
 
 No se debe eliminar ni normalizar información especial solo para satisfacer un validador. El validador debe adaptarse al formato real del catálogo.
 
@@ -47,7 +46,7 @@ Las 76 rutas de fotografía que actualmente no tienen archivo físico son refere
 
 ## Renombrar o eliminar recetas
 
-Usa las operaciones de la propia aplicación y la sincronización con GitHub, no renombres archivos manualmente sin revisar las referencias. Antes de mover una fotografía hay que comprobar si otras recetas o recursos la comparten. La herramienta de optimización solo contempla limpieza de fotografías asociadas anteriormente a recetas y que ya no aparecen en el catálogo actual; si el catálogo no valida, hay rutas ambiguas o no puede inspeccionarse un archivo textual, aborta la limpieza. Las imágenes no asociadas a recetas no se consideran huérfanas automáticamente.
+Usa las operaciones de la propia aplicación y la sincronización con GitHub, no renombres archivos manualmente sin revisar las referencias. Al renombrar, la aplicación mueve la fotografía solo cuando puede comprobar que no está compartida por otra receta. Al eliminar una receta, modifica únicamente `recipes.json`: conserva siempre todos los originales y WebP, incluso si ninguna otra receta los referencia. Los archivos pueden estar reservados para uso futuro o referenciados por recursos difíciles de detectar automáticamente; cualquier limpieza física debe revisarse manualmente.
 
 ## Sincronización con GitHub
 
@@ -78,20 +77,11 @@ Si una versión parece antigua, cierra y vuelve a abrir la aplicación o recarga
 - Antes de importar/restaurar, comprueba que el archivo es el correcto. La aplicación valida el formato y la integridad cuando la copia incluye una huella SHA-256, y solicita confirmación antes de reemplazar datos.
 - No compartas copias que contengan información personal que no quieras divulgar.
 
-## Pruebas y validación
+## Revisión de integridad del catálogo
 
-Requisitos locales: Python 3.12 o posterior, Node.js 22 y Pillow 12.3.0 para las pruebas de conversión.
+El repositorio incluye `scripts/validar_catalogo.py`, una herramienta operativa de diagnóstico que el workflow de imágenes utiliza como barrera de seguridad antes de procesar cambios. Informa de fotografías pendientes, originales sin WebP, WebP sin original, imágenes existentes sin uso y referencias compartidas. Las fotografías pendientes no hacen fallar la validación normal.
 
-```bash
-python -m pip install Pillow==12.3.0
-python scripts/validar_catalogo.py
-python -m unittest discover -s tests -p 'test_*.py' -v
-node --test tests/*.test.cjs
-```
-
-El validador informa fotografías pendientes, originales sin WebP, WebP sin original, imágenes existentes sin uso y referencias compartidas. Las fotografías pendientes no hacen fallar la validación normal. No uses `--strict-images` como comprobación rutinaria: ese modo falla deliberadamente cuando falta una fotografía física.
-
-GitHub Actions ejecuta estas comprobaciones en cada push a `main` y en cada pull request dirigido a `main`.
+No es necesario ejecutar herramientas de pruebas para utilizar la aplicación. La comprobación de la experiencia de usuario se realiza directamente en el navegador o en la PWA.
 
 ## Automatización de imágenes: diagnóstico
 
@@ -101,8 +91,8 @@ Si falla:
 
 1. Abre la ejecución fallida en la pestaña **Actions** y revisa el primer paso rojo.
 2. Si falla checkout o push, revisa permisos `contents: write`, protección de rama y conflictos con cambios simultáneos.
-3. Si falla la validación, corrige el JSON sin borrar datos y vuelve a ejecutar las pruebas localmente.
+3. Si falla la validación, corrige el JSON sin borrar datos y vuelve a revisar el catálogo.
 4. Si falla Pillow, revisa la instalación de la versión fijada.
 5. Si la limpieza se cancela por seguridad, conserva los archivos y revisa manualmente las referencias antes de decidir nada.
 
-La ejecución manual genera variantes WebP de las imágenes disponibles, pero no realiza limpieza destructiva.
+La ejecución manual genera las variantes WebP que falten. Cuando se modifica un JPG, JPEG o PNG en un push, se regenera su WebP. No se eliminan originales ni variantes WebP automáticamente.

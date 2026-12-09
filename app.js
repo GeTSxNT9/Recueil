@@ -1168,7 +1168,21 @@ async function mostrarCompra(){
   overlay.querySelector('#compra-copiar').onclick=async()=>{const text=textoLista();try{await navigator.clipboard.writeText(text);alert('Lista copiada.');}catch(_){prompt('Copia la lista:',text);}};
   overlay.querySelector('#compra-compartir').onclick=async()=>{const text=textoLista();try{if(navigator.share)await navigator.share({title:'Lista de la compra · Recueil',text});else{await navigator.clipboard.writeText(text);alert('Lista copiada para compartir.');}}catch(err){if(err?.name!=='AbortError')prompt('Copia la lista para compartir:',text);}};
   overlay.querySelector('#compra-imprimir').onclick=()=>window.print();
-  overlay.querySelector('#compra-limpiar').onclick=async()=>{if(!items.length)return;if(!confirm('¿Vaciar toda la lista de la compra? Esta acción no se puede deshacer desde la lista.'))return;for(const i of items)await dbDelete('compra',i.id);items.length=0;render();};
+  overlay.querySelector('#compra-limpiar').onclick=async()=>{
+    if(!items.length)return;
+    if(!confirm('¿Vaciar toda la lista de la compra? Esta acción no se puede deshacer desde la lista.'))return;
+    const boton=overlay.querySelector('#compra-limpiar');
+    boton.disabled=true;
+    try{
+      await ejecutarTransaccion('compra','readwrite',tx=>tx.objectStore('compra').clear());
+      items.length=0;
+      render();
+    }catch(err){
+      alert('No se pudo vaciar la lista. No se han confirmado cambios: '+(err?.message||'error desconocido'));
+    }finally{
+      if(boton.isConnected)boton.disabled=false;
+    }
+  };
 }
 
 
@@ -1599,7 +1613,7 @@ async function mostrarDatos() {
 
 /* ---------- Eliminación de recetas y sincronización con GitHub ---------- */
 // La eliminación es real: se borra de recipes.json y del repositorio de GitHub (un único commit) y de este dispositivo.
-// El cliente lo mantiene en memoria; la interfaz puede persistirlo cifrado en IndexedDB separada.
+// El token se pide en pantalla, vive solo en la memoria del módulo github-sync.js y nunca se guarda en ningún almacenamiento.
 const GH_REPO = { owner: 'GeTSxNT9', repo: 'Recueil', rama: 'main' };
 const github = globalThis.RecueilGitHub ? globalThis.RecueilGitHub.crearCliente(GH_REPO) : null;
 
@@ -2066,7 +2080,7 @@ function eliminarRecetaUI(r) {
       pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cancelar</button>`;
       botonCancelar(); formularioToken(cuerpo.querySelector('#el-token'), vistaConfirmar); return;
     }
-    cuerpo.innerHTML = `<p class="el-titulo">«${titulo}»</p><p>Se eliminará de forma definitiva:</p><ul class="el-lista"><li><code>recipes.json</code> en GitHub (${repoTxt}).</li><li>Sus fotografías propias del repositorio. Las que use otra receta se conservan.</li><li>Sus cambios locales, historial y marcas en este dispositivo.</li></ul><p class="dlg-texto">Todo se envía en un único commit: si GitHub lo rechaza, no se elimina nada. Desde la aplicación no se puede deshacer (el commit sí queda en el historial de GitHub).</p>`;
+    cuerpo.innerHTML = `<p class="el-titulo">«${titulo}»</p><p>Se eliminará de forma definitiva:</p><ul class="el-lista"><li><code>recipes.json</code> en GitHub (${repoTxt}).</li><li>Sus fotografías se conservan en el repositorio, aunque ninguna otra receta las utilice.</li><li>Sus cambios locales, historial y marcas en este dispositivo.</li></ul><p class="dlg-texto">Todo se envía en un único commit: si GitHub lo rechaza, no se elimina nada. Desde la aplicación no se puede deshacer (el commit sí queda en el historial de GitHub).</p>`;
     pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cancelar</button><button class="boton peligro" id="el-confirmar" type="button">Eliminar receta</button>`;
     botonCancelar();
     const confirmar = pie.querySelector('#el-confirmar');
@@ -2084,6 +2098,7 @@ function eliminarRecetaUI(r) {
     else lista.push(`Commit creado en GitHub${res.commit ? ' (' + esc(res.commit.slice(0, 7)) + ')' : ''}${res.verificado ? ' y verificado' : ''}.`);
     if (i.eliminadas?.length) lista.push(`${i.eliminadas.length} ${i.eliminadas.length === 1 ? 'fotografía eliminada' : 'fotografías eliminadas'} del repositorio.`);
     if (i.conservadasPorCompartidas?.length) lista.push(`${i.conservadasPorCompartidas.length} fotografía(s) conservada(s) porque las usa otra receta.`);
+    if (i.conservadasPorSeguridad?.length) lista.push(`${i.conservadasPorSeguridad.length} fotografía(s) conservada(s) por seguridad; eliminar una receta no borra fotografías.`);
     if (i.ausentes?.length) lista.push(`${i.ausentes.length} fotografía(s) que la receta citaba no existían en el repositorio.`);
     if (i.externas?.length) lista.push(`${i.externas.length} fotografía(s) alojada(s) en otra web: no se pueden borrar desde aquí.`);
     lista.push('Las cantidades de la lista de la compra no se recalculan: si había productos de esta receta, quedan como productos manuales.');

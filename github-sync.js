@@ -1,9 +1,8 @@
 /* Recueil · Sincronización con GitHub (eliminar recetas y renombrar una receta: id + foto).
  *
  * Este módulo no toca la interfaz: solo habla con la API REST de GitHub.
- * El cliente conserva el token en una variable privada en memoria. La interfaz puede persistirlo
- * cifrado (AES-GCM) en una IndexedDB separada; nunca se guarda en claro en localStorage,
- * sessionStorage, caché, registros ni mensajes de error.
+ * El token vive únicamente en una variable privada de este módulo (memoria de la sesión):
+ * no se escribe en localStorage, sessionStorage, IndexedDB, caché, registros ni mensajes de error.
  *
  * AVISO: en una aplicación web estática, un token introducido por la persona puede ser leído por
  * cualquier script que se ejecute en la página (por ejemplo, uno comprometido o una extensión maliciosa).
@@ -278,19 +277,18 @@
       const cambio = quitarRecetaDelTexto(textoActual, id);
       if (!cambio.encontrada) return { yaEliminada: true };
 
-      // 3. Fotografías: solo las de img/ que existan en el repositorio y no use ninguna otra receta.
+      // 3. Fotografías: política conservadora. Eliminar una receta nunca elimina archivos
+      // de img/: pueden estar reservados para futuras recetas o usarse fuera del catálogo.
       const usadasPorOtras = new Set();
       cambio.restantes.forEach(r => imagenesDeReceta(r).forEach(i => { const p = rutaImagenRepositorio(i); if (p) usadasPorOtras.add(p); }));
-      const informe = { eliminadas: [], conservadasPorCompartidas: [], ausentes: [], externas: [] };
-      const aBorrar = new Set();
+      const informe = { eliminadas: [], conservadasPorCompartidas: [], conservadasPorSeguridad: [], ausentes: [], externas: [] };
       for (const original of imagenesDeReceta(cambio.receta)) {
         const p = rutaImagenRepositorio(original);
-        if (!p) { informe.externas.push(original); continue; }
-        if (usadasPorOtras.has(p)) { informe.conservadasPorCompartidas.push(p); continue; }
+        if (!p) { if (typeof original === 'string' && original.trim()) informe.externas.push(original); continue; }
         if (!entradas.has(p)) { informe.ausentes.push(p); continue; }
-        aBorrar.add(p);
+        if (usadasPorOtras.has(p)) informe.conservadasPorCompartidas.push(p);
+        else informe.conservadasPorSeguridad.push(p);
       }
-      informe.eliminadas = [...aBorrar];
 
       // 4. Referencias restantes en otros archivos JSON de la raíz (se avisa; no se editan formatos desconocidos).
       const advertencias = [];
@@ -305,14 +303,13 @@
         } catch (_) { advertencias.push('No se pudo revisar ' + e.path + ' en busca de referencias.'); }
       }
 
-      // 5. Un único commit: nuevo recipes.json + borrado de fotografías exclusivas.
+      // 5. Un único commit: solo se modifica recipes.json. Las fotografías se conservan siempre.
       const blob = await pedir('POST', rutaRepo + '/git/blobs', { content: aBase64(cambio.texto), encoding: 'base64' });
-      const elementos = [{ path: archivoCatalogo, mode: cat.mode || '100644', type: 'blob', sha: blob.sha },
-        ...informe.eliminadas.map(p => ({ path: p, mode: '100644', type: 'blob', sha: null }))];
+      const elementos = [{ path: archivoCatalogo, mode: cat.mode || '100644', type: 'blob', sha: blob.sha }];
       const nuevoArbol = await pedir('POST', rutaRepo + '/git/trees', { base_tree: arbolBase, tree: elementos });
       const titulo = cambio.receta.titulo ? String(cambio.receta.titulo) : String(id);
       const nuevoCommit = await pedir('POST', rutaRepo + '/git/commits', {
-        message: 'Eliminar receta: ' + titulo + ' (' + id + ')' + (informe.eliminadas.length ? '\n\nFotografías eliminadas:\n' + informe.eliminadas.map(p => '- ' + p).join('\n') : ''),
+        message: 'Eliminar receta: ' + titulo + ' (' + id + ')',
         tree: nuevoArbol.sha,
         parents: [cabeza]
       });
@@ -334,7 +331,7 @@
       if (!aceptado) return false;
       const arbol = await pedir('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
       const mapa = new Map(arbol.tree.map(e => [e.path, e.sha]));
-      return mapa.get(archivoCatalogo) === r.blob && r.informe.eliminadas.every(p => !mapa.has(p));
+      return mapa.get(archivoCatalogo) === r.blob && r.informe.eliminadas.length === 0;
     }
 
     async function eliminarReceta(id) {
@@ -343,7 +340,7 @@
       for (let n = 1; n <= MAX_REINTENTOS; n++) {
         try {
           const r = await intento(String(id));
-          if (r.yaEliminada) return { yaEliminada: true, verificado: true, advertencias: [], informe: { eliminadas: [], conservadasPorCompartidas: [], ausentes: [], externas: [] } };
+          if (r.yaEliminada) return { yaEliminada: true, verificado: true, advertencias: [], informe: { eliminadas: [], conservadasPorCompartidas: [], conservadasPorSeguridad: [], ausentes: [], externas: [] } };
           let verificado = false;
           try { verificado = await verificar(r); } catch (_) { verificado = null; }
           if (verificado === false) throw new ErrorGitHub('GitHub no confirma que el cambio esté en la rama. No se ha modificado nada en este dispositivo; vuelve a intentarlo.', 'sin-confirmar');
@@ -362,7 +359,7 @@
       throw new ErrorGitHub('Error inesperado: ' + limpiar(ultimo && ultimo.message), 'inesperado');
     }
 
-    /* ----- Renombrar una receta: nuevo id + foto con el nombre del id, todo en un único commit ----- */
+    /* ----- Renombrar una receta: nuevo id + copia de foto con el nombre del id, todo en un único commit ----- */
     async function intentoRenombrar(id, nuevoIdDeseado, de, tituloReceta) {
       const ref = await pedir('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
       const cabeza = ref.object.sha;
@@ -389,7 +386,7 @@
           idFinal = nuevoIdDeseado + '-' + n;
         }
       }
-      // 2. Foto: mismo nombre que el id, en la misma carpeta. Nunca se pisa otro archivo.
+      // 2. Foto: mismo nombre que el id, en la misma carpeta. Nunca se pisa otro archivo ni se elimina el original.
       let fotoDe = null, fotoA = null, mover = false, motivoFoto = null;
       const rutaDe = rutaImagenRepositorio(de);
       if (rutaDe) {
@@ -430,7 +427,7 @@
       let shaFoto = null;
       if (mover) {
         const origen = entradas.get(fotoDe); shaFoto = origen.sha;
-        elementos.push({ path: fotoA, mode: origen.mode || '100644', type: 'blob', sha: origen.sha }, { path: fotoDe, mode: origen.mode || '100644', type: 'blob', sha: null });
+        elementos.push({ path: fotoA, mode: origen.mode || '100644', type: 'blob', sha: origen.sha });
       }
       const nuevoArbol = await pedir('POST', rutaRepo + '/git/trees', { base_tree: arbolBase, tree: elementos });
       const resumen = (idFinal !== id ? 'id ' + id + ' -> ' + idFinal : 'id sin cambios') + (mover ? '; foto ' + fotoDe + ' -> ' + fotoA : (fotoA ? '; ruta de foto ' + fotoDe + ' -> ' + fotoA : ''));
@@ -457,7 +454,7 @@
       const arbol = await pedir('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
       const mapa = new Map(arbol.tree.map(e => [e.path, e.sha]));
       if (mapa.get(archivoCatalogo) !== r.blob) return false;
-      return !r.fotoMovida || (mapa.get(r.a) === r.shaFoto && !mapa.has(r.de));
+      return !r.fotoMovida || (mapa.get(r.a) === r.shaFoto && mapa.get(r.de) === r.shaFoto);
     }
 
     async function renombrarReceta(datos) {

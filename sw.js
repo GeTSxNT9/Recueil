@@ -1,4 +1,4 @@
-const CACHE = 'recueil-shell-v13';
+const CACHE = 'recueil-shell-v14';
 const IMAGE_CACHE = 'recueil-images-v2';
 const MAX_RUNTIME_IMAGES = 250;
 const RED_TIMEOUT_MS = 4000;
@@ -47,7 +47,7 @@ async function enCache(request) {
 }
 
 // Red primero (para recibir cambios), con caché como respaldo si no hay conexión o la red tarda demasiado.
-async function redPrimero(request, alternativa) {
+async function redPrimero(request) {
   const cache = await caches.open(CACHE);
   const copia = await enCache(request);
   try {
@@ -58,7 +58,7 @@ async function redPrimero(request, alternativa) {
     if (respuesta.ok) { await cache.put(request, respuesta.clone()); return respuesta; }
     return copia || respuesta;
   } catch (_) {
-    return copia || (alternativa && await enCache(alternativa)) || Response.error();
+    return copia || Response.error();
   }
 }
 
@@ -74,10 +74,10 @@ self.addEventListener('fetch', event => {
   const esDatos = /\/(recipes|volumes)\.json$/.test(pathname);
   const esImagen = request.destination === 'image' || /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(pathname);
 
-  if (esShell || esDatos) { event.respondWith(redPrimero(request, './index.html')); return; }
+  if (esShell || esDatos) { event.respondWith(redPrimero(request)); return; }
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
-      const r = await redPrimero(new Request('./index.html'), './index.html');
+      const r = await redPrimero(new Request('./index.html'));
       return r;
     })());
     return;
