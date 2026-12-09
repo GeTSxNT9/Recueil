@@ -1,8 +1,9 @@
 /* Recueil · Sincronización con GitHub (eliminar recetas y renombrar una receta: id + foto).
  *
  * Este módulo no toca la interfaz: solo habla con la API REST de GitHub.
- * El token vive únicamente en una variable privada de este módulo (memoria de la sesión):
- * no se escribe en localStorage, sessionStorage, IndexedDB, caché, registros ni mensajes de error.
+ * El cliente conserva el token en una variable privada en memoria. La interfaz puede persistirlo
+ * cifrado (AES-GCM) en una IndexedDB separada; nunca se guarda en claro en localStorage,
+ * sessionStorage, caché, registros ni mensajes de error.
  *
  * AVISO: en una aplicación web estática, un token introducido por la persona puede ser leído por
  * cualquier script que se ejecute en la página (por ejemplo, uno comprometido o una extensión maliciosa).

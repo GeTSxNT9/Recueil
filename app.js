@@ -1599,7 +1599,7 @@ async function mostrarDatos() {
 
 /* ---------- Eliminación de recetas y sincronización con GitHub ---------- */
 // La eliminación es real: se borra de recipes.json y del repositorio de GitHub (un único commit) y de este dispositivo.
-// El token se pide en pantalla, vive solo en la memoria del módulo github-sync.js y nunca se guarda en ningún almacenamiento.
+// El cliente lo mantiene en memoria; la interfaz puede persistirlo cifrado en IndexedDB separada.
 const GH_REPO = { owner: 'GeTSxNT9', repo: 'Recueil', rama: 'main' };
 const github = globalThis.RecueilGitHub ? globalThis.RecueilGitHub.crearCliente(GH_REPO) : null;
 

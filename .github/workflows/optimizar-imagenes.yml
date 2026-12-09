@@ -7,12 +7,17 @@ on:
     paths:
       - "img/**"
       - "recipes.json"
-      - "scripts/optimizar_imagenes.py"
+      - "volumes.json"
+      - "scripts/**"
       - ".github/workflows/optimizar-imagenes.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: optimizar-imagenes-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   optimizar:
@@ -24,30 +29,45 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Preparar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Instalar optimizador
-        run: python -m pip install --disable-pip-version-check Pillow
-
-      - name: Convertir imágenes nuevas o modificadas y limpiar variantes antiguas
+      - name: Instalar optimizador reproducible
+        run: python -m pip install --disable-pip-version-check Pillow==12.3.0
+      - name: Validar catálogo antes de procesar imágenes
+        run: python scripts/validar_catalogo.py
+      - name: Convertir imágenes nuevas o modificadas y limpiar variantes seguras
         env:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
           EVENT_NAME: ${{ github.event_name }}
         run: python scripts/optimizar_imagenes.py
-
-      - name: Guardar WebP en el repositorio
+      - name: Guardar WebP y cambios de imágenes
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- img
-          if ! git diff --cached --quiet; then
-            git commit -m "Optimizar fotografias nuevas"
-            git push
-          else
+          if git diff --cached --quiet; then
             echo "No hay cambios de imágenes que guardar."
+            exit 0
           fi
+          git commit -m "Optimizar fotografias nuevas"
+          for intento in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "Cambios publicados correctamente."
+              exit 0
+            fi
+            echo "Push fallido (intento ${intento}/3). Se intentará actualizar la rama."
+            if [ "$intento" -lt 3 ]; then
+              git fetch origin "${GITHUB_REF_NAME}"
+              if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+                echo "Conflicto al rebasar. No se fuerza el push; requiere revisión manual."
+                exit 1
+              fi
+              sleep $((intento * 2))
+            fi
+          done
+          echo "No se pudo publicar tras 3 intentos. Revisa permisos o protección de rama."
+          exit 1
