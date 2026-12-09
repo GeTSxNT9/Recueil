@@ -174,7 +174,7 @@ main{max-width:1180px;margin:0 auto;padding:0 1.25rem 6rem}
 @media(min-width:640px){.rejilla,.intro,.herramientas{--x:0}}
 @media(min-width:880px){:root{--base:1.0625rem}.top,main{padding-inline:2rem}.top{padding-inline:2rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media print{.top,.barra,.escalador,.zona-borrar,body.bloqueado main{display:none}.detalle{position:static;overflow:visible;animation:none}body.bloqueado{overflow:visible}}
+@media print{.top,.barra,.escalador,.zona-borrar,.tabbar,.acciones-receta,body.bloqueado main{display:none}.detalle{position:static;overflow:visible;animation:none}body.bloqueado{overflow:visible}}
 
 /* Editor visual de recetas */
 .editor-overlay{position:fixed;inset:0;z-index:100;background:rgba(15,18,22,.58);display:flex;align-items:center;justify-content:center;padding:clamp(.5rem,2vw,1.5rem);backdrop-filter:blur(8px)}
@@ -399,3 +399,40 @@ button.tarjeta{width:100%;padding:0;border:0;font:inherit;text-align:center}
 .gh-chip::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor}
 .gh-opcion{display:flex;gap:.6rem;align-items:flex-start;margin:.8rem 0;font-size:.85rem;line-height:1.5;cursor:pointer;text-align:left}
 .gh-opcion input{margin-top:.25rem;width:auto;flex:none}
+/* ===== Título «Recueil» (pulsable) y barra inferior ===== */
+.intro{padding-top:max(1rem,env(safe-area-inset-top))}
+.intro h1.marca{margin:.3rem 0 1.3rem;font-size:1rem;line-height:1;letter-spacing:0;text-align:center}
+.marca button{position:relative;display:inline-block;padding:.35rem 0 .95rem .32em;background:none;border:0;cursor:pointer;color:var(--texto);
+  font:600 clamp(1.7rem,8vw,2.4rem)/1 ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;letter-spacing:.32em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+.marca button::after{content:"";position:absolute;left:50%;bottom:0;width:2.6rem;height:1px;background:var(--texto);transform:translateX(-50%)}
+.marca button:active{opacity:.6}
+main{padding-bottom:calc(7.5rem + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:50%;bottom:max(.9rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;width:calc(100% - 1.75rem);max-width:440px;display:flex;justify-content:space-around;padding:.5rem .3rem;
+  background:color-mix(in srgb,var(--superficie) 84%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:var(--sombra-alta)}
+.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:.15rem;min-width:4.8rem;padding:.25rem .6rem;background:none;border:0;color:var(--suave);font:600 .68rem/1.2 var(--sans)}
+.tabbar button.on{color:var(--acento)}
+.tabbar .badge{position:absolute;top:-.1rem;right:.9rem;min-width:1.15rem;height:1.15rem;padding:0 .3rem;border-radius:.6rem;background:var(--acento);color:#fff;font:600 .68rem/1.15rem var(--sans);text-align:center}
+.tabbar .badge[hidden]{display:none}
+/* Ficha de receta: barra superior limpia y botones bajo la foto */
+.barra.barra-ficha{overflow:visible;justify-content:space-between;padding:.45rem .6rem}
+.barra-ficha .texto{display:inline-flex;align-items:center;gap:.15rem;padding:.45rem .5rem}
+.barra-der{display:flex;align-items:center;gap:.1rem}
+.acciones-receta{display:grid;grid-template-columns:1.35fr 1fr;gap:.7rem;margin:1.1rem 0 .4rem}
+.accion{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.5rem .8rem;border:0;background:var(--superficie);color:var(--texto);box-shadow:var(--sombra);font:600 .95rem/1.2 var(--sans);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.accion:active{transform:scale(.985)}
+.accion.primaria{background:var(--acento);color:var(--acento-texto)}
+.accion.primaria.hecha{background:var(--acento-fondo);color:var(--acento)}
+/* Hoja de ajustes */
+.aj-lista{display:flex;flex-direction:column;gap:2px;margin:.6rem 0 .2rem}
+.aj-fila{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;padding:.95rem 1rem;background:var(--superficie-2);color:var(--texto);font:500 .95rem/1.3 var(--sans);text-align:left}
+.aj-fila i{font-style:normal;color:var(--suave);font-size:1.2rem;line-height:1}
+.aj-valor{color:var(--suave);font-size:.88rem}
+@media print{.tabbar,.acciones-receta{display:none!important}}
+/* Menú «···» de la ficha (clases propias: no dependen de las reglas antiguas de .mas) */
+.menu-ficha{position:relative}
+.menu-ficha summary{list-style:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;cursor:pointer;color:var(--acento);transition:background .2s}
+.menu-ficha summary::-webkit-details-marker{display:none}
+.menu-ficha summary:hover,.menu-ficha[open] summary{background:color-mix(in srgb,var(--acento) 10%,transparent)}
+.menu-ficha-lista{position:absolute;right:0;top:calc(100% + .3rem);z-index:6;min-width:14rem;display:flex;flex-direction:column;padding:.35rem;background:var(--superficie);border:1px solid var(--linea);box-shadow:var(--sombra-alta);animation:aparece .18s var(--ease)}
+.menu-ficha-lista button{width:100%;padding:.65rem .8rem;background:none;border:0;color:var(--texto);font:500 .95rem/1.3 var(--sans);text-align:left;cursor:pointer}
+.menu-ficha-lista button:hover{background:var(--superficie-2)}

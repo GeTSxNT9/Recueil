@@ -135,6 +135,7 @@ function ejecutarTransaccion(storeNames, mode, configurar) {
       if (terminado) return;
       terminado = true;
       db.close();
+      if (mode === 'readwrite' && [].concat(storeNames).includes('compra')) programarBadgeCompra();
       resolve(resultado);
     };
     tx.onerror = () => fallar(tx.error);
@@ -294,19 +295,39 @@ async function crearRespaldoAutomatico(motivo) {
   return registro;
 }
 
-$('#exportar').onclick=exportarJSON;
-$('#importar').onclick=()=>$('#archivo-importar').click();
 $('#archivo-importar').onchange=importarJSON;
-$('#compra').onclick=mostrarCompra;
-if ($('#github')) $('#github').onclick = () => mostrarGitHub();
 
 /* ---------- Tema ---------- */
-function pintarTema() { $('#tema').textContent = document.documentElement.dataset.tema === 'oscuro' ? 'Modo claro' : 'Modo oscuro'; }
-$('#tema').onclick = () => {
+const textoTema = () => (document.documentElement.dataset.tema === 'oscuro' ? 'Oscuro' : 'Claro');
+function alternarTema() {
   const t = document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
-  document.documentElement.dataset.tema = t; guardar('tema', t); pintarTema();
-};
-pintarTema();
+  document.documentElement.dataset.tema = t; guardar('tema', t);
+}
+
+/* ---------- Navegación principal: título «Recueil» y barra inferior ---------- */
+// Vuelve a la portada de tarjetas: cierra la ficha si estuviera abierta y limpia búsqueda y filtros.
+function irAlInicio() {
+  if (!$('#detalle').hidden) location.hash = '';
+  selVol.clear(); selCat.clear(); selEtq.clear(); nivel = 'volumenes';
+  $('#buscar').value = ''; busqueda = '';
+  refrescar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#marca').onclick = irAlInicio;
+$('#tab-recetas').onclick = irAlInicio;
+$('#tab-compra').onclick = () => mostrarCompra();
+$('#tab-ajustes').onclick = () => abrirAjustes();
+
+// Contador de la pestaña «Compra»: ingredientes pendientes de comprar. Se refresca tras cualquier escritura en la lista.
+var temporizadorBadge = 0;
+async function actualizarBadgeCompra() {
+  try {
+    const n = (await dbAll('compra')).filter(x => !x.comprado).length, b = $('#compra-badge');
+    b.hidden = n === 0; b.textContent = n > 99 ? '99+' : String(n);
+    $('#tab-compra').setAttribute('aria-label', n ? 'Compra, ' + n + ' pendientes' : 'Compra');
+  } catch (_) {}
+}
+function programarBadgeCompra() { clearTimeout(temporizadorBadge); temporizadorBadge = setTimeout(actualizarBadgeCompra, 120); }
 
 // Sustituye los manejadores inline de imágenes; listener delegado compatible con CSP más estricta.
 document.addEventListener('error', ev => {
@@ -593,13 +614,26 @@ function tipoUtil(r) {
   return String(r.tipo ?? '').split(' / ').map(x => x.trim()).filter(x => x && !vistos.has(norm(x))).join(' / ');
 }
 const selloFicha = r => (!r.categoria || norm(r.categoria) === norm(r.titulo)) ? '' : `<span class="sello">${esc(r.categoria)}</span>`;
+const ICO = {
+  atras: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  mas: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
+  mas1: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  carrito: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19 8H6.2"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>',
+  compartir: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg>'
+};
 function abrir(r) {
   actual = r; raciones = r.raciones || 0;
   const d = $('#detalle');
   d.innerHTML = `
-    <div class="barra">
-      <button id="cerrar" class="texto">← Volver</button>
-      <button id="anadir-compra" class="texto">Añadir ingredientes a compra</button><button id="ver-compra-receta" class="texto">Ver lista de compra</button><button id="editar" class="texto">Editar</button><button id="compartir-receta" class="texto">Compartir</button><button id="imprimir-receta" class="texto">Imprimir</button>
+    <div class="barra barra-ficha">
+      <button id="cerrar" class="texto" type="button">${ICO.atras}<span>Volver</span></button>
+      <div class="barra-der">
+        <button id="editar" class="texto" type="button">Editar</button>
+        <details id="menu-receta" class="menu-ficha">
+          <summary aria-label="Más opciones" title="Más opciones">${ICO.mas}</summary>
+          <div class="menu-ficha-lista"><button id="ver-compra-receta" type="button">Ver lista de compra</button><button id="imprimir-receta" type="button">Imprimir</button></div>
+        </details>
+      </div>
     </div>
     <div class="ficha">
       ${selloFicha(r)}
@@ -609,6 +643,10 @@ function abrir(r) {
       ${r.etiquetas && r.etiquetas.length ? `<p class="datos">${esc(r.etiquetas.map(cap).join(' / '))}</p>` : ''}
       ${r.alergenos && r.alergenos.length ? `<p class="datos">Alérgenos: <b>${esc(r.alergenos.join(', '))}</b></p>` : ''}
       ${marco(r, 'grande')}
+      <div class="acciones-receta">
+        <button id="anadir-compra" class="accion primaria" type="button">${ICO.mas1}<span>Añadir a la compra</span></button>
+        <button id="compartir-receta" class="accion" type="button">${ICO.compartir}<span>Compartir</span></button>
+      </div>
       ${(r.imagenes || []).map(s => `<div class="marco grande"><div class="in"><img class="foto" src="${esc(s)}" alt="${esc(r.titulo)}" loading="lazy"></div></div>`).join('')}
       ${r.descripcion ? `<p class="descripcion">${esc(r.descripcion)}</p>` : ''}
       ${secciones(r.ingredientes).length ? sec(secciones(r.ingredientes)[0].titulo) : ''}
@@ -622,16 +660,30 @@ function abrir(r) {
   d.hidden = false; d.scrollTop = 0;
   document.body.classList.add('bloqueado');
   pintarIngredientes();
+  // «Añadir a la compra» pasa a «Ver lista de compra · N» tras añadir; si cambian las raciones vuelve a ofrecer añadir (las cantidades cambian).
+  const botonCompra = $('#anadir-compra');
+  const reiniciarBotonCompra = () => { botonCompra.dataset.estado = ''; botonCompra.classList.remove('hecha'); botonCompra.removeAttribute('aria-label'); botonCompra.innerHTML = `${ICO.mas1}<span>Añadir a la compra</span>`; };
+  botonCompra.onclick = async () => {
+    if (botonCompra.dataset.estado === 'lista') { mostrarCompra(); return; }
+    botonCompra.disabled = true;
+    try {
+      const n = await anadirCompra(r);
+      if (n > 0) {
+        const pendientes = (await dbAll('compra')).filter(x => !x.comprado).length;
+        botonCompra.dataset.estado = 'lista'; botonCompra.classList.add('hecha'); botonCompra.setAttribute('aria-label', 'Ver lista de compra, ' + pendientes + ' pendientes');
+        botonCompra.innerHTML = `${ICO.carrito}<span>Ver lista · ${pendientes}</span>`;
+      }
+    } finally { botonCompra.disabled = false; }
+  };
   const menos = $('#menos'), mas = $('#mas');
   if (menos) {
-    menos.onclick = () => { if (raciones > 1) { raciones--; pintarIngredientes(); } };
-    mas.onclick = () => { if (raciones < 40) { raciones++; pintarIngredientes(); } };
+    menos.onclick = () => { if (raciones > 1) { raciones--; pintarIngredientes(); reiniciarBotonCompra(); } };
+    mas.onclick = () => { if (raciones < 40) { raciones++; pintarIngredientes(); reiniciarBotonCompra(); } };
   }
   $('#cerrar').onclick = () => { location.hash = ''; };
   $('#editar').onclick=()=>editarReceta(r);
   $('#imprimir-receta').onclick=()=>window.print();
   $('#compartir-receta').onclick=()=>compartirReceta(r);
-  $('#anadir-compra').onclick=()=>anadirCompra(r);
   $('#ver-compra-receta').onclick=mostrarCompra;
   $('#eliminar').onclick = () => eliminarRecetaUI(r);
 
@@ -657,7 +709,7 @@ function ruta() {
 addEventListener('hashchange', ruta);
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (document.querySelector('.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay,.github-overlay')) return;
+  if (document.querySelector('.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay,.github-overlay,.ajustes-overlay')) return;
   if (!$('#panel').hidden) cerrarPanel(); else if (!$('#detalle').hidden) location.hash = '';
 });
 
@@ -978,7 +1030,7 @@ function fuentesCompra(item) {
   return [{ receta: item.receta || 'Manual', grupo: item.grupo || '', ref: '' }];
 }
 async function anadirCompra(r) {
-  if (!r || !esRecetaExistente(r)) return;
+  if (!r || !esRecetaExistente(r)) return 0;
   const factor=r.raciones ? (raciones || r.raciones)/r.raciones : 1;
   const items=await dbAll('compra');
   let anadidos=0, agrupados=0, yaIncluidos=0, omitidos=0;
@@ -1019,6 +1071,7 @@ async function anadirCompra(r) {
   if(yaIncluidos)partes.push(`${yaIncluidos} ya estaban incluidos`);
   if(omitidos)partes.push(`${omitidos} omitidos por datos incompletos`);
   alert(partes.length?'Lista actualizada: '+partes.join(', ')+'.':'No había ingredientes que añadir.');
+  return anadidos+agrupados+yaIncluidos;
 }
 async function mostrarCompra(){
   const items=(await dbAll('compra')).sort((a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0));
@@ -1507,7 +1560,6 @@ async function mostrarDatos() {
   await pintarEstado();
   try { await pintarRespaldos(); } catch (_) {}
 }
-if ($('#datos')) $('#datos').onclick = mostrarDatos;
 
 
 /* ---------- Eliminación de recetas y sincronización con GitHub ---------- */
@@ -1597,6 +1649,7 @@ async function restaurarConexionGH() {
 const autoRenombrarGH = () => { try { return localStorage.getItem('ghRenombrarAuto') !== '0'; } catch (_) { return true; } };
 addEventListener('online', () => { if (estadoGitHub === 'sin-red') comprobarConexionGH(); });
 restaurarConexionGH();
+actualizarBadgeCompra();
 const TUMBA_DIAS = 7;
 
 // GitHub Pages tarda en publicar el nuevo recipes.json (y los navegadores pueden guardarlo unos minutos).
@@ -1641,6 +1694,34 @@ function modalGH(clase, etiqueta, html) {
   restaurar = activarDialogoAccesible(overlay, cerrarModal);
   overlay.querySelector('.velo').onclick = cerrarModal;
   return { overlay, cerrar: cerrarModal, ocupado: v => { ocupado = v; } };
+}
+/* ---------- Ajustes (pestaña inferior): reúne lo que antes estaba en «Datos» y en el menú «···» ---------- */
+function abrirAjustes() {
+  const m = modalGH('ajustes-overlay', 'Ajustes', `<div class="cuerpo-filtros"><div class="sec"><i></i><h3>Ajustes</h3><i></i></div>
+    <div class="aj-lista">
+      <button id="aj-datos" class="aj-fila" type="button"><span>Datos y sincronización</span><i aria-hidden="true">›</i></button>
+      <button id="aj-github" class="aj-fila" type="button"><span>Sincronización con GitHub <span id="aj-gh-chip" class="gh-chip"></span></span><i aria-hidden="true">›</i></button>
+      <button id="aj-exportar" class="aj-fila" type="button"><span>Exportar</span></button>
+      <button id="aj-importar" class="aj-fila" type="button"><span>Importar copia</span></button>
+      <button id="aj-tema" class="aj-fila" type="button"><span>Apariencia</span><span id="aj-tema-txt" class="aj-valor"></span></button>
+    </div>
+    <div class="datos-acciones"><button id="aj-cerrar" class="texto" type="button">Cerrar</button></div></div>`);
+  const o = m.overlay;
+  const pintar = () => {
+    if (!o.isConnected) { baja(); return; }
+    const i = infoEstadoGH(), chip = o.querySelector('#aj-gh-chip');
+    chip.className = 'gh-chip ' + i.clase; chip.textContent = i.corto;
+    o.querySelector('#aj-tema-txt').textContent = textoTema();
+  };
+  const baja = alEstadoGH(pintar);
+  pintar();
+  o.querySelector('#aj-datos').onclick = () => { m.cerrar(); mostrarDatos(); };
+  o.querySelector('#aj-github').onclick = () => { m.cerrar(); mostrarGitHub(); };
+  o.querySelector('#aj-exportar').onclick = () => { m.cerrar(); exportarJSON(); };
+  o.querySelector('#aj-importar').onclick = () => { m.cerrar(); $('#archivo-importar').click(); };
+  o.querySelector('#aj-tema').onclick = () => { alternarTema(); pintar(); };
+  o.querySelector('#aj-cerrar').onclick = m.cerrar;
+  o.querySelector('#aj-datos').focus();
 }
 // Mueve una clave conservando el orden de inserción (el orden de las recetas debe coincidir con el de recipes.json).
 function reemplazarClave(coleccion, viejo, nuevo, transformar) {
@@ -1991,10 +2072,13 @@ function eliminarRecetaUI(r) {
   vistaConfirmar();
 }
 
-/* ---------- Menú «Más» de la cabecera ---------- */
-(function () {
-  const menu = $('#menu-mas'); if (!menu) return;
-  const cerrarMenu = () => { menu.open = false; };
-  document.addEventListener('click', e => { if (menu.open && (!menu.contains(e.target) || e.target.closest('.mas-menu button'))) cerrarMenu(); });
-  menu.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { cerrarMenu(); menu.querySelector('summary').focus(); } });
-})();
+/* ---------- Menú «···» de la ficha de receta ---------- */
+document.addEventListener('click', e => {
+  const menu = document.querySelector('#menu-receta[open]');
+  if (menu && (!menu.contains(e.target) || e.target.closest('.menu-ficha-lista button'))) menu.open = false;
+});
+document.addEventListener('keydown', e => {
+  const menu = document.querySelector('#menu-receta[open]');
+  // Con el menú abierto, Esc solo lo cierra (no debe cerrar también la receta).
+  if (e.key === 'Escape' && menu) { e.stopImmediatePropagation(); menu.open = false; menu.querySelector('summary').focus(); }
+}, true);
