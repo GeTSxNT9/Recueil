@@ -6,6 +6,8 @@ document.documentElement.style.touchAction = 'pan-x pan-y';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Usa WebP para fotografías locales cuando existe una variante optimizada; conserva la ruta original como respaldo.
+const rutaWebP = ruta => typeof ruta === 'string' && /^(?:\.\/)?img\/.*\.(?:jpe?g|png)(?:[?#].*)?$/i.test(ruta) ? ruta.replace(/\.(?:jpe?g|png)(?=([?#]|$))/i, '.webp') : '';
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const cap = s => { s = String(s ?? ''); return s.charAt(0).toUpperCase() + s.slice(1); };
 const es = (a, b) => String(a ?? '').localeCompare(String(b ?? ''), 'es', { numeric: true });
@@ -339,17 +341,23 @@ function programarBadgeCompra() { clearTimeout(temporizadorBadge); temporizadorB
 document.addEventListener('error', ev => {
   const img = ev.target;
   if (!(img instanceof HTMLImageElement)) return;
+  if (img.dataset.fallback && !img.dataset.fallbackTried) {
+    img.dataset.fallbackTried = '1';
+    img.src = img.dataset.fallback;
+    return;
+  }
   if (img.dataset.ph) { const plantilla = document.createElement('template'); plantilla.innerHTML = img.dataset.ph; img.replaceWith(plantilla.content.cloneNode(true)); }
   else img.remove();
 }, true);
 
 /* ---------- Catálogo ---------- */
-function foto(r) {
+function foto(r, prioritaria = false) {
   const ph = `<div class="ph">${esc(r.titulo)}</div>`;
   if (!r.imagen) return ph;
-  return `<img class="foto" src="${esc(r.imagen)}" alt="${esc(r.titulo)}" loading="lazy" data-ph="${esc(ph)}">`;
+  const webp = rutaWebP(r.imagen);
+  return `<img class="foto" src="${esc(webp || r.imagen)}" ${webp ? `data-fallback="${esc(r.imagen)}"` : ''} alt="${esc(r.titulo)}" loading="${prioritaria ? 'eager' : 'lazy'}" decoding="async" ${prioritaria ? 'fetchpriority="high"' : ''} data-ph="${esc(ph)}">`;
 }
-const marco = (r, extra = '') => `<div class="marco ${extra}"><div class="in">${foto(r)}</div></div>`;
+const marco = (r, extra = '', prioritaria = false) => `<div class="marco ${extra}"><div class="in">${foto(r, prioritaria)}</div></div>`;
 function filtradas() {
   const q = norm(busqueda.trim());
   return recetas.filter(r =>
@@ -373,7 +381,7 @@ const tarjeta = r => {
 const fila = r => {
   const restaurante = esVolumenRestaurantes(r);
   const sub = [r.categoria, r.tipo, ...(r.etiquetas || []).map(cap)].filter(Boolean).join(' / ');
-  return `<a class="fila" href="#${esc(r.id)}"><span class="thumb">${r.imagen ? `<img src="${esc(r.imagen)}" alt="" loading="lazy">` : ''}</span>
+  return `<a class="fila" href="#${esc(r.id)}"><span class="thumb">${r.imagen ? `<img src="${esc(rutaWebP(r.imagen) || r.imagen)}" ${rutaWebP(r.imagen) ? `data-fallback="${esc(r.imagen)}"` : ''} alt="" loading="lazy" decoding="async">` : ''}</span>
     <span class="txt">${restaurante
       ? `<span class="l1">${esc(r.categoria || '')}</span><span class="l2"><b>${esc(r.titulo)}</b></span>`
       : `<span class="l1"><b>${esc(r.titulo)}</b></span><span class="l2">${esc(sub)}</span>`}</span></a>`;
@@ -401,14 +409,19 @@ function cargarPortadas() {
     const probar = i => {
       if (i >= cand.length || !el.isConnected) return;
       const sonda = new Image();
+      const webp = rutaWebP(cand[i]);
+      sonda.decoding = 'async';
       sonda.onload = () => {
         if (!el.isConnected) return;
         const img = document.createElement('img');
-        img.className = 'foto'; img.alt = ''; img.src = cand[i];
+        img.className = 'foto'; img.alt = ''; img.decoding = 'async'; img.src = sonda.src;
         hueco.replaceChildren(img);
       };
-      sonda.onerror = () => probar(i + 1);
-      sonda.src = cand[i];
+      sonda.onerror = () => {
+        if (webp && sonda.src.endsWith(webp)) { sonda.src = cand[i]; return; }
+        probar(i + 1);
+      };
+      sonda.src = webp || cand[i];
     };
     probar(0);
   });
@@ -460,6 +473,14 @@ function pintarRejilla() {
   $('#cuenta').textContent = `${lista.length} ${lista.length === 1 ? 'receta' : 'recetas'}`;
   const g = $('#rejilla'); g.className = vista === 'lista' ? 'lista' : 'rejilla';
   g.innerHTML = lista.map(vista === 'lista' ? fila : tarjeta).join('');
+  // Prioriza solo las primeras imágenes visibles; el resto conserva la carga diferida.
+  g.querySelectorAll('img').forEach((img, i) => {
+    img.decoding = 'async';
+    if (i < 4) {
+      img.loading = 'eager';
+      img.fetchPriority = 'high';
+    }
+  });
 }
 const chip = (k, v) => `<button data-k="${k}" data-v="${esc(v)}" aria-label="Quitar filtro ${esc(v)}">${esc(k === 'v' ? v.replace(/^\d+\.\s*/, '') : cap(v))}</button>`;
 function pintarFiltros() {
@@ -645,12 +666,12 @@ function abrir(r) {
       ${tipoUtil(r) ? `<p class="datos">${esc(tipoUtil(r))}</p>` : ''}
       ${r.etiquetas && r.etiquetas.length ? `<p class="datos">${esc(r.etiquetas.map(cap).join(' / '))}</p>` : ''}
       ${r.alergenos && r.alergenos.length ? `<p class="datos">Alérgenos: <b>${esc(r.alergenos.join(', '))}</b></p>` : ''}
-      ${marco(r, 'grande')}
+      ${marco(r, 'grande', true)}
       <div class="acciones-receta">
         <button id="anadir-compra" class="accion primaria" type="button">${ICO.mas1}<span>Añadir a la compra</span></button>
         <button id="compartir-receta" class="accion" type="button">${ICO.compartir}<span>Compartir</span></button>
       </div>
-      ${(r.imagenes || []).map(s => `<div class="marco grande"><div class="in"><img class="foto" src="${esc(s)}" alt="${esc(r.titulo)}" loading="lazy"></div></div>`).join('')}
+      ${(r.imagenes || []).map(s => { const webp = rutaWebP(s); return `<div class="marco grande"><div class="in"><img class="foto" src="${esc(webp || s)}" ${webp ? `data-fallback="${esc(s)}"` : ''} alt="${esc(r.titulo)}" loading="eager" decoding="async" fetchpriority="high"></div></div>`; }).join('')}
       ${r.descripcion ? `<p class="descripcion">${esc(r.descripcion)}</p>` : ''}
       ${secciones(r.ingredientes).length ? sec(secciones(r.ingredientes)[0].titulo) : ''}
       ${r.raciones ? `<div class="escalador">Raciones <button id="menos" aria-label="Menos raciones">−</button><b id="n"></b><button id="mas" aria-label="Más raciones">+</button></div>` : ''}

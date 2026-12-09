@@ -1,5 +1,5 @@
-const CACHE = 'recueil-shell-v11';
-const IMAGE_CACHE = 'recueil-images-v1';
+const CACHE = 'recueil-shell-v13';
+const IMAGE_CACHE = 'recueil-images-v2';
 const MAX_RUNTIME_IMAGES = 250;
 const RED_TIMEOUT_MS = 4000;
 // Sin estos archivos la aplicación no funciona: si alguno falla, la instalación se cancela y sigue la versión anterior.
