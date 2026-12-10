@@ -199,17 +199,6 @@ function reconciliarMarcas(previo, nuevo) {
     if (!ingsIguales) localStorage.removeItem('checks:' + nuevo.id);
   } catch (_) {}
 }
-// Guarda la versión anterior de una receta en el historial (máximo 20 por receta) dentro de la MISMA transacción que el cambio:
-// o se guardan las dos cosas o no se guarda ninguna. Los diálogos de «Usar catálogo» y «Resolver» prometen esta copia.
-function anotarHistorial(tx, id, previo, fecha) {
-  const st = tx.objectStore('historial');
-  const snapshot = clonarDato(previo);
-  st.put({ key: `${id}:${Date.now()}:${hashSimple(JSON.stringify(snapshot))}`, id: snapshot.id ?? id, fecha, receta: snapshot });
-  const todas = st.getAll();
-  todas.onsuccess = () => (todas.result || []).filter(v => String(v.id) === String(id))
-    .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')))
-    .slice(20).forEach(v => st.delete(v.key));
-}
 async function guardarRecetaLocal(r, previo) {
   const indice = recetas.findIndex(x => String(x.id) === String(r?.id));
   if (!esRecetaExistente(r) || !previo || String(r.id) !== String(previo.id) ||
@@ -221,9 +210,8 @@ async function guardarRecetaLocal(r, previo) {
   const aGuardar = paraAlmacen(copiaNueva);
   const fecha = new Date().toISOString();
   const metaBase = { key: 'base:' + r.id, id: r.id, baseHash: await huellaCatalogoSesion(String(r.id)), fecha };
-  await ejecutarTransaccion(['recetas', 'meta', 'historial'], 'readwrite', tx => {
+  await ejecutarTransaccion(['recetas', 'meta'], 'readwrite', tx => {
     tx.objectStore('recetas').put(aGuardar);
-    if (JSON.stringify(copiaPrevia) !== JSON.stringify(copiaNueva)) anotarHistorial(tx, r.id, copiaPrevia, fecha);
     const metaStore = tx.objectStore('meta');
     const gm = metaStore.get(metaBase.key);
     gm.onsuccess = () => { if (!gm.result) metaStore.put(metaBase); };
@@ -263,7 +251,7 @@ async function construirCopia() {
     throw new Error('El catálogo todavía no está disponible. Espera a que aparezcan las recetas e inténtalo de nuevo.');
   }
   // Se leen las tres tiendas antes de exportar: nunca se genera una copia parcial silenciosamente.
-  const [locales, historial, compra, metas] = await Promise.all([dbAll('recetas'), dbAll('historial'), dbAll('compra'), dbAll('meta')]);
+  const [locales, compra, metas] = await Promise.all([dbAll('recetas'), dbAll('compra'), dbAll('meta')]);
   const mapa = new Map(recetas.map(r => [String(r.id), clonarDato(r)]));
   for (const local of locales) {
     if (!local || local.id == null || !idsCatalogoBase.has(String(local.id))) continue;
@@ -281,7 +269,7 @@ async function construirCopia() {
     exportedAt: new Date().toISOString(),
     catalogoCount: idsCatalogoBase.size,
     recetas: [...mapa.values()],
-    historial,
+    historial: [],   // campo conservado vacío por compatibilidad con copias y versiones anteriores
     compra,
     ...(referencias.length ? { referencias } : {}),
     ...(huerfanas.length ? { huerfanas } : {})
@@ -749,6 +737,48 @@ addEventListener('keydown', e => {
   if (!$('#panel').hidden) cerrarPanel(); else if (!$('#detalle').hidden) location.hash = '';
 });
 
+/* ---------- Ediciones huérfanas ---------- */
+// Si una receta se renombró desde otro dispositivo, aquí queda una edición local con el identificador antiguo, que ya no existe en el catálogo.
+// Se traslada sola a la receta renombrada solo cuando hay UNA coincidencia clara (mismo volumen y casi los mismos ingredientes); si hay duda,
+// o la receta fue eliminada, la edición se conserva sin tocar (y viaja en las copias, apartado «huerfanas»).
+async function recuperarHuerfanas(locales, mapa) {
+  const nombres = r => new Set((Array.isArray(r?.ingredientes) ? r.ingredientes : [])
+    .map(i => norm(String(typeof i === 'string' ? i : (i && i.nombre) || '')).trim()).filter(Boolean));
+  const parecido = (a, b) => { let comunes = 0; a.forEach(x => { if (b.has(x)) comunes++; }); const union = a.size + b.size - comunes; return union ? comunes / union : 0; };
+  const conLocal = new Set(locales.filter(l => l && l.id != null).map(l => String(l.id)));
+  const huerfanas = locales.filter(l => l && l.id != null && !idsCatalogoBase.has(String(l.id)) && typeof l.titulo === 'string' && Array.isArray(l.ingredientes) && Array.isArray(l.pasos));
+  const pares = [];
+  for (const o of huerfanas) {
+    const od = desdeAlmacen(o), ingO = nombres(od);
+    if (ingO.size < 3) continue;
+    const candidatas = [...catalogoBase.values()].filter(b => !conLocal.has(String(b.id)) && String(b.volumen) === String(od.volumen) && parecido(ingO, nombres(b)) >= 0.8);
+    if (candidatas.length === 1) pares.push({ od, base: candidatas[0] });
+  }
+  // Una receta del catálogo reclamada por dos ediciones distintas es ambigua: no se toca ninguna.
+  const usos = new Map();
+  pares.forEach(x => usos.set(String(x.base.id), (usos.get(String(x.base.id)) || 0) + 1));
+  let trasladadas = 0;
+  for (const { od, base } of pares.filter(x => usos.get(String(x.base.id)) === 1)) {
+    const nueva = { ...od, id: base.id, titulo: base.titulo };
+    if (Object.prototype.hasOwnProperty.call(base, 'imagen')) nueva.imagen = base.imagen; else delete nueva.imagen;
+    if (Object.prototype.hasOwnProperty.call(base, 'imagenes')) nueva.imagenes = clonarDato(base.imagenes); else delete nueva.imagenes;
+    const fecha = new Date().toISOString();
+    const meta = { key: 'base:' + base.id, id: base.id, baseHash: await huellaCatalogoSesion(String(base.id)), fecha };
+    try {
+      // Se guarda la edición con el identificador nuevo y se retira la antigua en la misma transacción: nunca queda a medias.
+      await ejecutarTransaccion(['recetas', 'meta'], 'readwrite', tx => {
+        tx.objectStore('recetas').put(paraAlmacen(nueva));
+        tx.objectStore('recetas').delete(od.id);
+        tx.objectStore('meta').delete('base:' + od.id);
+        tx.objectStore('meta').put(meta);
+      });
+      mapa.set(String(base.id), { ...base, ...nueva, id: base.id });
+      trasladadas++;
+    } catch (error) { console.warn('Recueil: no se pudo trasladar una edición huérfana; se conserva sin cambios.', error); }
+  }
+  return trasladadas;
+}
+
 /* ---------- Inicio ---------- */
 cargaCatalogoCompleta = Promise.all([
   fetch('recipes.json').then(async r => { if (!r.ok) throw new Error('HTTP ' + r.status + ' en recipes.json'); catalogoTexto = await r.text(); return JSON.parse(catalogoTexto); }),
@@ -780,6 +810,8 @@ cargaCatalogoCompleta = Promise.all([
   pintarPanel();
   pintarRejilla();
   ruta();
+  // El historial de versiones ya no se usa: se elimina lo que pudiera quedar de versiones anteriores de la aplicación.
+  ejecutarTransaccion('historial', 'readwrite', tx => tx.objectStore('historial').clear()).catch(() => {});
   try {
     const locales = await dbAll('recetas');
     if (Array.isArray(locales) && locales.length) {
@@ -792,6 +824,7 @@ cargaCatalogoCompleta = Promise.all([
         if (Object.prototype.hasOwnProperty.call(base, 'pasos') && !Array.isArray(local.pasos)) return;
         mapa.set(String(local.id), { ...base, ...desdeAlmacen(local), id: base.id });
       });
+      await recuperarHuerfanas(locales, mapa);
       recetas = [...mapa.values()];
       pintarFiltros();
       pintarPanel();
@@ -1212,6 +1245,8 @@ async function mostrarCompra(){
     const item={id,nombre,cantidad,unidad:unidadManual,comprado:false,receta:'Manual',grupo:'',tipo:'manual',origenes:[{receta:'Manual',grupo:'',ref:''}],orden:items.length};
     try{await dbPut('compra',item);items.push(item);render();overlay.querySelector('#compra-nuevo').value='';overlay.querySelector('#compra-cantidad').value='';overlay.querySelector('#compra-unidad').value='';}catch(err){alert('No se pudo añadir el producto: '+err.message);}
   };
+  // Recetas de origen de un producto (los manuales no tienen). Antes este nombre no estaba definido y «Copiar» y «Compartir» fallaban sin avisar.
+  const fuentesTexto=i=>[...new Set(fuentesCompra(i).map(o=>String(o.receta||'').trim()).filter(x=>x&&x!=='Manual'))].join(', ');
   const textoLista=()=>items.map(i=>`${i.comprado?'[x]':'[ ]'} ${i.nombre}${i.cantidad!=null?' · '+String(Math.round(Number(i.cantidad)*1000)/1000).replace('.',','):''}${i.unidad?' '+i.unidad:''}${fuentesTexto(i)?' — '+fuentesTexto(i):''}`).join('\n');
   overlay.querySelector('#compra-copiar').onclick=async()=>{const text=textoLista();try{await navigator.clipboard.writeText(text);alert('Lista copiada.');}catch(_){prompt('Copia la lista:',text);}};
   overlay.querySelector('#compra-compartir').onclick=async()=>{const text=textoLista();try{if(navigator.share)await navigator.share({title:'Lista de la compra · Recueil',text});else{await navigator.clipboard.writeText(text);alert('Lista copiada para compartir.');}}catch(err){if(err?.name!=='AbortError')prompt('Copia la lista para compartir:',text);}};
@@ -1303,11 +1338,7 @@ async function importarJSON(e) {
       return idsCatalogoBase.has(id) && actuales.has(id) && JSON.stringify(actuales.get(id)) !== JSON.stringify(r);
     });
     const iguales = entrantes.length - desconocidas.length - cambios.length;
-    const historialesEntrantes = Array.isArray(backup.historial) ? backup.historial.filter(v => {
-      const base = v?.id == null ? null : bases.get(String(v.id));
-      return !!(v?.key && base && v.receta && String(v.receta.id) === String(v.id) &&
-        typeof v.fecha === 'string' && esRecetaImportable(v.receta, base));
-    }) : [];
+    const historialesEntrantes = [];   // el historial de versiones ya no existe: se ignora el de copias antiguas
     const comprasEntrantes = Array.isArray(backup.compra) ? backup.compra.filter(item =>
       item?.id != null && typeof item.nombre === 'string' && item.nombre.trim() &&
       (item.cantidad == null || (Number.isFinite(Number(item.cantidad)) && Number(item.cantidad) >= 0)) &&
@@ -1315,7 +1346,7 @@ async function importarJSON(e) {
     ) : [];
     const referenciasEntrantes = Array.isArray(backup.referencias) ? backup.referencias.filter(x => x && x.id != null &&
       typeof x.baseHash === 'string' && /^(?:sha256|fnv):[a-f0-9]+$/i.test(x.baseHash) && idsCatalogoBase.has(String(x.id))) : [];
-    const resumen = `Copia analizada:\n${entrantes.length} recetas revisadas.\n${cambios.length} recetas con cambios que se pueden restaurar.\n${iguales} recetas idénticas.\n${desconocidas.length} IDs ajenos al catálogo (se omitirán).\n${historialesEntrantes.length} versiones de historial.\n${comprasEntrantes.length} productos de compra.\n\nLas recetas desconocidas nunca se crearán. Las recetas modificadas guardarán primero su versión local en el historial. Los productos con IDs en conflicto no sobrescribirán los existentes. ¿Continuar?`;
+    const resumen = `Copia analizada:\n${entrantes.length} recetas revisadas.\n${cambios.length} recetas con cambios que se pueden restaurar.\n${iguales} recetas idénticas.\n${desconocidas.length} IDs ajenos al catálogo (se omitirán).\n${comprasEntrantes.length} productos de compra.\n\nLas recetas desconocidas nunca se crearán. Los productos con IDs en conflicto no sobrescribirán los existentes. ¿Continuar?`;
     if (!confirm(resumen)) return;
     try { await crearRespaldoAutomatico('Antes de importar una copia'); }
     catch (errRespaldo) { throw new Error('No se importó nada porque no se pudo crear el respaldo automático previo: ' + (errRespaldo?.message || errRespaldo)); }
@@ -1339,10 +1370,6 @@ async function importarJSON(e) {
             const id = String(r.id);
             const base = bases.get(id);
             const previo = actuales.get(id);
-            const key = `${id}:${Date.now()}:${hashSimple(JSON.stringify(previo))}`;
-            const snapshot = { key, id: base.id, fecha: fechaImportacion, receta: clonarDato(previo) };
-            historialMap.set(String(key), snapshot);
-            storeHistorial.put(snapshot);
             // Restaurar los campos de la copia sin eliminar campos adicionales locales ausentes en copias antiguas.
             storeRecetas.put(paraAlmacen({ ...clonarDato(previo), ...clonarDato(r), id: base.id }));
             resultado.recetas++;
@@ -1413,7 +1440,7 @@ async function importarJSON(e) {
       const actualizada = recetas.find(x => String(x.id) === String(actual.id));
       if (actualizada) actual = actualizada;
     }
-    alert(`Importación terminada.\nRecetas restauradas: ${resultado.recetas}.\nVersiones de historial añadidas: ${resultado.historial}.\nProductos de compra añadidos: ${resultado.compra}.\nIDs ajenos omitidos: ${desconocidas.length}.\nNo se ha creado ni eliminado ninguna receta.`);
+    alert(`Importación terminada.\nRecetas restauradas: ${resultado.recetas}.\nProductos de compra añadidos: ${resultado.compra}.\nIDs ajenos omitidos: ${desconocidas.length}.\nNo se ha creado ni eliminado ninguna receta.`);
   } catch (err) {
     console.error('Recueil: importación cancelada o fallida.', err);
     alert('No se pudo importar la copia: ' + (err?.message || err));
@@ -1590,7 +1617,7 @@ async function mostrarDatos() {
       detalle.innerHTML=`<div class="historial-comparacion-head"><div><span class="historial-kicker">RESOLUCIÓN MANUAL</span><h4>${esc(x.receta.titulo)}</h4><p>Elige por campo qué versión conservar. Ingredientes, pasos y otros arrays se resuelven como un campo completo. No se guardará nada hasta confirmar.</p></div></div><form id="datos-resolver-form"><div class="historial-cambios">${campos.map(c=>`<article class="historial-cambio"><strong>${esc(etiquetaCampoHistorial(c.campo))}</strong><div class="historial-valores"><div><small>Catálogo</small><p>${esc(textoValorHistorial(c.antes).slice(0,500))}</p></div><div><small>Local</small><p>${esc(textoValorHistorial(c.despues).slice(0,500))}</p></div></div><label class="editor-field">Conservar <select data-field-choice="${esc(c.campo)}"><option value="local" selected>Mi versión local</option><option value="catalogo">Valor del catálogo</option></select></label></article>`).join('')}</div><div class="datos-acciones"><button class="boton" type="submit">Guardar resolución</button></div></form>`;
       detalle.querySelector('#datos-resolver-form').onsubmit=async e=>{
         e.preventDefault();
-        if(!confirm('Se guardará la combinación elegida. La versión local actual quedará registrada en el historial. ¿Aplicar la resolución?'))return;
+        if(!confirm('Se guardará la combinación elegida. ¿Aplicar la resolución?'))return;
         try{
           const resultado=clonarDato(x.receta);
           detalle.querySelectorAll('[data-field-choice]').forEach(sel=>{
@@ -1603,7 +1630,7 @@ async function mostrarDatos() {
           resultado.id=x.base.id;
           await guardarRecetaLocal(resultado,x.receta);
           await dbPut('meta',{key:'base:'+x.id,id:x.id,baseHash:await huellaCatalogoSesion(x.id),fecha:new Date().toISOString(),resueltaManualmente:true});
-          detalle.innerHTML='<p class="dlg-texto">Resolución guardada en el dispositivo y versión anterior conservada en el historial.</p>';
+          detalle.innerHTML='<p class="dlg-texto">Resolución guardada en el dispositivo.</p>';
           refrescarTrasGuardar(x.id);
           await pintarEstado();
         }catch(err){alert('No se pudo guardar la resolución: '+err.message);}
@@ -1624,7 +1651,7 @@ async function mostrarDatos() {
       catch (err) { alert('No se pudo registrar la decisión: ' + err.message); }
     } else if (usarCat) {
       const x = item(usarCat.dataset.catalogo); if (!x) return;
-      if (!confirm('Se usará la versión del catálogo. Tu versión actual se guardará en el historial de la receta y podrás recuperarla. ¿Continuar?')) return;
+      if (!confirm('Se usará la versión del catálogo. Tu versión actual se descartará. ¿Continuar?')) return;
       try {
         const actualReceta = recetas.find(r => String(r.id) === x.id);
         await guardarRecetaLocal(clonarDato(x.base), actualReceta);
@@ -1885,11 +1912,6 @@ async function aplicarRenombrado(original, nuevo, res) {
     const st = tx.objectStore('recetas');
     if (viejo !== nid) st.delete(viejo);
     st.put(aGuardar);
-    // La versión anterior a la edición queda en el historial, ya con el identificador y la foto nuevos.
-    const previoMigrado = clonarDato(original); previoMigrado.id = nid;
-    if (typeof previoMigrado.imagen === 'string') previoMigrado.imagen = cambiarRuta(previoMigrado.imagen);
-    if (Array.isArray(previoMigrado.imagenes)) previoMigrado.imagenes = previoMigrado.imagenes.map(cambiarRuta);
-    if (JSON.stringify(previoMigrado) !== JSON.stringify(nuevo)) anotarHistorial(tx, nid, previoMigrado, fecha);
     const meta = tx.objectStore('meta');
     if (viejo !== nid) meta.delete('base:' + viejo);
     meta.put(nuevaBase); meta.put(alias);

@@ -75,9 +75,10 @@ Si una versión parece antigua, cierra y vuelve a abrir la aplicación o recarga
 ## Datos y copias de seguridad
 
 - En GitHub viven los archivos versionados: catálogo, volúmenes, código, imágenes y configuración.
-- En el navegador viven datos de uso local como estado de lista de compra, historial, respaldos locales, referencias de sincronización y preferencias. La conexión GitHub cifrada se guarda en una IndexedDB separada.
-- Cada edición guarda en el historial la versión anterior de la receta (máximo 20 por receta); el historial viaja en las copias. La aplicación no incluye un visor de historial: las versiones se conservan en el dispositivo y en las copias.
-- Las copias incluyen recetas, historial, lista de la compra y las huellas de referencia del catálogo (campo opcional `referencias`, para detectar conflictos tras restaurar). Si hay ediciones locales de recetas que ya no existen en el catálogo, se guardan aparte en `huerfanas` (no se restauran, pero no se pierden). Las preferencias de apariencia/vista no se incluyen.
+- En el navegador viven datos de uso local como estado de lista de compra, respaldos locales, referencias de sincronización y preferencias. La conexión GitHub cifrada se guarda en una IndexedDB separada.
+- La aplicación no guarda versiones anteriores de las recetas (el historial se eliminó y, al arrancar, se borra lo que quedara).
+- Las copias incluyen recetas, lista de la compra y las huellas de referencia del catálogo (campo opcional `referencias`, para detectar conflictos tras restaurar); el campo `historial` se conserva vacío por compatibilidad. Las preferencias de apariencia/vista no se incluyen.
+- Si una receta se renombra desde otro dispositivo, su edición local con el identificador antiguo pasa sola a la receta nueva cuando la coincidencia es clara (mismo volumen y casi los mismos ingredientes; el título y la foto los manda el catálogo). Si hay duda o la receta se eliminó, la edición se conserva sin tocar y viaja en las copias, apartado `huerfanas`.
 - Usa la función de exportación de Recueil desde Ajustes para descargar una copia y guarda el archivo fuera del dispositivo.
 - Antes de importar/restaurar, comprueba que el archivo es el correcto. La aplicación valida el formato y la integridad cuando la copia incluye una huella SHA-256, y solicita confirmación antes de reemplazar datos.
 - No compartas copias que contengan información personal que no quieras divulgar.
