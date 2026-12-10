@@ -52,6 +52,8 @@ Usa las operaciones de la propia aplicación y la sincronización con GitHub, no
 
 La aplicación usa la API REST de GitHub para leer y modificar el repositorio configurado en `app.js`. La conexión requiere un Fine-grained Personal Access Token (PAT). El cliente de sincronización mantiene el token en memoria durante la sesión. La interfaz puede conservarlo cifrado con AES-GCM en una base IndexedDB separada; no se guarda en claro en `localStorage` ni forma parte de las copias de datos exportadas.
 
+Cada operación (eliminar o renombrar) se envía en un único commit sin forzar: si la rama cambió mientras tanto se reintenta con los datos nuevos, y si la conexión se pierde justo al enviarlo la aplicación comprueba en GitHub si el cambio llegó a aplicarse antes de darlo por fallido. Si no puede comprobarlo, no guarda nada en el dispositivo y te pide revisar el repositorio antes de repetir. Cada petición tiene un tiempo máximo de 30 s.
+
 Una aplicación web estática no puede proteger completamente un token frente a JavaScript comprometido o extensiones maliciosas. Usa un token dedicado, con caducidad corta, revócalo cuando ya no lo necesites y desconecta el dispositivo si deja de estar bajo tu control.
 
 ### Permisos mínimos del Fine-grained PAT
@@ -59,13 +61,14 @@ Una aplicación web estática no puede proteger completamente un token frente a 
 - Resource owner: la cuenta propietaria del repositorio.
 - Repository access: **Only select repositories**, seleccionando únicamente `Recueil`.
 - Repository permissions: **Contents — Read and write**.
+- Caducidad recomendada: corta (7–30 días). Cuando caduca o la revocas, GitHub responde 401 y la aplicación muestra «Token no válido»; el token guardado sigue ahí hasta que pulses «Desconectar» (si el navegador no puede borrarlo, te avisa: revócalo entonces en GitHub).
 - No concedas permisos de administración, acciones, issues ni otros permisos si no los necesita la aplicación.
 
 La rama configurada actualmente es `main`. Si el repositorio cambia de propietario, nombre o rama, revisa `GH_REPO` en `app.js` antes de usar la sincronización.
 
 ## PWA y actualización
 
-Publica el repositorio mediante GitHub Pages u otro hosting estático con HTTPS. En un navegador compatible, usa la opción del navegador para instalar/añadir Recueil a la pantalla de inicio. Las actualizaciones del shell se controlan mediante `sw.js`; las cachés antiguas de Recueil se eliminan al activar la nueva versión. El service worker no borra `IndexedDB` ni `localStorage`, donde viven datos locales y preferencias.
+Publica el repositorio mediante GitHub Pages u otro hosting estático con HTTPS. En un navegador compatible, usa la opción del navegador para instalar/añadir Recueil a la pantalla de inicio. «Guardar fotografías para uso sin conexión» (Ajustes → Datos) guarda las variantes WebP en la caché `recueil-offline-v1`, que `sw.js` lee y nunca recorta ni borra al actualizar. El service worker no sustituye JSON, scripts ni imágenes de la caché por una respuesta HTML (portales cautivos). Las actualizaciones del shell se controlan mediante `sw.js`; las cachés antiguas de Recueil se eliminan al activar la nueva versión. El service worker no borra `IndexedDB` ni `localStorage`, donde viven datos locales y preferencias.
 
 Si una versión parece antigua, cierra y vuelve a abrir la aplicación o recarga la página tras recuperar conexión. No borres el almacenamiento del sitio como primer paso de diagnóstico: puede contener datos locales.
 
@@ -73,6 +76,8 @@ Si una versión parece antigua, cierra y vuelve a abrir la aplicación o recarga
 
 - En GitHub viven los archivos versionados: catálogo, volúmenes, código, imágenes y configuración.
 - En el navegador viven datos de uso local como estado de lista de compra, historial, respaldos locales, referencias de sincronización y preferencias. La conexión GitHub cifrada se guarda en una IndexedDB separada.
+- Cada edición guarda en el historial la versión anterior de la receta (máximo 20 por receta); el historial viaja en las copias. La aplicación no incluye un visor de historial: las versiones se conservan en el dispositivo y en las copias.
+- Las copias incluyen recetas, historial, lista de la compra y las huellas de referencia del catálogo (campo opcional `referencias`, para detectar conflictos tras restaurar). Si hay ediciones locales de recetas que ya no existen en el catálogo, se guardan aparte en `huerfanas` (no se restauran, pero no se pierden). Las preferencias de apariencia/vista no se incluyen.
 - Usa la función de exportación de Recueil desde Ajustes para descargar una copia y guarda el archivo fuera del dispositivo.
 - Antes de importar/restaurar, comprueba que el archivo es el correcto. La aplicación valida el formato y la integridad cuando la copia incluye una huella SHA-256, y solicita confirmación antes de reemplazar datos.
 - No compartas copias que contengan información personal que no quieras divulgar.
@@ -86,6 +91,8 @@ No es necesario ejecutar herramientas de pruebas para utilizar la aplicación. L
 ## Automatización de imágenes: diagnóstico
 
 El workflow `Optimizar fotografias` se ejecuta en `main` al cambiar `img/**`, `recipes.json`, el optimizador o su propio workflow, y también admite ejecución manual desde **Actions → Optimizar fotografias → Run workflow**. El workflow necesita permiso de repositorio `contents: write` para guardar WebP; este permiso está declarado en el YAML y la opción **Settings → Actions → General → Workflow permissions** debe permitir que el workflow escriba en el repositorio.
+
+Las ejecuciones no se bloquean entre sí: si la validación del catálogo o la conversión de una foto falla, las demás fotos se convierten igualmente, se guardan los WebP correctos y la ejecución termina en rojo para avisarte. Una ejecución manual solo crea los WebP que faltan (no compara fechas); para regenerar uno, vuelve a subir su original. Si un JPG usa un perfil de color CMYK o de grises, el WebP se crea sin perfil (se avisa en el registro).
 
 Si falla:
 

@@ -1,5 +1,8 @@
-const CACHE = 'recueil-shell-v14';
+const CACHE = 'recueil-shell-v15';
 const IMAGE_CACHE = 'recueil-images-v2';
+// Fotografías guardadas a propósito desde «Datos → Guardar fotografías para uso sin conexión». La aplicación escribe aquí y este service worker
+// las lee; no se recorta ni se borra al actualizar (solo la persona puede vaciarla borrando los datos del sitio).
+const OFFLINE_CACHE = 'recueil-offline-v1';
 const MAX_RUNTIME_IMAGES = 250;
 const RED_TIMEOUT_MS = 4000;
 // Sin estos archivos la aplicación no funciona: si alguno falla, la instalación se cancela y sigue la versión anterior.
@@ -33,6 +36,18 @@ self.addEventListener('activate', event => {
   })());
 });
 
+
+// Una red con portal cautivo o un hosting mal configurado puede devolver una página HTML (200) en lugar de un JSON, un script o una imagen.
+// Esas respuestas nunca deben sustituir a la copia buena de la caché.
+function tipoCoherente(request, respuesta) {
+  const tipo = (respuesta.headers.get('content-type') || '').toLowerCase();
+  if (!tipo) return true;
+  const ruta = new URL(request.url).pathname;
+  if (/\.(?:json|js|css|webmanifest|svg)$/i.test(ruta)) return !tipo.includes('text/html');
+  if (/\.(?:avif|gif|jpe?g|png|webp)$/i.test(ruta) || request.destination === 'image') return tipo.startsWith('image/') || tipo.includes('octet-stream');
+  return true;
+}
+
 async function guardarImagenLimitada(request, response) {
   const cache = await caches.open(IMAGE_CACHE);
   await cache.put(request, response.clone());
@@ -55,7 +70,7 @@ async function redPrimero(request) {
       const t = copia ? setTimeout(() => reject(new Error('timeout')), RED_TIMEOUT_MS) : null;
       fetch(request, { cache: 'no-cache' }).then(r => { clearTimeout(t); resolve(r); }, e => { clearTimeout(t); reject(e); });
     });
-    if (respuesta.ok) { await cache.put(request, respuesta.clone()); return respuesta; }
+    if (respuesta.ok && tipoCoherente(request, respuesta)) { await cache.put(request, respuesta.clone()); return respuesta; }
     return copia || respuesta;
   } catch (_) {
     return copia || Response.error();
@@ -85,7 +100,13 @@ self.addEventListener('fetch', event => {
 
   if (esImagen) {
     const actualizacion = fetch(request).then(async response => {
-      if (response.ok && response.type === 'basic') await guardarImagenLimitada(request, response);
+      if (response.ok && response.type === 'basic' && tipoCoherente(request, response)) {
+        const copiaOffline = response.clone();
+        await guardarImagenLimitada(request, response);
+        // Si la foto estaba guardada para uso sin conexión, esa copia se renueva también (si no, quedaría obsoleta para siempre).
+        const offline = await caches.open(OFFLINE_CACHE);
+        if (await offline.match(request)) await offline.put(request, copiaOffline);
+      }
       return response;
     }).catch(() => null);
     // Las imágenes ya guardadas se sirven al instante y se actualizan en segundo plano.
@@ -93,7 +114,8 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const imagenes = await caches.open(IMAGE_CACHE);
       const shell = await caches.open(CACHE);
-      const guardada = await imagenes.match(request) || await shell.match(request);
+      const offline = await caches.open(OFFLINE_CACHE);
+      const guardada = await imagenes.match(request) || await offline.match(request) || await shell.match(request);
       if (guardada) return guardada;
       return (await actualizacion) || Response.error();
     })());
@@ -101,7 +123,7 @@ self.addEventListener('fetch', event => {
   }
 
   event.respondWith(caches.match(request).then(guardada => guardada || fetch(request).then(async response => {
-    if (response.ok && response.type === 'basic') {
+    if (response.ok && response.type === 'basic' && tipoCoherente(request, response)) {
       const cache = await caches.open(CACHE);
       await cache.put(request, response.clone());
     }

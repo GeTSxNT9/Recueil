@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 from pathlib import Path
 from PIL import Image, ImageOps
 
@@ -16,6 +17,8 @@ TEXT_EXTENSIONS = {
     ".xml", ".txt", ".webmanifest", ".svg", ".py", ".toml", ".ini"
 }
 QUALITY = 82
+# Perfiles de color que se pueden incrustar tal cual en un WebP RGB. Un perfil CMYK o de grises sobre píxeles RGB falsearía los colores.
+ICC_COMPATIBLE_MODES = {"RGB", "RGBA", "P", "PA"}
 
 
 def run_git(*args: str, check: bool = True) -> str:
@@ -128,7 +131,9 @@ def to_webp(source: Path, force: bool = False) -> bool:
     target = source.with_suffix(".webp")
     if not source.is_file():
         return False
-    if target.exists() and not force and target.stat().st_mtime >= source.stat().st_mtime:
+    # Sin «force» solo se crean las variantes que faltan. No se compara la fecha de los archivos:
+    # tras un checkout de Git todos tienen una fecha parecida y la comparación daría conversiones innecesarias.
+    if target.exists() and not force:
         return False
     target.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(source) as opened:
@@ -136,9 +141,18 @@ def to_webp(source: Path, force: bool = False) -> bool:
         image = image.convert("RGBA" if ("A" in image.getbands() or image.mode in ("P", "LA")) else "RGB")
         options = {"format": "WEBP", "quality": QUALITY, "method": 6}
         icc = opened.info.get("icc_profile")
-        if icc:
+        if icc and opened.mode in ICC_COMPATIBLE_MODES:
             options["icc_profile"] = icc
-        image.save(target, **options)
+        elif icc:
+            print(f"AVISO: {source.relative_to(ROOT)} usa un perfil de color ({opened.mode}) que no se puede conservar en WebP RGB; se omite el perfil.")
+        # Se escribe a un archivo temporal y se renombra: una conversión interrumpida nunca deja un .webp a medias ni pisa uno bueno.
+        temporal = target.with_name(target.name + ".tmp")
+        try:
+            image.save(temporal, **options)
+            os.replace(temporal, target)
+        finally:
+            if temporal.exists():
+                temporal.unlink()
     print(f"WebP generado: {source.relative_to(ROOT)} -> {target.relative_to(ROOT)}")
     return True
 
@@ -177,39 +191,56 @@ def cleanup_removed_recipe_images(previous_refs: set[str], current_refs: set[str
             print(f"Se conservan original y WebP: {old} (retirada del catálogo; revisión manual si procede).")
 
 
-def main() -> None:
+def main() -> int:
     IMG.mkdir(exist_ok=True)
     before = os.environ.get("BEFORE_SHA", "")
     after = os.environ.get("AFTER_SHA", "")
     event = os.environ.get("EVENT_NAME", "push")
 
-    changed_sources: set[Path] = set()
-    if event == "workflow_dispatch" or not before or set(before) == {"0"}:
-        # La ejecución manual inicial crea WebP, pero nunca borra archivos.
-        changed_sources = {p for p in IMG.rglob("*") if p.is_file() and p.suffix.lower() in SUPPORTED}
+    # Solo se reconvierten las fotografías cuyo original cambió en este push. En cualquier otro caso
+    # (ejecución manual, primer push, historia no disponible) solo se crean las variantes que faltan.
+    changed_paths: set[str] | None = None
+    if event != "workflow_dispatch" and before and set(before) != {"0"}:
+        try:
+            changed_paths = set(git_changed_paths(before, after))
+        except subprocess.CalledProcessError as exc:
+            print(f"AVISO: no se pudo comparar {before[:7]}..{after[:7]} ({exc.stderr.strip()[:200]}); se crearán solo las variantes que falten.")
+
+    if changed_paths is None:
+        sources = {p for p in IMG.rglob("*") if p.is_file() and p.suffix.lower() in SUPPORTED}
+        force = False
     else:
-        for name in git_changed_paths(before, after):
+        sources = set()
+        for name in changed_paths:
             source = safe_img_path(name)
             if source and source.suffix.lower() in SUPPORTED and source.is_file():
-                changed_sources.add(source)
+                sources.add(source)
+        force = True
 
-    for source in sorted(changed_sources):
-        # La ejecución manual crea solo variantes ausentes; los cambios de fuente
-        # en un push fuerzan una conversión nueva aunque las fechas no sean fiables.
-        to_webp(source, force=(event != "workflow_dispatch"))
+    failures = 0
+    for source in sorted(sources):
+        # Una fotografía dañada o demasiado grande no debe impedir que se conviertan las demás.
+        try:
+            to_webp(source, force=force)
+        except Exception as exc:  # noqa: BLE001 - se informa y se continúa con el resto
+            failures += 1
+            print(f"::error file={source.relative_to(ROOT).as_posix()}::No se pudo convertir a WebP: {exc}")
 
-    # La limpieza solo se ejecuta cuando cambia el catálogo; subir una foto primero
-    # y asociarla a una receta en otro commit no hará que se borre prematuramente.
-    if event != "workflow_dispatch" and before and set(before) != {"0"}:
-        changed = set(git_changed_paths(before, after))
-        if "recipes.json" in changed:
-            try:
-                previous_refs = read_catalog_at_commit(before)
-                current_refs = current_catalog_references()
-            except Exception as exc:
-                raise RuntimeError(f"No se puede verificar el catálogo anterior/actual; no se borra ninguna foto: {exc}")
+    # El informe de fotografías retiradas solo se ejecuta cuando cambia el catálogo; subir una foto primero
+    # y asociarla a una receta en otro commit no genera ningún aviso prematuro. Nunca borra archivos.
+    if changed_paths is not None and "recipes.json" in changed_paths:
+        try:
+            previous_refs = read_catalog_at_commit(before)
+            current_refs = current_catalog_references()
+        except Exception as exc:  # noqa: BLE001
+            failures += 1
+            print(f"::error::No se pudo verificar el catálogo anterior/actual; no se informa de fotografías retiradas: {exc}")
+        else:
             cleanup_removed_recipe_images(previous_refs, current_refs)
+    if failures:
+        print(f"Terminado con {failures} error(es). Las conversiones correctas se conservan.")
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

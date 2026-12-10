@@ -199,6 +199,17 @@ function reconciliarMarcas(previo, nuevo) {
     if (!ingsIguales) localStorage.removeItem('checks:' + nuevo.id);
   } catch (_) {}
 }
+// Guarda la versión anterior de una receta en el historial (máximo 20 por receta) dentro de la MISMA transacción que el cambio:
+// o se guardan las dos cosas o no se guarda ninguna. Los diálogos de «Usar catálogo» y «Resolver» prometen esta copia.
+function anotarHistorial(tx, id, previo, fecha) {
+  const st = tx.objectStore('historial');
+  const snapshot = clonarDato(previo);
+  st.put({ key: `${id}:${Date.now()}:${hashSimple(JSON.stringify(snapshot))}`, id: snapshot.id ?? id, fecha, receta: snapshot });
+  const todas = st.getAll();
+  todas.onsuccess = () => (todas.result || []).filter(v => String(v.id) === String(id))
+    .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')))
+    .slice(20).forEach(v => st.delete(v.key));
+}
 async function guardarRecetaLocal(r, previo) {
   const indice = recetas.findIndex(x => String(x.id) === String(r?.id));
   if (!esRecetaExistente(r) || !previo || String(r.id) !== String(previo.id) ||
@@ -210,8 +221,9 @@ async function guardarRecetaLocal(r, previo) {
   const aGuardar = paraAlmacen(copiaNueva);
   const fecha = new Date().toISOString();
   const metaBase = { key: 'base:' + r.id, id: r.id, baseHash: await huellaCatalogoSesion(String(r.id)), fecha };
-  await ejecutarTransaccion(['recetas', 'meta'], 'readwrite', tx => {
+  await ejecutarTransaccion(['recetas', 'meta', 'historial'], 'readwrite', tx => {
     tx.objectStore('recetas').put(aGuardar);
+    if (JSON.stringify(copiaPrevia) !== JSON.stringify(copiaNueva)) anotarHistorial(tx, r.id, copiaPrevia, fecha);
     const metaStore = tx.objectStore('meta');
     const gm = metaStore.get(metaBase.key);
     gm.onsuccess = () => { if (!gm.result) metaStore.put(metaBase); };
@@ -251,7 +263,7 @@ async function construirCopia() {
     throw new Error('El catálogo todavía no está disponible. Espera a que aparezcan las recetas e inténtalo de nuevo.');
   }
   // Se leen las tres tiendas antes de exportar: nunca se genera una copia parcial silenciosamente.
-  const [locales, historial, compra] = await Promise.all([dbAll('recetas'), dbAll('historial'), dbAll('compra')]);
+  const [locales, historial, compra, metas] = await Promise.all([dbAll('recetas'), dbAll('historial'), dbAll('compra'), dbAll('meta')]);
   const mapa = new Map(recetas.map(r => [String(r.id), clonarDato(r)]));
   for (const local of locales) {
     if (!local || local.id == null || !idsCatalogoBase.has(String(local.id))) continue;
@@ -259,13 +271,20 @@ async function construirCopia() {
     if (!base || typeof local.titulo !== 'string') continue;
     mapa.set(String(local.id), { ...base, ...desdeAlmacen(local), id: base.id });
   }
+  // Huellas de referencia del catálogo (detección de conflictos): sin ellas, al restaurar en otro dispositivo las ediciones parecerían «anteriores a la actualización 08».
+  const referencias = metas.filter(m => m && typeof m.key === 'string' && m.key.startsWith('base:') && m.id != null &&
+    idsCatalogoBase.has(String(m.id)) && typeof m.baseHash === 'string').map(m => ({ id: m.id, baseHash: m.baseHash, fecha: m.fecha || null }));
+  // Ediciones locales de recetas que ya no están en el catálogo (p. ej. renombradas o eliminadas desde otro dispositivo): no se restauran, pero tampoco se pierden en silencio.
+  const huerfanas = locales.filter(l => l && l.id != null && !idsCatalogoBase.has(String(l.id))).map(desdeAlmacen);
   const contenido = {
     schemaVersion: 2,
     exportedAt: new Date().toISOString(),
     catalogoCount: idsCatalogoBase.size,
     recetas: [...mapa.values()],
     historial,
-    compra
+    compra,
+    ...(referencias.length ? { referencias } : {}),
+    ...(huerfanas.length ? { huerfanas } : {})
   };
   const digest = await calcularSHA256(JSON.stringify(contenido));
   const copia = digest
@@ -371,7 +390,6 @@ function ordenadas(l) {
   return [...l].sort((a, b) => es(a.volumen, b.volumen) || es(a.categoria, b.categoria) || es(a.titulo, b.titulo));
 }
 const esVolumenRestaurantes = r => /^0(?:0)?(?:\.|$)/.test(String(r.volumen ?? ''));
-const nombreVolumen = r => String(r.volumen ?? '').replace(/^\d+\.\s*/, '').trim();
 const tarjeta = r => {
   const restaurante = esVolumenRestaurantes(r);
   return `<a class="tarjeta" href="#${esc(r.id)}">${marco(r)}
@@ -603,12 +621,6 @@ function pintarIngredientes() {
     return `<li><label><span class="n">${esc(cap(i.nombre || i.texto || 'Ingrediente'))}</span><i class="l"></i><b>${esc(q)}</b></label></li>`;
   }).join('') + '</ul>').join('');
   const n = $('#n'); if (n) n.textContent = raciones;
-}
-function leerPasosMarcados(id) {
-  try {
-    const valor = JSON.parse(leer('pasos:' + id, '{}'));
-    return valor && typeof valor === 'object' && !Array.isArray(valor) ? valor : {};
-  } catch (_) { return {}; }
 }
 function pasosHTML(pasos) {
   const secs = []; let cur = { titulo: null, items: [] };
@@ -1006,6 +1018,11 @@ function editarReceta(r) {
             res = await github.renombrarReceta({ id: original.id, nuevoId: prop.nuevoId, de: prop.de, titulo: nuevo.titulo });
           } catch (e) {
             if (e && e.codigo === 'token') fijarEstadoGH('invalido', mensajeGH(e));
+            if (e && e.codigo === 'incierto') {
+              // GitHub puede haber aplicado ya el cambio: guardar ahora aquí dejaría este dispositivo con un identificador que podría no existir ya en el repositorio.
+              alert(mensajeGH(e) + '\n\nNo se ha guardado ningún cambio en este dispositivo.');
+              botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios'; return;
+            }
             if (!confirm('No se ha podido renombrar en GitHub.\n\n' + mensajeGH(e) + '\n\n¿Guardar igualmente los cambios sin renombrar la receta ni su foto?')) {
               botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios'; return;
             }
@@ -1047,7 +1064,9 @@ function editarReceta(r) {
 }
 
 function claveIngredienteCompra(nombre, unidadCompra) {
-  return `${norm(String(nombre || '').trim())}::${String(unidadCompra || '').trim().toLocaleLowerCase('es')}`;
+  // «diente» y «dientes» (o «hoja» y «hojas») son la misma unidad: si no, el mismo ingrediente quedaría repetido en la lista.
+  const u = String(unidadCompra || '').trim().toLocaleLowerCase('es');
+  return `${norm(String(nombre || '').trim())}::${PLU[u] || u}`;
 }
 function fuentesCompra(item) {
   if (Array.isArray(item.origenes) && item.origenes.length) return item.origenes;
@@ -1056,7 +1075,11 @@ function fuentesCompra(item) {
 async function anadirCompra(r) {
   if (!r || !esRecetaExistente(r)) return 0;
   const factor=r.raciones ? (raciones || r.raciones)/r.raciones : 1;
-  const items=await dbAll('compra');
+  let items;
+  try { items=await dbAll('compra'); }
+  catch(err){ alert('No se pudo leer la lista de la compra: '+(err?.message||'error desconocido')); return 0; }
+  // Todo se calcula en memoria y se escribe en una sola transacción: si algo falla no queda la lista a medias.
+  const porGuardar=new Map();
   let anadidos=0, agrupados=0, yaIncluidos=0, omitidos=0;
   for (let indice=0; indice<(r.ingredientes||[]).length; indice++) {
     const ing=r.ingredientes[indice];
@@ -1081,13 +1104,22 @@ async function anadirCompra(r) {
       compatible.origenes=fuentesCompra(compatible).concat(origen);
       compatible.receta=[...new Set(compatible.origenes.map(o=>o.receta).filter(Boolean))].join(', ');
       compatible.grupo=compatible.origenes.length===1?compatible.origenes[0].grupo:'';
-      await dbPut('compra',compatible);
+      if(compatible.cantidad!=null) compatible.unidad=unidad(compatible.unidad,Number(compatible.cantidad));
+      porGuardar.set(String(compatible.id),compatible);
       agrupados++;
       continue;
     }
     const id=`rec-${String(r.id)}-${indice}`;
     const item={id,nombre,cantidad,unidad:unidadIng,comprado:false,receta:r.titulo,grupo:origen.grupo,tipo:'receta',origenes:[origen],orden:items.length};
-    await dbPut('compra',item);items.push(item);anadidos++;
+    porGuardar.set(String(item.id),item);items.push(item);anadidos++;
+  }
+  if(porGuardar.size){
+    try{
+      await ejecutarTransaccion('compra','readwrite',tx=>{const store=tx.objectStore('compra');porGuardar.forEach(item=>store.put(item));});
+    }catch(err){
+      alert('No se pudo actualizar la lista de la compra. No se ha guardado ningún cambio: '+(err?.message||'error desconocido'));
+      return 0;
+    }
   }
   const partes=[];
   if(anadidos)partes.push(`${anadidos} añadidos`);
@@ -1139,6 +1171,7 @@ async function mostrarCompra(){
     const id=e.target.dataset.check||e.target.dataset.quantity||e.target.dataset.unit||e.target.dataset.name;
     if(!id)return;
     const item=items.find(x=>String(x.id)===String(id));if(!item)return;
+    const previo=clonarDato(item);   // si no se puede guardar, la pantalla vuelve a mostrar lo que sigue guardado
     try{
       if(e.target.dataset.check){item.comprado=e.target.checked;}
       if(e.target.dataset.name){const v=e.target.value.trim();if(!v)throw new Error('El nombre no puede quedar vacío.');item.nombre=v;}
@@ -1146,13 +1179,28 @@ async function mostrarCompra(){
       if(e.target.dataset.unit)item.unidad=e.target.value.trim();
       await dbPut('compra',item);
       if(e.target.dataset.check){const fila=e.target.closest('.compra-fila');if(fila)fila.classList.toggle('esta-comprado',!!item.comprado);}
-    }catch(err){alert(err.message);render();}
+    }catch(err){Object.keys(item).forEach(k=>delete item[k]);Object.assign(item,previo);alert(err.message);render();}
   };
   cont.onclick=async e=>{
     const del=e.target.closest('[data-del]');
-    if(del){const id=del.dataset.del;await dbDelete('compra',id);items.splice(items.findIndex(x=>String(x.id)===String(id)),1);await persistirOrden();render();return;}
+    if(del){
+      const id=del.dataset.del;
+      try{
+        await dbDelete('compra',id);
+        const pos=items.findIndex(x=>String(x.id)===String(id));
+        if(pos>=0)items.splice(pos,1);
+        await persistirOrden();
+      }catch(err){alert('No se pudo eliminar el producto: '+(err?.message||'error desconocido'));}
+      render();return;
+    }
     const move=e.target.closest('[data-move]');
-    if(move){const index=items.findIndex(x=>String(x.id)===String(move.dataset.id));const next=index+(move.dataset.move==='up'?-1:1);if(index<0||next<0||next>=items.length)return;[items[index],items[next]]=[items[next],items[index]];await persistirOrden();render();}
+    if(move){
+      const index=items.findIndex(x=>String(x.id)===String(move.dataset.id));const next=index+(move.dataset.move==='up'?-1:1);if(index<0||next<0||next>=items.length)return;
+      [items[index],items[next]]=[items[next],items[index]];
+      try{await persistirOrden();}
+      catch(err){[items[index],items[next]]=[items[next],items[index]];items.forEach((item,i)=>{item.orden=i;});alert('No se pudo guardar el nuevo orden: '+(err?.message||'error desconocido'));}
+      render();
+    }
   };
   overlay.querySelector('#compra-add').onclick=async()=>{
     const nombre=overlay.querySelector('#compra-nuevo').value.trim();
@@ -1265,6 +1313,8 @@ async function importarJSON(e) {
       (item.cantidad == null || (Number.isFinite(Number(item.cantidad)) && Number(item.cantidad) >= 0)) &&
       (item.unidad == null || typeof item.unidad === 'string')
     ) : [];
+    const referenciasEntrantes = Array.isArray(backup.referencias) ? backup.referencias.filter(x => x && x.id != null &&
+      typeof x.baseHash === 'string' && /^(?:sha256|fnv):[a-f0-9]+$/i.test(x.baseHash) && idsCatalogoBase.has(String(x.id))) : [];
     const resumen = `Copia analizada:\n${entrantes.length} recetas revisadas.\n${cambios.length} recetas con cambios que se pueden restaurar.\n${iguales} recetas idénticas.\n${desconocidas.length} IDs ajenos al catálogo (se omitirán).\n${historialesEntrantes.length} versiones de historial.\n${comprasEntrantes.length} productos de compra.\n\nLas recetas desconocidas nunca se crearán. Las recetas modificadas guardarán primero su versión local en el historial. Los productos con IDs en conflicto no sobrescribirán los existentes. ¿Continuar?`;
     if (!confirm(resumen)) return;
     try { await crearRespaldoAutomatico('Antes de importar una copia'); }
@@ -1272,8 +1322,9 @@ async function importarJSON(e) {
 
     const fechaImportacion = new Date().toISOString();
     let resultado = { recetas: 0, historial: 0, compra: 0 };
-    await ejecutarTransaccion(['recetas', 'historial', 'compra'], 'readwrite', (tx, setResult) => {
+    await ejecutarTransaccion(['recetas', 'historial', 'compra', 'meta'], 'readwrite', (tx, setResult) => {
       const storeRecetas = tx.objectStore('recetas');
+      const storeMeta = tx.objectStore('meta');
       const storeHistorial = tx.objectStore('historial');
       const storeCompra = tx.objectStore('compra');
       const reqHistorial = storeHistorial.getAll();
@@ -1295,6 +1346,12 @@ async function importarJSON(e) {
             // Restaurar los campos de la copia sin eliminar campos adicionales locales ausentes en copias antiguas.
             storeRecetas.put(paraAlmacen({ ...clonarDato(previo), ...clonarDato(r), id: base.id }));
             resultado.recetas++;
+            // Se recupera la huella de referencia de la copia solo si este dispositivo no tiene ya una propia.
+            const ref = referenciasEntrantes.find(x => String(x.id) === id);
+            if (ref) {
+              const clave = 'base:' + id, pedirMeta = storeMeta.get(clave);
+              pedirMeta.onsuccess = () => { if (!pedirMeta.result) storeMeta.put({ key: clave, id: base.id, baseHash: ref.baseHash, fecha: ref.fecha || fechaImportacion, restauradaDeCopia: true }); };
+            }
           }
           for (const v of historialesEntrantes) {
             const id = String(v.id);
@@ -1442,22 +1499,32 @@ async function calcularEstadoSync() {
 }
 async function guardarImagenesOffline(alProgresar) {
   if (!('caches' in window)) throw new Error('Este navegador no permite guardar archivos para uso sin conexión.');
-  const cache = await caches.open('recueil-images-v1');
+  // Caché propia que lee sw.js: no se recorta como la de fotos vistas ni se borra al actualizar la aplicación.
+  const cache = await caches.open('recueil-offline-v1');
   const rutas = [...new Set(recetas.flatMap(r => [r.imagen, ...(Array.isArray(r.imagenes) ? r.imagenes : [])])
     .filter(x => typeof x === 'string' && x && !/^[a-z][a-z0-9+.-]*:/i.test(x)))];
   const r = { total: rutas.length, guardadas: 0, yaGuardadas: 0, noEncontradas: 0, errores: 0, procesadas: 0 };
+  // Se guarda lo que la aplicación muestra primero (la variante WebP); el original solo si esa variante no existe.
+  const traer = async url => {
+    try {
+      const resp = await fetch(url, { cache: 'reload' });
+      const tipo = resp.headers.get('content-type') || '';
+      if (resp.ok && resp.type === 'basic' && (!tipo || tipo.startsWith('image/'))) { await cache.put(url, resp); return 'ok'; }
+      return resp.status === 404 ? '404' : 'error';
+    } catch (_) { return 'error'; }
+  };
   let cursor = 0;
   const trabajador = async () => {
     while (cursor < rutas.length) {
       const ruta = rutas[cursor++];
       try {
-        const url = new URL(ruta, location.href).href;
-        if (await cache.match(url)) r.yaGuardadas++;
+        const original = new URL(ruta, location.href).href;
+        const w = rutaWebP(ruta), webp = w ? new URL(w, location.href).href : null;
+        if ((webp && await cache.match(webp)) || await cache.match(original)) r.yaGuardadas++;
         else {
-          const resp = await fetch(url, { cache: 'reload' });
-          if (resp.ok && resp.type === 'basic') { await cache.put(url, resp); r.guardadas++; }
-          else if (resp.status === 404) r.noEncontradas++;
-          else r.errores++;
+          let estado = webp ? await traer(webp) : '404';
+          if (estado === '404') estado = await traer(original);
+          if (estado === 'ok') r.guardadas++; else if (estado === '404') r.noEncontradas++; else r.errores++;
         }
       } catch (_) { r.errores++; }
       r.procesadas++;
@@ -1655,7 +1722,7 @@ async function leerConexionGH() {
     return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: r.iv }, r.clave, r.cif));
   } catch (_) { return null; }
 }
-async function borrarConexionGH() { try { await bdConexion('readwrite', st => st.delete('github')); } catch (_) {} }
+async function borrarConexionGH() { try { await bdConexion('readwrite', st => st.delete('github')); return true; } catch (_) { return false; } }
 
 let estadoGitHub = 'no', detalleGitHub = '', conexionPersistente = true;   // estados: no | comprobando | ok | sin-red | invalido
 const oyentesGH = new Set();
@@ -1684,10 +1751,13 @@ async function conectadoGH(token) {   // se llama tras conectar con éxito: la c
   fijarEstadoGH('ok');
 }
 async function desconectarGH() {
-  if (github) github.desconectar();
-  await borrarConexionGH();
+  if (github) github.desconectar();   // el token deja de estar en memoria pase lo que pase
+  const borrado = await borrarConexionGH();
   conexionPersistente = true;
   fijarEstadoGH('no');
+  // Si el navegador no deja borrar la copia cifrada, la conexión volvería al recargar: se avisa en vez de dar la desconexión por completa.
+  if (!borrado) alert('Se ha desconectado en esta sesión, pero el navegador no ha permitido borrar el token guardado (cifrado) y podría reconectarse al recargar. Revoca el token en GitHub (Settings → Developer settings → Fine-grained tokens) para anularlo.');
+  return borrado;
 }
 async function restaurarConexionGH() {
   if (!github) return;
@@ -1815,6 +1885,11 @@ async function aplicarRenombrado(original, nuevo, res) {
     const st = tx.objectStore('recetas');
     if (viejo !== nid) st.delete(viejo);
     st.put(aGuardar);
+    // La versión anterior a la edición queda en el historial, ya con el identificador y la foto nuevos.
+    const previoMigrado = clonarDato(original); previoMigrado.id = nid;
+    if (typeof previoMigrado.imagen === 'string') previoMigrado.imagen = cambiarRuta(previoMigrado.imagen);
+    if (Array.isArray(previoMigrado.imagenes)) previoMigrado.imagenes = previoMigrado.imagenes.map(cambiarRuta);
+    if (JSON.stringify(previoMigrado) !== JSON.stringify(nuevo)) anotarHistorial(tx, nid, previoMigrado, fecha);
     const meta = tx.objectStore('meta');
     if (viejo !== nid) meta.delete('base:' + viejo);
     meta.put(nuevaBase); meta.put(alias);

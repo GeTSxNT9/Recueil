@@ -35,9 +35,15 @@ jobs:
           python-version: "3.12"
       - name: Instalar optimizador reproducible
         run: python -m pip install --disable-pip-version-check Pillow==12.3.0
-      - name: Validar catálogo antes de procesar imágenes
+      # La validación y la conversión no se bloquean entre sí: generar un WebP nunca borra nada, así que una foto nueva
+      # no debe quedarse sin su WebP porque haya un error en otra parte. Si algo falla, el último paso marca la ejecución en rojo.
+      - name: Validar catálogo
+        id: validar
+        continue-on-error: true
         run: python scripts/validar_catalogo.py
-      - name: Convertir imágenes y revisar referencias retiradas sin borrar archivos
+      - name: Convertir imágenes (nunca borra archivos)
+        id: convertir
+        continue-on-error: true
         env:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
@@ -70,4 +76,11 @@ jobs:
             fi
           done
           echo "No se pudo publicar tras 3 intentos. Revisa permisos o protección de rama."
+          exit 1
+      - name: Avisar si hubo errores
+        if: ${{ always() && (steps.validar.outcome == 'failure' || steps.convertir.outcome == 'failure') }}
+        shell: bash
+        run: |
+          echo "Validación del catálogo: ${{ steps.validar.outcome }}. Conversión de imágenes: ${{ steps.convertir.outcome }}."
+          echo "Revisa los pasos anteriores. Los WebP que sí se generaron correctamente se han guardado."
           exit 1

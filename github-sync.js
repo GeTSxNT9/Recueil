@@ -14,6 +14,8 @@
 
   const API = 'https://api.github.com';
   const MAX_REINTENTOS = 3;
+  const TIEMPO_ESPERA_MS = 30000;   // una petición que no responde nunca no debe dejar la interfaz bloqueada
+  const esperar = ms => new Promise(r => setTimeout(r, ms));
 
   class ErrorGitHub extends Error {
     constructor(mensaje, codigo, extra) {
@@ -108,6 +110,14 @@
     const i = p.lastIndexOf('/'), m = /\.[A-Za-z0-9]+$/.exec(p.slice(i + 1));
     return rutaImagenRepositorio(p.slice(0, i + 1) + id + (m ? m[0].toLowerCase() : '.jpg'));
   }
+  // «img/a/foto.jpg», «img/a/foto.png» y «img/a/foto.webp» comparten raíz: el optimizador genera foto.webp desde cualquiera de los originales.
+  // Por eso un nombre nuevo no puede coincidir en raíz con ningún archivo existente, ni siquiera con un WebP huérfano.
+  const raizImagen = ruta => String(ruta).replace(/\.[A-Za-z0-9]+$/, '').toLowerCase();
+  function raicesOcupadas(entradas) {
+    const r = new Set();
+    for (const k of entradas.keys()) if (/\.(?:jpe?g|png|webp)$/i.test(k)) r.add(raizImagen(k));
+    return r;
+  }
   function conSufijo(ruta, n) {
     const m = /(\.[A-Za-z0-9]+)$/.exec(ruta);
     return m ? ruta.slice(0, -m[1].length) + '-' + n + m[1] : ruta + '-' + n;
@@ -183,11 +193,14 @@
 
     async function pedir(metodo, ruta, cuerpo) {
       if (!token) throw new ErrorGitHub('No hay una sesión de GitHub conectada.', 'sin-sesion');
-      let resp;
+      let resp, abortado = false;
+      const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const reloj = ctl ? setTimeout(() => { abortado = true; ctl.abort(); }, TIEMPO_ESPERA_MS) : null;
       try {
         resp = await fetchImpl(API + ruta, {
           method: metodo,
           cache: 'no-store',
+          ...(ctl ? { signal: ctl.signal } : {}),
           headers: {
             'Authorization': 'Bearer ' + token,
             'Accept': 'application/vnd.github+json',
@@ -197,16 +210,21 @@
           body: cuerpo ? JSON.stringify(cuerpo) : undefined
         });
       } catch (_) {
-        throw new ErrorGitHub('No se pudo contactar con GitHub. Comprueba la conexión.', 'red');
+        if (reloj) clearTimeout(reloj);
+        throw new ErrorGitHub(abortado ? 'GitHub no ha respondido a tiempo. Comprueba la conexión.' : 'No se pudo contactar con GitHub. Comprueba la conexión.', 'red');
       }
       let datos = null;
       try { datos = await resp.json(); } catch (_) { datos = null; }
+      if (reloj) clearTimeout(reloj);
+      // Una respuesta correcta cuyo cuerpo se cortó por el tiempo máximo no es fiable: se trata como fallo de red.
+      if (resp.ok && datos === null && abortado) throw new ErrorGitHub('GitHub no ha respondido a tiempo. Comprueba la conexión.', 'red');
       if (resp.ok) return datos;
       const detalle = limpiar(datos && datos.message ? datos.message : '');
       const estado = resp.status;
       if (estado === 401) throw new ErrorGitHub('GitHub ha rechazado el token (no es válido o ha caducado). Introduce uno nuevo.', 'token', { estado });
       if (estado === 403 || estado === 429) {
-        const limite = resp.headers && resp.headers.get && resp.headers.get('x-ratelimit-remaining') === '0';
+        const h = resp.headers && resp.headers.get ? n => resp.headers.get(n) : () => null;
+        const limite = h('x-ratelimit-remaining') === '0' || !!h('retry-after');   // límite primario o secundario (abuso)
         throw new ErrorGitHub(limite || estado === 429
           ? 'GitHub ha limitado temporalmente las peticiones. Espera unos minutos y reinténtalo.'
           : 'El token no tiene permiso para esta operación. Necesita «Contents: Read and write» sobre ' + owner + '/' + repo + '.', 'permisos', { estado });
@@ -218,6 +236,35 @@
     }
 
     const rutaRepo = '/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo);
+    const rutaRama = () => rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama);
+
+    // ¿Contiene la rama este commit (como cabeza o como antecesor)? Solo «ahead» e «identical» lo confirman:
+    // «behind» (la rama retrocedió y no lo incluye) y «diverged» (historia distinta) no son un cambio aceptado.
+    async function ramaContiene(sha) {
+      const ref = await pedir('GET', rutaRama());
+      if (ref.object.sha === sha) return true;
+      const c = await pedir('GET', rutaRepo + '/compare/' + sha + '...' + ref.object.sha);
+      return c.status === 'ahead' || c.status === 'identical';
+    }
+    // Mueve la rama al commit nuevo sin forzar. Si la respuesta se pierde por la red, GitHub puede haber aplicado el cambio:
+    // se comprueba antes de darlo por fallido, para no dejar este dispositivo y el repositorio en estados distintos.
+    async function moverRama(commitSha) {
+      try {
+        // OJO: leer una rama usa «git/ref/…» (singular) y actualizarla «git/refs/…» (plural).
+        await pedir('PATCH', rutaRepo + '/git/refs/heads/' + encodeURIComponent(rama), { sha: commitSha, force: false });
+      } catch (e) {
+        if (e.codigo === 'rechazada' || e.codigo === 'conflicto') throw new ErrorGitHub('La rama cambió mientras se preparaba el commit.', 'carrera');
+        if (e.codigo !== 'red') throw e;
+        let aplicado = null;
+        for (let n = 1; n <= 3 && aplicado === null; n++) {
+          try { aplicado = await ramaContiene(commitSha); }
+          catch (_) { if (n < 3) await esperar(1000 * n); }
+        }
+        if (aplicado === true) return;
+        if (aplicado === null) throw new ErrorGitHub('Se perdió la conexión justo al enviar el cambio y no se ha podido comprobar si GitHub lo aplicó. No repitas la operación todavía: recarga la aplicación cuando haya conexión y revisa el repositorio.', 'incierto');
+        throw e;   // GitHub confirma que NO se aplicó: es seguro reintentar
+      }
+    }
 
     // Comprueba con GitHub que el token actual sirve para leer y escribir en el repositorio.
     async function verificarActual() {
@@ -314,21 +361,13 @@
         parents: [cabeza]
       });
       // force:false → si la rama avanzó mientras tanto, GitHub lo rechaza y se vuelve a empezar con los datos nuevos.
-      try {
-        await pedir('PATCH', rutaRepo + '/git/refs/heads/' + encodeURIComponent(rama), { sha: nuevoCommit.sha, force: false });
-      } catch (e) {
-        if (e.codigo === 'rechazada' || e.codigo === 'conflicto') throw new ErrorGitHub('La rama cambió mientras se preparaba el commit.', 'carrera');
-        throw e;
-      }
+      await moverRama(nuevoCommit.sha);
       return { commit: nuevoCommit.sha, arbol: nuevoArbol.sha, blob: blob.sha, informe, advertencias, texto: cambio.texto, titulo };
     }
 
     async function verificar(r) {
-      const ref = await pedir('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
-      // La rama puede haber avanzado después de nuestro commit: basta con que lo contenga como cabeza o antecesor directo.
-      const aceptado = ref.object.sha === r.commit ||
-        (await pedir('GET', rutaRepo + '/compare/' + r.commit + '...' + ref.object.sha)).status !== 'diverged';
-      if (!aceptado) return false;
+      // La rama puede haber avanzado después de nuestro commit: basta con que lo contenga como cabeza o antecesor.
+      if (!(await ramaContiene(r.commit))) return false;
       const arbol = await pedir('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
       const mapa = new Map(arbol.tree.map(e => [e.path, e.sha]));
       return mapa.get(archivoCatalogo) === r.blob && r.informe.eliminadas.length === 0;
@@ -395,15 +434,17 @@
         else if (lista.some((r, i) => i !== idx && usa(r))) motivoFoto = 'compartida';
         else {
           let destino = rutaFotoParaId(rutaDe, idFinal);
-          if (destino && destino !== rutaDe) {
+          // Si solo cambia la mayúscula de la extensión (.JPG → .jpg), la foto ya tiene el nombre correcto: no se copia.
+          if (destino && destino !== rutaDe && raizImagen(destino) !== raizImagen(rutaDe)) {
+            const raices = raicesOcupadas(entradas);
             if (entradas.has(rutaDe)) {
               const base = destino;
-              for (let n = 2; entradas.has(destino); n++) {
+              for (let n = 2; raices.has(raizImagen(destino)); n++) {
                 if (n > 99) throw new ErrorGitHub('Ya existen demasiados archivos con ese nombre en el repositorio.', 'rechazada');
                 destino = conSufijo(base, n);
               }
               fotoDe = rutaDe; fotoA = destino; mover = true;
-            } else if (entradas.has(destino)) motivoFoto = 'ocupada';
+            } else if (raices.has(raizImagen(destino))) motivoFoto = 'ocupada';
             else { fotoDe = rutaDe; fotoA = destino; motivoFoto = 'ausente'; }   // la foto aún no está subida: solo se actualiza su ruta
           }
         }
@@ -436,21 +477,13 @@
         tree: nuevoArbol.sha,
         parents: [cabeza]
       });
-      try {
-        await pedir('PATCH', rutaRepo + '/git/refs/heads/' + encodeURIComponent(rama), { sha: nuevoCommit.sha, force: false });
-      } catch (e) {
-        if (e.codigo === 'rechazada' || e.codigo === 'conflicto') throw new ErrorGitHub('La rama cambió mientras se preparaba el commit.', 'carrera');
-        throw e;
-      }
+      await moverRama(nuevoCommit.sha);
       return { renombrada: true, id: idFinal, idAnterior: id, de: fotoDe, a: fotoA, fotoMovida: mover, motivoFoto, texto: cambio.texto,
         commit: nuevoCommit.sha, arbol: nuevoArbol.sha, blob: blob.sha, shaFoto, advertencias };
     }
 
     async function verificarRenombrado(r) {
-      const ref = await pedir('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
-      const aceptado = ref.object.sha === r.commit ||
-        (await pedir('GET', rutaRepo + '/compare/' + r.commit + '...' + ref.object.sha)).status !== 'diverged';
-      if (!aceptado) return false;
+      if (!(await ramaContiene(r.commit))) return false;
       const arbol = await pedir('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
       const mapa = new Map(arbol.tree.map(e => [e.path, e.sha]));
       if (mapa.get(archivoCatalogo) !== r.blob) return false;

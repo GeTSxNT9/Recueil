@@ -97,7 +97,14 @@ def audit(root: Path = ROOT):
     missing = sorted(ref for ref in referenced if not (root / ref).is_file())
     existing_unused = sorted(originals - referenced)
     originals_without_webp = sorted(p for p in originals if (root / Path(p).with_suffix('.webp')).exists() is False)
-    webp_without_original = sorted(p for p in webps if not (root / Path(p).with_suffix('.jpg')).exists() and not (root / Path(p).with_suffix('.jpeg')).exists() and not (root / Path(p).with_suffix('.png')).exists())
+    # Se compara por nombre sin extensión y sin distinguir mayúsculas: «foto.JPG» sí es el original de «foto.webp».
+    original_stems = {Path(p).with_suffix('').as_posix().lower() for p in originals}
+    webp_without_original = sorted(p for p in webps if Path(p).with_suffix('').as_posix().lower() not in original_stems)
+    # Dos originales con el mismo nombre y distinta extensión (foto.jpg y foto.png) generarían el mismo foto.webp y uno pisaría al otro.
+    stem_groups = defaultdict(list)
+    for p in originals: stem_groups[Path(p).with_suffix('').as_posix().lower()].append(p)
+    for stem, group in sorted(stem_groups.items()):
+        if len(group) > 1: warnings.append(f'Originales con el mismo nombre que compartirían WebP: {", ".join(sorted(group))}')
     shared = {p: sorted(rs) for p, rs in refs_by_recipe.items() if len(rs) > 1}
     pending = [p for p in missing if Path(p).suffix.lower() in IMAGE_EXTS]
 
