@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recueil backup",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "exportedAt",
+    "recetas",
+    "compra"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "catalogoCount": {
+      "type": "integer"
+    },
+    "recetas": {
+      "type": "array",
+      "items": {
+        "$ref": "recipe.schema.json"
+      }
+    },
+    "historial": {
+      "type": "array"
+    },
+    "compra": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nombre"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "cantidad": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unidad": {
+            "type": "string"
+          },
+          "comprado": {
+            "type": "boolean"
+          },
+          "receta": {
+            "type": "string"
+          },
+          "grupo": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string"
+          },
+          "origenes": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "notasPersonales": {
+      "description": "Notas privadas locales; omitidas en backups antiguos. Nunca se publican ni sincronizan con GitHub.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "texto"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "texto": {
+            "type": "string"
+          },
+          "actualizado": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "referencias": {
+      "type": "array"
+    },
+    "huerfanas": {
+      "type": "array"
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

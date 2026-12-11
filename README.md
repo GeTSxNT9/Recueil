@@ -1,106 +1,199 @@
-# Recueil
+# Recueil 2.0
 
-Recueil es un recetario personal que funciona como sitio estático y aplicación web progresiva (PWA). No necesita servidor de aplicaciones, framework, bundler ni proceso de compilación: la interfaz se sirve directamente desde los archivos del repositorio.
+Recueil es una biblioteca gastronómica personal distribuida como sitio estático y PWA. El catálogo compartido vive en JSON y fotografías del repositorio; las preferencias, la lista de compra, las ediciones pendientes y las notas personales se mantienen en el dispositivo. No requiere framework, bundler ni servidor de aplicaciones.
 
-## Ejecutar en local
+## Funcionalidades
 
-No abras `index.html` directamente como `file://`: el navegador puede bloquear la carga de JSON, módulos de almacenamiento o el service worker. Desde la raíz del proyecto puedes iniciar un servidor estático:
+- Catálogo de recetas organizado por volúmenes, categorías y etiquetas; vistas de cuadrícula y lista.
+- Ficha con imágenes, descripción, ingredientes agrupados, elaboración, notas editoriales y raciones.
+- Búsqueda tradicional por título e ingredientes, sin distinguir acentos y con tolerancia conservadora a erratas.
+- Filtros de volumen, categoría y etiquetas.
+- Notas personales privadas por receta: crear, editar y eliminar.
+- Escalado de cantidades por raciones, sin escribir las cantidades calculadas en el catálogo.
+- «¿Qué puedo cocinar?»: comparación local de los ingredientes elegidos con los ingredientes estructurados de las recetas.
+- Lista de compra persistente, con productos manuales, cantidades, unidades, marcado de compra, orden, eliminación y agrupación por origen.
+- Edición, renombrado y eliminación de recetas, con sincronización GitHub cuando está configurada.
+- Copias de seguridad JSON con integridad SHA-256 cuando el navegador la soporta.
+- Fotografías originales y variantes WebP; almacenamiento opcional para consulta sin conexión.
+- PWA, instalación y funcionamiento offline con Service Worker.
+
+## Instalación y ejecución
+
+Requisitos: navegador moderno con JavaScript ES modules, IndexedDB y Service Worker. Para editar/publicar en GitHub se necesita conexión de red y un Fine-grained Personal Access Token con permisos limitados al repositorio.
+
+No abrir mediante `file://`. Desde la raíz:
 
 ```bash
 python -m http.server 8000
 ```
 
-Abre `http://localhost:8000`. Para probar la instalación PWA y el service worker utiliza HTTPS o `localhost`.
+Abrir `http://localhost:8000`. `localhost` y HTTPS permiten instalar la PWA y registrar el Service Worker. No hay dependencias npm ni compilación. El proyecto tampoco requiere dependencias Python para ejecutar la aplicación; `scripts/image_optimizer.py` puede necesitar Pillow para la automatización de fotografías.
 
-## Estructura
+## Arquitectura
 
-- `index.html`: estructura de la interfaz.
-- `styles.css`: estilos. No se requiere compilación.
-- `app.js`: interfaz, recetas, ingredientes, lista de compra, persistencia y respaldos.
-- `bootstrap.js`: arranque de la aplicación.
-- `github-sync.js`: publicación de recetas (con renombrado de id y foto) y eliminación en GitHub.
-- `recipes.json`: catálogo de recetas.
-- `volumes.json`: catálogo de volúmenes.
-- `sw.js` y `manifest.webmanifest`: funcionamiento PWA y cachés.
-- `img/`: originales JPG/JPEG/PNG y variantes WebP.
-- `scripts/`: validación y optimización de fotografías.
-- `.github/workflows/`: automatización de imágenes.
+```text
+Recueil/
+├── .github/workflows/image-optimization.yml
+├── css/
+│   ├── 01-base.css
+│   ├── 02-layout.css
+│   ├── 03-components.css
+│   ├── 04-recipes.css
+│   └── 05-responsive.css
+├── js/
+│   ├── core/
+│   │   ├── app-core.js
+│   │   └── app-utils.js
+│   ├── data/
+│   │   └── database.js
+│   ├── recipes/
+│   │   └── ingredient-search.js
+│   ├── shopping/
+│   │   └── shopping-engine.js
+│   └── integrations/
+│       └── github-sync.js
+├── schemas/
+│   ├── recipe.schema.json
+│   ├── volume.schema.json
+│   └── backup.schema.json
+├── icons/
+├── img/
+├── scripts/
+├── index.html
+├── bootstrap.js
+├── recipes.json
+├── volumes.json
+├── manifest.webmanifest
+├── sw.js
+├── favicon.svg
+├── README.md
+├── CHANGELOG.md
+└── LICENSE
+```
 
-## Añadir una receta
+### Capas y responsabilidades actuales
 
-1. Edita `recipes.json` respetando el formato de los registros existentes.
-2. Asigna un `id` único, en minúsculas, con números o guiones. Los IDs son referencias estables: no los cambies salvo que sea una operación intencionada de renombrado.
-3. Usa un `volumen` cuyo número exista en `volumes.json`.
-4. Conserva los objetos de ingrediente especiales que ya utiliza el catálogo: por ejemplo `gusto`, `nota`, `texto` y los separadores `{ "grupo": "..." }`. Los pasos también pueden contener separadores de grupo.
-5. Conserva el formato de los registros existentes y revisa los cambios del JSON antes de subirlos.
+- `index.html`: estructura semántica y puntos de montaje de la interfaz; carga hojas CSS, integración GitHub y entrada modular.
+- `bootstrap.js`: entrada ES module que carga `js/core/app-core.js`.
+- `js/data/database.js`: apertura, migración aditiva y transacciones IndexedDB; expone operaciones genéricas para las tiendas locales.
+- `js/recipes/ingredient-search.js`: normalización, extracción de requisitos y puntuación determinista de disponibilidad.
+- `js/shopping/shopping-engine.js`: claves equivalentes y procedencia de ingredientes de compra; solo unifica unidades equivalentes ya conocidas.
+- `js/core/app-utils.js`: funciones compartidas de selección DOM, escape HTML, normalización, formato, almacenamiento de preferencias y rutas WebP.
+- `js/core/app-core.js`: coordinador de la interfaz y lógica de catálogo, detalle, edición, persistencia de negocio y coordinación de compra. Conserva la lógica preexistente para reducir el riesgo de regresiones; es todavía el módulo de mayor tamaño.
+- `js/integrations/github-sync.js`: cliente aislado de la API REST de GitHub. No contiene interfaz ni accede a las notas personales.
+- `css/`: hojas consecutivas extraídas del CSS original; se cargan en orden numérico para preservar la cascada y la identidad visual.
+- `recipes.json`, `volumes.json`: datos fuente del catálogo.
+- `schemas/`: contratos JSON Schema documentados a partir de las estructuras existentes.
+- `sw.js`: precaché del shell, estrategia de red con respaldo y cachés de imágenes.
+- `scripts/validar_catalogo.py`: validación estática del catálogo.
+- `scripts/image_optimizer.py`: generación de WebP sin borrar originales.
+- `.github/workflows/image-optimization.yml`: automatización de la optimización de fotografías.
 
-No se debe eliminar ni normalizar información especial solo para satisfacer un validador. El validador debe adaptarse al formato real del catálogo.
+Dependencias principales:
 
-## Fotografías y WebP
+```mermaid
+flowchart TD
+  HTML[index.html] --> BOOT[bootstrap.js]
+  HTML --> GH[js/integrations/github-sync.js]
+  BOOT --> CORE[js/core/app-core.js]
+  CORE --> UTIL[js/core/app-utils.js]
+  CORE --> DB[(IndexedDB)]
+  CORE --> CAT[recipes.json + volumes.json]
+  CORE --> GH
+  SW[sw.js] --> HTML
+  SW --> BOOT
+  SW --> CORE
+  SW --> CSS[css/*.css]
+  SW --> CAT
+```
 
-Guarda las fotografías originales en `img/`, preferiblemente dentro de la carpeta de su volumen o colección. La ruta relativa se registra en `imagen` (y, cuando proceda, en `imagenes`) de la receta. El nombre no tiene por qué coincidir siempre con el ID: la relación efectiva es la ruta almacenada en el JSON y la lógica de renombrado de la aplicación.
+Orden de inicialización: el HTML carga `bootstrap.js` como módulo diferido y la integración GitHub como script clásico; al terminar el parseo, el módulo de entrada importa el núcleo. El núcleo carga el catálogo, abre IndexedDB y restaura el estado local. La base `recueil-local` se migra de forma aditiva.
 
-Al subir o modificar un JPG, JPEG o PNG en `img/`, el workflow `Optimizar fotografias` crea su variante `.webp`. El original se conserva. La conversión aplica orientación EXIF, mantiene transparencia cuando existe y conserva el perfil ICC si Pillow lo proporciona. La aplicación conserva su alternativa de formato original cuando WebP no está disponible.
+## Modelo de datos
 
-Las 76 rutas de fotografía que actualmente no tienen archivo físico son referencias pendientes de fotografía, no errores de catálogo. No las elimines ni sustituyas automáticamente.
+### Catálogo
 
-## Editar, renombrar o eliminar recetas
+`recipes.json` es un array de recetas. Los registros actuales utilizan, entre otros, `id`, `titulo`, `volumen`, `categoria`, `tipo`, `etiquetas`, `alergenos`, `descripcion`, `fecha`, `raciones`, `racionesEstimadas`, `racionesCalculadas`, `ingredientes`, `pasos`, `notas`, `imagen` e `imagenes`. Se admiten campos adicionales: no deben eliminarse al editar o validar.
 
-Con GitHub conectado, **cada edición se publica al guardar**: la aplicación sustituye esa receta en `recipes.json` con un único commit, sin descargar ni subir nada a mano. Si cambias el título, el mismo commit renombra también el identificador y la fotografía. Si no hay conexión o token, la edición se guarda en el dispositivo y se publica sola en cuanto sea posible (al abrir la aplicación, al volver la red o al conectar el token; también con «Publicar ahora» en Ajustes → Datos). Si la receta cambió en GitHub desde la versión que editaste, no se pisa: queda pendiente y se resuelve en Ajustes → Datos. Cuando GitHub Pages publica el catálogo, la edición local —ya idéntica— se retira sola. Usa siempre las operaciones de la propia aplicación; no renombres archivos manualmente sin revisar las referencias. Al renombrar, la aplicación mueve la fotografía solo cuando puede comprobar que no está compartida por otra receta. Al eliminar una receta, modifica únicamente `recipes.json`: conserva siempre todos los originales y WebP, incluso si ninguna otra receta los referencia. Los archivos pueden estar reservados para uso futuro o referenciados por recursos difíciles de detectar automáticamente; cualquier limpieza física debe revisarse manualmente.
+Los ingredientes son objetos con campos como `cantidad`, `unidad`, `nombre`, `texto`, `grupo`, `nota`, `gusto` y `estimada`. Los marcadores de grupo pueden ser objetos sin nombre/cantidad que contienen `grupo`. Los pasos son cadenas o marcadores de grupo. No se deben aplanar estos formatos. `notas` en el catálogo son notas editoriales de la receta, no las notas privadas añadidas en Recueil 2.0.
 
-## Sincronización con GitHub
+`volumes.json` es un array de objetos `{ "n": número, "nombre": texto }`. La receta referencia el volumen mediante el número o su representación visible en ediciones locales.
 
-La aplicación usa la API REST de GitHub para leer y modificar el repositorio configurado en `app.js`. La conexión requiere un Fine-grained Personal Access Token (PAT). El cliente de sincronización mantiene el token en memoria durante la sesión. La interfaz puede conservarlo cifrado con AES-GCM en una base IndexedDB separada; no se guarda en claro en `localStorage` ni forma parte de las copias de datos exportadas.
+Los identificadores son referencias estables. No renombrarlos manualmente: el flujo de renombrado de la aplicación actualiza las referencias relacionadas.
 
-Cada operación (guardar una receta o eliminarla) se envía en un único commit sin forzar: si la rama cambió mientras tanto se reintenta con los datos nuevos, y si la conexión se pierde justo al enviarlo la aplicación comprueba en GitHub si el cambio llegó a aplicarse antes de darlo por fallido. Si no puede comprobarlo, no guarda nada en el dispositivo y te pide revisar el repositorio antes de repetir. Cada petición tiene un tiempo máximo de 30 s.
+### IndexedDB y almacenamiento local
 
-Una aplicación web estática no puede proteger completamente un token frente a JavaScript comprometido o extensiones maliciosas. Usa un token dedicado, con caducidad corta, revócalo cuando ya no lo necesites y desconecta el dispositivo si deja de estar bajo tu control.
+Base `recueil-local`, versión 3. Las tiendas existentes `recetas`, `historial`, `compra`, `meta` y `respaldos` se conservan; `notasPersonales` se añade mediante migración aditiva. Las preferencias de presentación y algunas marcas de interfaz se guardan en localStorage.
 
-### Permisos mínimos del Fine-grained PAT
+- `recetas`: modificaciones locales pendientes o restauradas, vinculadas a IDs oficiales.
+- `compra`: lista de la compra y sus orígenes.
+- `meta`: huellas del catálogo y metadatos de sincronización.
+- `notasPersonales`: `{ id, texto, actualizado }`, con `id` igual al ID estable de receta. Es información exclusivamente local.
+- `historial` y `respaldos`: tiendas preexistentes que no se eliminan durante la migración.
 
-- Resource owner: la cuenta propietaria del repositorio.
-- Repository access: **Only select repositories**, seleccionando únicamente `Recueil`.
-- Repository permissions: **Contents — Read and write**.
-- Caducidad recomendada: corta (7–30 días). Cuando caduca o la revocas, GitHub responde 401 y la aplicación muestra «Token no válido»; el token guardado sigue ahí hasta que pulses «Desconectar» (si el navegador no puede borrarlo, te avisa: revócalo entonces en GitHub).
-- No concedas permisos de administración, acciones, issues ni otros permisos si no los necesita la aplicación.
+### Copias de seguridad
 
-La rama configurada actualmente es `main`. Si el repositorio cambia de propietario, nombre o rama, revisa `GH_REPO` en `app.js` antes de usar la sincronización.
+La exportación contiene `schemaVersion`, `exportedAt`, `catalogoCount`, `recetas`, `historial`, `compra`, `referencias` opcionales, `huerfanas` opcionales, `notasPersonales` e `integrity`. El campo de notas puede faltar en copias anteriores; al importarlas no se borran las notas locales existentes. Los IDs ajenos al catálogo no se convierten en nuevas recetas. La importación crea antes un respaldo automático.
 
-## PWA y actualización
+La copia incluye notas privadas porque es un archivo elegido por la persona y puede contener información personal. Debe guardarse en un lugar privado.
 
-Publica el repositorio mediante GitHub Pages u otro hosting estático con HTTPS. En un navegador compatible, usa la opción del navegador para instalar/añadir Recueil a la pantalla de inicio. «Guardar fotografías para uso sin conexión» (Ajustes → Datos) guarda las variantes WebP en la caché `recueil-offline-v1`, que `sw.js` lee y nunca recorta ni borra al actualizar. El service worker no sustituye JSON, scripts ni imágenes de la caché por una respuesta HTML (portales cautivos). Las actualizaciones del shell se controlan mediante `sw.js`; las cachés antiguas de Recueil se eliminan al activar la nueva versión. El service worker no borra `IndexedDB` ni `localStorage`, donde viven datos locales y preferencias.
+## Persistencia, privacidad y sincronización
 
-Si una versión parece antigua, cierra y vuelve a abrir la aplicación o recarga la página tras recuperar conexión. No borres el almacenamiento del sitio como primer paso de diagnóstico: puede contener datos locales.
+| Información | Local | Copia de seguridad | GitHub |
+|---|---:|---:|---:|
+| Catálogo y fotografías | caché/JSON | recetas y referencias | Sí |
+| Ediciones locales de recetas | IndexedDB | Sí | Se publican al conectar y resolver conflictos |
+| Lista de compra | IndexedDB | Sí | No |
+| Notas personales por receta | IndexedDB | **Sí** | **Nunca** |
+| Preferencias y marcas locales | localStorage | No todas | No |
+| Token GitHub | memoria durante uso; puede guardarse cifrado en DB separada | No | Nunca se incluye en commits |
 
-## Datos y copias de seguridad
+Las notas personales se leen y escriben únicamente en `notasPersonales`; no se añaden a los objetos de receta, `recipes.json`, la serialización de publicación ni las operaciones de GitHub. La sincronización existente publica recetas del catálogo, nunca la tienda `notasPersonales`. La exportación de una copia sí las incluye y la importación las restaura por ID.
 
-- En GitHub viven los archivos versionados: catálogo, volúmenes, código, imágenes y configuración.
-- En el navegador viven datos de uso local como estado de lista de compra, respaldos locales, referencias de sincronización y preferencias. La conexión GitHub cifrada se guarda en una IndexedDB separada.
-- La aplicación no guarda versiones anteriores de las recetas (el historial se eliminó y, al arrancar, se borra lo que quedara).
-- Las copias incluyen recetas, lista de la compra y las huellas de referencia del catálogo (campo opcional `referencias`, para detectar conflictos tras restaurar); el campo `historial` se conserva vacío por compatibilidad. Las preferencias de apariencia/vista no se incluyen.
-- Si una receta se renombra desde otro dispositivo, su edición local con el identificador antiguo pasa sola a la receta nueva cuando la coincidencia es clara (mismo volumen y casi los mismos ingredientes; el título y la foto los manda el catálogo). Si hay duda o la receta se eliminó, la edición se conserva sin tocar y viaja en las copias, apartado `huerfanas`.
-- Usa la función de exportación de Recueil desde Ajustes para descargar una copia y guarda el archivo fuera del dispositivo.
-- Antes de importar/restaurar, comprueba que el archivo es el correcto. La aplicación valida el formato y la integridad cuando la copia incluye una huella SHA-256, y solicita confirmación antes de reemplazar datos.
-- No compartas copias que contengan información personal que no quieras divulgar.
+## GitHub
 
-## Revisión de integridad del catálogo
+La integración utiliza la API REST y un repositorio/rama configurados en el código de la aplicación. La persona proporciona un Fine-grained PAT con acceso mínimo al contenido del repositorio. El cliente mantiene el token en memoria durante la sesión; la interfaz existente permite conservar una credencial cifrada con AES-GCM en una base IndexedDB separada. Un token accesible a JavaScript en una aplicación estática no equivale a un secreto protegido por servidor: limita permisos y caducidad y revócalo al terminar.
 
-El repositorio incluye `scripts/validar_catalogo.py`, una herramienta operativa de diagnóstico que el workflow de imágenes utiliza como barrera de seguridad antes de procesar cambios. Informa de fotografías pendientes, originales sin WebP, WebP sin original, imágenes existentes sin uso y referencias compartidas. Las fotografías pendientes no hacen fallar la validación normal.
+Las ediciones pueden quedar locales cuando no hay conexión o credencial. La aplicación intenta publicarlas al recuperar conectividad o mediante la acción de publicación manual. Se comprueba la rama y se evitan sobrescrituras cuando se detectan conflictos. El renombrado de título puede actualizar el ID y mover una fotografía solo si se verifica que no está compartida. La eliminación de receta modifica el catálogo; las imágenes se conservan por seguridad cuando no puede demostrarse que sean eliminables. Los cambios se envían en commits atómicos y se verifican cuando es posible.
 
-No es necesario ejecutar herramientas de pruebas para utilizar la aplicación. La comprobación de la experiencia de usuario se realiza directamente en el navegador o en la PWA.
+Las notas personales, lista de compra y contenido de copias de seguridad no forman parte del commit del catálogo. No sincronices ni publiques un archivo de backup si contiene información privada.
 
-## Automatización de imágenes: diagnóstico
+## Fotografías
 
-El workflow `Optimizar fotografias` se ejecuta en `main` al cambiar `img/**`, `recipes.json`, el optimizador o su propio workflow, y también admite ejecución manual desde **Actions → Optimizar fotografias → Run workflow**. El workflow necesita permiso de repositorio `contents: write` para guardar WebP; este permiso está declarado en el YAML y la opción **Settings → Actions → General → Workflow permissions** debe permitir que el workflow escriba en el repositorio.
+Las rutas son relativas al proyecto y se registran en `imagen` o `imagenes`. El nombre del archivo no tiene por qué coincidir con el ID. Los nombres de fotografías y carpetas de volúmenes conservan sus slugs descriptivos en español porque forman parte de las rutas de datos ya publicadas; no son nombres de módulos o herramientas y traducirlos rompería referencias del catálogo. Se conservan originales JPG/JPEG/PNG y variantes WebP. La interfaz intenta servir WebP y mantiene la ruta original como alternativa. El workflow `image-optimization.yml` ejecuta `scripts/image_optimizer.py` al cambiar imágenes; el original no se elimina. El catálogo actual contiene referencias a fotografías que todavía no tienen archivo físico: son referencias pendientes, no se deben borrar automáticamente.
 
-Las ejecuciones no se bloquean entre sí: si la validación del catálogo o la conversión de una foto falla, las demás fotos se convierten igualmente, se guardan los WebP correctos y la ejecución termina en rojo para avisarte. Una ejecución manual solo crea los WebP que faltan (no compara fechas); para regenerar uno, vuelve a subir su original. Si un JPG usa un perfil de color CMYK o de grises, el WebP se crea sin perfil (se avisa en el registro).
+## Gestión de recetas
 
-Si falla:
+Añade recetas respetando la estructura real de los registros y usando un ID único y estable. Usa un volumen existente. Conserva marcadores `grupo`, ingredientes con `texto`, `nota`, `gusto` y `estimada`, y pasos agrupados. Edita, renombra y elimina desde la aplicación para mantener referencias, publicación y fotografía coherentes. No edites directamente los archivos de imagen ni renombres recursos sin actualizar las referencias.
 
-1. Abre la ejecución fallida en la pestaña **Actions** y revisa el primer paso rojo.
-2. Si falla checkout o push, revisa permisos `contents: write`, protección de rama y conflictos con cambios simultáneos.
-3. Si falla la validación, corrige el JSON sin borrar datos y vuelve a revisar el catálogo.
-4. Si falla Pillow, revisa la instalación de la versión fijada.
-5. Si la limpieza se cancela por seguridad, conserva los archivos y revisa manualmente las referencias antes de decidir nada.
+## Búsqueda y escalado
 
-La ejecución manual genera las variantes WebP que falten. Cuando se modifica un JPG, JPEG o PNG en un push, se regenera su WebP. No se eliminan originales ni variantes WebP automáticamente.
+La búsqueda tradicional es una búsqueda textual de título e ingredientes con normalización de acentos, coincidencia parcial y tolerancia de una errata en términos suficientemente largos. No mantiene historial.
+
+El buscador «¿Qué puedo cocinar?» usa una selección temporal en memoria. Compara nombres de ingredientes reales, normaliza acentos/espacios y un pequeño conjunto de sinónimos directos. Omite marcadores de grupo y elementos «al gusto». Los ingredientes explícitamente marcados como opcionales pesan menos en el porcentaje; los demás se consideran obligatorios. El porcentaje es la suma de pesos coincidentes dividida por el peso total de requisitos interpretables. No evalúa cantidades, densidades, sustituciones culinarias ni disponibilidad real de despensa. Las recetas sin requisitos interpretables no se consideran prueba de que se puedan cocinar.
+
+El escalado se calcula en la vista a partir de las raciones originales. No modifica ni persiste cantidades en el catálogo. Las cantidades no numéricas y las marcadas «al gusto» no se escalan; los tiempos tampoco. Las conversiones g→kg y ml→l se aplican solo a esas unidades de masa/volumen.
+
+## Lista de la compra
+
+La lista existente se mantiene en IndexedDB. Añadir una receta usa las raciones elegidas en su ficha. Se agrupan únicamente coincidencias con nombre y unidad idénticos; no se convierten unidades incompatibles ni se deducen densidades. Los productos manuales se mantienen diferenciados. La lista admite marcar comprado, editar, ordenar, borrar elementos y vaciarla.
+
+## PWA y modo offline
+
+`manifest.webmanifest` describe la instalación. `sw.js` precarga los archivos críticos de Recueil 2.0, utiliza red primero con caché como respaldo y mantiene cachés de imágenes separadas. La caché de shell se versiona para renovar los recursos; la activación no elimina IndexedDB, localStorage ni la caché de fotografías guardadas expresamente. La primera visita offline requiere que la aplicación se haya cargado antes con conexión.
+
+## Automatizaciones y validación del catálogo
+
+- `scripts/validar_catalogo.py`: validación estática del catálogo.
+- `scripts/image_optimizer.py`: generación de WebP preservando originales.
+- `.github/workflows/image-optimization.yml`: automatización de la optimización.
+
+No se requieren pruebas automatizadas ni infraestructura de testing para ejecutar el proyecto.
+
+## Limitaciones conocidas
+
+- El núcleo `app-core.js` mantiene parte importante de la lógica histórica agrupada; se ha separado la entrada, utilidades y la integración externa, pero la interfaz y los flujos de edición/sincronización siguen coordinados desde el núcleo; una extracción adicional por dominios requiere una refactorización incremental cuidadosa.
+- La comparación de ingredientes es nominal, no semántica: no calcula cantidades, no valida sustituciones ni interpreta todos los ingredientes compuestos.
+- El porcentaje solo puede ponderar como opcional aquello que el catálogo marque explícitamente como «opcional».
+- No existe servidor intermediario para proteger un PAT de una aplicación estática.
+- La disponibilidad offline de fotografías depende de haberlas visitado o guardado previamente.

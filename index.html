@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Recueil</title>
 <meta name="description" content="Recueil: colección de recetas.">
+<meta name="application-version" content="2.0.0">
 <meta name="theme-color" content="#F7F6FB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1D1E22" media="(prefers-color-scheme: dark)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -14,8 +15,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Recueil">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="bootstrap.js"></script>
-<link rel="stylesheet" href="styles.css">
+<script type="module" src="bootstrap.js"></script>
+<link rel="stylesheet" href="css/01-base.css">
+<link rel="stylesheet" href="css/02-layout.css">
+<link rel="stylesheet" href="css/03-components.css">
+<link rel="stylesheet" href="css/04-recipes.css">
+<link rel="stylesheet" href="css/05-responsive.css">
 
 </head>
 <body>
@@ -29,6 +34,7 @@
   <section class="intro">
     <h1 class="marca"><button id="marca" type="button" aria-label="Recueil, volver al inicio"><svg viewBox="0 0 736 226" aria-hidden="true"><use href="#logo"/></svg></button></h1>
     <input id="buscar" type="search" placeholder="Busca por plato o ingrediente" aria-label="Buscar recetas" autocomplete="off">
+    <button id="abrir-ingredientes" class="texto" type="button">¿Qué puedo cocinar?</button>
   </section>
   <div id="nav" class="nav-nivel" hidden></div>
   <div class="filtros" hidden>
@@ -61,8 +67,7 @@
   </section>
 </div>
 <article id="detalle" class="detalle" hidden aria-modal="true" role="dialog"></article>
-<script src="github-sync.js"></script>
-<script src="app.js"></script>
+<script src="js/integrations/github-sync.js"></script>
 
 </body>
 </html>

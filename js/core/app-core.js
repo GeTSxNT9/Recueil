@@ -4,15 +4,11 @@ document.addEventListener('gesturechange', event => event.preventDefault(), { pa
 document.addEventListener('gestureend', event => event.preventDefault(), { passive: false });
 document.documentElement.style.touchAction = 'pan-x pan-y';
 
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Usa WebP para fotografías locales cuando existe una variante optimizada; conserva la ruta original como respaldo.
-const rutaWebP = ruta => typeof ruta === 'string' && /^(?:\.\/)?img\/.*\.(?:jpe?g|png)(?:[?#].*)?$/i.test(ruta) ? ruta.replace(/\.(?:jpe?g|png)(?=([?#]|$))/i, '.webp') : '';
-const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const cap = s => { s = String(s ?? ''); return s.charAt(0).toUpperCase() + s.slice(1); };
-const es = (a, b) => String(a ?? '').localeCompare(String(b ?? ''), 'es', { numeric: true });
-const leer = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
-const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+import { $, esc, rutaWebP, norm, cap, es, leer, guardar } from './app-utils.js';
+import { abrirDB, ejecutarTransaccion, dbAll, dbPut, dbDelete, configurarAlCambiarCompra } from '../data/database.js';
+import { normalizarIngrediente, ingredientesDe, compararDisponibilidad } from '../recipes/ingredient-search.js';
+import { claveIngredienteCompra, fuentesCompra } from '../shopping/shopping-engine.js';
+configurarAlCambiarCompra(programarBadgeCompra);
 
 let recetas = [], selVol = new Set(), selCat = new Set(), selEtq = new Set(), busqueda = '', actual = null, raciones = 0;
 let vista = leer('vista', 'rejilla');
@@ -91,83 +87,6 @@ function esRecetaExistente(r) {
 if (!['rejilla', 'lista'].includes(vista)) vista = 'rejilla';
 
 /* ---------- Persistencia local-first ---------- */
-const DB_NAME = 'recueil-local', DB_VERSION = 2;
-function abrirDB() {
-  return new Promise((resolve, reject) => {
-    if (!('indexedDB' in window)) return reject(new Error('IndexedDB no disponible'));
-    let req, bloqueada = false;
-    try { req = indexedDB.open(DB_NAME, DB_VERSION); }
-    catch (error) { reject(error); return; }
-    req.onupgradeneeded = () => {
-      const db = req.result;
-      if (!db.objectStoreNames.contains('recetas')) db.createObjectStore('recetas', { keyPath: 'id' });
-      if (!db.objectStoreNames.contains('historial')) db.createObjectStore('historial', { keyPath: 'key' });
-      if (!db.objectStoreNames.contains('compra')) db.createObjectStore('compra', { keyPath: 'id' });
-      // v2 (migración solo aditiva: no toca ni borra los datos existentes).
-      if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
-      if (!db.objectStoreNames.contains('respaldos')) db.createObjectStore('respaldos', { keyPath: 'key' });
-    };
-    req.onblocked = () => {
-      bloqueada = true;
-      reject(new Error('La base de datos está bloqueada por otra pestaña. Cierra las demás pestañas de Recueil e inténtalo de nuevo.'));
-    };
-    req.onerror = () => reject(req.error || new Error('No se pudo abrir la base de datos local.'));
-    req.onsuccess = () => {
-      const db = req.result;
-      if (bloqueada) { db.close(); return; }
-      db.onversionchange = () => db.close();
-      resolve(db);
-    };
-  });
-}
-function ejecutarTransaccion(storeNames, mode, configurar) {
-  return abrirDB().then(db => new Promise((resolve, reject) => {
-    let tx, resultado;
-    try {
-      tx = db.transaction(storeNames, mode);
-      configurar(tx, value => { resultado = value; });
-    } catch (error) {
-      db.close();
-      reject(error);
-      return;
-    }
-    let terminado = false;
-    const fallar = error => {
-      if (terminado) return;
-      terminado = true;
-      db.close();
-      reject(error || new Error('La operación local no se ha completado.'));
-    };
-    tx.oncomplete = () => {
-      if (terminado) return;
-      terminado = true;
-      db.close();
-      if (mode === 'readwrite' && [].concat(storeNames).includes('compra')) programarBadgeCompra();
-      resolve(resultado);
-    };
-    tx.onerror = () => fallar(tx.error);
-    tx.onabort = () => fallar(tx.error || new Error('La operación local se ha cancelado.'));
-  }));
-}
-async function dbAll(store) {
-  return ejecutarTransaccion(store, 'readonly', (tx, setResult) => {
-    const req = tx.objectStore(store).getAll();
-    req.onsuccess = () => setResult(req.result || []);
-    req.onerror = () => { try { tx.abort(); } catch (_) {} };
-  });
-}
-async function dbPut(store, value) {
-  return ejecutarTransaccion(store, 'readwrite', tx => {
-    const req = tx.objectStore(store).put(value);
-    req.onerror = () => { try { tx.abort(); } catch (_) {} };
-  });
-}
-async function dbDelete(store, key) {
-  return ejecutarTransaccion(store, 'readwrite', tx => {
-    const req = tx.objectStore(store).delete(key);
-    req.onerror = () => { try { tx.abort(); } catch (_) {} };
-  });
-}
 function paraAlmacen(r) {
   const c = clonarDato(r);
   const vb = volumenBase.get(String(c.id));
@@ -250,7 +169,7 @@ async function construirCopia() {
     throw new Error('El catálogo todavía no está disponible. Espera a que aparezcan las recetas e inténtalo de nuevo.');
   }
   // Se leen las tres tiendas antes de exportar: nunca se genera una copia parcial silenciosamente.
-  const [locales, compra, metas] = await Promise.all([dbAll('recetas'), dbAll('compra'), dbAll('meta')]);
+  const [locales, compra, metas, notasPersonales] = await Promise.all([dbAll('recetas'), dbAll('compra'), dbAll('meta'), dbAll('notasPersonales')]);
   const mapa = new Map(recetas.map(r => [String(r.id), clonarDato(r)]));
   for (const local of locales) {
     if (!local || local.id == null || !idsCatalogoBase.has(String(local.id))) continue;
@@ -270,6 +189,7 @@ async function construirCopia() {
     recetas: [...mapa.values()],
     historial: [],   // campo conservado vacío por compatibilidad con copias y versiones anteriores
     compra,
+    notasPersonales: notasPersonales.filter(n => n && n.id != null && typeof n.texto === 'string'),
     ...(referencias.length ? { referencias } : {}),
     ...(huerfanas.length ? { huerfanas } : {})
   };
@@ -366,15 +286,35 @@ function foto(r, prioritaria = false) {
 const marco = (r, extra = '', prioritaria = false) => `<div class="marco ${extra}"><div class="in">${foto(r, prioritaria)}</div></div>`;
 function filtradas() {
   const q = norm(busqueda.trim());
+  const palabras = q.split(/\s+/).filter(Boolean);
+  const cerca = (a,b) => {
+    if (a.includes(b) || b.includes(a)) return true;
+    if (Math.abs(a.length-b.length)>1 || b.length<5) return false;
+    let prev=Array.from({length:b.length+1},(_,i)=>i);
+    for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}
+    return prev[b.length]<=1;
+  };
   return recetas.filter(r =>
     (!selVol.size || selVol.has(String(r.volumen))) &&
     (!selCat.size || selCat.has(r.categoria)) &&
     [...selEtq].every(t => (r.etiquetas || []).includes(t)) &&
-    (!q || norm(r.titulo).includes(q) || (r.ingredientes || []).some(i => i.nombre && norm(i.nombre).includes(q))));
+    (!q || palabras.every(p => [r.titulo,...(r.ingredientes||[]).map(i=>i.nombre||i.texto||'')].some((v,idx)=>norm(v).split(/\s+/).some(w=>cerca(w,p)) || (idx===0 && cerca(norm(v),p))))));
 }
-// Orden fijo: por volumen, después por categoría y por título.
+// Sin búsqueda se conserva el orden del catálogo por volumen/categoría/título.
+// Con búsqueda se priorizan coincidencias del título frente a las encontradas solo en ingredientes.
 function ordenadas(l) {
-  return [...l].sort((a, b) => es(a.volumen, b.volumen) || es(a.categoria, b.categoria) || es(a.titulo, b.titulo));
+  const q = norm(busqueda.trim());
+  const palabras = q.split(/\s+/).filter(Boolean);
+  const rangoTitulo = r => {
+    if (!q) return 0;
+    const titulo = norm(r.titulo || '');
+    if (titulo === q) return 0;
+    if (titulo.startsWith(q)) return 1;
+    if (titulo.includes(q) || palabras.every(p => titulo.includes(p))) return 2;
+    return 3;
+  };
+  return [...l].sort((a, b) => rangoTitulo(a) - rangoTitulo(b) ||
+    es(a.volumen, b.volumen) || es(a.categoria, b.categoria) || es(a.titulo, b.titulo));
 }
 const esVolumenRestaurantes = r => /^0(?:0)?(?:\.|$)/.test(String(r.volumen ?? ''));
 const tarjeta = r => {
@@ -500,6 +440,30 @@ function pintarFiltros() {
   document.querySelector('.filtros').hidden = !(verBoton || verChips);
 }
 $('#buscar').oninput = e => { busqueda = e.target.value; pintarFiltros(); pintarRejilla(); };
+
+// Buscador culinario local: compara ingredientes estructurados, sin enviar datos fuera del dispositivo.
+function abrirBuscadorIngredientes() {
+  const overlay = document.createElement('div'); overlay.className = 'panel'; overlay.style.zIndex = '60';
+  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros" role="dialog" aria-modal="true" aria-label="Qué puedo cocinar"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>¿Qué puedo cocinar?</h3><i></i></div><p>Introduce los ingredientes que tienes. La comparación se realiza localmente con el catálogo.</p><div class="ingredientes-busqueda"><input id="disp-input" list="disp-sugerencias" placeholder="Ej. arroz, pollo, cebolla" autocomplete="off"><datalist id="disp-sugerencias">${[...new Set(recetas.flatMap(r => ingredientesDe(r).map(i => i.nombre)))].sort(es).map(n => `<option value="${esc(n)}">`).join('')}</datalist><button id="disp-add" class="boton" type="button">Añadir</button></div><div id="disp-chips" class="chips"></div><div class="nota-acciones"><button id="disp-clear" class="texto" type="button">Limpiar selección</button></div><div id="disp-results" aria-live="polite"></div></div><div class="pie-filtros"><button id="disp-close" class="texto" type="button">Cerrar</button></div></section>`;
+  document.body.append(overlay); document.body.classList.add('bloqueado');
+  const input=overlay.querySelector('#disp-input'), chips=overlay.querySelector('#disp-chips'), results=overlay.querySelector('#disp-results'), selected=new Map();
+  const render=()=>{
+    chips.innerHTML=[...selected.values()].map(v=>`<button class="chip" type="button" data-remove="${esc(v)}">${esc(v)} ×</button>`).join('');
+    const set=new Set([...selected.values()].map(normalizarIngrediente));
+    if (!set.size) { results.innerHTML='<p class="vacio">Añade ingredientes para ver las recetas compatibles.</p>'; return; }
+    const ranked=recetas.map(r=>({r,...compararDisponibilidad(r,set)})).sort((a,b)=>Number(!(a.evaluables>0&&a.pendientes===0))-Number(!(b.evaluables>0&&b.pendientes===0)) || b.porcentaje-a.porcentaje || a.pendientes-b.pendientes || es(a.r.titulo,b.r.titulo));
+    results.innerHTML=ranked.map(x=>`<article class="resultado-ingredientes"><button type="button" data-open="${esc(x.r.id)}">${x.r.imagen?`<img class="thumb" src="${esc(rutaWebP(x.r.imagen)||x.r.imagen)}" ${rutaWebP(x.r.imagen)?`data-fallback="${esc(x.r.imagen)}"`:''} alt="" loading="lazy">`:''}<b>${esc(x.r.titulo)}</b> · ${x.porcentaje}% ${x.evaluables>0&&x.pendientes===0?'<span>Se puede cocinar directamente</span>':''}</button><p>Disponibles: ${esc(x.estan.join(', ') || '—')}</p><p>Faltan: ${esc(x.faltan.join(', ') || 'ninguno')}</p><small>${x.pendientes} ingredientes pendientes</small></article>`).join('');
+  };
+  const add=()=>{ const v=input.value.trim().replace(/\s+/g,' '); if(v){selected.set(normalizarIngrediente(v),v);input.value='';render();} };
+  overlay.querySelector('#disp-add').onclick=add; input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add();}});
+  chips.onclick=e=>{const b=e.target.closest('[data-remove]');if(b){selected.delete(normalizarIngrediente(b.dataset.remove));render();}};
+  overlay.querySelector('#disp-clear').onclick=()=>{selected.clear();render();};
+  results.onclick=e=>{const b=e.target.closest('[data-open]');if(b){const id=b.dataset.open;overlay.remove();document.body.classList.remove('bloqueado');location.hash=encodeURIComponent(id);}};
+  const close=()=>{overlay.remove();document.body.classList.remove('bloqueado');};
+  overlay.querySelector('.velo').onclick=close;overlay.querySelector('#disp-close').onclick=close;render();input.focus();
+}
+$('#abrir-ingredientes').onclick = abrirBuscadorIngredientes;
+
 $('#chips').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   (b.dataset.k === 'v' ? selVol : b.dataset.k === 'c' ? selCat : selEtq).delete(b.dataset.v);
@@ -571,7 +535,9 @@ $('#lista-etq').onclick = e => alternar(selEtq, e);
 
 /* ---------- Cantidades ---------- */
 function fmt(n, u) {
-  if (n >= 10) return String(Math.round(n));
+  if (!Number.isFinite(n)) return '';
+  if (u === 'g' && n >= 1000) return String(Math.round(n / 100) / 10).replace('.', ',') + ' kg';
+  if (u === 'ml' && n >= 1000) return String(Math.round(n / 100) / 10).replace('.', ',') + ' l';
   if (u === 'g' || u === 'ml') return String(Math.round(n * 10) / 10).replace('.', ',');
   const q = Math.round(n * 4) / 4, ent = Math.floor(q), fr = q - ent;
   if (n > 0 && q === 0) return String(Math.round(n * 100) / 100).replace('.', ',');
@@ -603,8 +569,9 @@ function secciones(ings) {
 function pintarIngredientes() {
   const k = actual.raciones ? raciones / actual.raciones : 1;
   $('#ings').innerHTML = secciones(actual.ingredientes).map((s, n) => (n ? sec(s.titulo) : '') + '<ul class="ingredientes">' + s.items.map(i => {
-    const c = i.cantidad == null ? null : i.cantidad * k;
-    const q = c == null ? (i.texto || (i.pendiente ? 'por confirmar' : 'al gusto')) : fmt(c, i.unidad) + (i.unidad ? ' ' + unidad(i.unidad, c) : '');
+    const c = i.cantidad == null || i.gusto || typeof i.cantidad !== 'number' || !Number.isFinite(i.cantidad) ? null : i.cantidad * k;
+    const formateada = c == null ? '' : fmt(c, i.unidad);
+    const q = c == null ? (i.texto || (i.pendiente ? 'por confirmar' : 'al gusto')) : formateada + (i.unidad && !/(?: kg| l)$/.test(formateada) ? ' ' + unidad(i.unidad, c) : '');
     return `<li><label><span class="n">${esc(cap(i.nombre || i.texto || 'Ingrediente'))}</span><i class="l"></i><b>${esc(q)}</b></label></li>`;
   }).join('') + '</ul>').join('');
   const n = $('#n'); if (n) n.textContent = raciones;
@@ -673,16 +640,34 @@ function abrir(r) {
       ${(r.imagenes || []).map(s => { const webp = rutaWebP(s); return `<div class="marco grande"><div class="in"><img class="foto" src="${esc(webp || s)}" ${webp ? `data-fallback="${esc(s)}"` : ''} alt="${esc(r.titulo)}" loading="eager" decoding="async" fetchpriority="high"></div></div>`; }).join('')}
       ${r.descripcion ? `<p class="descripcion">${esc(r.descripcion)}</p>` : ''}
       ${secciones(r.ingredientes).length ? sec(secciones(r.ingredientes)[0].titulo) : ''}
-      ${r.raciones ? `<div class="escalador">Raciones <button id="menos" aria-label="Menos raciones">−</button><b id="n"></b><button id="mas" aria-label="Más raciones">+</button></div>` : ''}
+      ${r.raciones ? `<div class="escalador">Raciones <button id="menos" aria-label="Menos raciones">−</button><b id="n"></b><button id="mas" aria-label="Más raciones">+</button><button id="raciones-originales" class="texto" type="button">Originales</button></div>` : ''}
       <div id="ings"></div>
       ${sec('Elaboración')}
       ${pasosHTML(r.pasos)}
       ${r.notas ? sec('Notas') + `<div class="notas"><p>${esc(Array.isArray(r.notas)?r.notas.join('\n'):r.notas)}</p></div>` : ''}
+      <section class="notas-personales" aria-label="Notas personales">${sec('Mis notas')}<textarea id="nota-personal" rows="4" maxlength="10000" placeholder="Tus observaciones privadas sobre esta receta…"></textarea><div class="nota-acciones"><span id="nota-estado" aria-live="polite"></span><button id="nota-guardar" class="boton" type="button">Guardar nota</button><button id="nota-borrar" class="texto" type="button">Eliminar nota</button></div></section>
       <div class="zona-borrar"><button id="eliminar" class="peligro" type="button">Eliminar receta</button></div>
     </div>`;
   d.hidden = false; d.scrollTop = 0;
   document.body.classList.add('bloqueado');
   pintarIngredientes();
+  const campoNota = $('#nota-personal'), estadoNota = $('#nota-estado');
+  dbAll('notasPersonales').then(lista => {
+    const nota = lista.find(x => String(x.id) === String(r.id));
+    if (nota && campoNota && $('#detalle').contains(campoNota)) { campoNota.value = nota.texto; estadoNota.textContent = 'Nota guardada'; }
+  }).catch(() => { if (estadoNota) estadoNota.textContent = 'No se pudieron leer las notas locales'; });
+  $('#nota-guardar').onclick = async () => {
+    const texto = campoNota.value.trim();
+    try {
+      if (texto) await dbPut('notasPersonales', { id: String(r.id), texto, actualizado: new Date().toISOString() });
+      else await dbDelete('notasPersonales', String(r.id));
+      estadoNota.textContent = texto ? 'Nota guardada solo en este dispositivo' : 'Nota vacía';
+    } catch (e) { estadoNota.textContent = 'No se pudo guardar: ' + (e.message || 'error'); }
+  };
+  $('#nota-borrar').onclick = async () => {
+    try { await dbDelete('notasPersonales', String(r.id)); campoNota.value = ''; estadoNota.textContent = 'Nota eliminada de este dispositivo'; }
+    catch (e) { estadoNota.textContent = 'No se pudo eliminar la nota'; }
+  };
   // «Añadir a la compra» pasa a «Ver lista de compra · N» tras añadir; si cambian las raciones vuelve a ofrecer añadir (las cantidades cambian).
   const botonCompra = $('#anadir-compra');
   const reiniciarBotonCompra = () => { botonCompra.dataset.estado = ''; botonCompra.classList.remove('hecha'); botonCompra.removeAttribute('aria-label'); botonCompra.innerHTML = `${ICO.mas1}<span>Añadir a la compra</span>`; };
@@ -702,6 +687,7 @@ function abrir(r) {
   if (menos) {
     menos.onclick = () => { if (raciones > 1) { raciones--; pintarIngredientes(); reiniciarBotonCompra(); } };
     mas.onclick = () => { if (raciones < 40) { raciones++; pintarIngredientes(); reiniciarBotonCompra(); } };
+    $('#raciones-originales').onclick = () => { raciones = Number(r.raciones); pintarIngredientes(); reiniciarBotonCompra(); };
   }
   $('#cerrar').onclick = () => { location.hash = ''; };
   $('#editar').onclick=()=>editarReceta(r);
@@ -1104,15 +1090,6 @@ function editarReceta(r) {
   };
 }
 
-function claveIngredienteCompra(nombre, unidadCompra) {
-  // «diente» y «dientes» (o «hoja» y «hojas») son la misma unidad: si no, el mismo ingrediente quedaría repetido en la lista.
-  const u = String(unidadCompra || '').trim().toLocaleLowerCase('es');
-  return `${norm(String(nombre || '').trim())}::${PLU[u] || u}`;
-}
-function fuentesCompra(item) {
-  if (Array.isArray(item.origenes) && item.origenes.length) return item.origenes;
-  return [{ receta: item.receta || 'Manual', grupo: item.grupo || '', ref: '' }];
-}
 async function anadirCompra(r) {
   if (!r || !esRecetaExistente(r)) return 0;
   const factor=r.raciones ? (raciones || r.raciones)/r.raciones : 1;
@@ -1358,15 +1335,18 @@ async function importarJSON(e) {
     catch (errRespaldo) { throw new Error('No se importó nada porque no se pudo crear el respaldo automático previo: ' + (errRespaldo?.message || errRespaldo)); }
 
     const fechaImportacion = new Date().toISOString();
-    let resultado = { recetas: 0, compra: 0 };
-    await ejecutarTransaccion(['recetas', 'compra', 'meta'], 'readwrite', (tx, setResult) => {
+    let resultado = { recetas: 0, compra: 0, notasPersonales: 0 };
+    const notasEntrantes = Array.isArray(backup.notasPersonales) ? backup.notasPersonales.filter(n => n && n.id != null && typeof n.texto === 'string') : [];
+    await ejecutarTransaccion(['recetas', 'compra', 'meta', 'notasPersonales'], 'readwrite', (tx, setResult) => {
       const storeRecetas = tx.objectStore('recetas');
       const storeMeta = tx.objectStore('meta');
       const storeCompra = tx.objectStore('compra');
+      const storeNotas = tx.objectStore('notasPersonales');
       const reqCompra = storeCompra.getAll();
       let existentesCompra = [];
       const aplicar = () => {
         try {
+          for (const nota of notasEntrantes) { storeNotas.put({ id: String(nota.id), texto: nota.texto, actualizado: nota.actualizado || fechaImportacion }); resultado.notasPersonales++; }
           for (const r of cambios) {
             const id = String(r.id);
             const base = bases.get(id);
@@ -1414,7 +1394,7 @@ async function importarJSON(e) {
       const actualizada = recetas.find(x => String(x.id) === String(actual.id));
       if (actualizada) actual = actualizada;
     }
-    alert(`Importación terminada.\nRecetas restauradas: ${resultado.recetas}.\nProductos de compra añadidos: ${resultado.compra}.\nIDs ajenos omitidos: ${desconocidas.length}.\nNo se ha creado ni eliminado ninguna receta.`);
+    alert(`Importación terminada.\nRecetas restauradas: ${resultado.recetas}.\nProductos de compra añadidos: ${resultado.compra}.\nNotas personales restauradas: ${resultado.notasPersonales}.\nIDs ajenos omitidos: ${desconocidas.length}.\nNo se ha creado ni eliminado ninguna receta.`);
   } catch (err) {
     console.error('Recueil: importación cancelada o fallida.', err);
     alert('No se pudo importar la copia: ' + (err?.message || err));

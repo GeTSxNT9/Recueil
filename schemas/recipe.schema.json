@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recueil.local/schemas/recipe.schema.json",
+  "title": "Recueil recipe",
+  "type": "object",
+  "required": [
+    "id",
+    "titulo",
+    "volumen",
+    "ingredientes",
+    "pasos"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "volumen": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "etiquetas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "alergenos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "descripcion": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string"
+    },
+    "raciones": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "racionesEstimadas": {
+      "type": "boolean"
+    },
+    "racionesCalculadas": {
+      "type": "boolean"
+    },
+    "ingredientes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cantidad": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unidad": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "texto": {
+            "type": "string"
+          },
+          "grupo": {
+            "type": "string"
+          },
+          "nota": {
+            "type": "string"
+          },
+          "gusto": {
+            "type": "boolean"
+          },
+          "estimada": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "pasos": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "grupo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "grupo"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "notas": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "imagen": {
+      "type": "string"
+    },
+    "imagenes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

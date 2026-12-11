@@ -1,0 +1,107 @@
+/* Menú «···» de la ficha (clases propias: no dependen de las reglas antiguas de .mas) */
+.menu-ficha{position:relative}
+.menu-ficha summary{list-style:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;cursor:pointer;color:var(--acento);transition:background .2s}
+.menu-ficha summary::-webkit-details-marker{display:none}
+.menu-ficha summary:hover,.menu-ficha[open] summary{background:color-mix(in srgb,var(--acento) 10%,transparent)}
+.menu-ficha-lista{position:absolute;right:0;top:calc(100% + .3rem);z-index:6;min-width:14rem;display:flex;flex-direction:column;padding:.35rem;background:var(--superficie);border:1px solid var(--linea);box-shadow:var(--sombra-alta);animation:aparece .18s var(--ease)}
+.menu-ficha-lista button{width:100%;padding:.65rem .8rem;background:none;border:0;color:var(--texto);font:500 .95rem/1.3 var(--sans);text-align:left;cursor:pointer}
+.menu-ficha-lista button:hover{background:var(--superficie-2)}
+/* Lista de la compra en móvil: nombre en la primera línea; cantidad, unidad y botones juntos en la segunda. */
+@media(max-width:560px){
+  .compra-fila{grid-template-columns:1.3rem minmax(0,1fr) auto;column-gap:.5rem;row-gap:.15rem;padding:.4rem 0}
+  .compra-fila-contenido{display:contents}
+  .compra-fila-check{grid-column:1;grid-row:1/3;padding-top:.3rem}
+  .compra-editar-nombre{grid-column:2/4;grid-row:1;padding:.1rem 0}
+  .compra-cantidades{grid-column:2;grid-row:2;gap:.35rem}
+  .compra-cantidades label{font-size:.66rem;gap:.1rem}
+  .compra-cantidades input{padding:.25rem .45rem}
+  .compra-fila-acciones{grid-column:3;grid-row:2;align-self:end;justify-content:flex-end}
+  .compra-fila-contenido>small{grid-column:2/4;grid-row:3}
+}
+
+/* ===== Identidad Recueil · refinamiento Apple ===== */
+:root{--r-sm:10px;--r-md:14px;--r-lg:20px}
+.intro h1.marca{margin:.25rem 0 1.15rem;line-height:1;text-align:center}
+.marca button{
+  padding:.2rem .02em .62rem;
+  color:var(--texto);
+  font:500 clamp(2.45rem,10vw,3.55rem)/.98 ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;
+  letter-spacing:-.065em;text-transform:none;font-kerning:normal;
+}
+.marca button::after{width:1.8rem;height:1.5px;border-radius:2px;background:var(--acento);opacity:.9}
+.marca button:active{opacity:.72;transform:scale(.985)}
+.tabbar{border:1px solid var(--linea);border-radius:22px;padding:.48rem .35rem;}
+.tabbar button{gap:.28rem;min-width:5rem;padding:.3rem .7rem;border-radius:13px;font-weight:550;transition:color .2s,background .2s,transform .2s}
+.tabbar button.on{background:color-mix(in srgb,var(--acento) 10%,transparent)}
+.tabbar button:active{transform:scale(.96)}
+.tabbar svg{width:23px;height:23px;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.tabbar .badge{border:2px solid var(--superficie)}
+/* Superficies principales: radios suaves y consistentes, sin alterar la paleta. */
+#buscar,.tarjeta,.hoja-filtros,.tabbar,.boton,.vista,.vista button,.chips button,
+.mas-menu,.menu-ficha-lista,.accion,.aj-fila,.todas-barra,.escalador button,
+.ingredientes input,.lista-cats .p,.compra-nuevo,.historial-actual,.historial-comparacion,
+.historial-valores>div,.editor-dialog,.detalle .marco{border-radius:var(--r-md)}
+#buscar{border:1px solid var(--linea);background-color:var(--superficie);}
+.tarjeta{border:1px solid var(--linea);}
+.hoja-filtros{border:1px solid var(--linea)}
+.boton,.texto,.accion,.aj-fila,.todas-barra{transition:background .2s,color .2s,transform .2s,border-color .2s}
+.aj-fila{border-radius:12px}
+.vista{border-radius:12px}
+.vista button{border-radius:9px}
+.chips button{border-radius:999px}
+.mas-menu,.menu-ficha-lista{border-radius:14px}
+.accion{border:1px solid var(--linea)}
+:root[data-tema="oscuro"] .tabbar{background:color-mix(in srgb,var(--superficie) 88%,transparent)}
+:root[data-tema="oscuro"] #buscar{border-color:var(--linea)}
+/* Tratamiento común de pictogramas SVG lineales en acciones y controles. */
+button svg[fill="none"]{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.texto{border-radius:9px}
+:focus-visible{border-radius:6px}
+
+/* ===== Identidad Recueil: logotipo, iconografía y pantalla de entrada (según la hoja de diseño) ===== */
+.marca button{padding:.15rem 0 .3rem;line-height:0}
+.marca button::after{display:none}
+.marca button svg{display:block;width:clamp(9.5rem,46vw,12.5rem);height:auto;margin:0 auto;color:var(--texto)}
+.tabbar svg{fill:none;stroke:none}
+#splash{display:none}
+.intro-anim #splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:var(--fondo);pointer-events:none;animation:splash-out .32s .95s ease-in forwards}
+#splash svg{width:min(66vw,16rem);height:auto;color:var(--texto);animation:splash-in .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes splash-in{0%{opacity:0;transform:translateY(8px) scale(.97);clip-path:inset(0 100% 0 0)}35%{opacity:1}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes splash-out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash{display:none!important}}
+@media print{#splash{display:none!important}}
+
+/* Diálogos «Datos y sincronización» y «Sincronización con GitHub»: filas con título y explicación corta, sin bloques de texto largos. */
+.datos-lista{display:grid;gap:.5rem;margin:.25rem 0 1rem}
+.datos-fila{display:grid;gap:.15rem;width:100%;padding:.75rem 1rem;text-align:left;background:var(--superficie-2);color:var(--texto);border-radius:12px;transition:background .2s,transform .2s}
+.datos-fila:active{transform:scale(.99)}
+.datos-fila b{font-size:.95rem;font-weight:600;line-height:1.3}
+.datos-fila small{font-size:.78rem;font-weight:400;line-height:1.4;color:var(--suave)}
+.datos-fila:disabled{opacity:.5}
+.datos-dialog .compra-intro,.gh-dialog .compra-intro{margin:.1rem 0 .9rem}
+.datos-dialog .dlg-texto{margin:.2rem 0 .8rem;font-size:.8rem;text-align:center}
+.datos-dialog .aviso-referencia-antigua{margin:.5rem 0;font-size:.78rem;line-height:1.45;text-align:left}
+.datos-resumen{text-align:center;font-size:.85rem;color:var(--suave);margin:.1rem 0 .8rem}
+.fila-historial-acciones{flex-wrap:wrap}
+.fila-historial-acciones button{flex:1 1 auto;white-space:normal;line-height:1.25}
+.gh-dialog .gh-ayuda{margin:.4rem 0;font-size:.85rem}
+.gh-dialog .gh-ayuda p{margin:.5rem 0;font-size:.8rem;line-height:1.5;text-align:left;color:var(--suave)}
+.gh-dialog .gh-ayuda ol{font-size:.8rem;line-height:1.5}
+.gh-dialog .gh-estado{border-radius:12px}
+.gh-dialog .datos-acciones{margin:.6rem 0}
+
+
+/* Recueil 2.0 · notas privadas y buscador por disponibilidad */
+.notas-personales textarea { width:100%; min-height:110px; box-sizing:border-box; resize:vertical; border:1px solid var(--linea, #ddd); border-radius:12px; padding:12px; background:var(--superficie, #fff); color:inherit; font:inherit; }
+.nota-acciones { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:10px; }
+.nota-acciones span { flex:1; font-size:.82rem; opacity:.72; }
+#abrir-ingredientes { display:block; margin:10px auto 0; }
+.ingredientes-busqueda { display:flex; gap:8px; }
+.ingredientes-busqueda input { min-width:0; flex:1; }
+.resultado-ingredientes { border-bottom:1px solid var(--linea, #ddd); padding:12px 0; }
+.resultado-ingredientes button { border:0; background:none; color:inherit; text-align:left; font:inherit; padding:0; cursor:pointer; }
+.resultado-ingredientes p,.resultado-ingredientes small { display:block; margin:5px 0 0; opacity:.78; font-size:.88rem; }
+.resultado-ingredientes button span { display:inline-block; margin-left:6px; font-size:.78rem; }
+
+.resultado-ingredientes img.thumb { width:48px; height:48px; object-fit:cover; border-radius:8px; vertical-align:middle; margin-right:9px; }
+.resultado-ingredientes button { display:flex; align-items:center; flex-wrap:wrap; gap:4px; }

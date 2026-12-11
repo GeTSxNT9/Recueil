@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recueil volumes",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "n",
+      "nombre"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "nombre": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": true
+  }
+}

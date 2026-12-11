@@ -1,0 +1,131 @@
+/* Editor visual de recetas */
+.editor-overlay{position:fixed;inset:0;z-index:100;background:rgba(15,18,22,.58);display:flex;align-items:center;justify-content:center;padding:clamp(.5rem,2vw,1.5rem);backdrop-filter:blur(8px)}
+.editor-dialog{width:min(980px,100%);max-height:94dvh;overflow:auto;background:var(--fondo);color:var(--texto);border:1px solid var(--linea);box-shadow:0 24px 80px rgba(0,0,0,.24)}
+.editor-header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:1rem;padding:1.35rem clamp(1rem,3vw,2rem);background:var(--fondo);border-bottom:1px solid var(--linea)}
+.editor-kicker{font-size:.65rem;letter-spacing:.2em;color:var(--acento);font-weight:700}.editor-header h2{margin:.35rem 0;font:600 1.65rem/1.1 var(--sans)}.editor-header p{margin:0;color:var(--suave);font-size:.82rem;line-height:1.5}.editor-close{border:1px solid var(--linea);width:2.5rem;height:2.5rem;font-size:1.5rem;color:var(--texto);flex:none}
+.editor-form{padding:0 clamp(1rem,3vw,2rem) 1.5rem}.editor-section{padding:1.4rem 0;border-bottom:1px solid var(--linea)}.editor-section h3{margin:0;font:700 .78rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase}.editor-section-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.editor-help{color:var(--suave);font-size:.78rem;margin:.5rem 0 1rem}.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1rem;margin-top:1rem}.editor-wide{grid-column:1/-1}.editor-field{display:block;color:var(--suave);font-size:.68rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase}.editor-field input,.editor-field textarea{display:block;width:100%;margin-top:.35rem;padding:.65rem .7rem;border:1px solid var(--linea);border-radius:0;background:transparent;color:var(--texto);font:400 .9rem/1.45 var(--sans);letter-spacing:0;text-transform:none;resize:vertical}.editor-field input:focus,.editor-field textarea:focus{outline:2px solid color-mix(in srgb,var(--acento) 45%,transparent);outline-offset:1px}.editor-add,.editor-item-head button{border:1px solid var(--linea);padding:.45rem .65rem;background:transparent;color:var(--texto);font:600 .72rem var(--sans)}.editor-add:hover,.editor-item-head button:hover{border-color:var(--acento);color:var(--acento)}.editor-item{padding:1rem;margin-top:.85rem;border:1px solid var(--linea);background:color-mix(in srgb,var(--fondo) 94%,var(--texto))}.editor-item-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.3rem}.editor-item-head b{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}.editor-item-head div{display:flex;gap:.3rem}.editor-check{display:flex;align-items:center;gap:.4rem;color:var(--suave);font-size:.78rem}.editor-actions{display:flex;gap:.4rem;flex-wrap:wrap}.editor-empty{padding:.8rem;color:var(--suave);font-size:.85rem}.editor-footer{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0 0;background:var(--fondo)}.editor-footer>span{font-size:.72rem;color:var(--suave)}.editor-footer>div{display:flex;gap:.5rem}.editor-cancel,.editor-save{padding:.7rem 1rem;border:1px solid var(--linea);font:600 .75rem var(--sans)}.editor-cancel{background:transparent;color:var(--texto)}.editor-save{background:var(--texto);color:var(--fondo);border-color:var(--texto)}.editor-save:disabled{opacity:.55}
+@media(max-width:600px){.editor-overlay{padding:0;align-items:stretch}.editor-dialog{max-height:100dvh;border:0;width:100%}.editor-grid{grid-template-columns:1fr}.editor-wide{grid-column:auto}.editor-footer{align-items:flex-start;flex-direction:column}.editor-footer>div{width:100%}.editor-footer button{flex:1}.editor-header h2{font-size:1.35rem}}
+
+/* Historial avanzado: comparación y restauración segura */
+.historial-dialog{width:min(760px,100%);max-height:min(88dvh,900px);}
+.historial-intro{margin:.25rem 0 1rem;color:var(--suave);font-size:.82rem;line-height:1.55;}
+.historial-actual{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;border:1px solid var(--linea);background:color-mix(in srgb,var(--fondo) 92%,var(--texto));margin-bottom:.8rem;}
+.historial-actual>div{display:grid;gap:.2rem}.historial-actual strong{font-size:.95rem}.historial-actual small,.fila-historial-info small{color:var(--suave);font-size:.75rem;}
+.historial-kicker{display:block;color:var(--suave);font-size:.62rem;font-weight:700;letter-spacing:.14em;}
+.historial-badge,.historial-total{border:1px solid var(--linea);padding:.35rem .55rem;font-size:.68rem;white-space:nowrap;}
+.fila-historial-avanzada{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--linea);}
+.fila-historial-info{display:grid;gap:.2rem;min-width:0}.fila-historial-info strong{font-size:.85rem;font-weight:600;}
+.fila-historial-acciones{display:flex;gap:.35rem;flex:none}.fila-historial-acciones button{border:1px solid var(--linea);padding:.45rem .6rem;font-size:.72rem;}
+.historial-comparacion{margin-top:1.2rem;padding:1rem;border:1px solid var(--linea);background:color-mix(in srgb,var(--fondo) 96%,var(--texto));}
+.historial-comparacion-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.8rem;}.historial-comparacion-head h4{margin:.3rem 0;font-size:.95rem}.historial-comparacion-head p{margin:0;color:var(--suave);font-size:.75rem;}
+.historial-cambios{display:grid;gap:.65rem}.historial-cambio{padding:.75rem 0;border-top:1px solid var(--linea)}.historial-cambio>strong{display:block;font-size:.78rem;margin-bottom:.5rem;overflow-wrap:anywhere;}
+.historial-valores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.historial-valores>div{min-width:0;padding:.6rem;border:1px solid var(--linea);background:var(--fondo);}.historial-valores small{font-size:.65rem;color:var(--suave);font-weight:700;letter-spacing:.08em;text-transform:uppercase;}.historial-valores p{margin:.35rem 0 0;font-size:.76rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:12rem;overflow:auto;}
+.historial-mas{font-size:.72rem;color:var(--suave);}.historial-comparacion .dlg-texto{margin:.2rem 0;font-size:.82rem;color:var(--suave);}
+@media(max-width:560px){.historial-dialog{max-height:100dvh}.fila-historial-avanzada{align-items:flex-start;flex-direction:column}.fila-historial-acciones{width:100%}.fila-historial-acciones button{flex:1}.historial-valores{grid-template-columns:1fr}.historial-comparacion{padding:.75rem}.historial-actual{align-items:flex-start}}
+
+/* Lista de compra ampliada y adaptable */
+.compra-dialog{width:min(820px,100%);max-height:min(90dvh,960px)}
+.compra-intro{margin:.25rem 0 1rem;color:var(--suave);font-size:.8rem;line-height:1.5}
+.compra-fila{display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;gap:.6rem;align-items:start;padding:.5rem 0;border-bottom:1px solid var(--linea)}
+.compra-fila-check{padding-top:.4rem}.compra-fila-check input{width:1.05rem;height:1.05rem;accent-color:var(--texto)}
+.compra-fila-contenido{min-width:0;display:grid;gap:.22rem}.compra-editar-nombre{width:100%;border:0;border-bottom:1px solid transparent;padding:.25rem 0;background:transparent;color:var(--texto);font:600 .88rem var(--sans)}.compra-editar-nombre:focus{outline:0;border-bottom-color:var(--acento)}
+.compra-cantidades{display:grid;grid-template-columns:minmax(5rem,.7fr) minmax(5rem,1fr);gap:.4rem}.compra-cantidades label,.compra-nuevo-grid label{display:grid;gap:.2rem;color:var(--suave);font-size:.62rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}.compra-cantidades input,.compra-nuevo-grid input{width:100%;min-width:0;padding:.4rem .5rem;border:1px solid var(--linea);background:transparent;color:var(--texto);font:400 .78rem var(--sans);letter-spacing:0;text-transform:none}.compra-fila-contenido small{color:var(--suave);font-size:.68rem;line-height:1.4;overflow-wrap:anywhere}.compra-fila.esta-comprado .compra-editar-nombre{text-decoration:line-through;opacity:.65}.compra-fila-acciones{display:flex;gap:.2rem}.compra-fila-acciones button{width:1.8rem;height:1.8rem;border:1px solid var(--linea);background:transparent;color:var(--texto);font-size:.85rem}.compra-fila-acciones button:disabled{opacity:.25;cursor:default}
+.compra-nuevo{margin-top:1.2rem;padding:1rem;border:1px solid var(--linea)}.compra-nuevo h4{margin:0 0 .7rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}.compra-nuevo-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.6rem}.compra-nuevo>.boton{margin-top:.7rem}.compra-herramientas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--linea)}.compra-herramientas button{font-size:.75rem}
+@media(max-width:560px){.compra-dialog{max-height:100dvh}.compra-fila{grid-template-columns:1.3rem minmax(0,1fr)}.compra-nuevo-grid{grid-template-columns:1fr 1fr}.compra-nuevo-grid label:first-child{grid-column:1/-1}}
+@media print{.compra-overlay .compra-fila{padding:.25rem 0!important}.compra-overlay .compra-fila-contenido{gap:0!important}.compra-overlay .compra-cantidades{display:flex!important;gap:.5rem!important}.compra-overlay .compra-cantidades label{font-size:0!important;gap:0!important}.compra-overlay .compra-cantidades input{width:6rem!important;padding:0!important;font-size:.85rem!important}}
+@media print{body.compra-abierta .top,body.compra-abierta main,body.compra-abierta .detalle{display:none!important}.compra-overlay{position:static!important;display:block!important;background:white!important;color:black!important}.compra-overlay .velo,.compra-overlay .pie-filtros,.compra-overlay .compra-nuevo,.compra-overlay .compra-herramientas,.compra-fila-acciones{display:none!important}.compra-overlay .hoja-filtros{position:static!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:white!important;color:black!important}.compra-overlay .compra-fila{break-inside:avoid}.compra-overlay input{border:0!important;color:black!important}.compra-overlay .compra-fila-contenido small{color:#444!important}}
+
+/* Accesibilidad y preparación de impresión */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.editor-abierto{overflow:hidden}
+.editor-dialog{overscroll-behavior:contain}
+.editor-item-head button:focus-visible,.editor-add:focus-visible,.editor-save:focus-visible,.editor-cancel:focus-visible{outline-offset:2px}
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .detalle{background:#fff!important;color:#111!important}
+  .detalle .ficha{max-width:none!important;padding:0!important;font-size:11pt!important}
+  .detalle .marco{border:0!important;padding:0!important;break-inside:avoid}
+  .detalle .foto{max-height:105mm!important;object-fit:contain!important}
+  .detalle .ingredientes li,.detalle .pasos li,.detalle .notas{break-inside:avoid}
+  .detalle .ingredientes{columns:2}
+  .detalle .pasos li{padding:.65rem 0!important;line-height:1.45!important}
+  .detalle .sec{margin:1.2rem 0 .6rem!important}
+  .detalle .ingredientes input{display:none!important}
+  .detalle .ingredientes label{padding:.2rem 0!important}
+  .editor-overlay,.panel:not(.compra-overlay){display:none!important}
+}
+@media(max-width:600px){
+  .editor-dialog{overscroll-behavior:contain}
+}
+
+
+/* Modo cocina: controles de pasos y progreso, sin alterar la ficha en modo normal. */
+.paso-check{display:none}
+.paso-check input{width:1.15rem;height:1.15rem;accent-color:var(--acento);cursor:pointer}
+.progreso-cocina{display:none;margin:1.25rem 0 1.75rem;padding:1rem;border:1px solid var(--linea);background:color-mix(in srgb,var(--fondo) 92%,var(--texto))}
+.progreso-cocina-texto{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.65rem}
+.progreso-cocina-texto strong{font-size:.82rem}
+.progreso-cocina-texto span{font-size:.68rem;color:var(--suave);letter-spacing:.08em;text-transform:uppercase}
+.progreso-cocina progress{display:block;width:100%;height:.55rem;accent-color:var(--acento)}
+.modo-cocina .progreso-cocina{display:block}
+.modo-cocina .pasos li{grid-template-columns:2rem 3.1rem minmax(0,1fr);align-items:start;gap:.25rem}
+.modo-cocina .paso-check{display:flex;align-items:center;justify-content:center;min-height:2.2rem}
+.modo-cocina .pasos li:has(.paso-check input:checked) .paso-text{color:var(--suave);text-decoration:line-through;text-decoration-thickness:1px}
+.modo-cocina .pasos li:has(.paso-check input:checked)::before{opacity:.45}
+.modo-cocina .pasos li{padding:1.1rem 0}
+@media print{
+  .paso-check,.progreso-cocina{display:none!important}
+  .modo-cocina .pasos li{grid-template-columns:3.4rem 1fr}
+}
+
+/* Datos, sincronización y restauración del original */
+.datos-overlay{z-index:45}
+.datos-resumen{font-size:.9rem;margin:.25rem 0 1rem}
+.datos-acciones{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin:1rem 0}
+.datos-dialog .fila-historial-avanzada{margin-bottom:.5rem}
+.historial-original{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1rem;margin:.75rem 0;padding:.65rem .9rem;border:1px solid var(--linea)}
+.historial-original small{font-size:.8rem;color:var(--suave)}
+@media print{.datos-overlay{display:none!important}}
+#datos-detalle:empty{display:none}
+.top #tema{white-space:nowrap;flex:none}
+.acciones-top button{white-space:nowrap}
+
+/* Actualización 09: avisos legibles y barra de ficha adaptable. */
+.barra{flex-wrap:wrap;align-items:center;gap:.25rem .9rem}
+.aviso-referencia-antigua{margin:.75rem 0 1rem;padding:.8rem 1rem;border:1px solid var(--linea);color:var(--texto);background:var(--acento-fondo);font-size:.82rem;line-height:1.55}
+.datos-dialog button:disabled{opacity:.45;cursor:not-allowed}
+.datos-dialog select{max-width:100%;padding:.45rem .6rem;border:1px solid var(--linea);background:var(--fondo);color:var(--texto);font:inherit}
+@media(max-width:560px){.barra{justify-content:flex-start}.barra .texto{font-size:.64rem;letter-spacing:.08em}}
+
+/* ===== Ajustes de diseño sobre diálogos, editor, historial y lista de la compra ===== */
+.editor-overlay{background:rgba(0,0,0,.4);backdrop-filter:blur(8px)}
+.editor-dialog,.historial-dialog,.compra-dialog,.datos-dialog,.gh-dialog{background:var(--superficie);border:0;border-radius:0;box-shadow:var(--sombra-alta)}
+.editor-header,.editor-footer{background:var(--superficie)}
+.editor-header{border-bottom:1px solid var(--linea)}
+.editor-kicker,.historial-kicker{font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.editor-header h2{font-weight:700;letter-spacing:-.02em}
+.editor-close{border:0;border-radius:0;background:var(--superficie-2);font-size:1.3rem}
+.editor-section h3{font:700 1.05rem/1.3 var(--sans);letter-spacing:-.01em;text-transform:none}
+.editor-field,.compra-cantidades label,.compra-nuevo-grid label{letter-spacing:.02em;text-transform:none;font-weight:600;font-size:.78rem}
+.editor-field input,.editor-field textarea,.compra-nuevo input,.compra-cantidades input,.datos-dialog select{border:0;border-radius:0;background:var(--superficie-2);color:var(--texto)}
+.editor-item,.compra-nuevo,.historial-actual,.historial-comparacion,.historial-original,.progreso-cocina,.aviso-referencia-antigua{border:0;border-radius:0;background:var(--fondo)}
+.editor-add,.editor-item-head button,.fila-historial-acciones button,.editor-cancel{border:0;border-radius:0;background:var(--superficie-2);color:var(--texto)}
+.editor-save{border:0;border-radius:0;background:var(--acento);color:var(--acento-texto)}
+.editor-cancel,.editor-save{padding:.7rem 1.2rem}
+.editor-add:hover,.editor-item-head button:hover{color:var(--acento)}
+.historial-badge,.historial-total{border:0;border-radius:0;background:var(--superficie-2)}
+.historial-valores>div{border:0;border-radius:0;background:var(--superficie)}
+.compra-fila-check input{accent-color:var(--acento)}
+.compra-editar-nombre{color:var(--texto)}
+.barra{flex-wrap:nowrap;justify-content:flex-start}
+.barra .texto{flex:none}
+.aviso-referencia-antigua{padding:.8rem 1rem;margin:.75rem 0 1rem;font-size:.84rem;line-height:1.55}
+.progreso-cocina progress{accent-color:var(--acento)}
+.paso-check input{accent-color:var(--acento)}
+.modo-cocina .pasos li{grid-template-columns:2.4rem 2rem minmax(0,1fr);gap:.4rem}
+.modo-cocina .pasos li::before{grid-column:1}
+.modo-cocina .paso-check{grid-column:2}
+.modo-cocina .paso-text{grid-column:3}
+.modo-cocina .pasos li:has(.paso-check input:checked) .paso-text{color:var(--suave)}
+
