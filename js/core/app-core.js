@@ -6,7 +6,9 @@ document.documentElement.style.touchAction = 'pan-x pan-y';
 
 import { $, esc, rutaWebP, norm, cap, es, leer, guardar } from './app-utils.js';
 import { abrirDB, ejecutarTransaccion, dbAll, dbPut, dbDelete, configurarAlCambiarCompra } from '../data/database.js';
-import { normalizarIngrediente, ingredientesDe, compararDisponibilidad } from '../recipes/ingredient-search.js';
+import { normalizarIngrediente, compararDisponibilidad, catalogoIngredientes, buscarIngredientes } from '../recipes/ingredient-search.js';
+import { escalarCantidad, formatearCantidad } from '../recipes/quantities.js';
+import { construirIndiceEnlaces, recetaEnlazada, desgloseSubreceta, gramosIngrediente } from '../recipes/recipe-links.js';
 import { claveIngredienteCompra, fuentesCompra } from '../shopping/shopping-engine.js';
 configurarAlCambiarCompra(programarBadgeCompra);
 
@@ -319,9 +321,7 @@ function ordenadas(l) {
 const esVolumenRestaurantes = r => /^0(?:0)?(?:\.|$)/.test(String(r.volumen ?? ''));
 const tarjeta = r => {
   const restaurante = esVolumenRestaurantes(r);
-  return `<a class="tarjeta" href="#${esc(r.id)}">${marco(r)}
-    ${selloFicha(r)}
-    <h2>${esc(r.titulo)}</h2>${!restaurante && r.tipo ? `<p class="meta">${esc(r.tipo)}</p>` : ''}</a>`;
+  return `<a class="tarjeta" href="#${esc(r.id)}">${marco(r)}<div class="tc-texto">${selloFicha(r)}<h2>${esc(r.titulo)}</h2>${!restaurante && r.tipo ? `<p class="meta">${esc(r.tipo)}</p>` : ''}</div></a>`;
 };
 const fila = r => {
   const restaurante = esVolumenRestaurantes(r);
@@ -342,9 +342,10 @@ function nivelVisible() {
   return busqueda.trim() ? 'recetas' : nivel;
 }
 const portadasDe = lista => [...new Set([...lista].sort((a, b) => es(a.titulo, b.titulo)).map(r => r.imagen).filter(Boolean))].slice(0, 8);
+// El título va sobre la foto, así que todas las tarjetas miden lo mismo aunque un título sea más largo que otro.
 const tarjetaFiltro = (nav, valor, titulo, meta, lista) =>
   `<button type="button" class="tarjeta tarjeta-filtro" data-nav="${nav}" data-v="${esc(valor)}" data-portadas="${esc(JSON.stringify(portadasDe(lista)))}" aria-label="${esc(titulo + ', ' + meta)}">` +
-  `<div class="marco"><div class="in"><div class="ph">${esc(titulo)}</div></div></div><h2>${esc(titulo)}</h2><p class="meta">${esc(meta)}</p></button>`;
+  `<div class="marco"><div class="in"><div class="ph"></div></div></div><span class="tf-texto"><span class="tf-titulo">${esc(titulo)}</span><span class="tf-meta">${esc(meta)}</span></span></button>`;
 // La portada de cada tarjeta es la primera fotografía que cargue de las recetas del grupo (si ninguna carga, se queda el marcador con el nombre).
 function cargarPortadas() {
   document.querySelectorAll('#rejilla .tarjeta-filtro').forEach(el => {
@@ -389,7 +390,7 @@ function pintarNav(nv) {
   }
   nav.hidden = !titulo;
   nav.innerHTML = titulo
-    ? `${atras ? `<button type="button" class="texto atras" data-nav="atras">‹ ${esc(atras)}</button>` : ''}<h2 class="titulo-nivel" tabindex="-1">${esc(titulo)}</h2>${sub ? `<p class="sub-nivel">${esc(sub)}</p>` : ''}`
+    ? `<div class="nav-fila">${atras ? `<button type="button" class="btn-circ atras" data-nav="atras" aria-label="Volver a ${esc(atras)}" title="Volver a ${esc(atras)}">${ICO.atras}</button>` : '<span class="nav-hueco"></span>'}<h2 class="titulo-nivel" tabindex="-1">${esc(titulo)}</h2><span class="nav-hueco"></span></div>${sub ? `<p class="sub-nivel">${esc(sub)}</p>` : ''}`
     : '';
 }
 function pintarRejilla() {
@@ -441,26 +442,119 @@ function pintarFiltros() {
 }
 $('#buscar').oninput = e => { busqueda = e.target.value; pintarFiltros(); pintarRejilla(); };
 
-// Buscador culinario local: compara ingredientes estructurados, sin enviar datos fuera del dispositivo.
+// Buscador culinario local: escribes lo que tienes, eliges las variantes del catálogo (pollo → pechuga de pollo, caldo de pollo…)
+// y se comparan con los ingredientes estructurados de las recetas, sin enviar datos fuera del dispositivo.
+let despensa = new Map();   // ingredientes elegidos (clave → etiqueta); se conservan mientras la aplicación esté abierta
 function abrirBuscadorIngredientes() {
-  const overlay = document.createElement('div'); overlay.className = 'panel'; overlay.style.zIndex = '60';
-  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros" role="dialog" aria-modal="true" aria-label="Qué puedo cocinar"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>¿Qué puedo cocinar?</h3><i></i></div><p>Introduce los ingredientes que tienes. La comparación se realiza localmente con el catálogo.</p><div class="ingredientes-busqueda"><input id="disp-input" list="disp-sugerencias" placeholder="Ej. arroz, pollo, cebolla" autocomplete="off"><datalist id="disp-sugerencias">${[...new Set(recetas.flatMap(r => ingredientesDe(r).map(i => i.nombre)))].sort(es).map(n => `<option value="${esc(n)}">`).join('')}</datalist><button id="disp-add" class="boton" type="button">Añadir</button></div><div id="disp-chips" class="chips"></div><div class="nota-acciones"><button id="disp-clear" class="texto" type="button">Limpiar selección</button></div><div id="disp-results" aria-live="polite"></div></div><div class="pie-filtros"><button id="disp-close" class="texto" type="button">Cerrar</button></div></section>`;
+  const catalogo = catalogoIngredientes(recetas);
+  const frecuentes = [...catalogo].sort((a, b) => b.n - a.n || a.etiqueta.localeCompare(b.etiqueta, 'es')).slice(0, 14);
+  const MAX_SUG = 20, PASO = 12;
+  let mostrar = PASO;
+  const overlay = document.createElement('div'); overlay.className = 'panel cocinar-overlay'; overlay.style.zIndex = '60';
+  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros hoja-cocinar" role="dialog" aria-modal="true" aria-label="¿Qué puedo cocinar?">
+    <div class="cuerpo-filtros">
+      <div class="sec"><i></i><h3>¿Qué puedo cocinar?</h3><i></i></div>
+      <p class="cocinar-ayuda">Escribe un ingrediente y elige las opciones que tengas. Todo se calcula en tu dispositivo.</p>
+      <input id="disp-input" class="cocinar-input" type="search" enterkeyhint="done" placeholder="Ej. pollo, tomate, arroz…" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Ingrediente que tienes">
+      <div id="disp-sug" class="cocinar-bloque" aria-live="polite"></div>
+      <div id="disp-sel" class="cocinar-bloque cocinar-sel"></div>
+      <div id="disp-results" aria-live="polite"></div>
+    </div>
+    <div class="pie-filtros"><button id="disp-close" class="boton solido" type="button">Cerrar</button></div>
+  </section>`;
   document.body.append(overlay); document.body.classList.add('bloqueado');
-  const input=overlay.querySelector('#disp-input'), chips=overlay.querySelector('#disp-chips'), results=overlay.querySelector('#disp-results'), selected=new Map();
-  const render=()=>{
-    chips.innerHTML=[...selected.values()].map(v=>`<button class="chip" type="button" data-remove="${esc(v)}">${esc(v)} ×</button>`).join('');
-    const set=new Set([...selected.values()].map(normalizarIngrediente));
-    if (!set.size) { results.innerHTML='<p class="vacio">Añade ingredientes para ver las recetas compatibles.</p>'; return; }
-    const ranked=recetas.map(r=>({r,...compararDisponibilidad(r,set)})).sort((a,b)=>Number(!(a.evaluables>0&&a.pendientes===0))-Number(!(b.evaluables>0&&b.pendientes===0)) || b.porcentaje-a.porcentaje || a.pendientes-b.pendientes || es(a.r.titulo,b.r.titulo));
-    results.innerHTML=ranked.map(x=>`<article class="resultado-ingredientes"><button type="button" data-open="${esc(x.r.id)}">${x.r.imagen?`<img class="thumb" src="${esc(rutaWebP(x.r.imagen)||x.r.imagen)}" ${rutaWebP(x.r.imagen)?`data-fallback="${esc(x.r.imagen)}"`:''} alt="" loading="lazy">`:''}<b>${esc(x.r.titulo)}</b> · ${x.porcentaje}% ${x.evaluables>0&&x.pendientes===0?'<span>Se puede cocinar directamente</span>':''}</button><p>Disponibles: ${esc(x.estan.join(', ') || '—')}</p><p>Faltan: ${esc(x.faltan.join(', ') || 'ninguno')}</p><small>${x.pendientes} ingredientes pendientes</small></article>`).join('');
+  const input = overlay.querySelector('#disp-input'), sug = overlay.querySelector('#disp-sug'), sel = overlay.querySelector('#disp-sel'), results = overlay.querySelector('#disp-results');
+  let sugeridos = [];
+  const chipSug = e => `<button type="button" class="chip-sug" data-clave="${esc(e.clave)}" title="${esc(e.nombre)} · ${e.n} ${e.n === 1 ? 'receta' : 'recetas'}">${esc(e.etiqueta)}<small>${e.n}</small></button>`;
+  const renderSug = () => {
+    const q = input.value.trim(), ya = new Set(despensa.keys());
+    if (!q) {
+      sugeridos = frecuentes.filter(e => !ya.has(e.clave));
+      sug.innerHTML = sugeridos.length ? `<p class="cocinar-etq">Más usados</p><div class="cocinar-chips">${sugeridos.map(chipSug).join('')}</div>` : '';
+      return;
+    }
+    const todos = buscarIngredientes(catalogo, q, { excluir: ya });
+    sugeridos = todos.slice(0, MAX_SUG);
+    if (!todos.length) { sug.innerHTML = `<p class="cocinar-etq">No hay ingredientes con «${esc(q)}». Prueba con otra palabra.</p>`; return; }
+    const masBoton = todos.length > 1 && todos.length <= 30 ? `<button type="button" class="texto" data-todas>Añadir las ${todos.length}</button>` : '';
+    sug.innerHTML = `<div class="cocinar-cabecera"><p class="cocinar-etq">${todos.length} ${todos.length === 1 ? 'opción' : 'opciones'} con «${esc(q)}»</p>${masBoton}</div>` +
+      `<div class="cocinar-chips">${sugeridos.map(chipSug).join('')}</div>` +
+      (todos.length > MAX_SUG ? `<p class="cocinar-nota">Hay ${todos.length - MAX_SUG} más: sigue escribiendo para afinar.</p>` : '');
   };
-  const add=()=>{ const v=input.value.trim().replace(/\s+/g,' '); if(v){selected.set(normalizarIngrediente(v),v);input.value='';render();} };
-  overlay.querySelector('#disp-add').onclick=add; input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add();}});
-  chips.onclick=e=>{const b=e.target.closest('[data-remove]');if(b){selected.delete(normalizarIngrediente(b.dataset.remove));render();}};
-  overlay.querySelector('#disp-clear').onclick=()=>{selected.clear();render();};
-  results.onclick=e=>{const b=e.target.closest('[data-open]');if(b){const id=b.dataset.open;overlay.remove();document.body.classList.remove('bloqueado');location.hash=encodeURIComponent(id);}};
-  const close=()=>{overlay.remove();document.body.classList.remove('bloqueado');};
-  overlay.querySelector('.velo').onclick=close;overlay.querySelector('#disp-close').onclick=close;render();input.focus();
+  const renderSel = () => {
+    sel.innerHTML = despensa.size
+      ? `<div class="cocinar-cabecera"><p class="cocinar-etq">Tus ingredientes · ${despensa.size}</p><button type="button" class="texto" data-limpiar>Limpiar</button></div>` +
+        `<div class="cocinar-chips">${[...despensa].map(([k, v]) => `<button type="button" class="chip-sel" data-quitar="${esc(k)}" aria-label="Quitar ${esc(v)}">${esc(v)}<span aria-hidden="true">×</span></button>`).join('')}</div>`
+      : '';
+  };
+  const renderResultados = () => {
+    if (!despensa.size) { results.innerHTML = ''; return; }
+    const set = new Set(despensa.keys());
+    const listo = x => x.evaluables > 0 && x.pendientes === 0;
+    const ranked = recetas.map(r => ({ r, ...compararDisponibilidad(r, set) })).filter(x => x.estan.length > 0)
+      .sort((a, b) => Number(!listo(a)) - Number(!listo(b)) || b.porcentaje - a.porcentaje || a.pendientes - b.pendientes || es(a.r.titulo, b.r.titulo));
+    if (!ranked.length) { results.innerHTML = '<p class="vacio">Ninguna receta usa esos ingredientes todavía.</p>'; return; }
+    const ya = ranked.filter(listo).length;
+    const fila = x => {
+      const faltan = x.faltan.slice(0, 4).map(n => esc(n.length > 42 ? n.slice(0, 41) + '…' : n)).join(', ') + (x.faltan.length > 4 ? ` y ${x.faltan.length - 4} más` : '');
+      return `<article class="resultado-ingredientes"><button type="button" data-open="${esc(x.r.id)}">${x.r.imagen ? `<img class="thumb" src="${esc(rutaWebP(x.r.imagen) || x.r.imagen)}" ${rutaWebP(x.r.imagen) ? `data-fallback="${esc(x.r.imagen)}"` : ''} alt="" loading="lazy">` : '<span class="thumb"></span>'}` +
+        `<span class="res-txt"><b>${esc(x.r.titulo)}</b><span class="res-estado ${listo(x) ? 'ok' : ''}">${listo(x) ? 'Puedes cocinarla ya' : `Tienes ${x.estan.length} · te faltan ${x.pendientes}`}</span></span><span class="res-pct">${x.porcentaje}%</span></button>` +
+        (listo(x) ? '' : `<p class="res-faltan">Faltan: ${faltan}</p>`) + '</article>';
+    };
+    results.innerHTML = `<div class="cocinar-cabecera"><p class="cocinar-etq">${ranked.length} ${ranked.length === 1 ? 'receta' : 'recetas'}${ya ? ` · ${ya} ${ya === 1 ? 'lista' : 'listas'} para cocinar` : ''}</p></div>` +
+      ranked.slice(0, mostrar).map(fila).join('') +
+      (ranked.length > mostrar ? `<div class="cocinar-mas"><button type="button" class="boton" data-mas>Mostrar más (${ranked.length - mostrar})</button></div>` : '');
+  };
+  const renderTodo = () => { renderSug(); renderSel(); renderResultados(); };
+  const anadir = e => { despensa.set(e.clave, e.etiqueta); mostrar = PASO; };
+  const porClave = k => catalogo.find(e => e.clave === k);
+
+  input.addEventListener('input', renderSug);
+  input.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (sugeridos[0] && input.value.trim()) { anadir(sugeridos[0]); input.value = ''; renderTodo(); }
+  });
+  // Pulsar una opción no debe quitar el foco del campo: así se pueden marcar varias seguidas con el teclado abierto.
+  sug.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+  sug.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.todas !== undefined) {
+      buscarIngredientes(catalogo, input.value, { excluir: new Set(despensa.keys()) }).forEach(anadir);
+      input.value = ''; renderTodo(); return;
+    }
+    const item = porClave(b.dataset.clave); if (!item) return;
+    anadir(item);
+    // Si ya no quedan opciones con lo escrito, se vacía el campo y vuelven a verse los ingredientes más usados.
+    if (input.value.trim() && !buscarIngredientes(catalogo, input.value, { excluir: new Set(despensa.keys()) }).length) input.value = '';
+    renderTodo();
+  });
+  sel.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.limpiar !== undefined) despensa.clear(); else if (b.dataset.quitar) despensa.delete(b.dataset.quitar); else return;
+    mostrar = PASO; renderTodo();
+  });
+  results.addEventListener('click', e => {
+    if (e.target.closest('[data-mas]')) { mostrar += PASO; renderResultados(); return; }
+    const b = e.target.closest('[data-open]');
+    if (b) { const id = b.dataset.open; close(); location.hash = encodeURIComponent(id); }
+  });
+  // En el móvil el teclado tapa la parte baja: la hoja se ajusta a la zona visible para que el campo y las opciones queden a la vista.
+  const vv = window.visualViewport;
+  const ajustar = () => { if (!vv) return; overlay.style.setProperty('--alto', vv.height + 'px'); overlay.style.setProperty('--arriba', vv.offsetTop + 'px'); };
+  if (vv) { vv.addEventListener('resize', ajustar); vv.addEventListener('scroll', ajustar); ajustar(); }
+  let restaurar = () => {};
+  const foco = document.activeElement;
+  function close() {
+    restaurar();
+    if (vv) { vv.removeEventListener('resize', ajustar); vv.removeEventListener('scroll', ajustar); }
+    overlay.remove(); document.body.classList.remove('bloqueado');
+    if (foco && typeof foco.focus === 'function' && document.contains(foco)) foco.focus({ preventScroll: true });
+  }
+  overlay.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+  overlay.querySelector('.velo').onclick = close; overlay.querySelector('#disp-close').onclick = close;
+  restaurar = activarDialogoAccesible(overlay, close);
+  renderTodo(); input.focus({ preventScroll: true });
 }
 $('#abrir-ingredientes').onclick = abrirBuscadorIngredientes;
 
@@ -534,16 +628,6 @@ $('#lista-vol').onclick = e => {
 $('#lista-etq').onclick = e => alternar(selEtq, e);
 
 /* ---------- Cantidades ---------- */
-function fmt(n, u) {
-  if (!Number.isFinite(n)) return '';
-  if (u === 'g' && n >= 1000) return String(Math.round(n / 100) / 10).replace('.', ',') + ' kg';
-  if (u === 'ml' && n >= 1000) return String(Math.round(n / 100) / 10).replace('.', ',') + ' l';
-  if (u === 'g' || u === 'ml') return String(Math.round(n * 10) / 10).replace('.', ',');
-  const q = Math.round(n * 4) / 4, ent = Math.floor(q), fr = q - ent;
-  if (n > 0 && q === 0) return String(Math.round(n * 100) / 100).replace('.', ',');
-  const f = { 0: '', .25: '¼', .5: '½', .75: '¾' }[fr];
-  return String(ent || !f ? ent : '') + f;
-}
 const UNI = { bote: 'botes', bola: 'bolas', vaina: 'vainas', tira: 'tiras', rodaja: 'rodajas', hebra: 'hebras', diente: 'dientes', hoja: 'hojas', rama: 'ramas', loncha: 'lonchas', rebanada: 'rebanadas', vaso: 'vasos', lata: 'latas', sobre: 'sobres', taza: 'tazas', puñado: 'puñados', pizca: 'pizcas', chorro: 'chorros', manojo: 'manojos', ramillete: 'ramilletes', cabeza: 'cabezas', trozo: 'trozos', barra: 'barras' };
 const PLU = Object.fromEntries(Object.entries(UNI).map(([s, p]) => [p, s]));
 const unidad = (u, c) => { if (!u) return ''; const s = PLU[u] || u; return UNI[s] ? (c <= 1 ? s : UNI[s]) : u; };
@@ -566,15 +650,34 @@ function secciones(ings) {
   if (cur.items.length) out.push(cur);
   return out;
 }
+// Texto de una cantidad ya escalada: «130 g», «1 kg», «2½ cdas», o el texto libre del ingrediente («al gusto», «por confirmar»).
+function textoCantidad(i, c) {
+  if (c == null) return i.texto || (i.pendiente ? 'por confirmar' : 'al gusto');
+  const f = formatearCantidad(c, i.unidad);
+  return f + (i.unidad && !/(?: kg| l)$/.test(f) ? ' ' + unidad(i.unidad, c) : '');
+}
+const ICO_ENLACE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+let indiceEnlaces = null;   // índice de recetas enlazables (se reconstruye al abrir cada ficha)
+// Si el ingrediente es otra receta de la colección: enlace a ella y, cuando se puede calcular, las cantidades para obtener justo lo que pide esta receta.
+function bloqueSubreceta(i, c, receta) {
+  const sub = recetaEnlazada(i, receta, indiceEnlaces);
+  if (!sub) return { enlace: null, desglose: '' };
+  const enlace = `<a class="enlace-receta" href="#${esc(sub.id)}" data-enlace="${esc(sub.id)}" aria-label="${esc(cap(i.nombre || sub.titulo) + ': abrir la receta')}">${esc(cap(i.nombre || sub.titulo))}${ICO_ENLACE}</a>`;
+  const gramos = c == null ? null : gramosIngrediente({ ...i, cantidad: c });
+  const d = gramos ? desgloseSubreceta(sub, gramos) : null;
+  if (!d) return { enlace, desglose: '' };
+  const lineas = d.lineas.map(l => `<li><span>${esc(cap(l.nombre))}</span><b>${esc(textoCantidad({ unidad: l.unidad }, l.cantidad))}</b></li>`).join('');
+  return { enlace, desglose: `<div class="desglose"><p>Para obtener ${esc(textoCantidad(i, c))} (aprox.) de ${esc(sub.titulo)}:</p><ul>${lineas}</ul></div>` };
+}
 function pintarIngredientes() {
   const k = actual.raciones ? raciones / actual.raciones : 1;
   $('#ings').innerHTML = secciones(actual.ingredientes).map((s, n) => (n ? sec(s.titulo) : '') + '<ul class="ingredientes">' + s.items.map(i => {
-    const c = i.cantidad == null || i.gusto || typeof i.cantidad !== 'number' || !Number.isFinite(i.cantidad) ? null : i.cantidad * k;
-    const formateada = c == null ? '' : fmt(c, i.unidad);
-    const q = c == null ? (i.texto || (i.pendiente ? 'por confirmar' : 'al gusto')) : formateada + (i.unidad && !/(?: kg| l)$/.test(formateada) ? ' ' + unidad(i.unidad, c) : '');
-    return `<li><label><span class="n">${esc(cap(i.nombre || i.texto || 'Ingrediente'))}</span><i class="l"></i><b>${esc(q)}</b></label></li>`;
+    const c = i.cantidad == null || i.gusto || typeof i.cantidad !== 'number' || !Number.isFinite(i.cantidad) ? null : escalarCantidad(i.cantidad, k, i.unidad);
+    const { enlace, desglose } = bloqueSubreceta(i, c, actual);
+    return `<li><label><span class="n">${enlace || esc(cap(i.nombre || i.texto || 'Ingrediente'))}</span><i class="l"></i><b>${esc(textoCantidad(i, c))}</b></label>${desglose}</li>`;
   }).join('') + '</ul>').join('');
   const n = $('#n'); if (n) n.textContent = raciones;
+  const orig = $('#raciones-originales'); if (orig) orig.disabled = raciones === Number(actual.raciones);
 }
 function pasosHTML(pasos) {
   const secs = []; let cur = { titulo: null, items: [] };
@@ -599,6 +702,8 @@ function lineaVolumen(r) {
   return v.replace(/^\d+\.\s*/, 'Volumen ' + v.slice(0, 2) + ': ');
 }
 function tipoUtil(r) {
+  // Camposanto: el «tipo» solo era la sección de su carta (Burritos, Nachos…) y no aporta nada.
+  if (norm(r.categoria).startsWith('camposanto')) return '';
   const nombreVol = String(r.volumen ?? '').replace(/^\d+\.\s*/, '');
   const vistos = new Set([norm(r.categoria), norm(nombreVol), norm(r.titulo)]);
   return String(r.tipo ?? '').split(' / ').map(x => x.trim()).filter(x => x && !vistos.has(norm(x))).join(' / ');
@@ -607,22 +712,29 @@ const selloFicha = r => (!r.categoria || norm(r.categoria) === norm(r.titulo)) ?
 const ICO = {
   atras: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   mas: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
+  lapiz: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></svg>',
+  imprimir: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>',
   mas1: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   carrito: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#i-compra"/></svg>',
   compartir: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg>'
 };
 function abrir(r) {
   actual = r; raciones = r.raciones || 0;
+  indiceEnlaces = construirIndiceEnlaces(recetas);
   const d = $('#detalle');
   d.innerHTML = `
     <div class="barra barra-ficha">
-      <button id="cerrar" class="texto" type="button">${ICO.atras}<span>Volver</span></button>
+      <button id="cerrar" class="btn-circ" type="button" aria-label="Volver" title="Volver">${ICO.atras}</button>
+      <span class="barra-titulo" aria-hidden="true">${esc(r.titulo)}</span>
       <div class="barra-der">
-        <button id="editar" class="texto" type="button">Editar</button>
-        <details id="menu-receta" class="menu-ficha">
-          <summary aria-label="Más opciones" title="Más opciones">${ICO.mas}</summary>
-          <div class="menu-ficha-lista"><button id="ver-compra-receta" type="button">Ver lista de compra</button><button id="imprimir-receta" type="button">Imprimir</button></div>
-        </details>
+        <button id="editar" class="pildora-editar" type="button">${ICO.lapiz}<span>Editar</span></button>
+        <div class="menu-ficha">
+          <button id="menu-receta-btn" class="btn-circ" type="button" aria-label="Más opciones" title="Más opciones" aria-haspopup="menu" aria-expanded="false">${ICO.mas}</button>
+          <div id="menu-receta" class="menu-ficha-lista" role="menu" hidden>
+            <button id="ver-compra-receta" type="button" role="menuitem">${ICO.carrito}<span>Ver lista de la compra</span></button>
+            <button id="imprimir-receta" type="button" role="menuitem">${ICO.imprimir}<span>Imprimir receta</span></button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="ficha">
@@ -640,12 +752,12 @@ function abrir(r) {
       ${(r.imagenes || []).map(s => { const webp = rutaWebP(s); return `<div class="marco grande"><div class="in"><img class="foto" src="${esc(webp || s)}" ${webp ? `data-fallback="${esc(s)}"` : ''} alt="${esc(r.titulo)}" loading="eager" decoding="async" fetchpriority="high"></div></div>`; }).join('')}
       ${r.descripcion ? `<p class="descripcion">${esc(r.descripcion)}</p>` : ''}
       ${secciones(r.ingredientes).length ? sec(secciones(r.ingredientes)[0].titulo) : ''}
-      ${r.raciones ? `<div class="escalador">Raciones <button id="menos" aria-label="Menos raciones">−</button><b id="n"></b><button id="mas" aria-label="Más raciones">+</button><button id="raciones-originales" class="texto" type="button">Originales</button></div>` : ''}
+      ${r.raciones ? `<div class="escalador" role="group" aria-label="Raciones"><span class="esc-etq">Raciones</span><div class="esc-ctrl"><button id="menos" type="button" aria-label="Menos raciones">−</button><b id="n" aria-live="polite"></b><button id="mas" type="button" aria-label="Más raciones">+</button></div><button id="raciones-originales" class="esc-orig" type="button" aria-label="Volver a las ${esc(r.raciones)} raciones originales">Originales · ${esc(r.raciones)}</button></div>` : ''}
       <div id="ings"></div>
       ${sec('Elaboración')}
       ${pasosHTML(r.pasos)}
       ${r.notas ? sec('Notas') + `<div class="notas"><p>${esc(Array.isArray(r.notas)?r.notas.join('\n'):r.notas)}</p></div>` : ''}
-      <section class="notas-personales" aria-label="Notas personales">${sec('Mis notas')}<textarea id="nota-personal" rows="4" maxlength="10000" placeholder="Tus observaciones privadas sobre esta receta…"></textarea><div class="nota-acciones"><span id="nota-estado" aria-live="polite"></span><button id="nota-guardar" class="boton" type="button">Guardar nota</button><button id="nota-borrar" class="texto" type="button">Eliminar nota</button></div></section>
+      <section class="notas-personales" aria-label="Notas personales">${sec('Mis notas')}<textarea id="nota-personal" rows="4" maxlength="10000" placeholder="Tus observaciones privadas sobre esta receta…"></textarea><div class="nota-acciones"><button id="nota-guardar" class="boton solido" type="button">Guardar nota</button><button id="nota-borrar" class="texto peligro-txt" type="button">Eliminar nota</button></div><p id="nota-estado" class="nota-estado" aria-live="polite"></p></section>
       <div class="zona-borrar"><button id="eliminar" class="peligro" type="button">Eliminar receta</button></div>
     </div>`;
   d.hidden = false; d.scrollTop = 0;
@@ -689,14 +801,40 @@ function abrir(r) {
     mas.onclick = () => { if (raciones < 40) { raciones++; pintarIngredientes(); reiniciarBotonCompra(); } };
     $('#raciones-originales').onclick = () => { raciones = Number(r.raciones); pintarIngredientes(); reiniciarBotonCompra(); };
   }
-  $('#cerrar').onclick = () => { location.hash = ''; };
-  $('#editar').onclick=()=>editarReceta(r);
-  $('#imprimir-receta').onclick=()=>window.print();
-  $('#compartir-receta').onclick=()=>compartirReceta(r);
-  $('#ver-compra-receta').onclick=mostrarCompra;
+  $('#cerrar').onclick = volverDeFicha;
+  $('#editar').onclick = () => editarReceta(r);
+  $('#imprimir-receta').onclick = () => { cerrarMenuFicha(); window.print(); };
+  $('#compartir-receta').onclick = () => compartirReceta(r);
+  $('#ver-compra-receta').onclick = () => { cerrarMenuFicha(); mostrarCompra(); };
   $('#eliminar').onclick = () => eliminarRecetaUI(r);
+  $('#menu-receta-btn').onclick = () => {
+    const lista = $('#menu-receta'), abrirla = lista.hidden;
+    lista.hidden = !abrirla; $('#menu-receta-btn').setAttribute('aria-expanded', String(abrirla));
+    if (abrirla) lista.querySelector('button')?.focus({ preventScroll: true });
+  };
+  // El título de la receta aparece en la barra al bajar, para no perder el contexto.
+  const alDesplazar = () => d.classList.toggle('titulo-visible', d.scrollTop > 170);
+  d.onscroll = alDesplazar; alDesplazar();
 
 }
+function cerrarMenuFicha() {
+  const lista = $('#menu-receta'); if (!lista || lista.hidden) return false;
+  lista.hidden = true; $('#menu-receta-btn')?.setAttribute('aria-expanded', 'false');
+  return true;
+}
+// Un clic fuera del menú lo cierra; un clic en el nombre de un ingrediente que es receta abre esa receta.
+$('#detalle').addEventListener('click', e => {
+  if (!e.target.closest('.menu-ficha')) cerrarMenuFicha();
+  const enlace = e.target.closest('a[data-enlace]');
+  if (enlace && actual) {
+    e.preventDefault();
+    pilaFichas.push({ id: String(actual.id), y: $('#detalle').scrollTop });
+    location.hash = encodeURIComponent(enlace.dataset.enlace);
+  }
+});
+// «Volver» regresa a la receta desde la que se llegó (con su posición); si no hay ninguna, cierra la ficha.
+let pilaFichas = [];
+function volverDeFicha() { if (pilaFichas.length) history.back(); else location.hash = ''; }
 async function compartirReceta(r){
   const url=location.href.split('#')[0]+'#'+encodeURIComponent(r.id);
   const texto=`${r.titulo}\n${url}`;
@@ -713,13 +851,18 @@ function idDesdeHash() {
 function ruta() {
   const id = idDesdeHash();
   const r = recetas.find(x => String(x.id) === id);
-  r ? abrir(r) : cerrar();
+  if (!r) { pilaFichas = []; cerrar(); return; }
+  const tope = pilaFichas.at(-1), vuelve = !!tope && tope.id === String(r.id);
+  if (vuelve) pilaFichas.pop();   // se ha vuelto a la receta anterior (botón «Volver» o gesto atrás del navegador)
+  abrir(r);
+  if (vuelve && tope.y) $('#detalle').scrollTop = tope.y;
 }
 addEventListener('hashchange', ruta);
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (document.querySelector('.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay,.github-overlay,.ajustes-overlay')) return;
-  if (!$('#panel').hidden) cerrarPanel(); else if (!$('#detalle').hidden) location.hash = '';
+  if (document.querySelector('.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay,.github-overlay,.ajustes-overlay,.cocinar-overlay')) return;
+  if (cerrarMenuFicha()) return;
+  if (!$('#panel').hidden) cerrarPanel(); else if (!$('#detalle').hidden) volverDeFicha();
 });
 
 /* ---------- Ediciones huérfanas ---------- */
@@ -1106,7 +1249,7 @@ async function anadirCompra(r) {
     const nombre=String(ing?.nombre || ing?.texto || '').trim();
     if(!nombre){omitidos++;continue;}
     const unidadIng=String(ing?.unidad||'').trim();
-    const cantidad=ing?.cantidad==null?null:Math.round(Number(ing.cantidad)*factor*10000)/10000;
+    const cantidad=ing?.cantidad==null?null:(typeof ing.cantidad==='number'?escalarCantidad(ing.cantidad,factor,ing.unidad):Math.round(Number(ing.cantidad)*factor*10000)/10000);
     if(cantidad!==null && !Number.isFinite(cantidad)){omitidos++;continue;}
     const ref=`${r.id}:${indice}`;
     const origen={ref,receta:r.titulo,grupo:String(ing?.grupo||''),nota:String(ing?.nota||''),gusto:!!ing?.gusto};
