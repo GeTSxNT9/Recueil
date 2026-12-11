@@ -501,3 +501,22 @@ button svg[fill="none"]{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:ro
 @keyframes splash-out{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#splash{display:none!important}}
 @media print{#splash{display:none!important}}
+
+/* Diálogos «Datos y sincronización» y «Sincronización con GitHub»: filas con título y explicación corta, sin bloques de texto largos. */
+.datos-lista{display:grid;gap:.5rem;margin:.25rem 0 1rem}
+.datos-fila{display:grid;gap:.15rem;width:100%;padding:.75rem 1rem;text-align:left;background:var(--superficie-2);color:var(--texto);border-radius:12px;transition:background .2s,transform .2s}
+.datos-fila:active{transform:scale(.99)}
+.datos-fila b{font-size:.95rem;font-weight:600;line-height:1.3}
+.datos-fila small{font-size:.78rem;font-weight:400;line-height:1.4;color:var(--suave)}
+.datos-fila:disabled{opacity:.5}
+.datos-dialog .compra-intro,.gh-dialog .compra-intro{margin:.1rem 0 .9rem}
+.datos-dialog .dlg-texto{margin:.2rem 0 .8rem;font-size:.8rem;text-align:center}
+.datos-dialog .aviso-referencia-antigua{margin:.5rem 0;font-size:.78rem;line-height:1.45;text-align:left}
+.datos-resumen{text-align:center;font-size:.85rem;color:var(--suave);margin:.1rem 0 .8rem}
+.fila-historial-acciones{flex-wrap:wrap}
+.fila-historial-acciones button{flex:1 1 auto;white-space:normal;line-height:1.25}
+.gh-dialog .gh-ayuda{margin:.4rem 0;font-size:.85rem}
+.gh-dialog .gh-ayuda p{margin:.5rem 0;font-size:.8rem;line-height:1.5;text-align:left;color:var(--suave)}
+.gh-dialog .gh-ayuda ol{font-size:.8rem;line-height:1.5}
+.gh-dialog .gh-estado{border-radius:12px}
+.gh-dialog .datos-acciones{margin:.6rem 0}

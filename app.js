@@ -1566,7 +1566,7 @@ async function mostrarDatos() {
   const focoPrevio = document.activeElement;
   const overlay = document.createElement('div');
   overlay.className = 'panel datos-overlay'; overlay.style.zIndex = '45';
-  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Todo se guarda en este dispositivo. Para publicar tus ediciones, descarga el catálogo con tus cambios y súbelo al repositorio. Eliminar o renombrar una receta, en cambio, se sincroniza directamente con GitHub (ver «Sincronización con GitHub»).</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-acciones"><button id="datos-catalogo" class="boton" type="button">Descargar recipes.json con mis cambios</button><button id="datos-copia" class="texto" type="button">Descargar copia completa (con historial y compra)</button><button id="datos-github" class="texto" type="button">Sincronización con GitHub <span id="datos-gh-chip" class="gh-chip"></span></button></div><div class="sec"><i></i><h3>Uso sin conexión</h3><i></i></div><p class="compra-intro">Las recetas y la lista funcionan sin conexión. Las fotografías solo se guardan cuando las ves; aquí puedes guardarlas todas de una vez.</p><div class="datos-acciones"><button id="datos-imagenes" class="boton" type="button">Guardar fotografías para uso sin conexión</button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Antes de importar una copia se guarda un respaldo en este dispositivo (se conservan los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
+  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Tus ediciones se guardan en este dispositivo.</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-lista"><button id="datos-catalogo" class="datos-fila" type="button"><b>Descargar recipes.json</b><small>Con tus cambios, para subirlo al repositorio y publicarlos.</small></button><button id="datos-copia" class="datos-fila" type="button"><b>Descargar copia completa</b><small>Recetas editadas y lista de la compra, para restaurarlas.</small></button><button id="datos-github" class="datos-fila" type="button"><b>Sincronización con GitHub <span id="datos-gh-chip" class="gh-chip"></span></b><small>Eliminar y renombrar recetas directamente en el repositorio.</small></button><button id="datos-imagenes" class="datos-fila" type="button"><b>Guardar fotografías sin conexión</b><small>Descarga todas las fotos para verlas sin internet.</small></button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Se guarda uno antes de cada importación (los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
   document.body.append(overlay);
   const alTeclear = ev => { if (ev.key === 'Escape') { const ds=[...document.querySelectorAll('[role="dialog"]')].filter(el=>el.getClientRects().length); if(ds[ds.length-1]!==overlay.querySelector('[role="dialog"]'))return; ev.preventDefault(); cerrar(); } };
   let restaurarAccesibilidad=()=>{};
@@ -1586,7 +1586,7 @@ async function mostrarDatos() {
     const conflictos = datos.items.filter(x => x.conflicto).length;
     const pendientes = datos.items.filter(x => x.referenciaPendiente).length;
     const resumen = `${datos.total} recetas en el catálogo · ${datos.items.length} con cambios locales${conflictos ? ` · <b>${conflictos} en conflicto</b>` : ''}`;
-    estado.innerHTML = `<p class="datos-resumen">${resumen}</p>` + (pendientes ? `<p class="aviso-referencia-antigua" role="note">Aviso: ${pendientes} receta(s) tienen cambios anteriores a la actualización 08 y no conservan una huella de referencia. No es posible saber si el catálogo cambió antes de esas ediciones. Revisa cada comparación con el catálogo actual y adopta la referencia solo después de comprobarla.</p>` : '') + (datos.sinComprobar ? '<p class="dlg-texto">En este navegador no se puede comprobar si el catálogo cambió (falta SHA-256).</p>' : '') +
+    estado.innerHTML = `<p class="datos-resumen">${resumen}</p>` + (pendientes ? `<p class="aviso-referencia-antigua" role="note">${pendientes} receta(s) con cambios anteriores a la actualización 08, sin huella de referencia: no se puede saber si el catálogo cambió antes. Revisa la comparación y adopta la referencia solo si todo es correcto.</p>` : '') + (datos.sinComprobar ? '<p class="dlg-texto">En este navegador no se puede comprobar si el catálogo cambió (falta SHA-256).</p>' : '') +
       (datos.items.length ? datos.items.map(x => `<article class="fila-historial-avanzada" data-id="${esc(x.id)}"><div class="fila-historial-info"><span class="historial-kicker">${x.conflicto ? 'CONFLICTO: EL CATÁLOGO CAMBIÓ DESPUÉS DE TU EDICIÓN' : 'CAMBIOS LOCALES'}</span><strong>${esc(x.receta.titulo)}</strong><small>${x.cambios.length} ${x.cambios.length === 1 ? 'campo' : 'campos'}${x.receta.fechaActualizacion ? ' · ' + esc(fechaTxt(x.receta.fechaActualizacion)) : ''}</small></div><div class="fila-historial-acciones"><button class="texto" type="button" data-ver="${esc(x.id)}">Ver cambios</button>${x.referenciaPendiente ? `<button class="texto" type="button" data-adoptar="${esc(x.id)}" ${revisadasLegacy.has(x.id)?'':'disabled'}>Adoptar referencia tras revisar</button>` : ''}${x.conflicto ? `<button class="texto" type="button" data-resolver="${esc(x.id)}">Resolver campo a campo</button><button class="texto" type="button" data-conservar="${esc(x.id)}">Conservar la mía</button><button class="texto" type="button" data-catalogo="${esc(x.id)}">Usar catálogo</button>` : ''}</div></article>`).join('') : '<p class="dlg-texto">No hay cambios locales respecto al catálogo.</p>');
   };
   estado.onclick = async ev => {
@@ -1665,7 +1665,7 @@ async function mostrarDatos() {
       const { texto, modificadas } = catalogoParaRepositorio();
       if (!modificadas.length && !confirm('No hay cambios locales: el archivo será idéntico al actual. ¿Descargarlo igualmente?')) return;
       descargarTexto('recipes.json', texto);
-      detalle.innerHTML = `<p class="dlg-texto">Se ha descargado recipes.json con ${idsCatalogoBase.size} recetas (${modificadas.length} modificadas). Sustituye el archivo en tu repositorio, revisa la diferencia en GitHub antes de confirmar el cambio y recarga la aplicación.</p>`;
+      detalle.innerHTML = `<p class="dlg-texto">recipes.json descargado: ${idsCatalogoBase.size} recetas (${modificadas.length} modificadas). Sustituye el archivo en el repositorio y revisa la diferencia antes de confirmar.</p>`;
     } catch (err) { alert('No se pudo generar el catálogo: ' + (err?.message || err)); }
   };
   overlay.querySelector('#datos-copia').onclick = exportarJSON;
@@ -1688,7 +1688,7 @@ async function mostrarDatos() {
     if (navigator.storage?.persist) {
       const ya = await navigator.storage.persisted();
       const ok = ya || await navigator.storage.persist();
-      overlay.querySelector('#datos-persist').textContent = ok ? 'Almacenamiento protegido: el navegador no borrará tus cambios por falta de espacio.' : 'El navegador no ha concedido almacenamiento protegido; haz copias de seguridad de vez en cuando.';
+      overlay.querySelector('#datos-persist').textContent = ok ? 'Almacenamiento protegido: el navegador no borrará tus cambios.' : 'Sin almacenamiento protegido: haz copias de vez en cuando.';
     }
   } catch (_) {}
   const pintarRespaldos = async () => {
@@ -2070,14 +2070,14 @@ function formularioToken(cont, alConectar) {
 function mostrarGitHub() {
   if (!github) { alert('No se ha cargado github-sync.js. Recarga la aplicación.'); return; }
   const m = modalGH('github-overlay', 'Sincronización con GitHub', `<div class="cuerpo-filtros"><div class="sec"><i></i><h3>Sincronización con GitHub</h3><i></i></div>
-    <p class="compra-intro">Permite (1) que «Eliminar receta» borre la receta y sus fotografías exclusivas y (2) que, al cambiar el título de una receta en el editor, se renombren automáticamente su identificador y su fotografía; todo directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}), cada acción en un único commit. No se envía nada más a GitHub y no se usa ningún otro servicio.</p>
-    <p class="aviso-referencia-antigua" role="note"><b>Sobre la seguridad.</b> Al conectar, el token se guarda <b>cifrado en este dispositivo</b> (en una base de datos propia del navegador, fuera de las copias de datos que descargas) y la conexión se mantiene hasta que pulses «Desconectar». El cifrado evita verlo en claro en las herramientas del navegador, pero una aplicación web estática <b>no puede garantizar</b> que un token sea secreto: un script comprometido o una extensión maliciosa que se ejecute en esta página podría usarlo. Esta solución <b>no ofrece la misma seguridad</b> que un servidor intermediario. Para reducir el riesgo, usa un token de granularidad fina limitado a este repositorio y con caducidad, y revócalo en GitHub si pierdes el dispositivo.</p>
+    <p class="compra-intro">Conecta un token para eliminar y renombrar recetas directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}). Cada acción es un único commit.</p>
     <div id="gh-estado" aria-live="polite"></div><div id="gh-zona"></div>
+    <details class="gh-ayuda"><summary>Seguridad del token</summary><p>El token se guarda cifrado en este dispositivo, fuera de las copias que descargas. Aun así, una web estática no puede garantizar que sea secreto: usa un token limitado a este repositorio, con caducidad corta, y revócalo en GitHub si pierdes el dispositivo.</p></details>
     <details class="gh-ayuda"><summary>Cómo crear el token</summary><ol>
-      <li>En GitHub: Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
-      <li><b>Repository access</b>: «Only select repositories» → <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b>.</li>
-      <li><b>Permissions</b> → Repository permissions: <b>Contents: Read and write</b> (Metadata: Read-only se añade solo).</li>
-      <li>Pon una caducidad corta (por ejemplo 7 días), genera el token, cópialo y pégalo aquí.</li></ol></details></div>
+      <li>En GitHub: Settings → Developer settings → <b>Fine-grained tokens</b> → Generate new token.</li>
+      <li><b>Repository access</b>: solo <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b>.</li>
+      <li><b>Permissions</b> → <b>Contents: Read and write</b>.</li>
+      <li>Caducidad corta (por ejemplo 7 días); copia el token y pégalo aquí.</li></ol></details></div>
     <div class="pie-filtros"><button class="texto" id="gh-cerrar" type="button">Cerrar</button></div>`);
   const estado = m.overlay.querySelector('#gh-estado'), zona = m.overlay.querySelector('#gh-zona');
   m.overlay.querySelector('#gh-cerrar').onclick = m.cerrar;
@@ -2085,12 +2085,12 @@ function mostrarGitHub() {
   const pintar = () => {
     if (!m.overlay.isConnected) { baja(); return; }
     const i = infoEstadoGH(), conectado = github.conectado();
-    const sub = !conectado ? 'Introduce un token para conectar. Quedará conectado en este dispositivo hasta que pulses «Desconectar».'
-      : estadoGitHub === 'invalido' ? esc(detalleGitHub || 'GitHub no lo acepta.') + ' Sigue guardado hasta que pulses «Desconectar»; puedes sustituirlo por uno nuevo.'
-      : estadoGitHub === 'sin-red' ? 'Sigue conectado; se comprobará de nuevo cuando haya conexión.'
-      : (conexionPersistente ? 'La conexión se mantiene en este dispositivo hasta que pulses «Desconectar». El token no se muestra.' : 'Este navegador no permite guardar la conexión: se perderá al cerrar la aplicación.');
+    const sub = !conectado ? 'Pega un token para conectar.'
+      : estadoGitHub === 'invalido' ? esc(detalleGitHub || 'GitHub no lo acepta.') + ' Pega uno nuevo o pulsa «Desconectar».'
+      : estadoGitHub === 'sin-red' ? 'Sigue conectado; se comprobará cuando haya conexión.'
+      : (conexionPersistente ? 'Se mantiene hasta que pulses «Desconectar».' : 'Este navegador no puede guardar la conexión: se perderá al cerrar.');
     estado.innerHTML = `<div class="gh-estado ${i.clase}" role="status"><span class="gh-punto" aria-hidden="true"></span><div><b>${esc(i.largo)}</b>${conectado && estadoGitHub !== 'invalido' ? ' en <b>' + repoTxt + '</b>' : ''}<small>${sub}</small></div></div>
-      <label class="gh-opcion"><input type="checkbox" id="gh-auto" ${autoRenombrarGH() ? 'checked' : ''}><span>Al cambiar el título de una receta, renombrar también su identificador y su foto en GitHub</span></label>`;
+      <label class="gh-opcion"><input type="checkbox" id="gh-auto" ${autoRenombrarGH() ? 'checked' : ''}><span>Al cambiar el título, renombrar también el identificador y la foto en GitHub</span></label>`;
     estado.querySelector('#gh-auto').onchange = ev => { try { localStorage.setItem('ghRenombrarAuto', ev.target.checked ? '1' : '0'); } catch (_) {} };
     if (!conectado || estadoGitHub === 'invalido') {
       formularioToken(zona, () => {});
