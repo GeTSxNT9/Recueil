@@ -1,13 +1,13 @@
 /* Recueil · diseño minimalista inspirado en Apple.
    Sistema: tipografía del sistema, superficies blancas sobre gris claro, radios suaves, sombras discretas y un único acento azul. */
 :root{
-  --fondo:#F5F5F7;--superficie:#FFFFFF;--superficie-2:#EDEDF0;--linea:rgba(0,0,0,.09);--texto:#1D1D1F;--suave:#6E6E73;
+  --fondo:#F7F6FB;--superficie:#FFFFFF;--superficie-2:#EDEDF2;--linea:rgba(0,0,0,.09);--texto:#1C1D21;--suave:#6E6E73;
   --acento:#0071E3;--acento-texto:#FFFFFF;--acento-fondo:#E8E8ED;--peligro:#D70015;
   --sombra:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);--sombra-alta:0 2px 4px rgba(0,0,0,.05),0 18px 44px rgba(0,0,0,.12);
   --r-sm:0;--r-md:0;--r-lg:0;--ease:cubic-bezier(.2,.8,.2,1);
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:var(--sans);--base:1rem}
 :root[data-tema="oscuro"]{
-  --fondo:#000000;--superficie:#1C1C1E;--superficie-2:#2C2C2E;--linea:rgba(255,255,255,.14);--texto:#F5F5F7;--suave:#98989D;
+  --fondo:#1D1E22;--superficie:#2C2D32;--superficie-2:#383940;--linea:rgba(255,255,255,.14);--texto:#F5F5F7;--suave:#98989D;
   --acento:#2997FF;--acento-texto:#001A33;--acento-fondo:#2C2C2E;--peligro:#FF6961;
   --sombra:0 1px 2px rgba(0,0,0,.4);--sombra-alta:0 18px 44px rgba(0,0,0,.6)}
 *{box-sizing:border-box;margin:0}
@@ -484,13 +484,20 @@ main{padding-bottom:calc(7.5rem + env(safe-area-inset-bottom))}
 .accion{border:1px solid var(--linea)}
 :root[data-tema="oscuro"] .tabbar{background:color-mix(in srgb,var(--superficie) 88%,transparent)}
 :root[data-tema="oscuro"] #buscar{border-color:var(--linea)}
-/* Entrada discreta: se reproduce en cada apertura; respeta reducir movimiento. */
-@keyframes recueil-wordmark-in{0%{opacity:0;transform:translateY(5px);letter-spacing:-.085em}100%{opacity:1;transform:translateY(0);letter-spacing:-.065em}}
-.intro-anim .marca button{animation:recueil-wordmark-in .46s cubic-bezier(.2,.75,.25,1) both}
-.intro-anim .marca button::after{animation:recueil-rule-in .36s .12s ease-out both}
-@keyframes recueil-rule-in{from{opacity:0;transform:translateX(-50%) scaleX(.35)}to{opacity:.9;transform:translateX(-50%) scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.intro-anim .marca button,.intro-anim .marca button::after{animation:none!important}}
 /* Tratamiento común de pictogramas SVG lineales en acciones y controles. */
 button svg[fill="none"]{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .texto{border-radius:9px}
 :focus-visible{border-radius:6px}
+
+/* ===== Identidad Recueil: logotipo, iconografía y pantalla de entrada (según la hoja de diseño) ===== */
+.marca button{padding:.15rem 0 .3rem;line-height:0}
+.marca button::after{display:none}
+.marca button svg{display:block;width:clamp(9.5rem,46vw,12.5rem);height:auto;margin:0 auto;color:var(--texto)}
+.tabbar svg{fill:none;stroke:none}
+#splash{display:none}
+.intro-anim #splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:var(--fondo);pointer-events:none;animation:splash-out .32s .95s ease-in forwards}
+#splash svg{width:min(66vw,16rem);height:auto;color:var(--texto);animation:splash-in .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes splash-in{0%{opacity:0;transform:translateY(8px) scale(.97);clip-path:inset(0 100% 0 0)}35%{opacity:1}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes splash-out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash{display:none!important}}
+@media print{#splash{display:none!important}}
