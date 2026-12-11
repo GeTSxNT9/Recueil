@@ -91,17 +91,109 @@ button svg[fill="none"]{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:ro
 .gh-dialog .datos-acciones{margin:.6rem 0}
 
 
-/* Recueil 2.0 · notas privadas y buscador por disponibilidad */
-.notas-personales textarea { width:100%; min-height:110px; box-sizing:border-box; resize:vertical; border:1px solid var(--linea, #ddd); border-radius:12px; padding:12px; background:var(--superficie, #fff); color:inherit; font:inherit; }
-.nota-acciones { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:10px; }
-.nota-acciones span { flex:1; font-size:.82rem; opacity:.72; }
-#abrir-ingredientes { display:block; margin:10px auto 0; }
-.ingredientes-busqueda { display:flex; gap:8px; }
-.ingredientes-busqueda input { min-width:0; flex:1; }
-.resultado-ingredientes { border-bottom:1px solid var(--linea, #ddd); padding:12px 0; }
-.resultado-ingredientes button { border:0; background:none; color:inherit; text-align:left; font:inherit; padding:0; cursor:pointer; }
-.resultado-ingredientes p,.resultado-ingredientes small { display:block; margin:5px 0 0; opacity:.78; font-size:.88rem; }
-.resultado-ingredientes button span { display:inline-block; margin-left:6px; font-size:.78rem; }
+/* Recueil 2.0 · notas privadas */
+.notas-personales textarea { width:100%; min-height:110px; box-sizing:border-box; resize:vertical; border:1px solid var(--linea, #ddd); border-radius:12px; padding:12px; background:var(--superficie, #fff); color:inherit; font:inherit; text-align:left; }
+.nota-acciones { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-top:.75rem; }
+.nota-acciones .boton { min-width:9.5rem; }
+.texto.peligro-txt { color:var(--peligro); }
+.texto.peligro-txt:hover { background:color-mix(in srgb,var(--peligro) 10%,transparent); }
+.nota-estado { min-height:1.3em; margin:.55rem 0 0; text-align:center; font-size:.82rem; color:var(--suave); }
 
-.resultado-ingredientes img.thumb { width:48px; height:48px; object-fit:cover; border-radius:8px; vertical-align:middle; margin-right:9px; }
-.resultado-ingredientes button { display:flex; align-items:center; flex-wrap:wrap; gap:4px; }
+/* ===== Actualización 10 ===== */
+/* Botones circulares (volver) y botón «¿Qué puedo cocinar?» */
+.btn-circ{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border-radius:50%;background:var(--superficie);border:1px solid var(--linea);box-shadow:var(--sombra);color:var(--acento);transition:transform .2s,background .2s}
+.btn-circ:active{transform:scale(.92)}
+#abrir-ingredientes.cocinar{display:flex;align-items:center;justify-content:center;gap:.55rem;width:100%;max-width:620px;margin:.75rem auto 0;min-height:2.9rem;padding:.55rem 1rem;border-radius:14px;background:color-mix(in srgb,var(--acento) 10%,var(--superficie));border:1px solid color-mix(in srgb,var(--acento) 24%,transparent);color:var(--acento);font:600 .95rem/1.2 var(--sans);transition:transform .2s,background .2s}
+#abrir-ingredientes.cocinar:hover{background:color-mix(in srgb,var(--acento) 15%,var(--superficie))}
+#abrir-ingredientes.cocinar:active{transform:scale(.985)}
+#abrir-ingredientes.cocinar svg{flex:none}
+
+/* Navegación por niveles: botón atrás y título en la misma fila, centrado de verdad */
+.nav-nivel{align-items:stretch;padding:.25rem 0 1.1rem}
+.nav-fila{display:grid;grid-template-columns:2.5rem minmax(0,1fr) 2.5rem;align-items:center;gap:.6rem}
+.nav-fila .titulo-nivel{margin:0;text-align:center;text-wrap:balance}
+.nav-fila .atras{align-self:center}
+.nav-nivel .sub-nivel{text-align:center;margin-top:.3rem}
+
+/* Tarjetas de filtros: el título va sobre la foto y todas miden lo mismo */
+.tarjeta-filtro{position:relative;display:block;aspect-ratio:5/4;padding:0;text-align:left}
+.tarjeta-filtro .marco,.tarjeta-filtro .in{position:absolute;inset:0;border-radius:0}
+.tarjeta-filtro .foto,.tarjeta-filtro .ph{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.tarjeta-filtro::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.74) 0%,rgba(0,0,0,.4) 38%,rgba(0,0,0,0) 70%)}
+.tarjeta-filtro>.tf-texto{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:.12rem;margin:0;padding:.7rem .85rem .8rem;color:#fff;text-align:left}
+.tf-titulo{font:650 .98rem/1.2 var(--sans);letter-spacing:-.01em;text-wrap:balance;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.tf-meta{font-size:.78rem;opacity:.86}
+/* Tarjetas de receta: si una fila tiene un título más largo, el sobrante se reparte arriba y abajo en vez de quedar todo debajo */
+.tc-texto{flex:1;display:flex;flex-direction:column;justify-content:center;padding:.8rem 0 1rem}
+.tarjeta>.tc-texto{margin-bottom:0}
+.tc-texto .sello{margin:0 .9rem .15rem}
+.tc-texto h2{margin:.1rem .9rem 0}
+.tc-texto .meta{margin:.25rem .9rem 0}
+
+/* Ficha: barra superior */
+.barra.barra-ficha{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .75rem;overflow:visible}
+.barra-ficha #cerrar{margin:0;position:static}
+.barra-titulo{flex:1;min-width:0;padding:0 .4rem;text-align:center;font-weight:600;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.detalle.titulo-visible .barra-titulo{opacity:1;transform:none}
+.barra-der{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+.pildora-editar{display:inline-flex;align-items:center;gap:.4rem;height:2.5rem;padding:0 1rem 0 .85rem;border-radius:999px;background:var(--superficie);border:1px solid var(--linea);box-shadow:var(--sombra);color:var(--acento);font:600 .9rem/1 var(--sans)}
+.pildora-editar:active{transform:scale(.96)}
+.menu-ficha{position:relative}
+.menu-ficha-lista[hidden]{display:none}
+.menu-ficha-lista{right:0;top:calc(100% + .5rem);min-width:16rem;padding:.4rem;border-radius:16px}
+.menu-ficha-lista button{display:flex;align-items:center;gap:.75rem;padding:.8rem .9rem;border-radius:11px;font:500 .95rem/1.25 var(--sans)}
+.menu-ficha-lista button svg{flex:none;color:var(--acento)}
+
+/* Raciones */
+.escalador{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem .9rem;width:auto;max-width:100%;margin:0 auto 1.1rem;padding:0;background:none;border-radius:0}
+.esc-etq{font-size:.9rem;font-weight:500;color:var(--suave)}
+.esc-ctrl{display:inline-flex;align-items:center;gap:.25rem;padding:.25rem;background:var(--superficie-2);border-radius:999px}
+.escalador .esc-ctrl button{width:2.25rem;height:2.25rem;border-radius:50%;font-size:1.2rem;line-height:1;display:grid;place-items:center;padding:0}
+.esc-ctrl b{min-width:2.3rem;text-align:center;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.escalador .esc-orig{width:auto;height:2.75rem;padding:0 1.1rem;border-radius:999px;background:color-mix(in srgb,var(--acento) 11%,transparent);box-shadow:none;color:var(--acento);font:600 .88rem/1 var(--sans);white-space:nowrap}
+.escalador .esc-orig:disabled{opacity:.45;cursor:default}
+
+/* Ingredientes que son recetas */
+.enlace-receta{display:inline-flex;align-items:center;gap:.15rem;color:var(--acento);font-weight:500;text-decoration:none}
+.enlace-receta:hover{text-decoration:underline}
+.ingredientes li .desglose{margin:-.2rem 0 .8rem;padding:.65rem .85rem;border-radius:11px;background:var(--superficie-2);border:0;font-size:.88rem}
+.desglose p{margin:0 0 .4rem;font-size:.78rem;color:var(--suave)}
+.desglose ul{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
+.ingredientes .desglose li{display:flex;justify-content:space-between;gap:1rem;border:0;padding:0}
+.desglose b{font-weight:600;color:var(--suave);white-space:nowrap}
+@media print{.enlace-receta{color:inherit}.enlace-receta svg,.barra-titulo{display:none}.ingredientes .desglose{break-inside:avoid}}
+
+/* ¿Qué puedo cocinar? */
+.cocinar-overlay{inset:var(--arriba,0px) 0 auto 0;height:var(--alto,100dvh);align-items:flex-start;justify-content:center;padding:max(.6rem,env(safe-area-inset-top)) .6rem .6rem}
+.cocinar-overlay .velo{position:fixed}
+.hoja-cocinar{max-height:100%;border-radius:20px}
+.cocinar-ayuda{margin:0 0 .9rem;text-align:center;font-size:.88rem;color:var(--suave)}
+.cocinar-input{display:block;width:100%;padding:.8rem 1rem .8rem 2.6rem;border:1px solid var(--linea);border-radius:14px;color:var(--texto);font:inherit;font-size:1rem;-webkit-appearance:none;appearance:none;
+  background:var(--superficie-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat .85rem 50%/1.1rem}
+.cocinar-input:focus{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 35%,transparent)}
+.cocinar-bloque{margin-top:1rem}
+.cocinar-bloque:empty{display:none}
+.cocinar-cabecera{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:2rem}
+.cocinar-etq{margin:0;font-size:.8rem;font-weight:600;color:var(--suave);text-align:left}
+.cocinar-sel .cocinar-chips{max-height:7.2rem;overflow-y:auto;overscroll-behavior:contain;padding:.1rem}
+.cocinar-nota{margin:.55rem 0 0;font-size:.78rem;color:var(--suave);text-align:center}
+.cocinar-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.35rem}
+.chip-sug,.chip-sel{display:inline-flex;align-items:center;gap:.4rem;max-width:100%;padding:.45rem .85rem;border-radius:999px;font-size:.88rem;line-height:1.2;text-align:left;word-break:break-word}
+.chip-sug{background:var(--superficie-2);color:var(--texto)}
+.chip-sug small{font-size:.72rem;color:var(--suave)}
+.chip-sug:active,.chip-sel:active{transform:scale(.96)}
+.chip-sel{background:var(--acento);color:var(--acento-texto);font-weight:600}
+.chip-sel span{opacity:.8;font-size:1rem;line-height:1}
+.resultado-ingredientes{padding:.65rem 0;border-bottom:1px solid var(--linea)}
+.resultado-ingredientes:last-of-type{border-bottom:0}
+.resultado-ingredientes>button{display:flex;align-items:center;gap:.75rem;width:100%;padding:0;text-align:left}
+.resultado-ingredientes .thumb{flex:none;width:3.2rem;height:3.2rem;aspect-ratio:auto;object-fit:cover;border-radius:10px;background:var(--acento-fondo)}
+.res-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.res-txt b{font-size:.95rem;font-weight:600;line-height:1.25}
+.res-estado{font-size:.8rem;color:var(--suave)}
+.res-estado.ok{color:#2e9e4d;font-weight:600}
+.res-pct{flex:none;font-size:.85rem;font-weight:600;color:var(--suave)}
+.res-faltan{margin:.3rem 0 0 3.95rem;font-size:.8rem;line-height:1.4;color:var(--suave);text-align:left}
+.cocinar-mas{padding:1rem 0 .25rem;text-align:center}
+.vacio{padding-block:1.5rem}
+@media(max-width:360px){.acciones-receta{grid-template-columns:1fr 1fr}.accion{gap:.35rem;padding:.5rem .4rem;font-size:.86rem}.accion svg{width:18px;height:18px}.esc-etq{flex-basis:100%;text-align:center}}
