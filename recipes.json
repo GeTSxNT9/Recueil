@@ -6746,7 +6746,8 @@
         "cantidad": null,
         "unidad": "",
         "nombre": "Puré de patata",
-        "texto": "según necesidad"
+        "texto": "según necesidad",
+        "enlace": "pure-de-patata"
       }
     ],
     "pasos": [
@@ -11338,7 +11339,10 @@
     "raciones": 3,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
-    "imagen": "img/volumen-13-masas-y-panaderia/masa-quebrada-sablee.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/masa-quebrada-sablee.jpg",
+    "alias": [
+      "Masa quebrada"
+    ]
   },
   {
     "id": "masa-quebrada-sucree",
@@ -21088,8 +21092,7 @@
     "alergenos": [
       "Cacahuetes"
     ],
-    "imagen": "img/camposanto/camposanto-somos-bien-tradicionales.jpg",
-    "tipo": "Guacamoles"
+    "imagen": "img/camposanto/camposanto-somos-bien-tradicionales.jpg"
   },
   {
     "id": "camposanto-aguacate-piparra-mejillon",
@@ -21202,7 +21205,6 @@
       "Moluscos",
       "Sulfitos"
     ],
-    "tipo": "Guacamoles",
     "imagen": "img/camposanto/camposanto-aguacate-piparra-mejillon.jpg"
   },
   {
@@ -21292,7 +21294,6 @@
     "alergenos": [
       "Sin alérgenos declarables según receta base"
     ],
-    "tipo": "Guacamoles",
     "imagen": "img/camposanto/camposanto-chicharron-soriano.jpg"
   },
   {
@@ -21361,7 +21362,6 @@
     "alergenos": [
       "Lácteos"
     ],
-    "tipo": "¡Quema un chingo!",
     "imagen": "img/camposanto/camposanto-molcajete-choriqueso.jpg"
   },
   {
@@ -21447,7 +21447,6 @@
     "alergenos": [
       "Verificar adobo comercial; sin alérgenos directos declarables"
     ],
-    "tipo": "¡Quema un chingo!",
     "imagen": "img/camposanto/camposanto-alitas-adobo-secreto.jpg"
   },
   {
@@ -21524,7 +21523,6 @@
       "Gluten",
       "Huevo"
     ],
-    "tipo": "¡Quema un chingo!",
     "imagen": "img/camposanto/camposanto-empanadillas-caseras.jpg"
   },
   {
@@ -21632,8 +21630,7 @@
     "alergenos": [
       "Lácteos"
     ],
-    "imagen": "img/camposanto/camposanto-nostalgia-quebradora.jpg",
-    "tipo": "Nachos"
+    "imagen": "img/camposanto/camposanto-nostalgia-quebradora.jpg"
   },
   {
     "id": "camposanto-sonora-pulled-pork",
@@ -21726,8 +21723,7 @@
       "Lácteos",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-sonora-pulled-pork.jpg",
-    "tipo": "Nachos"
+    "imagen": "img/camposanto/camposanto-sonora-pulled-pork.jpg"
   },
   {
     "id": "camposanto-multiquesos-polen-abejas",
@@ -21822,7 +21818,6 @@
       "Lácteos",
       "Huevo (yemas opcionales)"
     ],
-    "tipo": "Nachos",
     "imagen": "img/camposanto/camposanto-multiquesos-polen-abejas.jpg"
   },
   {
@@ -21879,8 +21874,7 @@
       "Lácteos",
       "Huevo"
     ],
-    "imagen": "img/camposanto/camposanto-churrasco-res-gallega.jpg",
-    "tipo": "Quesabirrias mancha camisas"
+    "imagen": "img/camposanto/camposanto-churrasco-res-gallega.jpg"
   },
   {
     "id": "camposanto-pollo-tikka-masala",
@@ -21955,8 +21949,7 @@
       "Gluten",
       "Lácteos"
     ],
-    "imagen": "img/camposanto/camposanto-pollo-tikka-masala.jpg",
-    "tipo": "Quesabirrias mancha camisas"
+    "imagen": "img/camposanto/camposanto-pollo-tikka-masala.jpg"
   },
   {
     "id": "camposanto-bistec-chipotle",
@@ -22021,8 +22014,7 @@
       "Gluten",
       "Lácteos"
     ],
-    "imagen": "img/camposanto/camposanto-bistec-chipotle.jpg",
-    "tipo": "Quesabirrias mancha camisas"
+    "imagen": "img/camposanto/camposanto-bistec-chipotle.jpg"
   },
   {
     "id": "camposanto-secreto-teruel-mango-menta",
@@ -22084,8 +22076,7 @@
     "alergenos": [
       "Gluten"
     ],
-    "imagen": "img/camposanto/camposanto-secreto-teruel-mango-menta.jpg",
-    "tipo": "Taquería fusión"
+    "imagen": "img/camposanto/camposanto-secreto-teruel-mango-menta.jpg"
   },
   {
     "id": "camposanto-rabo-toro-shiitake-teriyaki",
@@ -22163,8 +22154,7 @@
       "Soja",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-rabo-toro-shiitake-teriyaki.jpg",
-    "tipo": "Taquería fusión"
+    "imagen": "img/camposanto/camposanto-rabo-toro-shiitake-teriyaki.jpg"
   },
   {
     "id": "camposanto-carrillera-enmolada",
@@ -22243,8 +22233,7 @@
       "Sésamo",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-carrillera-enmolada.jpg",
-    "tipo": "Taquería fusión"
+    "imagen": "img/camposanto/camposanto-carrillera-enmolada.jpg"
   },
   {
     "id": "camposanto-longaniza-portobello-pera",
@@ -22312,8 +22301,7 @@
       "Lácteos",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-longaniza-portobello-pera.jpg",
-    "tipo": "Taquería fusión"
+    "imagen": "img/camposanto/camposanto-longaniza-portobello-pera.jpg"
   },
   {
     "id": "camposanto-pastor-lemon-garden-chili",
@@ -22380,8 +22368,7 @@
     "alergenos": [
       "Huevo"
     ],
-    "imagen": "img/camposanto/camposanto-pastor-lemon-garden-chili.jpg",
-    "tipo": "Taquería fusión"
+    "imagen": "img/camposanto/camposanto-pastor-lemon-garden-chili.jpg"
   },
   {
     "id": "camposanto-lomo-vaca-manzana-foie",
@@ -22445,7 +22432,6 @@
       "Gluten",
       "Sulfitos"
     ],
-    "tipo": "Taquería fusión",
     "imagen": "img/camposanto/camposanto-lomo-vaca-manzana-foie.jpg"
   },
   {
@@ -22513,8 +22499,7 @@
     "alergenos": [
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-cochinita-pibil.jpg",
-    "tipo": "Taquería fusión"
+    "imagen": "img/camposanto/camposanto-cochinita-pibil.jpg"
   },
   {
     "id": "camposanto-taco-atun-acevichado-wakame",
@@ -22587,7 +22572,6 @@
       "Sésamo",
       "Gluten"
     ],
-    "tipo": "Taquería fusión",
     "imagen": "img/camposanto/camposanto-taco-atun-acevichado-wakame.jpg"
   },
   {
@@ -22662,8 +22646,7 @@
       "Lácteos",
       "Huevo"
     ],
-    "imagen": "img/camposanto/camposanto-taco-gobernador.jpg",
-    "tipo": "Taquería fusión"
+    "imagen": "img/camposanto/camposanto-taco-gobernador.jpg"
   },
   {
     "id": "camposanto-burrito-quebradora",
@@ -22731,7 +22714,6 @@
       "Gluten",
       "Lácteos"
     ],
-    "tipo": "Burritos",
     "imagen": "img/camposanto/camposanto-burrito-quebradora.jpg"
   },
   {
@@ -22796,7 +22778,6 @@
       "Gluten",
       "Lácteos"
     ],
-    "tipo": "Burritos",
     "imagen": "img/camposanto/camposanto-burrito-camposanto.jpg"
   },
   {
@@ -22881,7 +22862,6 @@
       "Lácteos",
       "Gluten (verificar fritura compartida)"
     ],
-    "tipo": "Cazuelas de arroz meloso",
     "imagen": "img/camposanto/camposanto-arroz-pulpo-achiote-rejos-burrata.jpg"
   },
   {
@@ -22951,7 +22931,6 @@
       "Pato/Ave",
       "Sulfitos"
     ],
-    "tipo": "Cazuelas de arroz meloso",
     "imagen": "img/camposanto/camposanto-arroz-pato-foie-maiz-trigueros.jpg"
   },
   {
@@ -23043,7 +23022,6 @@
       "Lácteos",
       "Huevo"
     ],
-    "tipo": "Enchiladas",
     "imagen": "img/camposanto/camposanto-enchiladas-rojas-suiza.jpg"
   },
   {
@@ -23122,7 +23100,6 @@
       "Soja",
       "Gluten"
     ],
-    "tipo": "Enchiladas",
     "imagen": "img/camposanto/camposanto-enmoladas.jpg"
   },
   {
@@ -23186,7 +23163,6 @@
     "alergenos": [
       "Lácteos"
     ],
-    "tipo": "Enchiladas",
     "imagen": "img/camposanto/camposanto-enchiladas-vegetales.jpg"
   },
   {
@@ -23265,7 +23241,6 @@
       "Huevo",
       "Soja (posible en petazetas/chocolate)"
     ],
-    "tipo": "Laminerías",
     "imagen": "img/camposanto/camposanto-torrija-croissant-caramelo-salado.jpg"
   },
   {
@@ -23359,8 +23334,7 @@
       "Lácteos",
       "Huevo"
     ],
-    "imagen": "img/camposanto/camposanto-tarta-queso-tamarindo.jpg",
-    "tipo": "Laminerías"
+    "imagen": "img/camposanto/camposanto-tarta-queso-tamarindo.jpg"
   },
   {
     "id": "camposanto-sorbete-pomelo-tequila",
@@ -23416,7 +23390,6 @@
     "alergenos": [
       "Sin alérgenos directos obligatorios (verificar estabilizante)"
     ],
-    "tipo": "Laminerías",
     "imagen": "img/camposanto/camposanto-sorbete-pomelo-tequila.jpg"
   }
 ]

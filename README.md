@@ -47,7 +47,9 @@ Recueil/
 │   ├── data/
 │   │   └── database.js
 │   ├── recipes/
-│   │   └── ingredient-search.js
+│   │   ├── ingredient-search.js
+│   │   ├── quantities.js
+│   │   └── recipe-links.js
 │   ├── shopping/
 │   │   └── shopping-engine.js
 │   └── integrations/
@@ -77,6 +79,8 @@ Recueil/
 - `bootstrap.js`: entrada ES module que carga `js/core/app-core.js`.
 - `js/data/database.js`: apertura, migración aditiva y transacciones IndexedDB; expone operaciones genéricas para las tiendas locales.
 - `js/recipes/ingredient-search.js`: normalización, extracción de requisitos y puntuación determinista de disponibilidad.
+- `js/recipes/quantities.js`: escalado por raciones y formato de cantidades (redondeo por tramos: 130 g en vez de 130,9 g).
+- `js/recipes/recipe-links.js`: ingredientes que son recetas de la colección (enlace y cantidades para obtener justo lo que se pide).
 - `js/shopping/shopping-engine.js`: claves equivalentes y procedencia de ingredientes de compra; solo unifica unidades equivalentes ya conocidas.
 - `js/core/app-utils.js`: funciones compartidas de selección DOM, escape HTML, normalización, formato, almacenamiento de preferencias y rutas WebP.
 - `js/core/app-core.js`: coordinador de la interfaz y lógica de catálogo, detalle, edición, persistencia de negocio y coordinación de compra. Conserva la lógica preexistente para reducir el riesgo de regresiones; es todavía el módulo de mayor tamaño.
@@ -173,6 +177,16 @@ La búsqueda tradicional es una búsqueda textual de título e ingredientes con 
 El buscador «¿Qué puedo cocinar?» usa una selección temporal en memoria. Compara nombres de ingredientes reales, normaliza acentos/espacios y un pequeño conjunto de sinónimos directos. Omite marcadores de grupo y elementos «al gusto». Los ingredientes explícitamente marcados como opcionales pesan menos en el porcentaje; los demás se consideran obligatorios. El porcentaje es la suma de pesos coincidentes dividida por el peso total de requisitos interpretables. No evalúa cantidades, densidades, sustituciones culinarias ni disponibilidad real de despensa. Las recetas sin requisitos interpretables no se consideran prueba de que se puedan cocinar.
 
 El escalado se calcula en la vista a partir de las raciones originales. No modifica ni persiste cantidades en el catálogo. Las cantidades no numéricas y las marcadas «al gusto» no se escalan; los tiempos tampoco. Las conversiones g→kg y ml→l se aplican solo a esas unidades de masa/volumen.
+
+### Ingredientes que son recetas (masa quebrada, guacamole, kimchi…)
+Si un ingrediente es otra receta de la colección, su nombre es un enlace y, cuando la receta pide la preparación en peso o volumen (g, kg, ml, l, dl), se muestran debajo las cantidades para obtener justo esa cantidad. El enlace se resuelve así, sin tocar los datos de las recetas nuevas:
+
+1. `enlace: "id-de-la-receta"` en el ingrediente fija el destino; `enlace: false` lo desactiva.
+2. Si no hay `enlace`, el nombre del ingrediente se compara con el título (sin tildes, plurales ni paréntesis) de las recetas de los volúmenes de preparaciones base (13, 14, 16 y 17), y con los `alias` de cualquier receta. Si hay más de una coincidencia, no se enlaza.
+3. `alias` en una receta (por ejemplo `["Masa quebrada"]` en la Sablée) la hace enlazable con otros nombres.
+
+El rendimiento de la receta enlazada es la suma de sus ingredientes (el mililitro cuenta como gramo; huevo 55 g, yema 18 g, clara 33 g; cucharadas por volumen). Si algún ingrediente con cantidad no se puede pesar (por ejemplo «1 cebolla»), no se muestra el desglose, solo el enlace. Es una aproximación: no descuenta lo que se evapora o se pierde al cocinar o freír.
+
 
 ## Lista de la compra
 

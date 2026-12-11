@@ -1,4 +1,4 @@
-const CACHE = 'recueil-shell-v22';
+const CACHE = 'recueil-shell-v23';
 const IMAGE_CACHE = 'recueil-images-v2';
 // Fotografías guardadas a propósito desde «Datos → Guardar fotografías para uso sin conexión». La aplicación escribe aquí y este service worker
 // las lee; no se recorta ni se borra al actualizar (solo la persona puede vaciarla borrando los datos del sitio).
@@ -8,7 +8,7 @@ const RED_TIMEOUT_MS = 4000;
 // Sin estos archivos la aplicación no funciona: si alguno falla, la instalación se cancela y sigue la versión anterior.
 const CRITICOS = ['./', './index.html', './bootstrap.js', './recipes.json',
   './css/01-base.css', './css/02-layout.css', './css/03-components.css', './css/04-recipes.css', './css/05-responsive.css',
-  './js/core/app-core.js', './js/core/app-utils.js', './js/data/database.js', './js/recipes/ingredient-search.js', './js/shopping/shopping-engine.js', './js/integrations/github-sync.js'];
+  './js/core/app-core.js', './js/core/app-utils.js', './js/data/database.js', './js/recipes/ingredient-search.js', './js/recipes/quantities.js', './js/recipes/recipe-links.js', './js/shopping/shopping-engine.js', './js/integrations/github-sync.js'];
 // El resto es opcional: si alguno falta, no impide instalar la aplicación.
 const OPCIONALES = [
   './volumes.json', './manifest.webmanifest', './favicon.svg',
@@ -87,7 +87,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   const pathname = url.pathname;
-  const esShell = /\/(?:bootstrap\.js|index\.html|manifest\.webmanifest|(?:app-core|app-utils|database|ingredient-search|shopping-engine|github-sync)\.js|0[1-5]-[^/]+\.css)$/.test(pathname);
+  const esShell = /\/(?:bootstrap\.js|index\.html|manifest\.webmanifest|(?:app-core|app-utils|database|ingredient-search|quantities|recipe-links|shopping-engine|github-sync)\.js|0[1-5]-[^/]+\.css)$/.test(pathname);
   const esDatos = /\/(recipes|volumes)\.json$/.test(pathname);
   const esImagen = request.destination === 'image' || /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(pathname);
 
