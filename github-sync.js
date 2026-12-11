@@ -1,4 +1,4 @@
-/* Recueil · Sincronización con GitHub (eliminar recetas y renombrar una receta: id + foto).
+/* Recueil · Sincronización con GitHub (publicar cada edición de una receta, con renombrado de id y foto si cambia el título, y eliminar recetas).
  *
  * Este módulo no toca la interfaz: solo habla con la API REST de GitHub.
  * El token vive únicamente en una variable privada de este módulo (memoria de la sesión):
@@ -123,27 +123,22 @@
     return m ? ruta.slice(0, -m[1].length) + '-' + n + m[1] : ruta + '-' + n;
   }
 
-  // Cambia el id y/o la ruta de la foto de una receta en recipes.json tocando solo su bloque (Git solo verá esas líneas).
-  // cambios = { nuevoId?, de?, a? }. Devuelve { encontrada, modificada, compartida, idOcupado, receta, texto }.
-  function modificarRecetaEnTexto(texto, id, cambios) {
-    const { nuevoId, de, a } = cambios || {};
+  // JSON con las claves ordenadas: sirve para comparar dos recetas sin depender del orden de sus campos.
+  function canonico(v) {
+    if (Array.isArray(v)) return '[' + v.map(canonico).join(',') + ']';
+    if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonico(v[k])).join(',') + '}';
+    return JSON.stringify(v);
+  }
+
+  // Sustituye una receta de recipes.json tocando solo su bloque (Git solo verá las líneas realmente cambiadas).
+  // Si el archivo no tiene el formato esperado (2 espacios), se reserializa entero. Siempre se verifica el resultado.
+  function reemplazarRecetaEnTexto(texto, id, nueva) {
     const lista = JSON.parse(texto);
     if (!Array.isArray(lista)) throw new ErrorGitHub('recipes.json no contiene una lista de recetas.', 'formato');
     const idx = lista.findIndex(r => r && String(r.id) === String(id));
-    if (idx < 0) return { encontrada: false, modificada: false, compartida: false, idOcupado: false, receta: null, texto };
+    if (idx < 0) return { encontrada: false, receta: null, texto };
     const receta = lista[idx];
-    const usa = r => !!de && imagenesDeReceta(r).some(x => rutaImagenRepositorio(x) === de);
-    const compartida = lista.some((r, i) => i !== idx && usa(r));
-    const idOcupado = !!nuevoId && lista.some((r, i) => i !== idx && r && String(r.id) === String(nuevoId));
-    const cambiaId = !!nuevoId && String(nuevoId) !== String(id), cambiaFoto = !!(de && a && de !== a && usa(receta));
-    if (idOcupado || (!cambiaId && !cambiaFoto)) return { encontrada: true, modificada: false, compartida, idOcupado, receta, texto };
-    const nuevaReceta = JSON.parse(JSON.stringify(receta));
-    if (cambiaId) nuevaReceta.id = String(nuevoId);
-    if (cambiaFoto) {
-      if (typeof nuevaReceta.imagen === 'string' && rutaImagenRepositorio(nuevaReceta.imagen) === de) nuevaReceta.imagen = a;
-      if (Array.isArray(nuevaReceta.imagenes)) nuevaReceta.imagenes = nuevaReceta.imagenes.map(x => (typeof x === 'string' && rutaImagenRepositorio(x) === de ? a : x));
-    }
-    const esperado = lista.map((r, i) => (i === idx ? nuevaReceta : r));
+    const esperado = lista.map((r, i) => (i === idx ? nueva : r));
     const lineas = texto.split('\n'), bloques = [];
     let cur = null;
     for (const l of lineas) {
@@ -151,31 +146,21 @@
       cur.push(l);
       if (l === '  }' || l === '  },') { bloques.push(cur.join('\n').replace(/,$/, '')); cur = null; }
     }
+    const cola = texto.endsWith('\n') ? '\n' : '';
     let nuevo = null;
     if (cur === null && bloques.length === lista.length) {
       try {
         if (bloques.every((b, i) => JSON.stringify(JSON.parse(b)) === JSON.stringify(lista[i]))) {
-          let bloque = bloques[idx], ok = true;
-          if (cambiaId) {
-            const re = /^(    "id": )("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)(,?)$/m, m = re.exec(bloque);
-            if (m && String(JSON.parse(m[2])) === String(id)) bloque = bloque.replace(re, (_, p, _v, c) => p + JSON.stringify(String(nuevoId)) + c);
-            else ok = false;
-          }
-          if (ok && cambiaFoto) {
-            const viejo = JSON.stringify(de);
-            if (bloque.includes(viejo)) bloque = bloque.split(viejo).join(JSON.stringify(a)); else ok = false;
-          }
-          if (ok) {
-            const copia = bloques.slice(); copia[idx] = bloque;
-            nuevo = '[\n' + copia.join(',\n') + '\n]' + (texto.endsWith('\n') ? '\n' : '');
-          }
+          const copia = bloques.slice();
+          copia[idx] = JSON.stringify(nueva, null, 2).split('\n').map(l => '  ' + l).join('\n');
+          nuevo = '[\n' + copia.join(',\n') + '\n]' + cola;
         }
       } catch (_) { nuevo = null; }
     }
     const coincide = t => { try { return JSON.stringify(JSON.parse(t)) === JSON.stringify(esperado); } catch (_) { return false; } };
-    if (nuevo === null || !coincide(nuevo)) nuevo = JSON.stringify(esperado, null, 2) + (texto.endsWith('\n') ? '\n' : '');
+    if (nuevo === null || !coincide(nuevo)) nuevo = JSON.stringify(esperado, null, 2) + cola;
     if (!coincide(nuevo)) throw new ErrorGitHub('La verificación del nuevo recipes.json ha fallado; no se ha enviado nada.', 'verificacion');
-    return { encontrada: true, modificada: true, compartida, idOcupado: false, receta, texto: nuevo };
+    return { encontrada: true, receta, texto: nuevo };
   }
 
   /* ---------- Cliente ---------- */
@@ -398,8 +383,8 @@
       throw new ErrorGitHub('Error inesperado: ' + limpiar(ultimo && ultimo.message), 'inesperado');
     }
 
-    /* ----- Renombrar una receta: nuevo id + copia de foto con el nombre del id, todo en un único commit ----- */
-    async function intentoRenombrar(id, nuevoIdDeseado, de, tituloReceta) {
+    /* ----- Guardar una receta: contenido completo y, si cambia el título, nuevo id + foto con el nombre del id; todo en un único commit ----- */
+    async function intentoGuardar(datos, id, nuevoIdDeseado, de) {
       const ref = await pedir('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
       const cabeza = ref.object.sha;
       const commit = await pedir('GET', rutaRepo + '/git/commits/' + cabeza);
@@ -412,8 +397,8 @@
       const texto = await leerBlobTexto(cat.sha);
       const lista = JSON.parse(texto);
       const idx = Array.isArray(lista) ? lista.findIndex(r => r && String(r.id) === id) : -1;
-      if (idx < 0) return { renombrada: false, motivo: 'receta-ausente' };
-      const receta = lista[idx];
+      if (idx < 0) return { guardada: false, motivo: 'receta-ausente' };
+      const remota = lista[idx];
 
       // 1. Identificador final (nunca se reutiliza el de otra receta: se añade -2, -3…).
       let idFinal = id;
@@ -430,7 +415,7 @@
       const rutaDe = rutaImagenRepositorio(de);
       if (rutaDe) {
         const usa = r => imagenesDeReceta(r).some(x => rutaImagenRepositorio(x) === rutaDe);
-        if (!usa(receta)) motivoFoto = 'distinta';
+        if (!usa(remota)) motivoFoto = 'distinta';
         else if (lista.some((r, i) => i !== idx && usa(r))) motivoFoto = 'compartida';
         else {
           let destino = rutaFotoParaId(rutaDe, idFinal);
@@ -449,10 +434,22 @@
           }
         }
       }
-      if (idFinal === id && !fotoA) return { renombrada: false, motivo: motivoFoto && motivoFoto !== 'ausente' ? motivoFoto : 'sin-cambios' };
-      const cambio = modificarRecetaEnTexto(texto, id, { nuevoId: idFinal !== id ? idFinal : undefined, de: fotoDe, a: fotoA });
-      if (!cambio.encontrada) return { renombrada: false, motivo: 'receta-ausente' };
-      if (!cambio.modificada) return { renombrada: false, motivo: cambio.idOcupado ? 'id-ocupado' : 'sin-cambios' };
+      // 3. Receta final: el contenido editado con el id y la ruta de foto definitivos.
+      const final = JSON.parse(JSON.stringify(datos.receta));
+      final.id = idFinal;
+      if (fotoA) {
+        if (typeof final.imagen === 'string' && rutaImagenRepositorio(final.imagen) === fotoDe) final.imagen = fotoA;
+        if (Array.isArray(final.imagenes)) final.imagenes = final.imagenes.map(x => (typeof x === 'string' && rutaImagenRepositorio(x) === fotoDe ? fotoA : x));
+      }
+      const resultadoBase = { id: idFinal, idAnterior: id, de: fotoDe, a: fotoA, fotoMovida: mover, motivoFoto };
+      // 4. ¿Ya está publicada tal cual? (p. ej. el cambio se envió y la respuesta se perdió, o se reintenta una edición ya publicada)
+      if (canonico(remota) === canonico(final) && idFinal === id) return { guardada: true, sinCambios: true, ...resultadoBase, receta: final };
+      // 5. ¿Cambió la receta en GitHub desde la versión sobre la que se editó? Entonces no se pisa.
+      const bases = (Array.isArray(datos.bases) ? datos.bases : []).filter(b => b && typeof b === 'object');
+      if (bases.length && !bases.some(b => canonico(b) === canonico(remota))) return { guardada: false, motivo: 'conflicto' };
+
+      const cambio = reemplazarRecetaEnTexto(texto, id, final);
+      if (!cambio.encontrada) return { guardada: false, motivo: 'receta-ausente' };
 
       const advertencias = [];
       if (fotoDe) {
@@ -471,18 +468,17 @@
         elementos.push({ path: fotoA, mode: origen.mode || '100644', type: 'blob', sha: origen.sha });
       }
       const nuevoArbol = await pedir('POST', rutaRepo + '/git/trees', { base_tree: arbolBase, tree: elementos });
-      const resumen = (idFinal !== id ? 'id ' + id + ' -> ' + idFinal : 'id sin cambios') + (mover ? '; foto ' + fotoDe + ' -> ' + fotoA : (fotoA ? '; ruta de foto ' + fotoDe + ' -> ' + fotoA : ''));
+      const extra = (idFinal !== id ? '; id ' + id + ' -> ' + idFinal : '') + (mover ? '; foto ' + fotoDe + ' -> ' + fotoA : (fotoA ? '; ruta de foto ' + fotoDe + ' -> ' + fotoA : ''));
       const nuevoCommit = await pedir('POST', rutaRepo + '/git/commits', {
-        message: 'Renombrar receta: ' + resumen + '\n\nReceta: ' + (tituloReceta || id),
+        message: 'Editar receta: ' + (final.titulo || id) + '\n\nId: ' + id + extra.replace(/^; /, '\n').replace(/; /g, '\n'),
         tree: nuevoArbol.sha,
         parents: [cabeza]
       });
       await moverRama(nuevoCommit.sha);
-      return { renombrada: true, id: idFinal, idAnterior: id, de: fotoDe, a: fotoA, fotoMovida: mover, motivoFoto, texto: cambio.texto,
-        commit: nuevoCommit.sha, arbol: nuevoArbol.sha, blob: blob.sha, shaFoto, advertencias };
+      return { guardada: true, sinCambios: false, ...resultadoBase, receta: final, commit: nuevoCommit.sha, arbol: nuevoArbol.sha, blob: blob.sha, shaFoto, advertencias };
     }
 
-    async function verificarRenombrado(r) {
+    async function verificarGuardado(r) {
       if (!(await ramaContiene(r.commit))) return false;
       const arbol = await pedir('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
       const mapa = new Map(arbol.tree.map(e => [e.path, e.sha]));
@@ -490,40 +486,42 @@
       return !r.fotoMovida || (mapa.get(r.a) === r.shaFoto && mapa.get(r.de) === r.shaFoto);
     }
 
-    async function renombrarReceta(datos) {
+    // datos = { id, receta (contenido completo, tal como va en recipes.json), bases?: [versiones sobre las que se editó], nuevoId?, de? }
+    async function guardarReceta(datos) {
       const id = datos && datos.id;
       if (id == null || id === '') throw new ErrorGitHub('Falta el identificador de la receta.', 'sin-id');
+      if (!datos.receta || typeof datos.receta !== 'object' || Array.isArray(datos.receta)) throw new ErrorGitHub('Falta el contenido de la receta.', 'sin-id');
       const nuevoId = datos.nuevoId == null || datos.nuevoId === '' ? null : String(datos.nuevoId);
       if (nuevoId && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(nuevoId)) throw new ErrorGitHub('El identificador nuevo solo puede tener letras minúsculas, números y guiones.', 'id');
       const de = datos.de ? rutaImagenRepositorio(datos.de) : null;
       let ultimo = null;
       for (let n = 1; n <= MAX_REINTENTOS; n++) {
         try {
-          const r = await intentoRenombrar(String(id), nuevoId, de, datos.titulo);
-          if (!r.renombrada) return r;
+          const r = await intentoGuardar(datos, String(id), nuevoId, de);
+          if (!r.guardada || r.sinCambios) return r;
           let verificado = false;
-          try { verificado = await verificarRenombrado(r); } catch (_) { verificado = null; }
+          try { verificado = await verificarGuardado(r); } catch (_) { verificado = null; }
           if (verificado === false) throw new ErrorGitHub('GitHub no confirma que el cambio esté en la rama. No se ha modificado nada en este dispositivo; vuelve a intentarlo.', 'sin-confirmar');
           const advertencias = r.advertencias.slice();
           if (verificado === null) advertencias.push('El commit fue aceptado, pero no se pudo releer para confirmarlo por una incidencia de red.');
-          return { renombrada: true, id: r.id, idAnterior: r.idAnterior, de: r.de, a: r.a, fotoMovida: r.fotoMovida, motivoFoto: r.motivoFoto,
-            texto: r.texto, commit: r.commit, verificado: verificado === true, advertencias };
+          return { guardada: true, sinCambios: false, id: r.id, idAnterior: r.idAnterior, de: r.de, a: r.a, fotoMovida: r.fotoMovida, motivoFoto: r.motivoFoto,
+            receta: r.receta, commit: r.commit, verificado: verificado === true, advertencias };
         } catch (e) {
           ultimo = e;
           if (!(e instanceof ErrorGitHub) || e.codigo !== 'carrera') break;
         }
       }
       if (ultimo instanceof ErrorGitHub && ultimo.codigo === 'carrera') {
-        throw new ErrorGitHub('La rama de GitHub sigue cambiando (' + MAX_REINTENTOS + ' intentos). No se ha renombrado nada; vuelve a intentarlo.', 'carrera');
+        throw new ErrorGitHub('La rama de GitHub sigue cambiando (' + MAX_REINTENTOS + ' intentos). No se ha guardado nada; vuelve a intentarlo.', 'carrera');
       }
       if (ultimo instanceof ErrorGitHub) { ultimo.message = limpiar(ultimo.message); throw ultimo; }
       throw new ErrorGitHub('Error inesperado: ' + limpiar(ultimo && ultimo.message), 'inesperado');
     }
 
-    return Object.freeze({ conectar, restaurar, verificar: comprobarConexion, desconectar, conectado, eliminarReceta, renombrarReceta, repositorio: owner + '/' + repo, rama });
+    return Object.freeze({ conectar, restaurar, verificar: comprobarConexion, desconectar, conectado, eliminarReceta, guardarReceta, repositorio: owner + '/' + repo, rama });
   }
 
-  const api = { crearCliente, ErrorGitHub, quitarRecetaDelTexto, modificarRecetaEnTexto, nuevoIdDesdeTitulo, rutaFotoParaId, slugTitulo, rutaImagenRepositorio, imagenesDeReceta, aBase64, deBase64 };
+  const api = { crearCliente, ErrorGitHub, quitarRecetaDelTexto, reemplazarRecetaEnTexto, canonico, nuevoIdDesdeTitulo, rutaFotoParaId, slugTitulo, rutaImagenRepositorio, imagenesDeReceta, aBase64, deBase64 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.RecueilGitHub = Object.freeze(api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

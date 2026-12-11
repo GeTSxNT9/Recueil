@@ -23,7 +23,6 @@ const catalogoCrudo = new Map();   // id -> JSON exacto de recipes.json (antes d
 const catalogoBase = new Map();    // id -> receta del catálogo tal como se muestra
 const volumenBase = new Map();     // id -> { raw, texto }: el volumen numérico original y su texto visible
 let nombresVol = {};
-let catalogoTexto = '';
 const textoVolumen = n => String(n).padStart(2, '0') + (nombresVol[n] ? '. ' + nombresVol[n] : '');
 let cargaCatalogoCompleta = Promise.resolve();
 
@@ -781,7 +780,7 @@ async function recuperarHuerfanas(locales, mapa) {
 
 /* ---------- Inicio ---------- */
 cargaCatalogoCompleta = Promise.all([
-  fetch('recipes.json').then(async r => { if (!r.ok) throw new Error('HTTP ' + r.status + ' en recipes.json'); catalogoTexto = await r.text(); return JSON.parse(catalogoTexto); }),
+  fetch('recipes.json').then(async r => { if (!r.ok) throw new Error('HTTP ' + r.status + ' en recipes.json'); return r.json(); }),
   fetch('volumes.json').then(r => r.ok ? r.json() : []).catch(() => [])
 ]).then(async ([data, vols]) => {
   if (!Array.isArray(data)) throw new Error('recipes.json no contiene una lista de recetas válida.');
@@ -813,7 +812,11 @@ cargaCatalogoCompleta = Promise.all([
   // El historial de versiones ya no se usa: se elimina lo que pudiera quedar de versiones anteriores de la aplicación.
   ejecutarTransaccion('historial', 'readwrite', tx => tx.objectStore('historial').clear()).catch(() => {});
   try {
-    const locales = await dbAll('recetas');
+    let locales = await dbAll('recetas');
+    if (Array.isArray(locales) && locales.length) {
+      const limpias = await limpiarPublicadas(locales);
+      locales = locales.filter(l => !(l && limpias.has(String(l.id))));
+    }
     if (Array.isArray(locales) && locales.length) {
       const mapa = new Map(data.map(r => [String(r.id), r]));
       locales.forEach(local => {
@@ -846,7 +849,7 @@ cargaCatalogoCompleta.catch(() => {});
 /* ---------- Protección permanente de la colección ---------- */
 // Recueil es un catálogo cerrado: la interfaz no crea recetas. Solo se pueden eliminar con «Eliminar receta» (sincronizado con GitHub).
 
-/* ---------- Editor, historial y lista de la compra ---------- */
+/* ---------- Editor y lista de la compra ---------- */
 function refrescarTrasGuardar(id) {
   pintarFiltros(); pintarPanel(); pintarRejilla();
   const nueva = recetas.find(x => String(x.id) === String(id));
@@ -857,13 +860,13 @@ function refrescarTrasGuardar(id) {
 
 function editarReceta(r) {
   if (!r || !esRecetaExistente(r) || !recetas.some(x => String(x.id) === String(r.id))) return;
-  const original = clonarDato(r);   // versión previa intacta: es la que se guarda en el historial
+  const original = clonarDato(r);   // versión previa intacta, para detectar cambios
   const copia = clonarDato(r);      // solo para rellenar el formulario
   const overlay = document.createElement('div');
   overlay.className = 'editor-overlay';
   overlay.innerHTML = `
     <section class="editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editor-titulo">
-      <header class="editor-header"><div><span class="editor-kicker">RECUEIL · EDICIÓN</span><h2 id="editor-titulo">Editar receta</h2><p>Los cambios se guardan en este dispositivo. La receta original del catálogo se mantiene como referencia.</p></div><button type="button" class="editor-close" data-editor-close aria-label="Cerrar">×</button></header>
+      <header class="editor-header"><div><span class="editor-kicker">RECUEIL · EDICIÓN</span><h2 id="editor-titulo">Editar receta</h2><p>Con GitHub conectado, los cambios se publican al guardar. Si no, se guardan en este dispositivo.</p></div><button type="button" class="editor-close" data-editor-close aria-label="Cerrar">×</button></header>
       <form id="editor-form" class="editor-form">
         <section class="editor-section"><h3>Información general</h3>
           <div class="editor-grid"><label class="editor-field editor-wide">Título<input name="titulo" required maxlength="240"></label>
@@ -876,7 +879,7 @@ function editarReceta(r) {
         <section class="editor-section"><div class="editor-section-head"><h3>Ingredientes</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-ingredient>+ Añadir ingrediente</button><button type="button" class="editor-add" data-add-ingredient-group>+ Añadir grupo</button></div></div><p class="editor-help">Se conservan los campos adicionales de cada ingrediente, aunque no estén representados aquí.</p><div id="editor-ingredients"></div></section>
         <section class="editor-section"><div class="editor-section-head"><h3>Elaboración</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-step>+ Añadir paso</button><button type="button" class="editor-add" data-add-group>+ Añadir grupo</button></div></div><div id="editor-steps"></div></section>
         <section class="editor-section"><h3>Notas y consejos</h3><label class="editor-field editor-wide"><textarea name="notas" rows="4" placeholder="Consejos, conservación, presentación…"></textarea></label></section>
-        <footer class="editor-footer"><span>Con GitHub conectado, al cambiar el título también se renombran su identificador y su foto.</span><div><button type="button" class="editor-cancel" data-editor-close>Cancelar</button><button type="submit" class="editor-save">Guardar cambios</button></div></footer>
+        <footer class="editor-footer"><span>Al cambiar el título, GitHub también renombra el identificador y la foto.</span><div><button type="button" class="editor-cancel" data-editor-close>Cancelar</button><button type="submit" class="editor-save">Guardar cambios</button></div></footer>
       </form>
     </section>`;
   document.body.append(overlay);
@@ -897,11 +900,11 @@ function editarReceta(r) {
   renderIngredients();renderSteps();
   // Si GitHub está conectado, al guardar con el título cambiado se renombran también el identificador y la foto (se desactiva en «Sincronización con GitHub»).
   const campoTitulo = form.elements.namedItem('titulo'), campoImagen = form.elements.namedItem('imagen');
-  let renombrado = null;   // resultado de GitHub ya aplicado (por si falla el guardado local y se reintenta)
+  let publicado = null;   // resultado de GitHub ya aplicado (por si falla el guardado local y se reintenta)
   const nombreArchivo = p => String(p).split('/').pop();
   const idLibre = base => { let id = base, n = 2; while (recetas.some(x => String(x.id) === id && String(x.id) !== String(original.id))) id = base + '-' + n++; return id; };
   const propuestaCambios = () => {
-    if (!github || renombrado) return null;
+    if (!github || publicado) return null;
     const RG = globalThis.RecueilGitHub, titulo = campoTitulo.value.trim();
     if (!titulo || titulo === String(original.titulo ?? '').trim()) return null;
     const sugerido = RG.nuevoIdDesdeTitulo(original.id, original.titulo, titulo);
@@ -1041,56 +1044,61 @@ function editarReceta(r) {
       nuevo.fechaActualizacion = new Date().toISOString();
       botonGuardar.disabled = true; botonGuardar.textContent = 'Guardando…';
       const avisos = [];
-      let migracion = renombrado;   // si ya se renombró en GitHub en un intento anterior de esta edición, solo falta el guardado local
-      if (!migracion) {
+      // 1. Publicar en GitHub (un único commit). Si no se puede, la edición se guarda aquí y se publicará sola más adelante.
+      if (!publicado && github && github.conectado()) {
+        botonGuardar.textContent = 'Publicando en GitHub…';
         const prop = propuestaCambios();
-        if (prop && github.conectado() && autoRenombrarGH()) {
-          botonGuardar.textContent = 'Renombrando en GitHub…';
-          let res = null;
-          try {
-            res = await github.renombrarReceta({ id: original.id, nuevoId: prop.nuevoId, de: prop.de, titulo: nuevo.titulo });
-          } catch (e) {
-            if (e && e.codigo === 'token') fijarEstadoGH('invalido', mensajeGH(e));
-            if (e && e.codigo === 'incierto') {
-              // GitHub puede haber aplicado ya el cambio: guardar ahora aquí dejaría este dispositivo con un identificador que podría no existir ya en el repositorio.
-              alert(mensajeGH(e) + '\n\nNo se ha guardado ningún cambio en este dispositivo.');
-              botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios'; return;
-            }
-            if (!confirm('No se ha podido renombrar en GitHub.\n\n' + mensajeGH(e) + '\n\n¿Guardar igualmente los cambios sin renombrar la receta ni su foto?')) {
-              botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios'; return;
-            }
+        try {
+          const res = await github.guardarReceta({ id: original.id, receta: recetaParaRepositorio(nuevo), bases: (await estadoPublicacion(original.id)).bases,
+            nuevoId: prop && prop.nuevoId, de: prop && prop.de });
+          if (res.guardada) { publicado = res; fijarEstadoGH('ok'); }
+          else {
+            const motivos = { conflicto: 'GitHub tiene una versión más reciente de esta receta, así que no se ha publicado. Tu cambio queda guardado en este dispositivo; revísalo en Ajustes → Datos.',
+              'receta-ausente': 'GitHub no encuentra esta receta en recipes.json, así que no se ha publicado. Tu cambio queda guardado en este dispositivo.' };
+            avisos.push(motivos[res.motivo] || 'No se ha publicado en GitHub. Tu cambio queda guardado en este dispositivo.');
+            if (res.motivo === 'conflicto') conflictoConGitHub.add(String(original.id));
           }
-          if (res && res.renombrada) { renombrado = migracion = res; fijarEstadoGH('ok'); }
-          else if (res) {
-            const motivos = { 'receta-ausente': 'GitHub no encuentra esta receta en recipes.json', 'compartida': 'la foto la usan otras recetas', 'distinta': 'en GitHub esta receta usa una foto distinta a la de este dispositivo' };
-            if (motivos[res.motivo]) avisos.push('No se ha renombrado en GitHub porque ' + motivos[res.motivo] + '. El resto de cambios sí se han guardado.');
+        } catch (e) {
+          if (e && e.codigo === 'token') fijarEstadoGH('invalido', mensajeGH(e));
+          if (e && e.codigo === 'incierto') {
+            // GitHub puede haber aplicado ya el cambio: guardar ahora aquí dejaría este dispositivo desincronizado con el repositorio.
+            alert(mensajeGH(e) + '\n\nNo se ha guardado ningún cambio en este dispositivo.');
+            botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios'; return;
           }
-          botonGuardar.textContent = 'Guardando…';
+          avisos.push('No se ha podido publicar en GitHub: ' + (e instanceof Error && !(globalThis.RecueilGitHub && e instanceof globalThis.RecueilGitHub.ErrorGitHub) ? e.message : mensajeGH(e)) + '\nTu cambio queda guardado en este dispositivo y se publicará solo cuando sea posible.');
         }
+        botonGuardar.textContent = 'Guardando…';
+      } else if (!publicado) {
+        avisos.push('Guardado solo en este dispositivo. Conecta GitHub en Ajustes → Datos → Sincronización para publicar tus cambios automáticamente.');
       }
-      if (migracion) {
-        await aplicarRenombrado(original, nuevo, migracion);
-        const cambioId = String(migracion.id) !== String(original.id);
-        const l = ['Receta renombrada en GitHub:'];
-        if (cambioId) l.push('· Identificador: ' + original.id + ' → ' + migracion.id);
-        if (migracion.a) l.push('· Foto: ' + nombreArchivo(migracion.de) + ' → ' + nombreArchivo(migracion.a));
-        const motivosFoto = { 'ausente': 'La foto todavía no está subida a GitHub: solo se ha cambiado su ruta. Cuando la subas, guárdala como ' + (migracion.a || '') + '.',
+      // 2. Guardar en este dispositivo (si cambió el id o la foto, también se migran la lista de la compra y las referencias).
+      const idPublicado = publicado ? String(publicado.id) : String(original.id);
+      const renombra = !!publicado && (idPublicado !== String(original.id) || !!publicado.a);
+      if (renombra) {
+        await aplicarRenombrado(original, nuevo, publicado);
+        const cambioId = idPublicado !== String(original.id);
+        const l = ['Publicado en GitHub. Receta renombrada:'];
+        if (cambioId) l.push('· Identificador: ' + original.id + ' → ' + publicado.id);
+        if (publicado.a) l.push('· Foto: ' + nombreArchivo(publicado.de) + ' → ' + nombreArchivo(publicado.a));
+        const motivosFoto = { 'ausente': 'La foto todavía no está subida a GitHub: solo se ha cambiado su ruta. Cuando la subas, guárdala como ' + (publicado.a || '') + '.',
           'ocupada': 'No se ha cambiado la ruta de la foto porque ya existe otro archivo con el nombre nuevo.', 'compartida': 'La foto no se ha renombrado porque la usan otras recetas.',
           'distinta': 'La foto no se ha renombrado porque en GitHub esta receta usa otra foto distinta a la de este dispositivo.' };
-        if (motivosFoto[migracion.motivoFoto]) l.push(motivosFoto[migracion.motivoFoto]);
-        l.push('GitHub Pages puede tardar uno o dos minutos en publicarlo; hasta entonces puede verse el marcador de foto vacía.' + (cambioId ? ' Los enlaces antiguos a esta receta (#' + original.id + ') dejarán de funcionar.' : ''));
-        avisos.unshift(l.join('\n'), ...(migracion.advertencias || []));
+        if (motivosFoto[publicado.motivoFoto]) l.push(motivosFoto[publicado.motivoFoto]);
+        l.push('GitHub Pages puede tardar uno o dos minutos en mostrarlo a todos.' + (cambioId ? ' Los enlaces antiguos a esta receta (#' + original.id + ') dejarán de funcionar.' : ''));
+        avisos.unshift(l.join('\n'), ...(publicado.advertencias || []));
         editorModificado = false; close(true);
-        if (cambioId) { try { history.replaceState(null, '', '#' + encodeURIComponent(migracion.id)); } catch (_) {} }
-        refrescarTrasGuardar(migracion.id);
+        if (cambioId) { try { history.replaceState(null, '', '#' + encodeURIComponent(publicado.id)); } catch (_) {} }
+        refrescarTrasGuardar(publicado.id);
       } else {
         await guardarRecetaLocal(nuevo, original);
+        if (publicado) avisos.unshift('Publicado en GitHub. GitHub Pages puede tardar uno o dos minutos en mostrarlo a todos.', ...(publicado.advertencias || []));
         editorModificado = false; close(true);
         refrescarTrasGuardar(original.id);
       }
+      if (publicado) await marcarPublicada(idPublicado, publicado.receta);
       if (avisos.length) setTimeout(() => alert(avisos.join('\n\n')), 60);
     } catch (err) {
-      alert('No se han guardado los cambios: ' + err.message + (renombrado ? '\n\nGitHub ya se actualizó (' + (String(renombrado.id) !== String(original.id) ? 'identificador ' + original.id + ' → ' + renombrado.id : 'foto renombrada') + '). Si vuelves a pulsar «Guardar cambios» solo se reintentará el guardado en este dispositivo.' : ''));
+      alert('No se han guardado los cambios: ' + err.message + (publicado ? '\n\nGitHub ya se actualizó. Si vuelves a pulsar «Guardar cambios» solo se reintentará el guardado en este dispositivo.' : ''));
       botonGuardar.disabled = false; botonGuardar.textContent = 'Guardar cambios';
     }
   };
@@ -1269,7 +1277,7 @@ async function mostrarCompra(){
 }
 
 
-/* ---------- Copias de seguridad e historial recuperable ---------- */
+/* ---------- Copias de seguridad ---------- */
 function hashSimple(texto) {
   let h = 2166136261;
   for (let i = 0; i < texto.length; i++) {
@@ -1318,7 +1326,6 @@ async function importarJSON(e) {
     }
     // Copias antiguas: se descartan los campos retirados de la aplicación (fuente, procedencia, origen…).
     entrantes.forEach(limpiarObsoletos);
-    if (Array.isArray(backup.historial)) backup.historial.forEach(v => { if (v && v.receta) limpiarObsoletos(v.receta); });
     const idsArchivo = new Set();
     for (const r of entrantes) {
       const id = String(r.id);
@@ -1338,7 +1345,6 @@ async function importarJSON(e) {
       return idsCatalogoBase.has(id) && actuales.has(id) && JSON.stringify(actuales.get(id)) !== JSON.stringify(r);
     });
     const iguales = entrantes.length - desconocidas.length - cambios.length;
-    const historialesEntrantes = [];   // el historial de versiones ya no existe: se ignora el de copias antiguas
     const comprasEntrantes = Array.isArray(backup.compra) ? backup.compra.filter(item =>
       item?.id != null && typeof item.nombre === 'string' && item.nombre.trim() &&
       (item.cantidad == null || (Number.isFinite(Number(item.cantidad)) && Number(item.cantidad) >= 0)) &&
@@ -1352,20 +1358,15 @@ async function importarJSON(e) {
     catch (errRespaldo) { throw new Error('No se importó nada porque no se pudo crear el respaldo automático previo: ' + (errRespaldo?.message || errRespaldo)); }
 
     const fechaImportacion = new Date().toISOString();
-    let resultado = { recetas: 0, historial: 0, compra: 0 };
-    await ejecutarTransaccion(['recetas', 'historial', 'compra', 'meta'], 'readwrite', (tx, setResult) => {
+    let resultado = { recetas: 0, compra: 0 };
+    await ejecutarTransaccion(['recetas', 'compra', 'meta'], 'readwrite', (tx, setResult) => {
       const storeRecetas = tx.objectStore('recetas');
       const storeMeta = tx.objectStore('meta');
-      const storeHistorial = tx.objectStore('historial');
       const storeCompra = tx.objectStore('compra');
-      const reqHistorial = storeHistorial.getAll();
       const reqCompra = storeCompra.getAll();
-      let historialListo = false, compraLista = false;
-      let existentesHistorial = [], existentesCompra = [];
+      let existentesCompra = [];
       const aplicar = () => {
-        if (!historialListo || !compraLista) return;
         try {
-          const historialMap = new Map(existentesHistorial.map(v => [String(v.key), v]));
           for (const r of cambios) {
             const id = String(r.id);
             const base = bases.get(id);
@@ -1379,31 +1380,6 @@ async function importarJSON(e) {
               const clave = 'base:' + id, pedirMeta = storeMeta.get(clave);
               pedirMeta.onsuccess = () => { if (!pedirMeta.result) storeMeta.put({ key: clave, id: base.id, baseHash: ref.baseHash, fecha: ref.fecha || fechaImportacion, restauradaDeCopia: true }); };
             }
-          }
-          for (const v of historialesEntrantes) {
-            const id = String(v.id);
-            const contenido = JSON.stringify(v.receta);
-            const duplicado = [...historialMap.values()].some(x => String(x.id) === id && String(x.fecha) === String(v.fecha) && JSON.stringify(x.receta) === contenido);
-            if (duplicado) continue;
-            const originalKey = String(v.key);
-            const colision = historialMap.has(originalKey);
-            const key = colision ? `${originalKey}:import-${hashSimple(contenido + String(v.fecha))}` : originalKey;
-            if (historialMap.has(key)) continue;
-            const item = { ...clonarDato(v), key };
-            historialMap.set(key, item);
-            storeHistorial.put(item);
-            resultado.historial++;
-          }
-          // Mantener como máximo 20 versiones por receta, sin tocar las recetas ni las versiones de otras IDs.
-          const porReceta = new Map();
-          for (const v of historialMap.values()) {
-            const id = String(v.id);
-            if (!porReceta.has(id)) porReceta.set(id, []);
-            porReceta.get(id).push(v);
-          }
-          for (const versiones of porReceta.values()) {
-            versiones.sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
-            versiones.slice(20).forEach(v => { storeHistorial.delete(v.key); historialMap.delete(String(v.key)); });
           }
           const compraMap = new Map(existentesCompra.map(v => [String(v.id), v]));
           for (const item of comprasEntrantes) {
@@ -1423,10 +1399,8 @@ async function importarJSON(e) {
           try { tx.abort(); } catch (_) {}
         }
       };
-      reqHistorial.onerror = () => { try { tx.abort(); } catch (_) {} };
-      reqHistorial.onsuccess = () => { existentesHistorial = reqHistorial.result || []; historialListo = true; aplicar(); };
       reqCompra.onerror = () => { try { tx.abort(); } catch (_) {} };
-      reqCompra.onsuccess = () => { existentesCompra = reqCompra.result || []; compraLista = true; aplicar(); };
+      reqCompra.onsuccess = () => { existentesCompra = reqCompra.result || []; aplicar(); };
     }).then(res => { if (res) resultado = res; });
     for (const r of cambios) {
       const base = bases.get(String(r.id));
@@ -1449,46 +1423,6 @@ async function importarJSON(e) {
 /* ---------- Datos, sincronización preparada y uso sin conexión ---------- */
 // Las ediciones no se envían a GitHub (solo la eliminación de recetas, ver más abajo). Esta sección compara el catálogo del repositorio con los cambios locales,
 // detecta conflictos (el catálogo cambió después de editar aquí) y genera un recipes.json listo para subir manualmente.
-function trocearCatalogo(texto, esperados) {
-  // El archivo está formateado con 2 espacios: cada receta es un bloque entre «  {» y «  }».
-  const lineas = texto.split('\n'), bloques = [];
-  let actual = null;
-  for (const l of lineas) {
-    if (actual === null) { if (l === '  {') actual = [l]; continue; }
-    actual.push(l);
-    if (l === '  }' || l === '  },') { bloques.push(actual.join('\n').replace(/,$/, '')); actual = null; }
-  }
-  if (actual !== null || bloques.length !== esperados) return null;
-  return bloques;
-}
-function catalogoParaRepositorio() {
-  const porId = new Map(recetas.map(r => [String(r.id), r]));
-  const ids = [...catalogoCrudo.keys()];
-  const salida = [], modificadas = [];
-  for (const id of ids) {
-    const orig = JSON.parse(catalogoCrudo.get(id));
-    const actual = porId.get(id);
-    if (!actual) throw new Error('Falta la receta ' + id + ': la exportación se ha cancelado.');
-    const candidata = paraAlmacen(actual);
-    if (JSON.stringify(candidata) === JSON.stringify(orig)) { salida.push({ id, cambiada: false }); continue; }
-    const perdidas = Object.keys(orig).filter(k => !CAMPOS_OBSOLETOS.includes(k) && !Object.prototype.hasOwnProperty.call(candidata, k));
-    if (perdidas.length) throw new Error(`La receta ${id} perdería campos (${perdidas.join(', ')}). Exportación cancelada para proteger los datos.`);
-    salida.push({ id, cambiada: true, receta: candidata });
-    modificadas.push(id);
-  }
-  if (salida.length !== idsCatalogoBase.size || salida.some((x, i) => x.id !== ids[i])) throw new Error('El inventario de recetas no coincide con el catálogo original. Exportación cancelada.');
-  const bloques = catalogoTexto ? trocearCatalogo(catalogoTexto, ids.length) : null;
-  let texto;
-  if (bloques && bloques.every((b, i) => { try { return JSON.stringify(JSON.parse(b)) === JSON.stringify(JSON.parse(catalogoCrudo.get(ids[i]))); } catch (_) { return false; } })) {
-    // Las recetas sin cambios conservan exactamente su texto original, para que Git solo muestre lo realmente modificado.
-    texto = '[\n' + salida.map((x, i) => x.cambiada ? JSON.stringify(x.receta, null, 2).split('\n').map(l => '  ' + l).join('\n') : bloques[i]).join(',\n') + '\n]';
-  } else {
-    texto = JSON.stringify(salida.map(x => x.cambiada ? x.receta : JSON.parse(catalogoCrudo.get(x.id))), null, 2);
-  }
-  const verificacion = JSON.parse(texto);
-  if (!Array.isArray(verificacion) || verificacion.length !== ids.length || verificacion.some((r, i) => String(r.id) !== ids[i])) throw new Error('La verificación del archivo generado ha fallado. No se ha descargado nada.');
-  return { texto, modificadas };
-}
 const huellasCatalogoSesion = new Map();
 async function huellaCatalogoSesion(id, algoritmo) {
   const clave = `${id}::${algoritmo || 'sha256'}`;
@@ -1498,7 +1432,7 @@ async function huellaCatalogoSesion(id, algoritmo) {
 async function calcularEstadoSync() {
   await cargaCatalogoCompleta;
   const [locales, metas] = await Promise.all([dbAll('recetas'), dbAll('meta')]);
-  const metaPorId = new Map(metas.filter(m => m && m.id != null).map(m => [String(m.id), m]));
+  const metaPorId = new Map(metas.filter(m => m && m.id != null && String(m.key).startsWith('base:')).map(m => [String(m.id), m]));
   const items = [];
   let sinComprobar = 0;
   for (const local of locales) {
@@ -1566,7 +1500,7 @@ async function mostrarDatos() {
   const focoPrevio = document.activeElement;
   const overlay = document.createElement('div');
   overlay.className = 'panel datos-overlay'; overlay.style.zIndex = '45';
-  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Tus ediciones se guardan en este dispositivo.</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-lista"><button id="datos-catalogo" class="datos-fila" type="button"><b>Descargar recipes.json</b><small>Con tus cambios, para subirlo al repositorio y publicarlos.</small></button><button id="datos-copia" class="datos-fila" type="button"><b>Descargar copia completa</b><small>Recetas editadas y lista de la compra, para restaurarlas.</small></button><button id="datos-github" class="datos-fila" type="button"><b>Sincronización con GitHub <span id="datos-gh-chip" class="gh-chip"></span></b><small>Eliminar y renombrar recetas directamente en el repositorio.</small></button><button id="datos-imagenes" class="datos-fila" type="button"><b>Guardar fotografías sin conexión</b><small>Descarga todas las fotos para verlas sin internet.</small></button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Se guarda uno antes de cada importación (los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
+  overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros datos-dialog" role="dialog" aria-modal="true" aria-label="Datos y sincronización"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Datos y sincronización</h3><i></i></div><p class="compra-intro">Con GitHub conectado, tus ediciones se publican al guardar.</p><div id="datos-estado" aria-live="polite"><p class="dlg-texto">Comprobando…</p></div><div id="datos-detalle" class="historial-comparacion" aria-live="polite"></div><div class="datos-lista"><button id="datos-copia" class="datos-fila" type="button"><b>Descargar copia completa</b><small>Recetas editadas y lista de la compra, para restaurarlas.</small></button><button id="datos-github" class="datos-fila" type="button"><b>Sincronización con GitHub <span id="datos-gh-chip" class="gh-chip"></span></b><small>Publica tus ediciones y elimina recetas directamente en el repositorio.</small></button><button id="datos-imagenes" class="datos-fila" type="button"><b>Guardar fotografías sin conexión</b><small>Descarga todas las fotos para verlas sin internet.</small></button></div><p id="datos-imagenes-estado" class="dlg-texto" aria-live="polite"></p><p id="datos-persist" class="dlg-texto"></p><div class="sec"><i></i><h3>Respaldos automáticos</h3><i></i></div><p class="compra-intro">Se guarda uno antes de cada importación (los 3 últimos).</p><div id="datos-respaldos"></div></div><div class="pie-filtros"><button class="texto" id="datos-cerrar" type="button">Cerrar</button></div></section>`;
   document.body.append(overlay);
   const alTeclear = ev => { if (ev.key === 'Escape') { const ds=[...document.querySelectorAll('[role="dialog"]')].filter(el=>el.getClientRects().length); if(ds[ds.length-1]!==overlay.querySelector('[role="dialog"]'))return; ev.preventDefault(); cerrar(); } };
   let restaurarAccesibilidad=()=>{};
@@ -1583,13 +1517,27 @@ async function mostrarDatos() {
   const pintarEstado = async () => {
     try { datos = await calcularEstadoSync(); }
     catch (err) { estado.innerHTML = `<p class="dlg-texto">No se pudo comprobar el estado: ${esc(err.message)}</p>`; return; }
+    const RG = globalThis.RecueilGitHub;
+    for (const x of datos.items) {   // ¿ya enviada a GitHub y a la espera de que GitHub Pages la muestre?
+      try { const { ultima } = await estadoPublicacion(x.id); x.enEspera = !!ultima && RG.canonico(ultima) === RG.canonico(recetaParaRepositorio(x.receta)); } catch (_) { x.enEspera = false; }
+    }
     const conflictos = datos.items.filter(x => x.conflicto).length;
+    const sinPublicar = datos.items.filter(x => !x.enEspera).length;
+    const publicables = github && github.conectado() && datos.items.some(x => !x.conflicto && !x.referenciaPendiente && !x.enEspera);
     const pendientes = datos.items.filter(x => x.referenciaPendiente).length;
-    const resumen = `${datos.total} recetas en el catálogo · ${datos.items.length} con cambios locales${conflictos ? ` · <b>${conflictos} en conflicto</b>` : ''}`;
+    const resumen = `${datos.total} recetas en el catálogo · ${sinPublicar ? sinPublicar + ' sin publicar' : 'todo publicado'}${conflictos ? ` · <b>${conflictos} en conflicto</b>` : ''}`;
     estado.innerHTML = `<p class="datos-resumen">${resumen}</p>` + (pendientes ? `<p class="aviso-referencia-antigua" role="note">${pendientes} receta(s) con cambios anteriores a la actualización 08, sin huella de referencia: no se puede saber si el catálogo cambió antes. Revisa la comparación y adopta la referencia solo si todo es correcto.</p>` : '') + (datos.sinComprobar ? '<p class="dlg-texto">En este navegador no se puede comprobar si el catálogo cambió (falta SHA-256).</p>' : '') +
-      (datos.items.length ? datos.items.map(x => `<article class="fila-historial-avanzada" data-id="${esc(x.id)}"><div class="fila-historial-info"><span class="historial-kicker">${x.conflicto ? 'CONFLICTO: EL CATÁLOGO CAMBIÓ DESPUÉS DE TU EDICIÓN' : 'CAMBIOS LOCALES'}</span><strong>${esc(x.receta.titulo)}</strong><small>${x.cambios.length} ${x.cambios.length === 1 ? 'campo' : 'campos'}${x.receta.fechaActualizacion ? ' · ' + esc(fechaTxt(x.receta.fechaActualizacion)) : ''}</small></div><div class="fila-historial-acciones"><button class="texto" type="button" data-ver="${esc(x.id)}">Ver cambios</button>${x.referenciaPendiente ? `<button class="texto" type="button" data-adoptar="${esc(x.id)}" ${revisadasLegacy.has(x.id)?'':'disabled'}>Adoptar referencia tras revisar</button>` : ''}${x.conflicto ? `<button class="texto" type="button" data-resolver="${esc(x.id)}">Resolver campo a campo</button><button class="texto" type="button" data-conservar="${esc(x.id)}">Conservar la mía</button><button class="texto" type="button" data-catalogo="${esc(x.id)}">Usar catálogo</button>` : ''}</div></article>`).join('') : '<p class="dlg-texto">No hay cambios locales respecto al catálogo.</p>');
+      (datos.items.length ? datos.items.map(x => `<article class="fila-historial-avanzada" data-id="${esc(x.id)}"><div class="fila-historial-info"><span class="historial-kicker">${x.conflicto ? 'CONFLICTO: EL CATÁLOGO CAMBIÓ DESPUÉS DE TU EDICIÓN' : (x.enEspera ? 'PUBLICADA · GITHUB PAGES LA MOSTRARÁ EN UNOS MINUTOS' : conflictoConGitHub.has(x.id) ? 'GITHUB TIENE UNA VERSIÓN MÁS RECIENTE' : 'PENDIENTE DE PUBLICAR')}</span><strong>${esc(x.receta.titulo)}</strong><small>${x.cambios.length} ${x.cambios.length === 1 ? 'campo' : 'campos'}${x.receta.fechaActualizacion ? ' · ' + esc(fechaTxt(x.receta.fechaActualizacion)) : ''}</small></div><div class="fila-historial-acciones"><button class="texto" type="button" data-ver="${esc(x.id)}">Ver cambios</button>${x.referenciaPendiente ? `<button class="texto" type="button" data-adoptar="${esc(x.id)}" ${revisadasLegacy.has(x.id)?'':'disabled'}>Adoptar referencia tras revisar</button>` : ''}${x.conflicto ? `<button class="texto" type="button" data-resolver="${esc(x.id)}">Resolver campo a campo</button><button class="texto" type="button" data-conservar="${esc(x.id)}">Conservar la mía</button><button class="texto" type="button" data-catalogo="${esc(x.id)}">Usar catálogo</button>` : ''}</div></article>`).join('') : '<p class="dlg-texto">Todo está publicado: no hay cambios locales.</p>') +
+      (publicables ? '<button id="datos-publicar" class="datos-fila" type="button"><b>Publicar ahora</b><small>Envía a GitHub las ediciones pendientes.</small></button>' : '');
   };
   estado.onclick = async ev => {
+    const publicar = ev.target.closest('#datos-publicar');
+    if (publicar) {
+      publicar.disabled = true;
+      const r = await publicarPendientes();
+      detalle.innerHTML = `<p class="dlg-texto">${r.publicadas ? 'Publicadas en GitHub: ' + r.publicadas + '.' : 'No se ha publicado nada.'}${r.conflictos ? ' ' + r.conflictos + ' con una versión más reciente en GitHub.' : ''}${r.error ? ' ' + esc(r.error) : ''}</p>`;
+      await pintarEstado(); return;
+    }
     const ver = ev.target.closest('[data-ver]');
     const conservar = ev.target.closest('[data-conservar]');
     const usarCat = ev.target.closest('[data-catalogo]');
@@ -1659,14 +1607,6 @@ async function mostrarDatos() {
         detalle.innerHTML = ''; refrescarTrasGuardar(x.id); await pintarEstado();
       } catch (err) { alert('No se pudo aplicar el catálogo: ' + err.message); }
     }
-  };
-  overlay.querySelector('#datos-catalogo').onclick = () => {
-    try {
-      const { texto, modificadas } = catalogoParaRepositorio();
-      if (!modificadas.length && !confirm('No hay cambios locales: el archivo será idéntico al actual. ¿Descargarlo igualmente?')) return;
-      descargarTexto('recipes.json', texto);
-      detalle.innerHTML = `<p class="dlg-texto">recipes.json descargado: ${idsCatalogoBase.size} recetas (${modificadas.length} modificadas). Sustituye el archivo en el repositorio y revisa la diferencia antes de confirmar.</p>`;
-    } catch (err) { alert('No se pudo generar el catálogo: ' + (err?.message || err)); }
   };
   overlay.querySelector('#datos-copia').onclick = exportarJSON;
   overlay.querySelector('#datos-github').onclick = mostrarGitHub;
@@ -1776,6 +1716,7 @@ async function comprobarConexionGH() {
 async function conectadoGH(token) {   // se llama tras conectar con éxito: la conexión queda guardada
   conexionPersistente = await guardarConexionGH(token);
   fijarEstadoGH('ok');
+  publicarPendientes();   // las ediciones guardadas sin conexión o sin token se publican ahora
 }
 async function desconectarGH() {
   if (github) github.desconectar();   // el token deja de estar en memoria pase lo que pase
@@ -1792,9 +1733,8 @@ async function restaurarConexionGH() {
   if (!t || !github.restaurar(t)) return;
   await comprobarConexionGH();
 }
-const autoRenombrarGH = () => { try { return localStorage.getItem('ghRenombrarAuto') !== '0'; } catch (_) { return true; } };
-addEventListener('online', () => { if (estadoGitHub === 'sin-red') comprobarConexionGH(); });
-restaurarConexionGH();
+addEventListener('online', () => { (estadoGitHub === 'sin-red' ? comprobarConexionGH() : Promise.resolve()).then(publicarPendientes); });
+restaurarConexionGH().then(publicarPendientes);
 actualizarBadgeCompra();
 const TUMBA_DIAS = 7;
 
@@ -1876,7 +1816,7 @@ function reemplazarClave(coleccion, viejo, nuevo, transformar) {
   e.forEach(([k, v]) => (k === viejo ? coleccion.set(nuevo, transformar ? transformar(v) : v) : coleccion.set(k, v)));
 }
 // Tras renombrar una receta en GitHub (nuevo id y/o foto), este dispositivo debe quedar coherente: la edición local, la referencia del
-// catálogo, el historial, la lista de la compra y las marcas de pasos/ingredientes pasan al id nuevo. Si algo falla antes de terminar,
+// catálogo, la lista de la compra y las marcas de pasos/ingredientes pasan al id nuevo. Si algo falla antes de terminar,
 // no se modifica nada de la memoria de la sesión (y la transacción de IndexedDB es atómica).
 async function aplicarRenombrado(original, nuevo, res) {
   const viejo = String(original.id), nid = String(res.id);
@@ -1908,25 +1848,13 @@ async function aplicarRenombrado(original, nuevo, res) {
     : { key: 'base:' + nid, id: nid, baseHash: hNuevo, fecha };
   // Marca anti-desfase: mientras GitHub Pages sirva el catálogo anterior, la app aplica el cambio al leerlo (ver aplicarRenombradas).
   const alias = { key: 'renombrada:' + viejo, id: viejo, nuevoId: nid, imagenAntigua: res.de || null, imagenNueva: res.a || null, fecha, commit: res.commit || null };
-  await ejecutarTransaccion(['recetas', 'historial', 'meta', 'compra'], 'readwrite', tx => {
+  await ejecutarTransaccion(['recetas', 'meta', 'compra'], 'readwrite', tx => {
     const st = tx.objectStore('recetas');
     if (viejo !== nid) st.delete(viejo);
     st.put(aGuardar);
     const meta = tx.objectStore('meta');
     if (viejo !== nid) meta.delete('base:' + viejo);
     meta.put(nuevaBase); meta.put(alias);
-    const hist = tx.objectStore('historial'), pH = hist.getAll();
-    pH.onsuccess = () => (pH.result || []).filter(v => String(v.id) === viejo).forEach(v => {
-      const receta = v.receta && typeof v.receta === 'object' ? clonarDato(v.receta) : v.receta;
-      if (receta && typeof receta === 'object') {
-        receta.id = nid;
-        if (typeof receta.imagen === 'string') receta.imagen = cambiarRuta(receta.imagen);
-        if (Array.isArray(receta.imagenes)) receta.imagenes = receta.imagenes.map(cambiarRuta);
-      }
-      if (viejo === nid) { hist.put({ ...v, receta }); return; }
-      hist.delete(v.key);
-      hist.put({ ...v, key: String(v.key).startsWith(viejo + ':') ? nid + String(v.key).slice(viejo.length) : nid + ':' + v.key, id: nid, receta });
-    });
     if (viejo !== nid) {
       const compra = tx.objectStore('compra'), pC = compra.getAll();
       pC.onsuccess = () => (pC.result || []).forEach(it => {
@@ -1954,7 +1882,6 @@ async function aplicarRenombrado(original, nuevo, res) {
   }
   catalogoCrudo.set(nid, crudoNuevo);
   huellasCatalogoSesion.clear();
-  if (res.texto) catalogoTexto = res.texto;
   const copiaNueva = clonarDato(nuevo);
   recetas[indice] = copiaNueva;
   if (actual && String(actual.id) === viejo) actual = copiaNueva;
@@ -1978,19 +1905,92 @@ async function aplicarRenombradas(data) {
       ? data.some(x => x && String(x.id) === idNuevo)
       : !!r && (!a.imagenNueva || r.imagen === a.imagenNueva || (Array.isArray(r.imagenes) && r.imagenes.includes(a.imagenNueva)));
     if (publicada || caducada || !r) { dbDelete('meta', a.key).catch(() => {}); continue; }
-    const textoAntes = catalogoTexto;
-    try {
-      const RG = globalThis.RecueilGitHub;
-      if (RG && catalogoTexto) {
-        const m = RG.modificarRecetaEnTexto(catalogoTexto, idViejo, { nuevoId: idNuevo !== idViejo ? idNuevo : undefined, de: a.imagenAntigua || undefined, a: a.imagenNueva || undefined });
-        if (m.modificada) catalogoTexto = m.texto;
-      }
-    } catch (_) { catalogoTexto = textoAntes; }
     if (idNuevo !== idViejo) r.id = idNuevo;
     if (typeof r.imagen === 'string') r.imagen = cambiarRuta(r.imagen);
     if (Array.isArray(r.imagenes)) r.imagenes = r.imagenes.map(cambiarRuta);
   }
   return data;
+}
+
+
+/* ---------- Publicación automática en GitHub ---------- */
+// Cada edición guardada se publica en recipes.json con un único commit. Si no se puede (sin conexión, sin token, conflicto), la edición
+// queda en este dispositivo y se publica sola en cuanto sea posible. Una edición local idéntica al catálogo publicado se retira sola.
+function recetaParaRepositorio(r) {
+  const cand = paraAlmacen(clonarDato(r));
+  const orig = catalogoCrudo.has(String(r.id)) ? JSON.parse(catalogoCrudo.get(String(r.id))) : null;
+  if (orig) {
+    const perdidas = Object.keys(orig).filter(k => !CAMPOS_OBSOLETOS.includes(k) && !Object.prototype.hasOwnProperty.call(cand, k));
+    if (perdidas.length) throw new Error(`La receta ${r.id} perdería campos (${perdidas.join(', ')}). No se publica para proteger los datos.`);
+  }
+  CAMPOS_OBSOLETOS.forEach(k => { delete cand[k]; });
+  return cand;
+}
+// Versiones de GitHub sobre las que una edición es válida: el catálogo publicado y, si se envió una antes, la última versión enviada
+// (GitHub Pages tarda uno o dos minutos en reflejarla).
+async function estadoPublicacion(id) {
+  const bases = [];
+  if (catalogoCrudo.has(String(id))) bases.push(JSON.parse(catalogoCrudo.get(String(id))));
+  let ultima = null;
+  try {
+    const m = (await dbAll('meta')).find(x => x && x.key === 'pub:' + id);
+    if (m && typeof m.receta === 'string') { ultima = JSON.parse(m.receta); bases.push(ultima); }
+  } catch (_) {}
+  return { bases, ultima };
+}
+async function marcarPublicada(id, recetaRepo) {
+  try { await dbPut('meta', { key: 'pub:' + id, id, receta: JSON.stringify(recetaRepo), fecha: new Date().toISOString() }); } catch (_) {}
+}
+const conflictoConGitHub = new Set();   // ediciones que GitHub no admitió porque la receta cambió allí (se resuelven en Datos)
+let cadenaPublicacion = Promise.resolve({ publicadas: 0, conflictos: 0, error: null });
+function publicarPendientes() {
+  cadenaPublicacion = cadenaPublicacion.then(publicarPendientesAhora, publicarPendientesAhora);
+  return cadenaPublicacion;
+}
+async function publicarPendientesAhora() {
+  const r = { publicadas: 0, conflictos: 0, error: null };
+  if (!github || !github.conectado() || estadoGitHub === 'invalido') return r;
+  try {
+    await cargaCatalogoCompleta;
+    const { items } = await calcularEstadoSync();
+    for (const it of items) {
+      if (it.conflicto || it.referenciaPendiente) continue;
+      let repo;
+      try { repo = recetaParaRepositorio(it.receta); } catch (e) { r.error = e.message; continue; }
+      const { bases, ultima } = await estadoPublicacion(it.id);
+      if (ultima && globalThis.RecueilGitHub.canonico(ultima) === globalThis.RecueilGitHub.canonico(repo)) continue;   // ya enviada: solo falta que GitHub Pages la muestre
+      try {
+        const res = await github.guardarReceta({ id: it.id, receta: repo, bases });
+        if (res.guardada) { await marcarPublicada(it.id, res.receta); conflictoConGitHub.delete(it.id); r.publicadas++; fijarEstadoGH('ok'); }
+        else if (res.motivo === 'conflicto') { conflictoConGitHub.add(it.id); r.conflictos++; }
+      } catch (e) {
+        if (e && e.codigo === 'token') fijarEstadoGH('invalido', mensajeGH(e));
+        r.error = mensajeGH(e); break;   // sin red, límite de GitHub, etc.: se reintenta más tarde
+      }
+    }
+  } catch (e) { r.error = e && e.message; }
+  return r;
+}
+// Retira las ediciones locales que ya coinciden con el catálogo publicado (y sus marcas). Devuelve los ids retirados.
+async function limpiarPublicadas(locales) {
+  const limpias = new Set();
+  for (const local of locales) {
+    if (!local || local.id == null || !idsCatalogoBase.has(String(local.id))) continue;
+    const id = String(local.id), base = catalogoBase.get(id);
+    if (!base || typeof local.titulo !== 'string') continue;
+    if (resumirCambiosReceta(base, { ...base, ...desdeAlmacen(local), id: base.id }).length) continue;
+    try {
+      await ejecutarTransaccion(['recetas', 'meta'], 'readwrite', tx => {
+        tx.objectStore('recetas').delete(local.id);
+        tx.objectStore('meta').delete('base:' + id); tx.objectStore('meta').delete('pub:' + id);
+      });
+      limpias.add(id);
+    } catch (_) {}
+  }
+  try {   // marcas de envío antiguas
+    for (const m of await dbAll('meta')) if (m && String(m.key).startsWith('pub:') && !(Date.now() - new Date(m.fecha).getTime() < TUMBA_DIAS * 86400000)) dbDelete('meta', m.key).catch(() => {});
+  } catch (_) {}
+  return limpias;
 }
 
 /* ---------- Comparación catálogo ↔ versión local (Datos) ---------- */
@@ -2070,7 +2070,7 @@ function formularioToken(cont, alConectar) {
 function mostrarGitHub() {
   if (!github) { alert('No se ha cargado github-sync.js. Recarga la aplicación.'); return; }
   const m = modalGH('github-overlay', 'Sincronización con GitHub', `<div class="cuerpo-filtros"><div class="sec"><i></i><h3>Sincronización con GitHub</h3><i></i></div>
-    <p class="compra-intro">Conecta un token para eliminar y renombrar recetas directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}). Cada acción es un único commit.</p>
+    <p class="compra-intro">Conecta un token para publicar tus ediciones y eliminar recetas directamente en <b>${esc(GH_REPO.owner + '/' + GH_REPO.repo)}</b> (rama ${esc(GH_REPO.rama)}). Cada acción es un único commit.</p>
     <div id="gh-estado" aria-live="polite"></div><div id="gh-zona"></div>
     <details class="gh-ayuda"><summary>Seguridad del token</summary><p>El token se guarda cifrado en este dispositivo, fuera de las copias que descargas. Aun así, una web estática no puede garantizar que sea secreto: usa un token limitado a este repositorio, con caducidad corta, y revócalo en GitHub si pierdes el dispositivo.</p></details>
     <details class="gh-ayuda"><summary>Cómo crear el token</summary><ol>
@@ -2089,9 +2089,7 @@ function mostrarGitHub() {
       : estadoGitHub === 'invalido' ? esc(detalleGitHub || 'GitHub no lo acepta.') + ' Pega uno nuevo o pulsa «Desconectar».'
       : estadoGitHub === 'sin-red' ? 'Sigue conectado; se comprobará cuando haya conexión.'
       : (conexionPersistente ? 'Se mantiene hasta que pulses «Desconectar».' : 'Este navegador no puede guardar la conexión: se perderá al cerrar.');
-    estado.innerHTML = `<div class="gh-estado ${i.clase}" role="status"><span class="gh-punto" aria-hidden="true"></span><div><b>${esc(i.largo)}</b>${conectado && estadoGitHub !== 'invalido' ? ' en <b>' + repoTxt + '</b>' : ''}<small>${sub}</small></div></div>
-      <label class="gh-opcion"><input type="checkbox" id="gh-auto" ${autoRenombrarGH() ? 'checked' : ''}><span>Al cambiar el título, renombrar también el identificador y la foto en GitHub</span></label>`;
-    estado.querySelector('#gh-auto').onchange = ev => { try { localStorage.setItem('ghRenombrarAuto', ev.target.checked ? '1' : '0'); } catch (_) {} };
+    estado.innerHTML = `<div class="gh-estado ${i.clase}" role="status"><span class="gh-punto" aria-hidden="true"></span><div><b>${esc(i.largo)}</b>${conectado && estadoGitHub !== 'invalido' ? ' en <b>' + repoTxt + '</b>' : ''}<small>${sub}</small></div></div>`;
     if (!conectado || estadoGitHub === 'invalido') {
       formularioToken(zona, () => {});
       if (conectado) zona.insertAdjacentHTML('beforeend', `<div class="datos-acciones"><button id="gh-desconectar" class="boton" type="button">Desconectar</button></div>`);
@@ -2132,21 +2130,19 @@ async function limpiarLocalTrasEliminar(r, res) {
   recetas = recetas.filter(x => String(x.id) !== id);
   idsCatalogoBase.delete(id); catalogoBase.delete(id); catalogoCrudo.delete(id); volumenBase.delete(id);
   huellasCatalogoSesion.clear();
-  catalogoTexto = res.texto || '';
   if (actual && String(actual.id) === id) actual = null;
   [...selVol].forEach(v => { if (!recetas.some(x => String(x.id) !== id && String(x.volumen) === v)) selVol.delete(v); });
   [...selCat].forEach(c => { if (!recetas.some(x => x.categoria === c)) selCat.delete(c); });
-  // 3. IndexedDB: versión local, historial, referencia de sincronización y referencias en la lista de la compra.
+  // 3. IndexedDB: versión local, referencia de sincronización y referencias en la lista de la compra.
   try {
-    await ejecutarTransaccion(['recetas', 'historial', 'meta', 'compra'], 'readwrite', tx => {
+    await ejecutarTransaccion(['recetas', 'meta', 'compra'], 'readwrite', tx => {
       tx.objectStore('recetas').delete(r.id);
-      const hist = tx.objectStore('historial'), pedirH = hist.getAll();
-      pedirH.onsuccess = () => (pedirH.result || []).filter(v => String(v.id) === id).forEach(v => hist.delete(v.key));
       tx.objectStore('meta').delete('base:' + id);
+      tx.objectStore('meta').delete('pub:' + id);
       const compra = tx.objectStore('compra'), pedirC = compra.getAll();
       pedirC.onsuccess = () => (pedirC.result || []).forEach(it => { const n = desvincularCompra(it, id, r.titulo); if (n) compra.put(n); });
     });
-  } catch (_) { avisos.push('No se pudieron limpiar por completo los datos locales (historial o lista de la compra) de esta receta.'); }
+  } catch (_) { avisos.push('No se pudieron limpiar por completo los datos locales (lista de la compra) de esta receta.'); }
   try { localStorage.removeItem('checks:' + id); localStorage.removeItem('pasos:' + id); } catch (_) {}
   // 4. Copias de las fotografías eliminadas en la caché sin conexión.
   try {
@@ -2177,7 +2173,7 @@ function eliminarRecetaUI(r) {
       pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cancelar</button>`;
       botonCancelar(); formularioToken(cuerpo.querySelector('#el-token'), vistaConfirmar); return;
     }
-    cuerpo.innerHTML = `<p class="el-titulo">«${titulo}»</p><p>Se eliminará de forma definitiva:</p><ul class="el-lista"><li><code>recipes.json</code> en GitHub (${repoTxt}).</li><li>Sus fotografías se conservan en el repositorio, aunque ninguna otra receta las utilice.</li><li>Sus cambios locales, historial y marcas en este dispositivo.</li></ul><p class="dlg-texto">Todo se envía en un único commit: si GitHub lo rechaza, no se elimina nada. Desde la aplicación no se puede deshacer (el commit sí queda en el historial de GitHub).</p>`;
+    cuerpo.innerHTML = `<p class="el-titulo">«${titulo}»</p><p>Se eliminará de forma definitiva:</p><ul class="el-lista"><li><code>recipes.json</code> en GitHub (${repoTxt}).</li><li>Sus fotografías se conservan en el repositorio, aunque ninguna otra receta las utilice.</li><li>Sus cambios locales y marcas en este dispositivo.</li></ul><p class="dlg-texto">Todo se envía en un único commit: si GitHub lo rechaza, no se elimina nada. Desde la aplicación no se puede deshacer (el commit sí queda en el historial de GitHub).</p>`;
     pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cancelar</button><button class="boton peligro" id="el-confirmar" type="button">Eliminar receta</button>`;
     botonCancelar();
     const confirmar = pie.querySelector('#el-confirmar');

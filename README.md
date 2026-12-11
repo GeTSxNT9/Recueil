@@ -18,7 +18,7 @@ Abre `http://localhost:8000`. Para probar la instalación PWA y el service worke
 - `styles.css`: estilos. No se requiere compilación.
 - `app.js`: interfaz, recetas, ingredientes, lista de compra, persistencia y respaldos.
 - `bootstrap.js`: arranque de la aplicación.
-- `github-sync.js`: operaciones de sincronización, renombrado y eliminación en GitHub.
+- `github-sync.js`: publicación de recetas (con renombrado de id y foto) y eliminación en GitHub.
 - `recipes.json`: catálogo de recetas.
 - `volumes.json`: catálogo de volúmenes.
 - `sw.js` y `manifest.webmanifest`: funcionamiento PWA y cachés.
@@ -44,15 +44,15 @@ Al subir o modificar un JPG, JPEG o PNG en `img/`, el workflow `Optimizar fotogr
 
 Las 76 rutas de fotografía que actualmente no tienen archivo físico son referencias pendientes de fotografía, no errores de catálogo. No las elimines ni sustituyas automáticamente.
 
-## Renombrar o eliminar recetas
+## Editar, renombrar o eliminar recetas
 
-Usa las operaciones de la propia aplicación y la sincronización con GitHub, no renombres archivos manualmente sin revisar las referencias. Al renombrar, la aplicación mueve la fotografía solo cuando puede comprobar que no está compartida por otra receta. Al eliminar una receta, modifica únicamente `recipes.json`: conserva siempre todos los originales y WebP, incluso si ninguna otra receta los referencia. Los archivos pueden estar reservados para uso futuro o referenciados por recursos difíciles de detectar automáticamente; cualquier limpieza física debe revisarse manualmente.
+Con GitHub conectado, **cada edición se publica al guardar**: la aplicación sustituye esa receta en `recipes.json` con un único commit, sin descargar ni subir nada a mano. Si cambias el título, el mismo commit renombra también el identificador y la fotografía. Si no hay conexión o token, la edición se guarda en el dispositivo y se publica sola en cuanto sea posible (al abrir la aplicación, al volver la red o al conectar el token; también con «Publicar ahora» en Ajustes → Datos). Si la receta cambió en GitHub desde la versión que editaste, no se pisa: queda pendiente y se resuelve en Ajustes → Datos. Cuando GitHub Pages publica el catálogo, la edición local —ya idéntica— se retira sola. Usa siempre las operaciones de la propia aplicación; no renombres archivos manualmente sin revisar las referencias. Al renombrar, la aplicación mueve la fotografía solo cuando puede comprobar que no está compartida por otra receta. Al eliminar una receta, modifica únicamente `recipes.json`: conserva siempre todos los originales y WebP, incluso si ninguna otra receta los referencia. Los archivos pueden estar reservados para uso futuro o referenciados por recursos difíciles de detectar automáticamente; cualquier limpieza física debe revisarse manualmente.
 
 ## Sincronización con GitHub
 
 La aplicación usa la API REST de GitHub para leer y modificar el repositorio configurado en `app.js`. La conexión requiere un Fine-grained Personal Access Token (PAT). El cliente de sincronización mantiene el token en memoria durante la sesión. La interfaz puede conservarlo cifrado con AES-GCM en una base IndexedDB separada; no se guarda en claro en `localStorage` ni forma parte de las copias de datos exportadas.
 
-Cada operación (eliminar o renombrar) se envía en un único commit sin forzar: si la rama cambió mientras tanto se reintenta con los datos nuevos, y si la conexión se pierde justo al enviarlo la aplicación comprueba en GitHub si el cambio llegó a aplicarse antes de darlo por fallido. Si no puede comprobarlo, no guarda nada en el dispositivo y te pide revisar el repositorio antes de repetir. Cada petición tiene un tiempo máximo de 30 s.
+Cada operación (guardar una receta o eliminarla) se envía en un único commit sin forzar: si la rama cambió mientras tanto se reintenta con los datos nuevos, y si la conexión se pierde justo al enviarlo la aplicación comprueba en GitHub si el cambio llegó a aplicarse antes de darlo por fallido. Si no puede comprobarlo, no guarda nada en el dispositivo y te pide revisar el repositorio antes de repetir. Cada petición tiene un tiempo máximo de 30 s.
 
 Una aplicación web estática no puede proteger completamente un token frente a JavaScript comprometido o extensiones maliciosas. Usa un token dedicado, con caducidad corta, revócalo cuando ya no lo necesites y desconecta el dispositivo si deja de estar bajo tu control.
 
