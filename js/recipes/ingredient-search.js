@@ -64,3 +64,47 @@ export function compararDisponibilidad(receta, disponibles) {
     faltan, estan, pendientes: faltan.length, evaluables: unicos.size
   };
 };
+
+/* ---------- Catálogo de ingredientes y autocompletado («¿Qué puedo cocinar?») ---------- */
+const sinParentesis = s => String(s).replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** Ingredientes distintos de todo el catálogo, con las recetas que los usan. Una entrada por clave normalizada (plural/singular juntos). */
+export function catalogoIngredientes(recetas) {
+  const mapa = new Map();
+  for (const r of recetas || []) {
+    const vistos = new Set();
+    for (const item of ingredientesDe(r)) {
+      const clave = normalizarIngrediente(item.nombre);
+      if (!clave) continue;
+      let e = mapa.get(clave);
+      if (!e) mapa.set(clave, e = { clave, formas: new Map(), n: 0 });
+      e.formas.set(item.nombre, (e.formas.get(item.nombre) || 0) + 1);
+      if (!vistos.has(clave)) { vistos.add(clave); e.n++; }
+    }
+  }
+  return [...mapa.values()].map(e => {
+    const nombre = [...e.formas.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'))[0][0];
+    // Los nombres larguísimos («Queso gruyer rallado (o emmental, parmesano…)») se acortan para que quepan en una pastilla.
+    const corto = nombre.length > 36 ? sinParentesis(nombre) : nombre;
+    const etiqueta = (corto || nombre).charAt(0).toUpperCase() + (corto || nombre).slice(1);
+    return { clave: e.clave, nombre, etiqueta, n: e.n, busca: norm(nombre) };
+  });
+}
+
+const variantes = t => { const v = [t]; if (t.length > 3 && t.endsWith('s')) v.push(t.slice(0, -1)); if (t.length > 4 && t.endsWith('es')) v.push(t.slice(0, -2)); return v; };
+
+/** Ingredientes del catálogo que contienen lo escrito (sin tildes ni mayúsculas, plurales incluidos), mejores primero. */
+export function buscarIngredientes(catalogo, texto, { excluir = new Set() } = {}) {
+  const tokens = norm(texto).split(/\s+/).filter(Boolean);
+  if (!tokens.length) return [];
+  const completo = normalizarIngrediente(texto);
+  const rango = e => {
+    if (e.clave === completo) return 0;
+    if (e.busca.startsWith(tokens[0])) return 1;
+    if (e.busca.split(/[\s(),]+/).some(w => w.startsWith(tokens[0]))) return 2;
+    return 3;
+  };
+  return catalogo
+    .filter(e => !excluir.has(e.clave) && tokens.every(t => variantes(t).some(v => e.busca.includes(v))))
+    .sort((a, b) => rango(a) - rango(b) || b.n - a.n || a.etiqueta.localeCompare(b.etiqueta, 'es'));
+}
