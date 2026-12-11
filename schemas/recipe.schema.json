@@ -94,6 +94,17 @@
           },
           "estimada": {
             "type": "boolean"
+          },
+          "enlace": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "const": false
+              }
+            ],
+            "description": "id de la receta a la que enlaza este ingrediente; false desactiva el enlace automático."
           }
         },
         "additionalProperties": true
@@ -138,6 +149,13 @@
       "items": {
         "type": "string"
       }
+    },
+    "alias": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Otros nombres con los que otros platos citan esta receta como ingrediente (p. ej. «Masa quebrada» para la Sablée)."
     }
   },
   "additionalProperties": true
