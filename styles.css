@@ -474,7 +474,6 @@ main{padding-bottom:calc(7.5rem + env(safe-area-inset-bottom))}
 .historial-valores>div,.editor-dialog,.detalle .marco{border-radius:var(--r-md)}
 #buscar{border:1px solid var(--linea);background-color:var(--superficie);}
 .tarjeta{border:1px solid var(--linea);}
-.foto{border-radius:0}
 .hoja-filtros{border:1px solid var(--linea)}
 .boton,.texto,.accion,.aj-fila,.todas-barra{transition:background .2s,color .2s,transform .2s,border-color .2s}
 .aj-fila{border-radius:12px}
@@ -485,7 +484,7 @@ main{padding-bottom:calc(7.5rem + env(safe-area-inset-bottom))}
 .accion{border:1px solid var(--linea)}
 :root[data-tema="oscuro"] .tabbar{background:color-mix(in srgb,var(--superficie) 88%,transparent)}
 :root[data-tema="oscuro"] #buscar{border-color:var(--linea)}
-/* Entrada discreta: solo se activa tras el intervalo definido en bootstrap.js. */
+/* Entrada discreta: se reproduce en cada apertura; respeta reducir movimiento. */
 @keyframes recueil-wordmark-in{0%{opacity:0;transform:translateY(5px);letter-spacing:-.085em}100%{opacity:1;transform:translateY(0);letter-spacing:-.065em}}
 .intro-anim .marca button{animation:recueil-wordmark-in .46s cubic-bezier(.2,.75,.25,1) both}
 .intro-anim .marca button::after{animation:recueil-rule-in .36s .12s ease-out both}
