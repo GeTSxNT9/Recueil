@@ -90,6 +90,19 @@ def audit(root: Path = ROOT):
             refs_by_recipe[normalized].append(rid)
             refs_count[normalized] += 1
 
+    # Enlaces entre recetas: «enlace» debe apuntar a otra receta existente (o ser false); «alias» debe ser una lista de textos.
+    for recipe in recipes:
+        if not isinstance(recipe, dict): continue
+        rid = recipe.get('id')
+        if 'alias' in recipe and not (isinstance(recipe['alias'], list) and all(isinstance(a, str) and a.strip() for a in recipe['alias'])):
+            errors.append(f'{rid}: alias debe ser una lista de textos no vacíos')
+        for j, ingredient in enumerate(recipe.get('ingredientes') or []):
+            if not isinstance(ingredient, dict) or 'enlace' not in ingredient: continue
+            target = ingredient['enlace']
+            if target is False: continue
+            if not isinstance(target, str) or target not in ids: errors.append(f'{rid}: ingrediente {j} enlaza con una receta que no existe: {target!r}')
+            elif target == rid: errors.append(f'{rid}: ingrediente {j} enlaza con la propia receta')
+
     img = root / 'img'
     originals = {p.relative_to(root).as_posix() for p in img.rglob('*') if p.is_file() and p.suffix.lower() in IMAGE_EXTS} if img.exists() else set()
     webps = {p.relative_to(root).as_posix() for p in img.rglob('*.webp') if p.is_file()} if img.exists() else set()
