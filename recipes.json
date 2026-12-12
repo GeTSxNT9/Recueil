@@ -15698,6 +15698,11 @@
     "categoria": "Tartas y pasteles",
     "ingredientes": [
       {
+        "cantidad": 400.0,
+        "unidad": "g",
+        "nombre": "Masa quebrada"
+      },
+      {
         "cantidad": 1.0,
         "unidad": "kg",
         "nombre": "Manzana"

@@ -48,6 +48,7 @@ Recueil/
 │   ├── data/
 │   │   └── database.js
 │   ├── recipes/
+│   │   ├── ingredient-families.js
 │   │   ├── ingredient-search.js
 │   │   ├── quantities.js
 │   │   └── recipe-links.js
@@ -80,6 +81,7 @@ Recueil/
 - `bootstrap.js`: entrada ES module que carga `js/core/app-core.js`.
 - `js/data/database.js`: apertura, migración aditiva y transacciones IndexedDB; expone operaciones genéricas para las tiendas locales.
 - `js/recipes/ingredient-search.js`: normalización, extracción de requisitos y puntuación determinista de disponibilidad.
+- `js/recipes/ingredient-families.js`: familias de ingredientes de «¿Qué puedo cocinar?» (cebolla picada = cebolla; tomate frito ≠ tomate triturado; pechuga ≠ alitas ≠ pollo) y separación de líneas que son listas («Tomate, cebolla y ajo»).
 - `js/recipes/quantities.js`: escalado por raciones y formato de cantidades (redondeo por tramos: 130 g en vez de 130,9 g).
 - `js/recipes/recipe-links.js`: ingredientes que son recetas de la colección (enlace y cantidades para obtener justo lo que se pide).
 - `js/shopping/shopping-engine.js`: claves equivalentes y procedencia de ingredientes de compra; solo unifica unidades equivalentes ya conocidas.
@@ -218,3 +220,6 @@ No se requieren pruebas automatizadas ni infraestructura de testing para ejecuta
 
 ## Miniaturas de fotografías
 Las tarjetas y listas cargan `img/thumbs/<misma ruta>.webp` (560 px de ancho, unos 26 KB) y solo la ficha abre la foto completa. Si una miniatura no existe, se usa el WebP y, en último caso, el original. `scripts/image_optimizer.py` crea la miniatura al subir una foto nueva (y las que falten al ejecutarlo a mano desde Actions); el validador ignora `img/thumbs` al contar originales y avisa de fotos sin miniatura. El service worker sirve las fotos guardadas al instante y solo las vuelve a pedir si su copia tiene más de un día.
+
+## Familias de ingredientes («¿Qué puedo cocinar?»)
+Al elegir un ingrediente se compara con la **familia** de cada ingrediente de las recetas, no con su texto exacto: «Cebolla» cubre cebolla picada, en juliana, blanca o de Fuentes, pero «Cebolla morada» y «Cebolla en polvo» son aparte. Lo mismo con tomate (natural, frito, triturado, concentrado, cherry), pollo (pollo, pechuga, muslo, contramuslo, alitas, entero, caldo), ajo, patata, huevo, harina, nata, aceite, legumbres, hierbas, etc. Las reglas están en `REGLAS` de `ingredient-families.js`: `[expresión, clave, etiqueta]`, la primera que encaja gana, y un nombre que no encaja en ninguna se deja tal cual (nunca se funde por suposición). Para añadir una familia basta con una línea nueva. Las líneas que son listas se reparten en sus ingredientes; las alternativas («queso oaxaca o mozzarella») no se separan.

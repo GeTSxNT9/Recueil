@@ -1,4 +1,5 @@
 // Motor determinista y local de disponibilidad de ingredientes.
+import { familiaDe, partesDe } from './ingredient-families.js';
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // Solo utiliza ingredientes estructurados; los marcadores de grupo y las notas no son requisitos.
 const sinonimos = new Map([
@@ -21,6 +22,16 @@ export const normalizarIngrediente = valor => {
   return partes.join(' ');
 };
 
+/** Clave de un ingrediente para «¿Qué puedo cocinar?»: la de su familia (cebolla picada → cebolla) o, si no tiene, la normal. */
+export const claveDespensa = valor => familiaDe(valor)?.clave ?? normalizarIngrediente(valor);
+
+/** Requisitos de una línea de ingredientes: normalmente uno; varios si la línea es una lista («Tomate y cebolla»). */
+export function requisitosDe(nombre) {
+  const partes = partesDe(nombre);
+  const lista = partes ? partes.map(p => ({ clave: claveDespensa(p), nombre: p.charAt(0).toUpperCase() + p.slice(1) })) : [{ clave: claveDespensa(nombre), nombre }];
+  return lista.filter(x => x.clave);
+}
+
 function esMarcadorGrupo(i) {
   return !!(i && typeof i === 'object' && i.grupo && !i.nombre && !i.texto &&
     i.cantidad == null && !i.unidad);
@@ -41,11 +52,12 @@ export function ingredientesDe(receta) {
 
 export function compararDisponibilidad(receta, disponibles) {
   const unicos = new Map();
-  for (const item of ingredientesDe(receta)) {
-    const clave = normalizarIngrediente(item.nombre);
-    if (!clave) continue;
-    // Si una receta repite un ingrediente como opcional y obligatorio, prevalece el requisito obligatorio.
-    if (!unicos.has(clave) || (unicos.get(clave).opcional && !item.opcional)) unicos.set(clave, item);
+  for (const base of ingredientesDe(receta)) {
+    for (const req of requisitosDe(base.nombre)) {
+      const item = { nombre: req.nombre, opcional: base.opcional }, clave = req.clave;
+      // Si una receta repite un ingrediente como opcional y obligatorio, prevalece el requisito obligatorio.
+      if (!unicos.has(clave) || (unicos.get(clave).opcional && !item.opcional)) unicos.set(clave, item);
+    }
   }
   let pesoTotal = 0, pesoDisponible = 0;
   const faltan = [], estan = [];
@@ -68,26 +80,27 @@ export function compararDisponibilidad(receta, disponibles) {
 /* ---------- Catálogo de ingredientes y autocompletado («¿Qué puedo cocinar?») ---------- */
 const sinParentesis = s => String(s).replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
 
-/** Ingredientes distintos de todo el catálogo, con las recetas que los usan. Una entrada por clave normalizada (plural/singular juntos). */
+/** Ingredientes distintos de todo el catálogo, con las recetas que los usan. Una entrada por familia (cebolla picada y cebolla juntas). */
 export function catalogoIngredientes(recetas) {
   const mapa = new Map();
   for (const r of recetas || []) {
     const vistos = new Set();
-    for (const item of ingredientesDe(r)) {
-      const clave = normalizarIngrediente(item.nombre);
-      if (!clave) continue;
-      let e = mapa.get(clave);
-      if (!e) mapa.set(clave, e = { clave, formas: new Map(), n: 0 });
-      e.formas.set(item.nombre, (e.formas.get(item.nombre) || 0) + 1);
-      if (!vistos.has(clave)) { vistos.add(clave); e.n++; }
+    for (const base of ingredientesDe(r)) {
+      for (const item of requisitosDe(base.nombre)) {
+        const clave = item.clave;
+        let e = mapa.get(clave);
+        if (!e) mapa.set(clave, e = { clave, formas: new Map(), n: 0, etiqueta: familiaDe(item.nombre)?.etiqueta || null });
+        e.formas.set(item.nombre, (e.formas.get(item.nombre) || 0) + 1);
+        if (!vistos.has(clave)) { vistos.add(clave); e.n++; }
+      }
     }
   }
   return [...mapa.values()].map(e => {
     const nombre = [...e.formas.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'))[0][0];
     // Los nombres larguísimos («Queso gruyer rallado (o emmental, parmesano…)») se acortan para que quepan en una pastilla.
     const corto = nombre.length > 36 ? sinParentesis(nombre) : nombre;
-    const etiqueta = (corto || nombre).charAt(0).toUpperCase() + (corto || nombre).slice(1);
-    return { clave: e.clave, nombre, etiqueta, n: e.n, busca: norm(nombre) };
+    const etiqueta = e.etiqueta || (corto || nombre).charAt(0).toUpperCase() + (corto || nombre).slice(1);
+    return { clave: e.clave, nombre, etiqueta, n: e.n, busca: norm(etiqueta) };
   });
 }
 
@@ -97,14 +110,14 @@ const variantes = t => { const v = [t]; if (t.length > 3 && t.endsWith('s')) v.p
 export function buscarIngredientes(catalogo, texto, { excluir = new Set() } = {}) {
   const tokens = norm(texto).split(/\s+/).filter(Boolean);
   if (!tokens.length) return [];
-  const completo = normalizarIngrediente(texto);
+  const completo = claveDespensa(texto);
   const rango = e => {
     if (e.clave === completo) return 0;
     if (e.busca.startsWith(tokens[0])) return 1;
-    if (e.busca.split(/[\s(),]+/).some(w => w.startsWith(tokens[0]))) return 2;
-    return 3;
+    return 2;
   };
   return catalogo
-    .filter(e => !excluir.has(e.clave) && tokens.every(t => variantes(t).some(v => e.busca.includes(v))))
+    // Cada palabra escrita debe ser el comienzo de alguna palabra del ingrediente («pollo» no encuentra «repollo»).
+    .filter(e => { if (excluir.has(e.clave)) return false; const palabras = e.busca.split(/[^a-z0-9ñ]+/).filter(Boolean); return tokens.every(t => variantes(t).some(v => palabras.some(w => w.startsWith(v)))); })
     .sort((a, b) => rango(a) - rango(b) || b.n - a.n || a.etiqueta.localeCompare(b.etiqueta, 'es'));
 }
