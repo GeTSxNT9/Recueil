@@ -99,6 +99,8 @@ def audit(root: Path = ROOT):
                 errors.append(f'{rid}: {field} debe ser una lista de textos no vacíos')
         if 'dulce' in recipe and not isinstance(recipe['dulce'], bool): errors.append(f'{rid}: dulce debe ser true o false')
         for j, ingredient in enumerate(recipe.get('ingredientes') or []):
+            if isinstance(ingredient, dict) and 'esencial' in ingredient and not isinstance(ingredient['esencial'], bool):
+                errors.append(f'{rid}: ingrediente {j}: esencial debe ser true o false')
             if not isinstance(ingredient, dict) or 'enlace' not in ingredient: continue
             target = ingredient['enlace']
             if target is False: continue
