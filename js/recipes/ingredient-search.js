@@ -1,5 +1,5 @@
 // Motor determinista y local de disponibilidad de ingredientes.
-import { familiaDe, partesDe, categoriaGusto, esDeSiempre } from './ingredient-families.js';
+import { familiaDe, partesDe, alternativasDe, categoriaGusto, esDeSiempre } from './ingredient-families.js';
 import { recetaEnlazada } from './recipe-links.js';
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // Solo utiliza ingredientes estructurados; los marcadores de grupo y las notas no son requisitos.
@@ -26,11 +26,25 @@ export const normalizarIngrediente = valor => {
 /** Clave de un ingrediente para «¿Qué puedo cocinar?»: la de su familia (cebolla picada → cebolla) o, si no tiene, la normal. */
 export const claveDespensa = valor => familiaDe(valor)?.clave ?? normalizarIngrediente(valor);
 
-/** Requisitos de una línea de ingredientes: normalmente uno; varios si la línea es una lista («Tomate y cebolla»). */
+const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
+/**
+ * Requisitos de una línea de ingredientes: normalmente uno; varios si la línea es una lista («Tomate y cebolla»).
+ * Una línea con alternativas («Tomate triturado o tomate frito») es un solo requisito con varias `opciones`: basta con tener una.
+ */
 export function requisitosDe(nombre) {
+  const alternativas = alternativasDe(nombre);
+  if (alternativas) {
+    // Si una de las opciones se da por hecha (agua o caldo), la línea no exige nada.
+    if (alternativas.some(esDeSiempre)) return [];
+    const opciones = alternativas.map(a => ({ clave: claveDespensa(a), nombre: mayus(a) })).filter(o => o.clave)
+      .filter((o, i, arr) => arr.findIndex(x => x.clave === o.clave) === i);
+    if (opciones.length > 1) return [{ clave: opciones.map(o => o.clave).sort().join('|'), nombre: mayus(String(nombre).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()), opciones }];
+    if (opciones.length === 1) return [{ ...opciones[0], opciones }];
+    return [];
+  }
   const partes = partesDe(nombre);
-  const lista = partes ? partes.map(p => ({ clave: claveDespensa(p), nombre: p.charAt(0).toUpperCase() + p.slice(1) })) : [{ clave: claveDespensa(nombre), nombre }];
-  return lista.filter(x => x.clave && !esDeSiempre(x.nombre));
+  const lista = partes ? partes.map(p => ({ clave: claveDespensa(p), nombre: mayus(p) })) : [{ clave: claveDespensa(nombre), nombre }];
+  return lista.filter(x => x.clave && !esDeSiempre(x.nombre)).map(x => ({ ...x, opciones: [{ clave: x.clave, nombre: x.nombre }] }));
 }
 
 function esMarcadorGrupo(i) {
@@ -69,7 +83,7 @@ function alternativaDe(ingrediente, receta, indice) {
   const sub = indice && ingrediente ? recetaEnlazada(ingrediente, receta, indice) : null;
   if (!sub) return [];
   const claves = new Set();
-  for (const x of ingredientesDe(sub)) if (!x.opcional) for (const r of requisitosDe(x.nombre)) claves.add(r.clave);
+  for (const x of ingredientesDe(sub)) if (!x.opcional) for (const r of requisitosDe(x.nombre)) for (const o of r.opciones) claves.add(o.clave);
   return [...claves];
 }
 
@@ -81,7 +95,7 @@ export function compararDisponibilidad(receta, disponibles, { indice = null } = 
   const unicos = new Map();
   for (const base of ingredientesDe(receta)) {
     for (const req of requisitosDe(base.nombre)) {
-      const item = { nombre: req.nombre, opcional: base.opcional, alternativa: alternativaDe(base.original, receta, indice) }, clave = req.clave;
+      const item = { nombre: req.nombre, opcional: base.opcional, alternativa: alternativaDe(base.original, receta, indice), opciones: req.opciones }, clave = req.clave;
       // Si una receta repite un ingrediente como opcional y obligatorio, prevalece el requisito obligatorio.
       if (!unicos.has(clave) || (unicos.get(clave).opcional && !item.opcional)) unicos.set(clave, item);
     }
@@ -91,7 +105,7 @@ export function compararDisponibilidad(receta, disponibles, { indice = null } = 
   for (const [clave, item] of unicos) {
     const peso = item.opcional ? 0.25 : 1;
     pesoTotal += peso;
-    if (disponibles.has(clave) || (item.alternativa.length && item.alternativa.every(k => disponibles.has(k)))) {
+    if (item.opciones.some(o => disponibles.has(o.clave)) || (item.alternativa.length && item.alternativa.every(k => disponibles.has(k)))) {
       pesoDisponible += peso;
       estan.push(item.nombre);
     } else if (!item.opcional) {
@@ -113,7 +127,7 @@ export function catalogoIngredientes(recetas) {
   for (const r of recetas || []) {
     const vistos = new Set();
     for (const base of ingredientesDe(r)) {
-      for (const item of requisitosDe(base.nombre)) {
+      for (const req of requisitosDe(base.nombre)) for (const item of req.opciones) {
         const clave = item.clave;
         let e = mapa.get(clave);
         if (!e) mapa.set(clave, e = { clave, formas: new Map(), n: 0, etiqueta: familiaDe(item.nombre)?.etiqueta || null });

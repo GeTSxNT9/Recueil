@@ -137,7 +137,7 @@ export function partesDe(nombre) {
 // «Al gusto» habla de la cantidad, no de si el ingrediente hace falta: la guindilla de una arrabbiata es lo que la define.
 // Se dan por hechos sal, pimienta y agua (y el aceite cuando va al gusto); los condimentos y guarniciones al gusto no bloquean;
 // todo lo demás al gusto (guindilla, mostaza, pan rallado, huevo para rebozar…) cuenta como requisito.
-const SIEMPRE_EN_CASA = /^(?:sal(?: fina| gorda| marina)?|pimienta(?: (?:negra|blanca|molida|en grano))*|agua(?: (?:fria|caliente|templada|hirviendo|helada))?(?: con hielo)?(?: hasta cubrir.*)?)$/;
+const SIEMPRE_EN_CASA = /^(?:sal(?: fina| gorda| marina)?|pimienta(?: (?:negra|blanca|molida|en grano))*|agua(?: (?:fria|caliente|templada|hirviendo|helada))?(?: con hielo)?(?: hasta cubrir.*| para el guiso)?)$/;
 const ACEITE_GUSTO = /^aceite(?: de (?:oliva|girasol)(?: virgen extra)?)?(?: para freir)?$/;
 const CONDIMENTO = /^(?:perejil|tomillo|romero|oregano|laurel|albahaca|cilantro|cebollino|menta|hierbabuena|eneldo|comino|nuez moscada|canela|curcuma|azafran|clavo|cardamomo|especias?|hierbas?|hiervas?|pimenton(?: dulce| ahumado| de la vera)*|esencia de vainilla|vainilla|ralladura.*|gotas de limon|piel de citrico|sal negra.*|azucar.*|vinagre|harina(?: de trigo)?|jengibre|trozo de jengibre)(?: fresco| picado| molido| en polvo)?(?: o .*| y .*)?$/;
 const sinAlGusto = nombre => limpiarNombre(nombre).replace(/\b(?:al gusto|a gusto|opcional)\b/g, ' ').replace(/\s+/g, ' ').trim();
@@ -150,3 +150,19 @@ export function categoriaGusto(nombre) {
 }
 /** Ingredientes que se dan por hechos en cualquier cocina, lleven o no cantidad: sal, pimienta y agua. */
 export const esDeSiempre = nombre => SIEMPRE_EN_CASA.test(sinAlGusto(nombre));
+
+// Si la primera opción lleva un nombre de producto («queso oaxaca o mozzarella rallado»), las demás lo heredan cuando solas no dicen qué son.
+const PRODUCTOS_BASE = ['queso', 'harina', 'vinagre', 'vino', 'pimiento', 'pimenton'];
+/**
+ * Líneas con alternativas («Tomate triturado o tomate frito», «Carne de ternera, cordero o pollo») → sus opciones: basta con tener una.
+ * No se parten si mezclan «y» con «o» (ambiguas) ni si alguna opción es una frase larga.
+ */
+export function alternativasDe(nombre) {
+  const limpio = limpiarNombre(nombre);
+  if (!/ o |\//.test(limpio) || / y /.test(limpio)) return null;
+  const texto = String(nombre).replace(/\([^)]*\)/g, ' ');
+  const partes = texto.split(/,|\s+o\s+|\//i).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  if (partes.length < 2 || !partes.every(p => p.split(' ').length <= 4)) return null;
+  const cabeza = limpiarNombre(partes[0]).split(' ')[0];
+  return partes.map((p, i) => i > 0 && PRODUCTOS_BASE.includes(cabeza) && !familiaDe(p) && limpiarNombre(p).split(' ')[0] !== cabeza ? `${partes[0].split(' ')[0]} ${p}` : p);
+}
