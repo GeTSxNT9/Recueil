@@ -446,7 +446,7 @@ $('#buscar').oninput = e => { busqueda = e.target.value; pintarFiltros(); pintar
 // y se comparan con los ingredientes estructurados de las recetas, sin enviar datos fuera del dispositivo.
 let despensa = new Map();   // ingredientes elegidos (clave → etiqueta); se conservan mientras la aplicación esté abierta
 function abrirBuscadorIngredientes() {
-  const catalogo = catalogoIngredientes(recetas);
+  const catalogo = catalogoIngredientes(recetas), indice = construirIndiceEnlaces(recetas);
   const frecuentes = [...catalogo].sort((a, b) => b.n - a.n || a.etiqueta.localeCompare(b.etiqueta, 'es')).slice(0, 14);
   const MAX_SUG = 20, PASO = 12;
   let mostrar = PASO;
@@ -454,7 +454,7 @@ function abrirBuscadorIngredientes() {
   overlay.innerHTML = `<div class="velo"></div><section class="hoja-filtros hoja-cocinar" role="dialog" aria-modal="true" aria-label="¿Qué puedo cocinar?">
     <div class="cuerpo-filtros">
       <div class="sec"><i></i><h3>¿Qué puedo cocinar?</h3><i></i></div>
-      <p class="cocinar-ayuda">Escribe un ingrediente y elige las opciones que tengas. Todo se calcula en tu dispositivo.</p>
+      <p class="cocinar-ayuda">Escribe un ingrediente y elige las opciones que tengas. Se dan por hechos sal, pimienta y agua.</p>
       <input id="disp-input" class="cocinar-input" type="search" enterkeyhint="done" placeholder="Ej. pollo, tomate, arroz…" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Ingrediente que tienes">
       <div id="disp-sug" class="cocinar-bloque" aria-live="polite"></div>
       <div id="disp-sel" class="cocinar-bloque cocinar-sel"></div>
@@ -491,7 +491,7 @@ function abrirBuscadorIngredientes() {
     if (!despensa.size) { results.innerHTML = ''; return; }
     const set = new Set(despensa.keys());
     const listo = x => x.evaluables > 0 && x.pendientes === 0;
-    const ranked = recetas.map(r => ({ r, ...compararDisponibilidad(r, set) })).filter(x => x.estan.length > 0)
+    const ranked = recetas.map(r => ({ r, ...compararDisponibilidad(r, set, { indice }) })).filter(x => x.estan.length > 0)
       .sort((a, b) => Number(!listo(a)) - Number(!listo(b)) || b.porcentaje - a.porcentaje || a.pendientes - b.pendientes || es(a.r.titulo, b.r.titulo));
     if (!ranked.length) { results.innerHTML = '<p class="vacio">Ninguna receta usa esos ingredientes todavía.</p>'; return; }
     const ya = ranked.filter(listo).length;
