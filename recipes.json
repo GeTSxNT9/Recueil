@@ -11384,7 +11384,10 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
-    "imagen": "img/volumen-13-masas-y-panaderia/masa-quebrada-sucree.jpg"
+    "imagen": "img/volumen-13-masas-y-panaderia/masa-quebrada-sucree.jpg",
+    "aliasDulce": [
+      "Masa quebrada"
+    ]
   },
   {
     "id": "pan-bao",

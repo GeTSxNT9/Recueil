@@ -43,7 +43,8 @@ Recueil/
 ├── js/
 │   ├── core/
 │   │   ├── app-core.js
-│   │   └── app-utils.js
+│   │   ├── app-utils.js
+│   │   └── early-boot.js
 │   ├── data/
 │   │   └── database.js
 │   ├── recipes/
@@ -82,6 +83,7 @@ Recueil/
 - `js/recipes/quantities.js`: escalado por raciones y formato de cantidades (redondeo por tramos: 130 g en vez de 130,9 g).
 - `js/recipes/recipe-links.js`: ingredientes que son recetas de la colección (enlace y cantidades para obtener justo lo que se pide).
 - `js/shopping/shopping-engine.js`: claves equivalentes y procedencia de ingredientes de compra; solo unifica unidades equivalentes ya conocidas.
+- `js/core/early-boot.js`: script síncrono de `<head>` que fija el tema antes del primer pintado (evita parpadeos al abrir); la pantalla de entrada se muestra por CSS desde el primer pintado.
 - `js/core/app-utils.js`: funciones compartidas de selección DOM, escape HTML, normalización, formato, almacenamiento de preferencias y rutas WebP.
 - `js/core/app-core.js`: coordinador de la interfaz y lógica de catálogo, detalle, edición, persistencia de negocio y coordinación de compra. Conserva la lógica preexistente para reducir el riesgo de regresiones; es todavía el módulo de mayor tamaño.
 - `js/integrations/github-sync.js`: cliente aislado de la API REST de GitHub. No contiene interfaz ni accede a las notas personales.
@@ -89,7 +91,7 @@ Recueil/
 - `recipes.json`, `volumes.json`: datos fuente del catálogo.
 - `schemas/`: contratos JSON Schema documentados a partir de las estructuras existentes.
 - `sw.js`: precaché del shell, estrategia de red con respaldo y cachés de imágenes.
-- `scripts/validar_catalogo.py`: validación estática del catálogo.
+- `scripts/validate_catalog.py`: validación estática del catálogo.
 - `scripts/image_optimizer.py`: generación de WebP sin borrar originales.
 - `.github/workflows/image-optimization.yml`: automatización de la optimización de fotografías.
 
@@ -184,6 +186,7 @@ Si un ingrediente es otra receta de la colección, su nombre es un enlace y, cua
 1. `enlace: "id-de-la-receta"` en el ingrediente fija el destino; `enlace: false` lo desactiva.
 2. Si no hay `enlace`, el nombre del ingrediente se compara con el título (sin tildes, plurales ni paréntesis) de las recetas de los volúmenes de preparaciones base (13, 14, 16 y 17), y con los `alias` de cualquier receta. Si hay más de una coincidencia, no se enlaza.
 3. `alias` en una receta (por ejemplo `["Masa quebrada"]` en la Sablée) la hace enlazable con otros nombres.
+4. `aliasDulce` funciona igual, pero solo cuando la receta que cita el ingrediente es un postre (volumen 14 o categoría de postres/dulces/repostería/pastelería). Así «Masa quebrada» enlaza con la Sucrée desde una tarta dulce y con la Sablée desde una quiche. En la receta que cita, `dulce: true` o `dulce: false` fuerza el contexto.
 
 El rendimiento de la receta enlazada es la suma de sus ingredientes (el mililitro cuenta como gramo; huevo 55 g, yema 18 g, clara 33 g; cucharadas por volumen). Si algún ingrediente con cantidad no se puede pesar (por ejemplo «1 cebolla»), no se muestra el desglose, solo el enlace. Es una aproximación: no descuenta lo que se evapora o se pierde al cocinar o freír.
 
@@ -198,7 +201,7 @@ La lista existente se mantiene en IndexedDB. Añadir una receta usa las raciones
 
 ## Automatizaciones y validación del catálogo
 
-- `scripts/validar_catalogo.py`: validación estática del catálogo.
+- `scripts/validate_catalog.py`: validación estática del catálogo.
 - `scripts/image_optimizer.py`: generación de WebP preservando originales.
 - `.github/workflows/image-optimization.yml`: automatización de la optimización.
 
@@ -211,3 +214,7 @@ No se requieren pruebas automatizadas ni infraestructura de testing para ejecuta
 - El porcentaje solo puede ponderar como opcional aquello que el catálogo marque explícitamente como «opcional».
 - No existe servidor intermediario para proteger un PAT de una aplicación estática.
 - La disponibilidad offline de fotografías depende de haberlas visitado o guardado previamente.
+
+
+## Miniaturas de fotografías
+Las tarjetas y listas cargan `img/thumbs/<misma ruta>.webp` (560 px de ancho, unos 26 KB) y solo la ficha abre la foto completa. Si una miniatura no existe, se usa el WebP y, en último caso, el original. `scripts/image_optimizer.py` crea la miniatura al subir una foto nueva (y las que falten al ejecutarlo a mano desde Actions); el validador ignora `img/thumbs` al contar originales y avisa de fotos sin miniatura. El service worker sirve las fotos guardadas al instante y solo las vuelve a pedir si su copia tiene más de un día.

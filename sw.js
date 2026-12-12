@@ -1,14 +1,15 @@
-const CACHE = 'recueil-shell-v23';
+const CACHE = 'recueil-shell-v24';
 const IMAGE_CACHE = 'recueil-images-v2';
 // Fotografías guardadas a propósito desde «Datos → Guardar fotografías para uso sin conexión». La aplicación escribe aquí y este service worker
 // las lee; no se recorta ni se borra al actualizar (solo la persona puede vaciarla borrando los datos del sitio).
 const OFFLINE_CACHE = 'recueil-offline-v1';
-const MAX_RUNTIME_IMAGES = 250;
+const MAX_RUNTIME_IMAGES = 600;   // las miniaturas pesan poco: caben las de todo el catálogo y bastantes fotos completas
+const IMAGEN_FRESCA_MS = 24 * 60 * 60 * 1000;
 const RED_TIMEOUT_MS = 4000;
 // Sin estos archivos la aplicación no funciona: si alguno falla, la instalación se cancela y sigue la versión anterior.
 const CRITICOS = ['./', './index.html', './bootstrap.js', './recipes.json',
   './css/01-base.css', './css/02-layout.css', './css/03-components.css', './css/04-recipes.css', './css/05-responsive.css',
-  './js/core/app-core.js', './js/core/app-utils.js', './js/data/database.js', './js/recipes/ingredient-search.js', './js/recipes/quantities.js', './js/recipes/recipe-links.js', './js/shopping/shopping-engine.js', './js/integrations/github-sync.js'];
+  './js/core/early-boot.js', './js/core/app-core.js', './js/core/app-utils.js', './js/data/database.js', './js/recipes/ingredient-search.js', './js/recipes/quantities.js', './js/recipes/recipe-links.js', './js/shopping/shopping-engine.js', './js/integrations/github-sync.js'];
 // El resto es opcional: si alguno falta, no impide instalar la aplicación.
 const OPCIONALES = [
   './volumes.json', './manifest.webmanifest', './favicon.svg',
@@ -87,7 +88,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   const pathname = url.pathname;
-  const esShell = /\/(?:bootstrap\.js|index\.html|manifest\.webmanifest|(?:app-core|app-utils|database|ingredient-search|quantities|recipe-links|shopping-engine|github-sync)\.js|0[1-5]-[^/]+\.css)$/.test(pathname);
+  const esShell = /\/(?:bootstrap\.js|early-boot\.js|index\.html|manifest\.webmanifest|(?:app-core|app-utils|database|ingredient-search|quantities|recipe-links|shopping-engine|github-sync)\.js|0[1-5]-[^/]+\.css)$/.test(pathname);
   const esDatos = /\/(recipes|volumes)\.json$/.test(pathname);
   const esImagen = request.destination === 'image' || /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(pathname);
 
@@ -101,7 +102,9 @@ self.addEventListener('fetch', event => {
   }
 
   if (esImagen) {
-    const actualizacion = fetch(request).then(async response => {
+    // Una foto guardada se sirve al instante y solo se vuelve a pedir si la copia tiene más de un día: antes se descargaba de nuevo
+    // cada foto en cada visita, compitiendo con las que se estaban viendo y haciendo la carga más lenta.
+    const actualizar = () => fetch(request).then(async response => {
       if (response.ok && response.type === 'basic' && tipoCoherente(request, response)) {
         const copiaOffline = response.clone();
         await guardarImagenLimitada(request, response);
@@ -111,15 +114,17 @@ self.addEventListener('fetch', event => {
       }
       return response;
     }).catch(() => null);
-    // Las imágenes ya guardadas se sirven al instante y se actualizan en segundo plano.
-    event.waitUntil(actualizacion.then(() => {}));
     event.respondWith((async () => {
       const imagenes = await caches.open(IMAGE_CACHE);
       const shell = await caches.open(CACHE);
       const offline = await caches.open(OFFLINE_CACHE);
       const guardada = await imagenes.match(request) || await offline.match(request) || await shell.match(request);
-      if (guardada) return guardada;
-      return (await actualizacion) || Response.error();
+      if (guardada) {
+        const fecha = Date.parse(guardada.headers.get('date') || '');
+        if (!(Date.now() - fecha < IMAGEN_FRESCA_MS)) event.waitUntil(actualizar().then(() => {}));
+        return guardada;
+      }
+      return (await actualizar()) || Response.error();
     })());
     return;
   }
