@@ -9,18 +9,26 @@ const singular = p => (p.length > 4 && p.endsWith('es') ? p.slice(0, -2) : p.len
 export const claveNombre = valor => sinTildes(valor).replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9ñ\s]/g, ' ')
   .split(/\s+/).filter(Boolean).map(singular).join(' ');
 
+// Contexto dulce/salado: «Masa quebrada» es la Sablée en un plato salado y la Sucrée en un postre. Una receta usa `aliasDulce`
+// para los nombres que solo valen cuando la receta que los cita es un postre; `dulce: true/false` en la receta que cita lo fuerza.
+const CATEGORIA_DULCE = /postre|dulce|reposter|pasteler/;
+export function esRecetaDulce(receta) {
+  if (typeof receta?.dulce === 'boolean') return receta.dulce;
+  return numeroVolumen(receta) === 14 || CATEGORIA_DULCE.test(sinTildes(receta?.categoria));
+}
+
 // Volúmenes de preparaciones base (masas, postres base, salsas, técnicas). Solo ellos se enlazan por coincidencia de título:
 // así «Lentejas» (ingrediente) no se confunde con el plato «Lentejas». Cualquier receta puede añadir `alias` para ser enlazable,
 // y cualquier ingrediente puede fijar su enlace con `enlace: "id-de-la-receta"` o desactivarlo con `enlace: false`.
 const VOLUMENES_BASE = new Set([13, 14, 16, 17]);
-const numeroVolumen = r => { const m = String(r?.volumen ?? '').match(/^\s*(\d+)/); return m ? Number(m[1]) : null; };
+function numeroVolumen(r) { const m = String(r?.volumen ?? '').match(/^\s*(\d+)/); return m ? Number(m[1]) : null; }
 
 /** Índice por clave de título y alias. Si dos recetas comparten clave, esa clave es ambigua y no se enlaza sola. */
 export function construirIndiceEnlaces(recetas) {
-  const porId = new Map(), claves = new Map();
-  const anadir = (clave, receta) => {
+  const porId = new Map(), claves = new Map(), clavesDulce = new Map();
+  const anadir = (clave, receta, mapa = claves) => {
     if (!clave) return;
-    const lista = claves.get(clave) || claves.set(clave, []).get(clave);
+    const lista = mapa.get(clave) || mapa.set(clave, []).get(clave);
     if (!lista.includes(receta)) lista.push(receta);
   };
   for (const r of recetas || []) {
@@ -28,8 +36,9 @@ export function construirIndiceEnlaces(recetas) {
     porId.set(String(r.id), r);
     if (VOLUMENES_BASE.has(numeroVolumen(r))) anadir(claveNombre(r.titulo), r);
     if (Array.isArray(r.alias)) r.alias.forEach(a => anadir(claveNombre(a), r));
+    if (Array.isArray(r.aliasDulce)) r.aliasDulce.forEach(a => anadir(claveNombre(a), r, clavesDulce));
   }
-  return { porId, claves };
+  return { porId, claves, clavesDulce };
 }
 
 /** Receta a la que apunta un ingrediente, o null. */
@@ -42,7 +51,13 @@ export function recetaEnlazada(ingrediente, receta, indice) {
   }
   const clave = claveNombre(ingrediente.nombre);
   if (!clave) return null;
-  const lista = (indice.claves.get(clave) || []).filter(r => String(r.id) !== String(receta?.id));
+  const distinta = r => String(r.id) !== String(receta?.id);
+  // En un postre, los nombres de `aliasDulce` tienen prioridad (Masa quebrada → Sucrée).
+  if (esRecetaDulce(receta)) {
+    const dulces = (indice.clavesDulce?.get(clave) || []).filter(distinta);
+    if (dulces.length === 1) return dulces[0];
+  }
+  const lista = (indice.claves.get(clave) || []).filter(distinta);
   return lista.length === 1 ? lista[0] : null;
 }
 

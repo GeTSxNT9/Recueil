@@ -156,6 +156,17 @@
         "type": "string"
       },
       "description": "Otros nombres con los que otros platos citan esta receta como ingrediente (p. ej. «Masa quebrada» para la Sablée)."
+    },
+    "aliasDulce": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Nombres con los que solo se cita esta receta desde un postre (p. ej. «Masa quebrada» para la Sucrée)."
+    },
+    "dulce": {
+      "type": "boolean",
+      "description": "Fuerza que esta receta cuente como postre (true) o plato salado (false) al resolver enlaces."
     }
   },
   "additionalProperties": true

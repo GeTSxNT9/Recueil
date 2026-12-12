@@ -63,8 +63,7 @@ button svg[fill="none"]{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:ro
 .marca button::after{display:none}
 .marca button svg{display:block;width:clamp(9.5rem,46vw,12.5rem);height:auto;margin:0 auto;color:var(--texto)}
 .tabbar svg{fill:none;stroke:none}
-#splash{display:none}
-.intro-anim #splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:var(--fondo);pointer-events:none;animation:splash-out .32s .95s ease-in forwards}
+#splash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:var(--fondo);pointer-events:none;animation:splash-out .32s .95s ease-in forwards}
 #splash svg{width:min(66vw,16rem);height:auto;color:var(--texto);animation:splash-in .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes splash-in{0%{opacity:0;transform:translateY(8px) scale(.97);clip-path:inset(0 100% 0 0)}35%{opacity:1}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
 @keyframes splash-out{to{opacity:0;visibility:hidden}}

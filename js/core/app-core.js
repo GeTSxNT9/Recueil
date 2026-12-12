@@ -4,7 +4,7 @@ document.addEventListener('gesturechange', event => event.preventDefault(), { pa
 document.addEventListener('gestureend', event => event.preventDefault(), { passive: false });
 document.documentElement.style.touchAction = 'pan-x pan-y';
 
-import { $, esc, rutaWebP, norm, cap, es, leer, guardar } from './app-utils.js';
+import { $, esc, rutaWebP, rutaMiniatura, fuentesFoto, norm, cap, es, leer, guardar } from './app-utils.js';
 import { abrirDB, ejecutarTransaccion, dbAll, dbPut, dbDelete, configurarAlCambiarCompra } from '../data/database.js';
 import { normalizarIngrediente, compararDisponibilidad, catalogoIngredientes, buscarIngredientes } from '../recipes/ingredient-search.js';
 import { escalarCantidad, formatearCantidad } from '../recipes/quantities.js';
@@ -269,9 +269,11 @@ function programarBadgeCompra() { clearTimeout(temporizadorBadge); temporizadorB
 document.addEventListener('error', ev => {
   const img = ev.target;
   if (!(img instanceof HTMLImageElement)) return;
-  if (img.dataset.fallback && !img.dataset.fallbackTried) {
-    img.dataset.fallbackTried = '1';
-    img.src = img.dataset.fallback;
+  // Cadena de respaldo (miniatura → WebP → original): cada fallo prueba la siguiente fuente.
+  const siguientes = (img.dataset.fallback || '').split('|').filter(Boolean);
+  if (siguientes.length) {
+    img.dataset.fallback = siguientes.slice(1).join('|');
+    img.src = siguientes[0];
     return;
   }
   if (img.dataset.ph) { const plantilla = document.createElement('template'); plantilla.innerHTML = img.dataset.ph; img.replaceWith(plantilla.content.cloneNode(true)); }
@@ -279,13 +281,15 @@ document.addEventListener('error', ev => {
 }, true);
 
 /* ---------- Catálogo ---------- */
-function foto(r, prioritaria = false) {
+function foto(r, prioritaria = false, miniatura = true) {
   const ph = `<div class="ph">${esc(r.titulo)}</div>`;
   if (!r.imagen) return ph;
-  const webp = rutaWebP(r.imagen);
-  return `<img class="foto" src="${esc(webp || r.imagen)}" ${webp ? `data-fallback="${esc(r.imagen)}"` : ''} alt="${esc(r.titulo)}" loading="${prioritaria ? 'eager' : 'lazy'}" decoding="async" ${prioritaria ? 'fetchpriority="high"' : ''} data-ph="${esc(ph)}">`;
+  const f = fuentesFoto(r.imagen, miniatura);
+  return `<img class="foto" src="${esc(f.src)}" ${f.fallback ? `data-fallback="${esc(f.fallback)}"` : ''} alt="${esc(r.titulo)}" loading="${prioritaria ? 'eager' : 'lazy'}" decoding="async" ${prioritaria ? 'fetchpriority="high"' : ''} data-ph="${esc(ph)}">`;
 }
-const marco = (r, extra = '', prioritaria = false) => `<div class="marco ${extra}"><div class="in">${foto(r, prioritaria)}</div></div>`;
+// Imagen pequeña para listas y resultados (miniatura con respaldo a la foto completa).
+const imgMiniatura = (ruta, clase = '') => { const f = fuentesFoto(ruta, true); return `<img${clase ? ` class="${clase}"` : ''} src="${esc(f.src)}"${f.fallback ? ` data-fallback="${esc(f.fallback)}"` : ''} alt="" loading="lazy" decoding="async">`; };
+const marco = (r, extra = '', prioritaria = false) => `<div class="marco ${extra}"><div class="in">${foto(r, prioritaria, extra !== 'grande')}</div></div>`;
 function filtradas() {
   const q = norm(busqueda.trim());
   const palabras = q.split(/\s+/).filter(Boolean);
@@ -326,7 +330,7 @@ const tarjeta = r => {
 const fila = r => {
   const restaurante = esVolumenRestaurantes(r);
   const sub = [r.categoria, r.tipo, ...(r.etiquetas || []).map(cap)].filter(Boolean).join(' / ');
-  return `<a class="fila" href="#${esc(r.id)}"><span class="thumb">${r.imagen ? `<img src="${esc(rutaWebP(r.imagen) || r.imagen)}" ${rutaWebP(r.imagen) ? `data-fallback="${esc(r.imagen)}"` : ''} alt="" loading="lazy" decoding="async">` : ''}</span>
+  return `<a class="fila" href="#${esc(r.id)}"><span class="thumb">${r.imagen ? imgMiniatura(r.imagen) : ''}</span>
     <span class="txt">${restaurante
       ? `<span class="l1">${esc(r.categoria || '')}</span><span class="l2"><b>${esc(r.titulo)}</b></span>`
       : `<span class="l1"><b>${esc(r.titulo)}</b></span><span class="l2">${esc(sub)}</span>`}</span></a>`;
@@ -352,10 +356,10 @@ function cargarPortadas() {
     let cand = [];
     try { cand = JSON.parse(el.dataset.portadas || '[]'); } catch (_) {}
     const hueco = el.querySelector('.in');
-    const probar = i => {
+    const probar = (i, paso = 0) => {
       if (i >= cand.length || !el.isConnected) return;
+      const cadena = fuentesFoto(cand[i], true).cadena;   // miniatura → WebP → original
       const sonda = new Image();
-      const webp = rutaWebP(cand[i]);
       sonda.decoding = 'async';
       sonda.onload = () => {
         if (!el.isConnected) return;
@@ -363,11 +367,8 @@ function cargarPortadas() {
         img.className = 'foto'; img.alt = ''; img.decoding = 'async'; img.src = sonda.src;
         hueco.replaceChildren(img);
       };
-      sonda.onerror = () => {
-        if (webp && sonda.src.endsWith(webp)) { sonda.src = cand[i]; return; }
-        probar(i + 1);
-      };
-      sonda.src = webp || cand[i];
+      sonda.onerror = () => { paso + 1 < cadena.length ? probar(i, paso + 1) : probar(i + 1); };
+      sonda.src = cadena[paso];
     };
     probar(0);
   });
@@ -497,7 +498,7 @@ function abrirBuscadorIngredientes() {
     const ya = ranked.filter(listo).length;
     const fila = x => {
       const faltan = x.faltan.slice(0, 4).map(n => esc(n.length > 42 ? n.slice(0, 41) + '…' : n)).join(', ') + (x.faltan.length > 4 ? ` y ${x.faltan.length - 4} más` : '');
-      return `<article class="resultado-ingredientes"><button type="button" data-open="${esc(x.r.id)}">${x.r.imagen ? `<img class="thumb" src="${esc(rutaWebP(x.r.imagen) || x.r.imagen)}" ${rutaWebP(x.r.imagen) ? `data-fallback="${esc(x.r.imagen)}"` : ''} alt="" loading="lazy">` : '<span class="thumb"></span>'}` +
+      return `<article class="resultado-ingredientes"><button type="button" data-open="${esc(x.r.id)}">${x.r.imagen ? imgMiniatura(x.r.imagen, 'thumb') : '<span class="thumb"></span>'}` +
         `<span class="res-txt"><b>${esc(x.r.titulo)}</b><span class="res-estado ${listo(x) ? 'ok' : ''}">${listo(x) ? 'Puedes cocinarla ya' : `Tienes ${x.estan.length} · te faltan ${x.pendientes}`}</span></span><span class="res-pct">${x.porcentaje}%</span></button>` +
         (listo(x) ? '' : `<p class="res-faltan">Faltan: ${faltan}</p>`) + '</article>';
     };
@@ -1604,6 +1605,9 @@ async function guardarImagenesOffline(alProgresar) {
       try {
         const original = new URL(ruta, location.href).href;
         const w = rutaWebP(ruta), webp = w ? new URL(w, location.href).href : null;
+        // La miniatura de tarjetas y listas también se guarda (si existe), para que sin conexión se vea el catálogo entero.
+        const m = rutaMiniatura(ruta), mini = m ? new URL(m, location.href).href : null;
+        if (mini && !(await cache.match(mini))) await traer(mini);
         if ((webp && await cache.match(webp)) || await cache.match(original)) r.yaGuardadas++;
         else {
           let estado = webp ? await traer(webp) : '404';

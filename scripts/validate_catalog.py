@@ -94,8 +94,10 @@ def audit(root: Path = ROOT):
     for recipe in recipes:
         if not isinstance(recipe, dict): continue
         rid = recipe.get('id')
-        if 'alias' in recipe and not (isinstance(recipe['alias'], list) and all(isinstance(a, str) and a.strip() for a in recipe['alias'])):
-            errors.append(f'{rid}: alias debe ser una lista de textos no vacíos')
+        for field in ('alias', 'aliasDulce'):
+            if field in recipe and not (isinstance(recipe[field], list) and all(isinstance(a, str) and a.strip() for a in recipe[field])):
+                errors.append(f'{rid}: {field} debe ser una lista de textos no vacíos')
+        if 'dulce' in recipe and not isinstance(recipe['dulce'], bool): errors.append(f'{rid}: dulce debe ser true o false')
         for j, ingredient in enumerate(recipe.get('ingredientes') or []):
             if not isinstance(ingredient, dict) or 'enlace' not in ingredient: continue
             target = ingredient['enlace']
@@ -104,8 +106,11 @@ def audit(root: Path = ROOT):
             elif target == rid: errors.append(f'{rid}: ingrediente {j} enlaza con la propia receta')
 
     img = root / 'img'
-    originals = {p.relative_to(root).as_posix() for p in img.rglob('*') if p.is_file() and p.suffix.lower() in IMAGE_EXTS} if img.exists() else set()
-    webps = {p.relative_to(root).as_posix() for p in img.rglob('*.webp') if p.is_file()} if img.exists() else set()
+    # img/thumbs contiene las miniaturas generadas (una por foto): no cuentan como originales ni como WebP sueltos.
+    in_thumbs = lambda p: p.relative_to(img).parts[0] == 'thumbs'
+    originals = {p.relative_to(root).as_posix() for p in img.rglob('*') if p.is_file() and p.suffix.lower() in IMAGE_EXTS and not in_thumbs(p)} if img.exists() else set()
+    webps = {p.relative_to(root).as_posix() for p in img.rglob('*.webp') if p.is_file() and not in_thumbs(p)} if img.exists() else set()
+    thumbs_missing = sorted(w for w in webps if not (root / 'img' / 'thumbs' / Path(w).relative_to('img')).is_file())
     referenced = set(refs_by_recipe)
     missing = sorted(ref for ref in referenced if not (root / ref).is_file())
     existing_unused = sorted(originals - referenced)
@@ -125,7 +130,7 @@ def audit(root: Path = ROOT):
         'recetas': len(recipes), 'volumenes': len(volumes), 'ids_unicos': len(ids),
         'originales': len(originals), 'webp': len(webps), 'referencias_imagen': len(referenced),
         'pendientes_fotografia': pending, 'imagenes_existentes_sin_uso': existing_unused,
-        'originales_sin_webp': originals_without_webp, 'webp_sin_original': webp_without_original,
+        'originales_sin_webp': originals_without_webp, 'miniaturas_faltantes': thumbs_missing, 'webp_sin_original': webp_without_original,
         'referencias_compartidas': shared, 'errores': errors, 'avisos': warnings,
     }
     return report
@@ -143,7 +148,7 @@ def main():
     else:
         print(f"Recetas: {result['recetas']} | Volúmenes: {result['volumenes']} | IDs únicos: {result['ids_unicos']}")
         print(f"Originales: {result['originales']} | WebP: {result['webp']} | Fotografías pendientes: {len(result['pendientes_fotografia'])}")
-        for key, title in [('imagenes_existentes_sin_uso','Imágenes existentes sin uso'),('originales_sin_webp','Originales sin WebP'),('webp_sin_original','WebP sin original'),('referencias_compartidas','Referencias compartidas')]:
+        for key, title in [('imagenes_existentes_sin_uso','Imágenes existentes sin uso'),('originales_sin_webp','Originales sin WebP'),('miniaturas_faltantes','Fotos sin miniatura'),('webp_sin_original','WebP sin original'),('referencias_compartidas','Referencias compartidas')]:
             print(f'{title}: {len(result[key])}')
         for error in result['errores']: print('ERROR:', error)
         for warning in result['avisos']: print('AVISO:', warning)

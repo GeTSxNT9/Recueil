@@ -40,7 +40,7 @@ jobs:
       - name: Validar catálogo
         id: validar
         continue-on-error: true
-        run: python scripts/validar_catalogo.py
+        run: python scripts/validate_catalog.py
       - name: Convertir imágenes (nunca borra archivos)
         id: convertir
         continue-on-error: true

@@ -17,6 +17,10 @@ TEXT_EXTENSIONS = {
     ".xml", ".txt", ".webmanifest", ".svg", ".py", ".toml", ".ini"
 }
 QUALITY = 82
+# Miniaturas para tarjetas y listas: img/thumbs/<misma ruta>.webp. Las fotos completas (hasta 1200 px) solo se cargan en la ficha.
+THUMBS = IMG / "thumbs"
+THUMB_WIDTH = 560
+THUMB_QUALITY = 75
 # Perfiles de color que se pueden incrustar tal cual en un WebP RGB. Un perfil CMYK o de grises sobre píxeles RGB falsearía los colores.
 ICC_COMPATIBLE_MODES = {"RGB", "RGBA", "P", "PA"}
 
@@ -95,7 +99,7 @@ def current_catalog_references() -> set[str]:
     # La limpieza destructiva exige que catálogo y volúmenes superen la validación completa.
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))
-    from validar_catalogo import audit
+    from validate_catalog import audit
     report = audit(ROOT)
     if report["errores"]:
         raise RuntimeError("El catálogo actual no supera la validación; no se borra ninguna foto: " + "; ".join(report["errores"][:5]))
@@ -154,6 +158,32 @@ def to_webp(source: Path, force: bool = False) -> bool:
             if temporal.exists():
                 temporal.unlink()
     print(f"WebP generado: {source.relative_to(ROOT)} -> {target.relative_to(ROOT)}")
+    return True
+
+
+def thumb_path(source: Path) -> Path:
+    return (THUMBS / source.relative_to(IMG)).with_suffix(".webp")
+
+
+def to_thumb(source: Path, force: bool = False) -> bool:
+    """Crea la miniatura WebP de una fotografía original. Sin «force» solo crea las que faltan."""
+    target = thumb_path(source)
+    if not source.is_file() or (target.exists() and not force):
+        return False
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(source) as opened:
+        image = ImageOps.exif_transpose(opened)
+        image = image.convert("RGBA" if ("A" in image.getbands() or image.mode in ("P", "LA")) else "RGB")
+        if image.width > THUMB_WIDTH:
+            image = image.resize((THUMB_WIDTH, max(1, round(image.height * THUMB_WIDTH / image.width))), Image.LANCZOS)
+        temporal = target.with_name(target.name + ".tmp")
+        try:
+            image.save(temporal, format="WEBP", quality=THUMB_QUALITY, method=6)
+            os.replace(temporal, target)
+        finally:
+            if temporal.exists():
+                temporal.unlink()
+    print(f"Miniatura generada: {source.relative_to(ROOT)} -> {target.relative_to(ROOT)}")
     return True
 
 
@@ -222,6 +252,7 @@ def main() -> int:
         # Una fotografía dañada o demasiado grande no debe impedir que se conviertan las demás.
         try:
             to_webp(source, force=force)
+            to_thumb(source, force=force)
         except Exception as exc:  # noqa: BLE001 - se informa y se continúa con el resto
             failures += 1
             print(f"::error file={source.relative_to(ROOT).as_posix()}::No se pudo convertir a WebP: {exc}")
