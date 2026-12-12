@@ -59,6 +59,7 @@ const REGLAS = [
   [/^apio$|^ramas? de apio$|^tallos? de apio$/, 'apio', 'Apio'],
   [/^jengibre(?: fresco)?(?: rallado)?$/, 'jengibre', 'Jengibre'],
   [/^almendras?(?: (?:sin tostar|picada|picada cruda|en granillo|molida|laminada|cruda))*$/, 'almendra', 'Almendra'],
+  [/^guindillas?(?: (?:seca|secas|fresca|frescas))?$|^chiles?(?: (?:fresco|rojo|rojo fresco|seco))?$|^cayena$/, 'guindilla', 'Guindilla o chile'],
   // Legumbres y fruta/verdura de uso corriente
   [/^garbanzos?(?: (?:cocido|cocidos|seco|secos))*$/, 'garbanzo', 'Garbanzos'],
   [/^lentejas?(?: (?:seca|secas|cocida|cocidas))*$/, 'lenteja', 'Lentejas'],
@@ -68,7 +69,7 @@ const REGLAS = [
   [/^judias? verdes?(?: planas?)?$/, 'judia verde', 'Judías verdes'],
   [/^aguacates?(?: maduros?)?$/, 'aguacate', 'Aguacate'],
   // Básicos de despensa: la presentación no cambia lo que hay en casa; tipos distintos se mantienen aparte.
-  [/^harina(?: de trigo)?(?: tamizada)?$/, 'harina de trigo', 'Harina de trigo'],
+  [/^harina(?: de trigo)?(?: tamizada)?$|^harina para (?:rebozar|empanar)$/, 'harina de trigo', 'Harina de trigo'],
   [/^harina de fuerza(?: media)?$|^harina de media fuerza$|^harina de trigo de fuerza$/, 'harina de fuerza', 'Harina de fuerza'],
   [/^harina de maiz(?: fina)?$/, 'harina de maiz', 'Harina de maíz'],
   [/^mantequilla(?: (?:fundida|sin sal|derretida|pomada|fria))*$/, 'mantequilla', 'Mantequilla'],
@@ -131,3 +132,21 @@ export function partesDe(nombre) {
     .filter(p => p && !/^mirepoix$/i.test(p));
   return partes.length > 1 && partes.every(p => p.split(/\s+/).length <= 4) ? partes : null;
 }
+
+/* ---------- Qué cuenta como requisito cuando un ingrediente va «al gusto» ---------- */
+// «Al gusto» habla de la cantidad, no de si el ingrediente hace falta: la guindilla de una arrabbiata es lo que la define.
+// Se dan por hechos sal, pimienta y agua (y el aceite cuando va al gusto); los condimentos y guarniciones al gusto no bloquean;
+// todo lo demás al gusto (guindilla, mostaza, pan rallado, huevo para rebozar…) cuenta como requisito.
+const SIEMPRE_EN_CASA = /^(?:sal(?: fina| gorda| marina)?|pimienta(?: (?:negra|blanca|molida|en grano))*|agua(?: (?:fria|caliente|templada|hirviendo|helada))?(?: con hielo)?(?: hasta cubrir.*)?)$/;
+const ACEITE_GUSTO = /^aceite(?: de (?:oliva|girasol)(?: virgen extra)?)?(?: para freir)?$/;
+const CONDIMENTO = /^(?:perejil|tomillo|romero|oregano|laurel|albahaca|cilantro|cebollino|menta|hierbabuena|eneldo|comino|nuez moscada|canela|curcuma|azafran|clavo|cardamomo|especias?|hierbas?|hiervas?|pimenton(?: dulce| ahumado| de la vera)*|esencia de vainilla|vainilla|ralladura.*|gotas de limon|piel de citrico|sal negra.*|azucar.*|vinagre|harina(?: de trigo)?|jengibre|trozo de jengibre)(?: fresco| picado| molido| en polvo)?(?: o .*| y .*)?$/;
+const sinAlGusto = nombre => limpiarNombre(nombre).replace(/\b(?:al gusto|a gusto|opcional)\b/g, ' ').replace(/\s+/g, ' ').trim();
+/** 'siempre' (se da por hecho), 'condimento' (no bloquea) o 'esencial' (hace falta) para un ingrediente marcado «al gusto». */
+export function categoriaGusto(nombre) {
+  const l = sinAlGusto(nombre);
+  if (SIEMPRE_EN_CASA.test(l) || ACEITE_GUSTO.test(l)) return 'siempre';
+  if (CONDIMENTO.test(l)) return 'condimento';
+  return 'esencial';
+}
+/** Ingredientes que se dan por hechos en cualquier cocina, lleven o no cantidad: sal, pimienta y agua. */
+export const esDeSiempre = nombre => SIEMPRE_EN_CASA.test(sinAlGusto(nombre));

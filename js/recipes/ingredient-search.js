@@ -1,5 +1,6 @@
 // Motor determinista y local de disponibilidad de ingredientes.
-import { familiaDe, partesDe } from './ingredient-families.js';
+import { familiaDe, partesDe, categoriaGusto, esDeSiempre } from './ingredient-families.js';
+import { recetaEnlazada } from './recipe-links.js';
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // Solo utiliza ingredientes estructurados; los marcadores de grupo y las notas no son requisitos.
 const sinonimos = new Map([
@@ -29,7 +30,7 @@ export const claveDespensa = valor => familiaDe(valor)?.clave ?? normalizarIngre
 export function requisitosDe(nombre) {
   const partes = partesDe(nombre);
   const lista = partes ? partes.map(p => ({ clave: claveDespensa(p), nombre: p.charAt(0).toUpperCase() + p.slice(1) })) : [{ clave: claveDespensa(nombre), nombre }];
-  return lista.filter(x => x.clave);
+  return lista.filter(x => x.clave && !esDeSiempre(x.nombre));
 }
 
 function esMarcadorGrupo(i) {
@@ -37,24 +38,50 @@ function esMarcadorGrupo(i) {
     i.cantidad == null && !i.unidad);
 }
 
+/**
+ * Requisitos de una receta: ingredientes con nombre, sin marcadores de grupo, notas, ni lo que se da por hecho (sal, pimienta, agua).
+ * Lo marcado «al gusto» cuenta si es esencial (guindilla, mostaza, pan rallado…); los condimentos y guarniciones al gusto no bloquean.
+ * `esencial: true|false` en el ingrediente fuerza la decisión. Si una receta se queda sin requisitos (empanado, enharinado), lo «al gusto» manda.
+ */
 export function ingredientesDe(receta) {
   if (!Array.isArray(receta?.ingredientes)) return [];
-  return receta.ingredientes.flatMap(i => {
-    if (!i || typeof i !== 'object' || esMarcadorGrupo(i)) return [];
+  const base = [], alGusto = [];
+  for (const i of receta.ingredientes) {
+    if (!i || typeof i !== 'object' || esMarcadorGrupo(i)) continue;
     const nombre = String(i.nombre || i.texto || '').trim();
-    if (!nombre) return [];
-    // «Al gusto» no debe generar una compra pendiente ni reducir la compatibilidad.
-    if (i.gusto === true || /\b(?:al gusto|a gusto)\b/i.test(nombre)) return [];
+    if (!nombre) continue;
+    const gusto = i.gusto === true || /\b(?:al gusto|a gusto)\b/i.test(nombre);
     const opcional = i.opcional === true || /\b(?:opcional|optativo|optativa)\b/i.test(nombre);
-    return [{ nombre, opcional }];
-  });
+    if (esDeSiempre(nombre)) continue;
+    const item = { nombre, opcional, original: i };
+    if (!gusto) { base.push(item); continue; }
+    const categoria = i.esencial === true ? 'esencial' : i.esencial === false ? 'condimento' : categoriaGusto(nombre);
+    if (categoria === 'siempre') continue;
+    alGusto.push({ ...item, categoria });
+  }
+  const sinBase = !base.some(x => !x.opcional);
+  const extra = alGusto.filter(x => x.categoria === 'esencial' || (sinBase && x.categoria === 'condimento'));
+  return [...base, ...extra.map(({ categoria, ...x }) => x)];
 }
 
-export function compararDisponibilidad(receta, disponibles) {
+// Claves que hacen falta para preparar en casa el ingrediente que es otra receta (un nivel). Vacío si no es una receta de la colección.
+function alternativaDe(ingrediente, receta, indice) {
+  const sub = indice && ingrediente ? recetaEnlazada(ingrediente, receta, indice) : null;
+  if (!sub) return [];
+  const claves = new Set();
+  for (const x of ingredientesDe(sub)) if (!x.opcional) for (const r of requisitosDe(x.nombre)) claves.add(r.clave);
+  return [...claves];
+}
+
+/**
+ * Compara una receta con lo que hay en casa. Si un ingrediente es otra receta de la colección (masa quebrada) y se pasa el índice de
+ * enlaces, también cuenta como disponible cuando se tienen los ingredientes de esa receta.
+ */
+export function compararDisponibilidad(receta, disponibles, { indice = null } = {}) {
   const unicos = new Map();
   for (const base of ingredientesDe(receta)) {
     for (const req of requisitosDe(base.nombre)) {
-      const item = { nombre: req.nombre, opcional: base.opcional }, clave = req.clave;
+      const item = { nombre: req.nombre, opcional: base.opcional, alternativa: alternativaDe(base.original, receta, indice) }, clave = req.clave;
       // Si una receta repite un ingrediente como opcional y obligatorio, prevalece el requisito obligatorio.
       if (!unicos.has(clave) || (unicos.get(clave).opcional && !item.opcional)) unicos.set(clave, item);
     }
@@ -64,7 +91,7 @@ export function compararDisponibilidad(receta, disponibles) {
   for (const [clave, item] of unicos) {
     const peso = item.opcional ? 0.25 : 1;
     pesoTotal += peso;
-    if (disponibles.has(clave)) {
+    if (disponibles.has(clave) || (item.alternativa.length && item.alternativa.every(k => disponibles.has(k)))) {
       pesoDisponible += peso;
       estan.push(item.nombre);
     } else if (!item.opcional) {
