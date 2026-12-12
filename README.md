@@ -6,7 +6,7 @@ Recueil es una biblioteca gastronómica personal distribuida como sitio estátic
 
 - Catálogo de recetas organizado por volúmenes, categorías y etiquetas; vistas de cuadrícula y lista.
 - Ficha con imágenes, descripción, ingredientes agrupados, elaboración, notas editoriales y raciones.
-- Búsqueda tradicional por título e ingredientes, sin distinguir acentos y con tolerancia conservadora a erratas.
+- Búsqueda por título, sin distinguir mayúsculas ni acentos; la búsqueda por ingredientes está en «¿Qué puedo cocinar?».
 - Filtros de volumen, categoría y etiquetas.
 - Notas personales privadas por receta: crear, editar y eliminar.
 - Escalado de cantidades por raciones, sin escribir las cantidades calculadas en el catálogo.
@@ -176,7 +176,7 @@ Añade recetas respetando la estructura real de los registros y usando un ID ún
 
 ## Búsqueda y escalado
 
-La búsqueda tradicional es una búsqueda textual de título e ingredientes con normalización de acentos, coincidencia parcial y tolerancia de una errata en términos suficientemente largos. No mantiene historial.
+La búsqueda del buscador principal mira solo el título: sin distinguir mayúsculas ni acentos, y cada palabra escrita debe ser el comienzo de alguna palabra del título (también acepta el plural: «croquetas» encuentra «Croqueta»). No tolera erratas ni mira ingredientes. No mantiene historial.
 
 El buscador «¿Qué puedo cocinar?» usa una selección temporal en memoria. Compara nombres de ingredientes reales, normaliza acentos/espacios y un pequeño conjunto de sinónimos directos. Omite marcadores de grupo y elementos «al gusto». Los ingredientes explícitamente marcados como opcionales pesan menos en el porcentaje; los demás se consideran obligatorios. El porcentaje es la suma de pesos coincidentes dividida por el peso total de requisitos interpretables. No evalúa cantidades, densidades, sustituciones culinarias ni disponibilidad real de despensa. Las recetas sin requisitos interpretables no se consideran prueba de que se puedan cocinar.
 
