@@ -291,23 +291,22 @@ function foto(r, prioritaria = false, miniatura = true) {
 const imgMiniatura = (ruta, clase = '') => { const f = fuentesFoto(ruta, true); return `<img${clase ? ` class="${clase}"` : ''} src="${esc(f.src)}"${f.fallback ? ` data-fallback="${esc(f.fallback)}"` : ''} alt="" loading="lazy" decoding="async">`; };
 const marco = (r, extra = '', prioritaria = false) => `<div class="marco ${extra}"><div class="in">${foto(r, prioritaria, extra !== 'grande')}</div></div>`;
 function filtradas() {
-  const q = norm(busqueda.trim());
-  const palabras = q.split(/\s+/).filter(Boolean);
-  const cerca = (a,b) => {
-    if (a.includes(b) || b.includes(a)) return true;
-    if (Math.abs(a.length-b.length)>1 || b.length<5) return false;
-    let prev=Array.from({length:b.length+1},(_,i)=>i);
-    for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}
-    return prev[b.length]<=1;
+  // La búsqueda mira solo el título: sin distinguir mayúsculas ni acentos, y cada palabra escrita debe ser el comienzo
+  // de alguna palabra del título («cevi» y «Ceviche» encuentran «Ceviche de lubina»; «croquetas» encuentra «Croqueta»).
+  const palabras = norm(busqueda.trim()).split(/\s+/).filter(Boolean);
+  const variantes = p => p.length > 3 && p.endsWith('s') ? [p, p.slice(0, -1)] : [p];
+  const coincide = r => {
+    const titulo = norm(r.titulo).split(/[^a-z0-9ñ]+/).filter(Boolean);
+    return palabras.every(p => variantes(p).some(v => titulo.some(w => w.startsWith(v))));
   };
   return recetas.filter(r =>
     (!selVol.size || selVol.has(String(r.volumen))) &&
     (!selCat.size || selCat.has(r.categoria)) &&
     [...selEtq].every(t => (r.etiquetas || []).includes(t)) &&
-    (!q || palabras.every(p => [r.titulo,...(r.ingredientes||[]).map(i=>i.nombre||i.texto||'')].some((v,idx)=>norm(v).split(/\s+/).some(w=>cerca(w,p)) || (idx===0 && cerca(norm(v),p))))));
+    (!palabras.length || coincide(r)));
 }
 // Sin búsqueda se conserva el orden del catálogo por volumen/categoría/título.
-// Con búsqueda se priorizan coincidencias del título frente a las encontradas solo en ingredientes.
+// Con búsqueda, primero el título exacto, luego los que empiezan por lo escrito y después el resto.
 function ordenadas(l) {
   const q = norm(busqueda.trim());
   const palabras = q.split(/\s+/).filter(Boolean);
