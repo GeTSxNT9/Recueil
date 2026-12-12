@@ -105,6 +105,10 @@
               }
             ],
             "description": "id de la receta a la que enlaza este ingrediente; false desactiva el enlace automático."
+          },
+          "esencial": {
+            "type": "boolean",
+            "description": "Solo para ingredientes «al gusto»: true si la receta no se entiende sin él (cuenta como requisito en «¿Qué puedo cocinar?»); false si es un simple condimento."
           }
         },
         "additionalProperties": true
