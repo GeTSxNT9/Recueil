@@ -94,7 +94,7 @@ def audit(root: Path = ROOT):
     for recipe in recipes:
         if not isinstance(recipe, dict): continue
         rid = recipe.get('id')
-        for field in ('alias', 'aliasDulce'):
+        for field in ('alias', 'aliasDulce', 'leyendas'):
             if field in recipe and not (isinstance(recipe[field], list) and all(isinstance(a, str) and a.strip() for a in recipe[field])):
                 errors.append(f'{rid}: {field} debe ser una lista de textos no vacíos')
         if 'dulce' in recipe and not isinstance(recipe['dulce'], bool): errors.append(f'{rid}: dulce debe ser true o false')
