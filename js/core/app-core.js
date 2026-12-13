@@ -289,6 +289,42 @@ function foto(r, prioritaria = false, miniatura = true) {
 }
 // Imagen pequeña para listas y resultados (miniatura con respaldo a la foto completa).
 const imgMiniatura = (ruta, clase = '') => { const f = fuentesFoto(ruta, true); return `<img${clase ? ` class="${clase}"` : ''} src="${esc(f.src)}"${f.fallback ? ` data-fallback="${esc(f.fallback)}"` : ''} alt="" loading="lazy" decoding="async">`; };
+// Fotografías de la ficha: una sola se muestra como siempre; varias (por ejemplo, dos versiones de un plato) forman un carrusel
+// deslizable con contador y puntos, en el mismo sitio de la foto principal. `leyendas` (opcional) rotula cada foto.
+function galeriaHTML(r) {
+  const extra = (Array.isArray(r.imagenes) ? r.imagenes : []).filter(x => typeof x === 'string' && x.trim());
+  if (!extra.length || !r.imagen) {
+    // Sin foto principal o sin más fotos: comportamiento de siempre (si solo hay `imagenes`, se muestran en fila).
+    return marco(r, 'grande', true) + (r.imagen ? '' : extra.map(x => marco({ ...r, imagen: x }, 'grande', true)).join(''));
+  }
+  const fotos = [r.imagen, ...extra], leyendas = Array.isArray(r.leyendas) ? r.leyendas : [];
+  const etiqueta = i => String(leyendas[i] || '').trim() || `Foto ${i + 1}`;
+  return `<section class="galeria" role="region" aria-roledescription="carrusel" aria-label="Fotografías de ${esc(r.titulo)}">
+    <div class="galeria-pista" tabindex="0">${fotos.map((x, i) => `<div class="galeria-slide" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${fotos.length}">${marco({ ...r, imagen: x }, 'grande', i === 0)}</div>`).join('')}</div>
+    <span class="galeria-cont" aria-hidden="true">1 / ${fotos.length}</span>
+    <button class="galeria-flecha ant" type="button" aria-label="Foto anterior" hidden>${ICO.atras}</button>
+    <button class="galeria-flecha sig" type="button" aria-label="Foto siguiente">${ICO.atras}</button>
+    <div class="galeria-puntos">${fotos.map((_, i) => `<button type="button" class="galeria-punto" data-i="${i}" aria-label="${esc(etiqueta(i))}"${i === 0 ? ' aria-current="true"' : ''}><span>${leyendas[i] ? esc(leyendas[i]) : ''}</span></button>`).join('')}</div>
+  </section>`;
+}
+function iniciarGaleria(raiz) {
+  const g = raiz.querySelector('.galeria'); if (!g) return;
+  const pista = g.querySelector('.galeria-pista'), puntos = [...g.querySelectorAll('.galeria-punto')], cont = g.querySelector('.galeria-cont');
+  const ant = g.querySelector('.ant'), sig = g.querySelector('.sig'), total = puntos.length;
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const indice = () => Math.max(0, Math.min(total - 1, Math.round(pista.scrollLeft / (pista.clientWidth || 1))));
+  const ir = i => pista.scrollTo({ left: i * pista.clientWidth, behavior: reducido ? 'auto' : 'smooth' });
+  let pendiente = false;
+  const actualizar = () => {
+    pendiente = false;
+    const i = indice();
+    puntos.forEach((p, k) => k === i ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current'));
+    cont.textContent = `${i + 1} / ${total}`; ant.hidden = i === 0; sig.hidden = i === total - 1;
+  };
+  pista.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } }, { passive: true });
+  puntos.forEach(p => { p.onclick = () => ir(Number(p.dataset.i)); });
+  ant.onclick = () => ir(indice() - 1); sig.onclick = () => ir(indice() + 1);
+}
 const marco = (r, extra = '', prioritaria = false) => `<div class="marco ${extra}"><div class="in">${foto(r, prioritaria, extra !== 'grande')}</div></div>`;
 function filtradas() {
   // La búsqueda mira solo el título: sin distinguir mayúsculas ni acentos, y cada palabra escrita debe ser el comienzo
@@ -744,12 +780,11 @@ function abrir(r) {
       ${tipoUtil(r) ? `<p class="datos">${esc(tipoUtil(r))}</p>` : ''}
       ${r.etiquetas && r.etiquetas.length ? `<p class="datos">${esc(r.etiquetas.map(cap).join(' / '))}</p>` : ''}
       ${r.alergenos && r.alergenos.length ? `<p class="datos">Alérgenos: <b>${esc(r.alergenos.join(', '))}</b></p>` : ''}
-      ${marco(r, 'grande', true)}
+      ${galeriaHTML(r)}
       <div class="acciones-receta">
         <button id="anadir-compra" class="accion primaria" type="button">${ICO.mas1}<span>Añadir a la compra</span></button>
         <button id="compartir-receta" class="accion" type="button">${ICO.compartir}<span>Compartir</span></button>
       </div>
-      ${(r.imagenes || []).map(s => { const webp = rutaWebP(s); return `<div class="marco grande"><div class="in"><img class="foto" src="${esc(webp || s)}" ${webp ? `data-fallback="${esc(s)}"` : ''} alt="${esc(r.titulo)}" loading="eager" decoding="async" fetchpriority="high"></div></div>`; }).join('')}
       ${r.descripcion ? `<p class="descripcion">${esc(r.descripcion)}</p>` : ''}
       ${secciones(r.ingredientes).length ? sec(secciones(r.ingredientes)[0].titulo) : ''}
       ${r.raciones ? `<div class="escalador" role="group" aria-label="Raciones"><span class="esc-etq">Raciones</span><div class="esc-ctrl"><button id="menos" type="button" aria-label="Menos raciones">−</button><b id="n" aria-live="polite"></b><button id="mas" type="button" aria-label="Más raciones">+</button></div><button id="raciones-originales" class="esc-orig" type="button" aria-label="Volver a las ${esc(r.raciones)} raciones originales">Originales · ${esc(r.raciones)}</button></div>` : ''}
@@ -815,6 +850,7 @@ function abrir(r) {
   // El título de la receta aparece en la barra al bajar, para no perder el contexto.
   const alDesplazar = () => d.classList.toggle('titulo-visible', d.scrollTop > 170);
   d.onscroll = alDesplazar; alDesplazar();
+  iniciarGaleria(d);
 
 }
 function cerrarMenuFicha() {
