@@ -20096,61 +20096,6 @@
     ]
   },
   {
-    "id": "los-3-cabezudos",
-    "titulo": "Los 3 Cabezudos",
-    "categoria": "Vértico",
-    "volumen": 0,
-    "raciones": 1,
-    "racionesEstimadas": false,
-    "racionesCalculadas": false,
-    "fecha": "2026-11-20",
-    "imagen": "img/vertico/los-3-cabezudos.jpg",
-    "alergenos": [
-      "Lácteos",
-      "Frutos secos",
-      "Huevos",
-      "Gluten",
-      "Soja"
-    ],
-    "ingredientes": [
-      {
-        "cantidad": 1,
-        "unidad": "bola",
-        "nombre": "Helado artesano de Trenza de Almudévar"
-      },
-      {
-        "cantidad": 1,
-        "unidad": "bola",
-        "nombre": "Helado artesano de guirlache de Aragón"
-      },
-      {
-        "cantidad": 1,
-        "unidad": "bola",
-        "nombre": "Helado artesano de melocotón con vino tinto"
-      },
-      {
-        "grupo": "Ingredientes de la presentación"
-      },
-      {
-        "cantidad": 3,
-        "unidad": "ud",
-        "nombre": "Mini cucurucho de barquillo"
-      },
-      {
-        "cantidad": 30,
-        "unidad": "g",
-        "nombre": "Galleta Lotus triturada"
-      }
-    ],
-    "pasos": [
-      "Espolvorea uniformemente el polvo de galleta Lotus en el centro de un plato plano blanco, para crear un lecho crujiente.",
-      "Humedece el sacabolas en agua tibia y forma 3 esferas firmes, una de cada sabor.",
-      "Coloca las tres bolas sobre el lecho de galleta, formando un triángulo estable.",
-      "Pon un mini cucurucho invertido sobre cada bola, imitando el sombrero alargado de los cabezudos aragoneses. Sirve de inmediato."
-    ],
-    "notas": "Para comensales celíacos, sustituye la bola de Trenza de Almudévar por una segunda de guirlache o de melocotón, y usa cucuruchos sin gluten. Comprueba también la composición de la galleta"
-  },
-  {
     "id": "manitas-viajeras",
     "titulo": "Manitas Viajeras",
     "categoria": "Vértico",
