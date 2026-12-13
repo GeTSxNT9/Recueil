@@ -171,6 +171,13 @@
     "dulce": {
       "type": "boolean",
       "description": "Fuerza que esta receta cuente como postre (true) o plato salado (false) al resolver enlaces."
+    },
+    "leyendas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Rótulos opcionales de las fotografías (la principal y después `imagenes`, en ese orden); se muestran junto a los puntos del carrusel."
     }
   },
   "additionalProperties": true
