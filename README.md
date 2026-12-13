@@ -231,3 +231,6 @@ Al elegir un ingrediente se compara con la **familia** de cada ingrediente de la
 - Lo marcado **«al gusto»** habla de la cantidad, no de si hace falta. Si es esencial (guindilla en la arrabbiata, mostaza, pan rallado o huevo para rebozar…) cuenta como requisito; si es un condimento o guarnición (perejil, tomillo, comino, canela, vainilla, ralladura, azúcar glas…) no bloquea. En una receta que solo lleva ingredientes «al gusto» (empanado, enharinado) todos cuentan.
 - Para forzarlo en una receta concreta: `"esencial": true` o `"esencial": false` en ese ingrediente. La lista de condimentos está en `CONDIMENTO` de `ingredient-families.js`.
 - Si un ingrediente es otra receta de la colección (masa quebrada), también cuenta como disponible cuando se tienen los ingredientes de esa receta.
+
+## Recetas con varias fotografías
+Si una receta tiene `imagen` e `imagenes`, la ficha las muestra como un carrusel en el sitio de la foto principal: se desliza con el dedo, tiene contador, puntos y, con ratón, flechas. `leyendas` (opcional, una por foto en el mismo orden: primero `imagen`, luego `imagenes`) rotula cada punto, por ejemplo `["Trufa", "Azafrán"]`.
