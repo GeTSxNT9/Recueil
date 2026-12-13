@@ -196,3 +196,26 @@ button svg[fill="none"]{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:ro
 .cocinar-mas{padding:1rem 0 .25rem;text-align:center}
 .vacio{padding-block:1.5rem}
 @media(max-width:360px){.acciones-receta{grid-template-columns:1fr 1fr}.accion{gap:.35rem;padding:.5rem .4rem;font-size:.86rem}.accion svg{width:18px;height:18px}.esc-etq{flex-basis:100%;text-align:center}}
+
+/* Carrusel de fotografías de la ficha (recetas con más de una foto) */
+.galeria{position:relative;margin-top:2rem}
+.galeria .grande{margin-top:0}
+.galeria-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border-radius:0}
+.galeria-pista::-webkit-scrollbar{display:none}
+.galeria-pista:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.galeria-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.galeria-cont{position:absolute;top:.75rem;right:.75rem;padding:.2rem .65rem;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.75rem;font-weight:600;font-variant-numeric:tabular-nums;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+.galeria-flecha{position:absolute;top:calc(50% - 1.5rem);display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border-radius:50%;background:rgba(255,255,255,.85);color:#1c1c1e;box-shadow:0 1px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .2s}
+.galeria-flecha[hidden]{display:none}
+.galeria-flecha.ant{left:.6rem}
+.galeria-flecha.sig{right:.6rem}
+.galeria-flecha.sig svg{transform:scaleX(-1)}
+@media(hover:hover){.galeria:hover .galeria-flecha{opacity:1}}
+.galeria-flecha:focus-visible{opacity:1}
+.galeria-puntos{display:flex;justify-content:center;flex-wrap:wrap;gap:.1rem .3rem;margin-top:.35rem}
+.galeria-punto{display:inline-flex;align-items:center;gap:.4rem;min-width:1.75rem;min-height:1.75rem;padding:0 .35rem;border-radius:999px;justify-content:center;font-size:.8rem;color:var(--suave)}
+.galeria-punto::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor;opacity:.35;transition:opacity .2s,transform .2s}
+.galeria-punto[aria-current="true"]::before{opacity:1;transform:scale(1.25);background:var(--acento)}
+.galeria-punto[aria-current="true"]{color:var(--texto);font-weight:600}
+.galeria-punto span:empty{display:none}
+@media print{.galeria-pista{display:block;overflow:visible}.galeria-slide:not(:first-child),.galeria-cont,.galeria-flecha,.galeria-puntos{display:none}}
