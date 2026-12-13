@@ -309,17 +309,32 @@
       const cambio = quitarRecetaDelTexto(textoActual, id);
       if (!cambio.encontrada) return { yaEliminada: true };
 
-      // 3. Fotografías: política conservadora. Eliminar una receta nunca elimina archivos
-      // de img/: pueden estar reservados para futuras recetas o usarse fuera del catálogo.
-      const usadasPorOtras = new Set();
-      cambio.restantes.forEach(r => imagenesDeReceta(r).forEach(i => { const p = rutaImagenRepositorio(i); if (p) usadasPorOtras.add(p); }));
-      const informe = { eliminadas: [], conservadasPorCompartidas: [], conservadasPorSeguridad: [], ausentes: [], externas: [] };
+      // 3. Fotografías: se elimina todo lo que pertenece solo a esta receta: el original, su WebP y su miniatura (img/thumbs/).
+      // Lo que otra receta también usa (misma foto con cualquier extensión) se conserva. Los archivos se borran en el mismo commit.
+      const raicesDeOtras = new Set();
+      cambio.restantes.forEach(r => imagenesDeReceta(r).forEach(i => { const p = rutaImagenRepositorio(i); if (p) raicesDeOtras.add(raizImagen(p)); }));
+      const informe = { eliminadas: [], conservadasPorCompartidas: [], conservadasPorSeguridad: [], ausentes: [], externas: [], enlacesLimpiados: [] };
+      const borrar = new Set();
       for (const original of imagenesDeReceta(cambio.receta)) {
         const p = rutaImagenRepositorio(original);
         if (!p) { if (typeof original === 'string' && original.trim()) informe.externas.push(original); continue; }
-        if (!entradas.has(p)) { informe.ausentes.push(p); continue; }
-        if (usadasPorOtras.has(p)) informe.conservadasPorCompartidas.push(p);
-        else informe.conservadasPorSeguridad.push(p);
+        const raiz = raizImagen(p);
+        if (raicesDeOtras.has(raiz)) { informe.conservadasPorCompartidas.push(p); continue; }
+        const miniatura = p.replace(/^img\//, 'img/thumbs/').replace(/\.[A-Za-z0-9]+$/, '.webp');
+        const archivos = [...entradas.keys()].filter(k => (/\.(?:jpe?g|png|webp)$/i.test(k) && raizImagen(k) === raiz) || k === miniatura);
+        if (!archivos.length) { informe.ausentes.push(p); continue; }
+        archivos.forEach(k => borrar.add(k));
+      }
+      informe.eliminadas = [...borrar].sort();
+
+      // Otras recetas que enlazaban a esta como ingrediente (campo «enlace») pierden ese enlace: si no, quedaría apuntando a una receta que ya no existe.
+      let textoFinal = cambio.texto;
+      for (const otra of cambio.restantes) {
+        if (!Array.isArray(otra.ingredientes) || !otra.ingredientes.some(i => i && typeof i === 'object' && i.enlace === String(id))) continue;
+        const copia = JSON.parse(JSON.stringify(otra));
+        copia.ingredientes.forEach(i => { if (i && typeof i === 'object' && i.enlace === String(id)) delete i.enlace; });
+        textoFinal = reemplazarRecetaEnTexto(textoFinal, otra.id, copia).texto;
+        informe.enlacesLimpiados.push(String(otra.id));
       }
 
       // 4. Referencias restantes en otros archivos JSON de la raíz (se avisa; no se editan formatos desconocidos).
@@ -335,9 +350,10 @@
         } catch (_) { advertencias.push('No se pudo revisar ' + e.path + ' en busca de referencias.'); }
       }
 
-      // 5. Un único commit: solo se modifica recipes.json. Las fotografías se conservan siempre.
-      const blob = await pedir('POST', rutaRepo + '/git/blobs', { content: aBase64(cambio.texto), encoding: 'base64' });
-      const elementos = [{ path: archivoCatalogo, mode: cat.mode || '100644', type: 'blob', sha: blob.sha }];
+      // 5. Un único commit: recipes.json sin la receta y, en el mismo árbol, sin sus fotografías (sha null = archivo eliminado).
+      const blob = await pedir('POST', rutaRepo + '/git/blobs', { content: aBase64(textoFinal), encoding: 'base64' });
+      const elementos = [{ path: archivoCatalogo, mode: cat.mode || '100644', type: 'blob', sha: blob.sha },
+        ...informe.eliminadas.map(path => ({ path, mode: '100644', type: 'blob', sha: null }))];
       const nuevoArbol = await pedir('POST', rutaRepo + '/git/trees', { base_tree: arbolBase, tree: elementos });
       const titulo = cambio.receta.titulo ? String(cambio.receta.titulo) : String(id);
       const nuevoCommit = await pedir('POST', rutaRepo + '/git/commits', {
@@ -347,7 +363,7 @@
       });
       // force:false → si la rama avanzó mientras tanto, GitHub lo rechaza y se vuelve a empezar con los datos nuevos.
       await moverRama(nuevoCommit.sha);
-      return { commit: nuevoCommit.sha, arbol: nuevoArbol.sha, blob: blob.sha, informe, advertencias, texto: cambio.texto, titulo };
+      return { commit: nuevoCommit.sha, arbol: nuevoArbol.sha, blob: blob.sha, informe, advertencias, texto: textoFinal, titulo };
     }
 
     async function verificar(r) {
@@ -355,7 +371,7 @@
       if (!(await ramaContiene(r.commit))) return false;
       const arbol = await pedir('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
       const mapa = new Map(arbol.tree.map(e => [e.path, e.sha]));
-      return mapa.get(archivoCatalogo) === r.blob && r.informe.eliminadas.length === 0;
+      return mapa.get(archivoCatalogo) === r.blob && r.informe.eliminadas.every(p => !mapa.has(p));
     }
 
     async function eliminarReceta(id) {
@@ -364,7 +380,7 @@
       for (let n = 1; n <= MAX_REINTENTOS; n++) {
         try {
           const r = await intento(String(id));
-          if (r.yaEliminada) return { yaEliminada: true, verificado: true, advertencias: [], informe: { eliminadas: [], conservadasPorCompartidas: [], conservadasPorSeguridad: [], ausentes: [], externas: [] } };
+          if (r.yaEliminada) return { yaEliminada: true, verificado: true, advertencias: [], informe: { eliminadas: [], conservadasPorCompartidas: [], conservadasPorSeguridad: [], ausentes: [], externas: [], enlacesLimpiados: [] } };
           let verificado = false;
           try { verificado = await verificar(r); } catch (_) { verificado = null; }
           if (verificado === false) throw new ErrorGitHub('GitHub no confirma que el cambio esté en la rama. No se ha modificado nada en este dispositivo; vuelve a intentarlo.', 'sin-confirmar');
