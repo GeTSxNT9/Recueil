@@ -215,7 +215,9 @@ def cleanup_removed_recipe_images(previous_refs: set[str], current_refs: set[str
     for old in sorted(removed_refs):
         webp = Path(old).with_suffix(".webp").as_posix()
         found = [path for path in (old, webp) if path in referenced_elsewhere]
-        if found:
+        if not (ROOT / old).exists() and not (ROOT / webp).exists():
+            print(f"Fotografía ya eliminada junto con su receta: {old}")
+        elif found:
             print(f"Se conservan original y WebP; hay referencias en otros recursos: {', '.join(found)}")
         else:
             print(f"Se conservan original y WebP: {old} (retirada del catálogo; revisión manual si procede).")
