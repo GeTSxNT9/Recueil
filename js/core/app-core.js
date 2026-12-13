@@ -2299,7 +2299,7 @@ function eliminarRecetaUI(r) {
       pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cancelar</button>`;
       botonCancelar(); formularioToken(cuerpo.querySelector('#el-token'), vistaConfirmar); return;
     }
-    cuerpo.innerHTML = `<p class="el-titulo">«${titulo}»</p><p>Se eliminará de forma definitiva:</p><ul class="el-lista"><li><code>recipes.json</code> en GitHub (${repoTxt}).</li><li>Sus fotografías se conservan en el repositorio, aunque ninguna otra receta las utilice.</li><li>Sus cambios locales y marcas en este dispositivo.</li></ul><p class="dlg-texto">Todo se envía en un único commit: si GitHub lo rechaza, no se elimina nada. Desde la aplicación no se puede deshacer (el commit sí queda en el historial de GitHub).</p>`;
+    cuerpo.innerHTML = `<p class="el-titulo">«${titulo}»</p><p>Se eliminará de forma definitiva:</p><ul class="el-lista"><li><code>recipes.json</code> en GitHub (${repoTxt}).</li><li>Su fotografía (original, WebP y miniatura) del repositorio, salvo que otra receta la utilice.</li><li>Sus cambios locales y marcas en este dispositivo.</li></ul><p class="dlg-texto">Todo se envía en un único commit: si GitHub lo rechaza, no se elimina nada. Desde la aplicación no se puede deshacer (el commit sí queda en el historial de GitHub).</p>`;
     pie.innerHTML = `<button class="texto" id="el-cancelar" type="button">Cancelar</button><button class="boton peligro" id="el-confirmar" type="button">Eliminar receta</button>`;
     botonCancelar();
     const confirmar = pie.querySelector('#el-confirmar');
@@ -2315,9 +2315,9 @@ function eliminarRecetaUI(r) {
     const i = res.informe || {}, lista = [];
     if (res.yaEliminada) lista.push('La receta ya no estaba en GitHub; se ha limpiado en este dispositivo.');
     else lista.push(`Commit creado en GitHub${res.commit ? ' (' + esc(res.commit.slice(0, 7)) + ')' : ''}${res.verificado ? ' y verificado' : ''}.`);
-    if (i.eliminadas?.length) lista.push(`${i.eliminadas.length} ${i.eliminadas.length === 1 ? 'fotografía eliminada' : 'fotografías eliminadas'} del repositorio.`);
+    if (i.eliminadas?.length) lista.push(`${i.eliminadas.length} ${i.eliminadas.length === 1 ? 'archivo de fotografía eliminado' : 'archivos de fotografía eliminados'} del repositorio (original, WebP y miniatura).`);
     if (i.conservadasPorCompartidas?.length) lista.push(`${i.conservadasPorCompartidas.length} fotografía(s) conservada(s) porque las usa otra receta.`);
-    if (i.conservadasPorSeguridad?.length) lista.push(`${i.conservadasPorSeguridad.length} fotografía(s) conservada(s) por seguridad; eliminar una receta no borra fotografías.`);
+    if (i.enlacesLimpiados?.length) lista.push(`Se ha quitado el enlace a esta receta en ${i.enlacesLimpiados.length === 1 ? 'otra receta' : i.enlacesLimpiados.length + ' recetas'} que la citaban como ingrediente.`);
     if (i.ausentes?.length) lista.push(`${i.ausentes.length} fotografía(s) que la receta citaba no existían en el repositorio.`);
     if (i.externas?.length) lista.push(`${i.externas.length} fotografía(s) alojada(s) en otra web: no se pueden borrar desde aquí.`);
     lista.push('Las cantidades de la lista de la compra no se recalculan: si había productos de esta receta, quedan como productos manuales.');
@@ -2340,14 +2340,3 @@ function eliminarRecetaUI(r) {
   };
   vistaConfirmar();
 }
-
-/* ---------- Menú «···» de la ficha de receta ---------- */
-document.addEventListener('click', e => {
-  const menu = document.querySelector('#menu-receta[open]');
-  if (menu && (!menu.contains(e.target) || e.target.closest('.menu-ficha-lista button'))) menu.open = false;
-});
-document.addEventListener('keydown', e => {
-  const menu = document.querySelector('#menu-receta[open]');
-  // Con el menú abierto, Esc solo lo cierra (no debe cerrar también la receta).
-  if (e.key === 'Escape' && menu) { e.stopImmediatePropagation(); menu.open = false; menu.querySelector('summary').focus(); }
-}, true);
