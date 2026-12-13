@@ -43,8 +43,9 @@
 .ficha .sec{text-align:center;margin:3rem 0 1.25rem}
 .ficha .sec h3{font-size:1.6rem;letter-spacing:-.025em}
 .escalador{margin-inline:auto;display:flex;width:max-content;max-width:100%}
-.ingredientes,.pasos,.notas{text-align:left}
-.notas p{margin-inline:auto}
+.ingredientes,.pasos{text-align:left}
+.notas{text-align:center}
+.notas p{margin-inline:auto;text-align:center}
 .zona-borrar{margin-top:4rem}
 
 /* Hojas y diálogos */
