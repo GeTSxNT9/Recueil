@@ -2399,8 +2399,8 @@
   {
     "id": "tres-delicias",
     "titulo": "Arroz Tres Delicias",
-    "volumen": 3,
-    "categoria": "Arroces salteados",
+    "volumen": 15,
+    "categoria": "Cocina asiática",
     "ingredientes": [
       {
         "cantidad": 400,
@@ -2685,8 +2685,8 @@
   {
     "id": "padthai",
     "titulo": "Pad Thai",
-    "volumen": 4,
-    "categoria": "Pasta oriental y noodles",
+    "volumen": 15,
+    "categoria": "Cocina asiática",
     "ingredientes": [
       {
         "cantidad": 250,
@@ -2835,8 +2835,8 @@
   {
     "id": "tofu-marinado-con-tallarines",
     "titulo": "Tofu Marinado con Tallarines",
-    "volumen": 4,
-    "categoria": "Pasta oriental y noodles",
+    "volumen": 15,
+    "categoria": "Cocina asiática",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7862,8 +7862,8 @@
   {
     "id": "ramen",
     "titulo": "Ramen",
-    "volumen": 9,
-    "categoria": "Sopas",
+    "volumen": 15,
+    "categoria": "Cocina asiática",
     "ingredientes": [
       {
         "cantidad": 1.5,
@@ -10050,8 +10050,8 @@
   {
     "id": "rollitos-de-primavera",
     "titulo": "Rollitos de Primavera",
-    "volumen": 11,
-    "categoria": "Fritos y bocaditos",
+    "volumen": 15,
+    "categoria": "Cocina asiática",
     "ingredientes": [
       {
         "cantidad": 15.0,
@@ -10109,8 +10109,8 @@
   {
     "id": "rollitos-vietnamitas",
     "titulo": "Rollitos Vietnamitas",
-    "volumen": 11,
-    "categoria": "Fritos y bocaditos",
+    "volumen": 15,
+    "categoria": "Cocina asiática",
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -10444,8 +10444,8 @@
   {
     "id": "bobotie",
     "titulo": "Bobotie",
-    "volumen": 12,
-    "categoria": "Quiches y tartas saladas",
+    "volumen": 15,
+    "categoria": "Cocina africana",
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -10650,8 +10650,8 @@
     "descripcion": "Crepes salados rellenos de espárragos y jamón, ligados con bechamel y gratinados con queso."
   },
   {
-    "id": "empanada",
-    "titulo": "Empanada",
+    "id": "empanada-de-bonito",
+    "titulo": "Empanada de bonito",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
     "ingredientes": [
@@ -10659,27 +10659,27 @@
         "grupo": "Ingredientes del guiso"
       },
       {
-        "cantidad": 150.0,
+        "cantidad": 150,
         "unidad": "ml",
         "nombre": "Aceite"
       },
       {
-        "cantidad": 5.0,
+        "cantidad": 5,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 500.0,
+        "cantidad": 500,
         "unidad": "g",
         "nombre": "Bonito en aceite"
       },
       {
-        "cantidad": 500.0,
+        "cantidad": 500,
         "unidad": "g",
         "nombre": "Pimiento rojo o verde"
       },
       {
-        "cantidad": 500.0,
+        "cantidad": 500,
         "unidad": "g",
         "nombre": "Tomate de bote"
       },
@@ -10699,37 +10699,37 @@
         "grupo": "Ingredientes de la masa"
       },
       {
-        "cantidad": 270.0,
+        "cantidad": 270,
         "unidad": "ml",
         "nombre": "Agua"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Huevo"
       },
       {
-        "cantidad": 30.0,
+        "cantidad": 30,
         "unidad": "ml",
         "nombre": "Aceite"
       },
       {
-        "cantidad": 10.0,
+        "cantidad": 10,
         "unidad": "g",
         "nombre": "Sal"
       },
       {
-        "cantidad": 30.0,
+        "cantidad": 30,
         "unidad": "g",
         "nombre": "Manteca de cerdo"
       },
       {
-        "cantidad": 10.0,
+        "cantidad": 10,
         "unidad": "g",
         "nombre": "Levadura fresca"
       },
       {
-        "cantidad": 600.0,
+        "cantidad": 600,
         "unidad": "g",
         "nombre": "Harina"
       }
@@ -10755,9 +10755,10 @@
     "raciones": 12,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
-    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada.jpg",
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada-de-bonito.jpg",
     "descripcion": "Empanada casera de masa fermentada rellena de bonito, pimiento y tomate; se hornea hasta que la masa.",
-    "notas": "Si quieres, puedes decorar la superficie con figuras hechas con los recortes de masa."
+    "notas": "Si quieres, puedes decorar la superficie con figuras hechas con los recortes de masa.",
+    "fechaActualizacion": "2026-12-14T17:06:27.067Z"
   },
   {
     "id": "empanada-de-verduras",
@@ -10820,18 +10821,18 @@
     "notas": "Prepara la masa con la receta enlazada de masa de empanada o utiliza dos láminas compradas. Deja enfriar el relleno antes de montar para que la masa no se humedezca."
   },
   {
-    "id": "empanadillas",
-    "titulo": "Empanadillas",
+    "id": "empanadillas-de-atun",
+    "titulo": "Empanadillas de atún",
     "volumen": 12,
     "categoria": "Empanadillas",
     "ingredientes": [
       {
-        "cantidad": 16.0,
+        "cantidad": 16,
         "unidad": "ud",
         "nombre": "Obleas de empanadillas"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Huevo"
       },
@@ -10839,7 +10840,7 @@
         "grupo": "Ingredientes del relleno"
       },
       {
-        "cantidad": 3.0,
+        "cantidad": 3,
         "unidad": "latas",
         "nombre": "Atún"
       },
@@ -10849,17 +10850,17 @@
         "nombre": "Cebolla"
       },
       {
-        "cantidad": 120.0,
+        "cantidad": 120,
         "unidad": "ml",
         "nombre": "Tomate frito"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Huevo duro"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 1,
         "unidad": "cdta",
         "nombre": "Pimentón dulce"
       },
@@ -10879,8 +10880,9 @@
     "raciones": 10,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
-    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas.jpg",
-    "descripcion": "Empanadillas rellenas de atún, cebolla, tomate y huevo; se cierran y se cocinan hasta que la masa queda."
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas-de-atun.jpg",
+    "descripcion": "Empanadillas rellenas de atún, cebolla, tomate y huevo; se cierran y se cocinan hasta que la masa queda.",
+    "fechaActualizacion": "2026-12-14T17:29:42.430Z"
   },
   {
     "id": "pan-prenao",
@@ -12969,8 +12971,8 @@
   {
     "id": "bizcocho-de-sifon",
     "titulo": "Bizcocho de Sifón",
-    "volumen": 14,
-    "categoria": "Bizcochos",
+    "volumen": 17,
+    "categoria": "Elaboraciones en sifón",
     "ingredientes": [
       {
         "cantidad": 160.0,
@@ -13007,7 +13009,7 @@
     "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
-    "imagen": "img/volumen-14-postres-y-reposteria/bizcocho-de-sifon.jpg",
+    "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/bizcocho-de-sifon.jpg",
     "notas": "El bizcocho se cuece en vasos de plástico, que sirven de molde",
     "descripcion": "Bizcocho aireado preparado con una mezcla ligera cargada en sifón; se escudilla en vasos y se cuece."
   },
@@ -14689,8 +14691,8 @@
   {
     "id": "hotteok",
     "titulo": "Hotteok",
-    "volumen": 14,
-    "categoria": "Bollería y galletas",
+    "volumen": 15,
+    "categoria": "Cocina asiática",
     "ingredientes": [
       {
         "cantidad": 320,
@@ -15544,8 +15546,8 @@
   {
     "id": "pancakes-con-sifon",
     "titulo": "Pancakes con Sifón",
-    "volumen": 14,
-    "categoria": "Desayunos y meriendas",
+    "volumen": 17,
+    "categoria": "Elaboraciones en sifón",
     "ingredientes": [
       {
         "cantidad": 240.0,
@@ -15584,7 +15586,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "imagen": "img/volumen-14-postres-y-reposteria/pancakes-con-sifon.jpg",
+    "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/pancakes-con-sifon.jpg",
     "racionesCalculadas": true,
     "descripcion": "Pancakes ligeros preparados con una masa cargada en sifón; se escudillan directamente sobre la plancha."
   },
@@ -15699,7 +15701,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/pave-de-cacau.jpg",
-    "descripcion": "Postre brasileño de capas de bizcochos empapados y crema de cacao, montado en frío y reposado."
+    "descripcion": "Postre brasileño de capas de bizcochos empapados y crema de cacao, montado en frío y reposado.",
+    "imagenPosicion": "center 68%"
   },
   {
     "id": "polvorones",
@@ -16264,7 +16267,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-de-queso-cremosa.jpg",
-    "descripcion": "Tarta de queso de textura muy cremosa, elaborada con queso crema, mascarpone, nata y huevo."
+    "descripcion": "Tarta de queso de textura muy cremosa, elaborada con queso crema, mascarpone, nata y huevo.",
+    "imagenPosicion": "center 66%"
   },
   {
     "id": "tarta-pavlova",
@@ -16313,7 +16317,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-pavlova.jpg",
-    "descripcion": "Nido de merengue horneado a baja temperatura, relleno de nata montada y fresas frescas de temporada."
+    "descripcion": "Nido de merengue horneado a baja temperatura, relleno de nata montada y fresas frescas de temporada.",
+    "imagenPosicion": "center 67%"
   },
   {
     "id": "tarta-san-marcos",
@@ -16417,7 +16422,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-san-marcos.jpg",
-    "descripcion": "Tarta de bizcocho con capas de nata y trufa de cacao, terminada con una cubierta de yema tostada."
+    "descripcion": "Tarta de bizcocho con capas de nata y trufa de cacao, terminada con una cubierta de yema tostada.",
+    "imagenPosicion": "center 82%"
   },
   {
     "id": "tarta-tatin",
@@ -17816,7 +17822,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/chutney-de-mango.jpg",
-    "descripcion": "Conserva agridulce de mango cocido con cebolla, apio, jengibre, pasas, vinagre y especias; queda.",
+    "descripcion": "Conserva agridulce de mango cocido con cebolla, apio, jengibre, pasas, vinagre y especias.",
     "notas": "Puedes ajustar la cantidad de guindilla al punto de picante que prefieras. Utiliza siempre un tarro limpio y conserva el chutney en la nevera."
   },
   {
@@ -19036,7 +19042,7 @@
     "id": "espuma-de-pure-de-patatas-con-sifon",
     "titulo": "Tortilla de Patata en Texturas",
     "volumen": 17,
-    "categoria": "Tortillas y elaboraciones en texturas",
+    "categoria": "Elaboraciones en sifón",
     "ingredientes": [
       {
         "grupo": "Cebolla caramelizada"
@@ -22943,7 +22949,8 @@
       "Lácteos",
       "Huevo (yemas opcionales)"
     ],
-    "imagen": "img/camposanto/camposanto-multiquesos-polen-abejas.jpg"
+    "imagen": "img/camposanto/camposanto-multiquesos-polen-abejas.jpg",
+    "imagenPosicion": "center 82%"
   },
   {
     "id": "camposanto-churrasco-res-gallega",
@@ -24948,8 +24955,8 @@
     "imagen": "img/camposanto/camposanto-enmoladas.jpg"
   },
   {
-    "id": "camposanto-enchiladas-vegetales",
-    "titulo": "Vegetales",
+    "id": "camposanto-enchiladas-enchiladas-vegetales",
+    "titulo": "Enchiladas Vegetales",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Tortillas de maíz rellenas de champiñones y cebolla, bañadas en salsa cremosa de nata y epazote.",
@@ -25008,7 +25015,9 @@
     "alergenos": [
       "Lácteos"
     ],
-    "imagen": "img/camposanto/camposanto-enchiladas-vegetales.jpg"
+    "imagen": "img/camposanto/camposanto-enchiladas-enchiladas-vegetales.jpg",
+    "fechaActualizacion": "2026-12-14T17:59:00.104Z",
+    "imagenPosicion": "center 68%"
   },
   {
     "id": "camposanto-torrija-croissant-caramelo-salado",
@@ -25190,61 +25199,5 @@
       "Huevo"
     ],
     "imagen": "img/camposanto/camposanto-tarta-queso-tamarindo.jpg"
-  },
-  {
-    "id": "camposanto-sorbete-pomelo-tequila",
-    "titulo": "Sorbete de pomelo y tequila blanco",
-    "volumen": 0,
-    "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Sorbete helado cítrico de pomelo rosa con tequila blanco, zumo de lima y ralladura aromática.",
-    "ingredientes": [
-      {
-        "cantidad": 350,
-        "unidad": "ml",
-        "nombre": "Zumo de pomelo rosa recién exprimido"
-      },
-      {
-        "cantidad": 120,
-        "unidad": "ml",
-        "nombre": "Agua"
-      },
-      {
-        "cantidad": 110,
-        "unidad": "g",
-        "nombre": "Azúcar"
-      },
-      {
-        "cantidad": 25,
-        "unidad": "ml",
-        "nombre": "Zumo de lima"
-      },
-      {
-        "cantidad": 35,
-        "unidad": "ml",
-        "nombre": "Tequila blanco"
-      },
-      {
-        "cantidad": 2,
-        "unidad": "g",
-        "nombre": "Ralladura de pomelo"
-      },
-      {
-        "cantidad": 2,
-        "unidad": "g",
-        "nombre": "Estabilizante para sorbete (opcional)"
-      }
-    ],
-    "pasos": [
-      "Calentar agua y azúcar a 85 °C disolviendo el almíbar; añadir estabilizante si se usa. Enfriar a menos de 10 °C.",
-      "Mezclar el almíbar con zumo de pomelo, lima, tequila blanco y ralladura. Madurar 2 horas a 4 °C.",
-      "Mantecar en heladora 25 min hasta obtener textura cremosa de sorbete. Congelar a -18 °C para estabilizar y servir en copas heladas."
-    ],
-    "raciones": 4,
-    "racionesEstimadas": false,
-    "notas": "El tequila actúa como anticongelante; no superar la dosis para mantener la consistencia del sorbete",
-    "alergenos": [
-      "Sin alérgenos directos obligatorios (verificar estabilizante)"
-    ],
-    "imagen": "img/camposanto/camposanto-sorbete-pomelo-tequila.jpg"
   }
 ]

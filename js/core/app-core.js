@@ -285,7 +285,7 @@ function foto(r, prioritaria = false, miniatura = true) {
   const ph = `<div class="ph">${esc(r.titulo)}</div>`;
   if (!r.imagen) return ph;
   const f = fuentesFoto(r.imagen, miniatura);
-  return `<img class="foto" src="${esc(f.src)}" ${f.fallback ? `data-fallback="${esc(f.fallback)}"` : ''} alt="${esc(r.titulo)}" loading="${prioritaria ? 'eager' : 'lazy'}" decoding="async" ${prioritaria ? 'fetchpriority="high"' : ''} data-ph="${esc(ph)}">`;
+  return `<img class="foto" src="${esc(f.src)}" ${f.fallback ? `data-fallback="${esc(f.fallback)}"` : ''} alt="${esc(r.titulo)}" loading="${prioritaria ? 'eager' : 'lazy'}" decoding="async" ${prioritaria ? 'fetchpriority="high"' : ''} ${r.imagenPosicion ? `style="object-position:${esc(r.imagenPosicion)}"` : ''} data-ph="${esc(ph)}">`;
 }
 // Imagen pequeña para listas y resultados (miniatura con respaldo a la foto completa).
 const imgMiniatura = (ruta, clase = '') => { const f = fuentesFoto(ruta, true); return `<img${clase ? ` class="${clase}"` : ''} src="${esc(f.src)}"${f.fallback ? ` data-fallback="${esc(f.fallback)}"` : ''} alt="" loading="lazy" decoding="async">`; };
