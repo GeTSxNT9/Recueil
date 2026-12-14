@@ -22640,8 +22640,8 @@
     "imagen": "img/camposanto/camposanto-empanadillas-caseras.jpg"
   },
   {
-    "id": "camposanto-nostalgia-quebradora",
-    "titulo": "Nostalgia quebradora",
+    "id": "camposanto-nachos-nostalgia-quebradora",
+    "titulo": "Nachos nostalgia quebradora",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Totopos caseros con cheddar fundido, chile con carne, crema agria y guacamole para compartir.",
@@ -22740,7 +22740,8 @@
     "alergenos": [
       "Lácteos"
     ],
-    "imagen": "img/camposanto/camposanto-nostalgia-quebradora.jpg"
+    "imagen": "img/camposanto/camposanto-nachos-nostalgia-quebradora.jpg",
+    "fechaActualizacion": "2026-12-14T19:00:44.375Z"
   },
   {
     "id": "camposanto-sonora-pulled-pork",
