@@ -24794,8 +24794,8 @@
     "imagen": "img/camposanto/camposanto-enchiladas-rojas-suiza.jpg"
   },
   {
-    "id": "camposanto-enmoladas",
-    "titulo": "Enmoladas",
+    "id": "camposanto-enchiladas-enmoladas",
+    "titulo": "Enchiladas enmoladas",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Tortillas de maíz rellenas de tinga de pollo y cubiertas con mole casero de chiles, frutos secos, frutas.",
@@ -24967,7 +24967,8 @@
       "Soja",
       "Gluten"
     ],
-    "imagen": "img/camposanto/camposanto-enmoladas.jpg"
+    "imagen": "img/camposanto/camposanto-enchiladas-enmoladas.jpg",
+    "fechaActualizacion": "2026-12-14T20:42:51.153Z"
   },
   {
     "id": "camposanto-enchiladas-enchiladas-vegetales",
