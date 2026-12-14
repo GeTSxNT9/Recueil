@@ -10650,8 +10650,8 @@
     "descripcion": "Crepes salados rellenos de espárragos y jamón, ligados con bechamel y gratinados con queso."
   },
   {
-    "id": "empanada",
-    "titulo": "Empanada",
+    "id": "empanada-de-bonito",
+    "titulo": "Empanada de bonito",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
     "ingredientes": [
@@ -10659,27 +10659,27 @@
         "grupo": "Ingredientes del guiso"
       },
       {
-        "cantidad": 150.0,
+        "cantidad": 150,
         "unidad": "ml",
         "nombre": "Aceite"
       },
       {
-        "cantidad": 5.0,
+        "cantidad": 5,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 500.0,
+        "cantidad": 500,
         "unidad": "g",
         "nombre": "Bonito en aceite"
       },
       {
-        "cantidad": 500.0,
+        "cantidad": 500,
         "unidad": "g",
         "nombre": "Pimiento rojo o verde"
       },
       {
-        "cantidad": 500.0,
+        "cantidad": 500,
         "unidad": "g",
         "nombre": "Tomate de bote"
       },
@@ -10699,37 +10699,37 @@
         "grupo": "Ingredientes de la masa"
       },
       {
-        "cantidad": 270.0,
+        "cantidad": 270,
         "unidad": "ml",
         "nombre": "Agua"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Huevo"
       },
       {
-        "cantidad": 30.0,
+        "cantidad": 30,
         "unidad": "ml",
         "nombre": "Aceite"
       },
       {
-        "cantidad": 10.0,
+        "cantidad": 10,
         "unidad": "g",
         "nombre": "Sal"
       },
       {
-        "cantidad": 30.0,
+        "cantidad": 30,
         "unidad": "g",
         "nombre": "Manteca de cerdo"
       },
       {
-        "cantidad": 10.0,
+        "cantidad": 10,
         "unidad": "g",
         "nombre": "Levadura fresca"
       },
       {
-        "cantidad": 600.0,
+        "cantidad": 600,
         "unidad": "g",
         "nombre": "Harina"
       }
@@ -10755,9 +10755,10 @@
     "raciones": 12,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
-    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada.jpg",
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada-de-bonito.jpg",
     "descripcion": "Empanada casera de masa fermentada rellena de bonito, pimiento y tomate; se hornea hasta que la masa.",
-    "notas": "Si quieres, puedes decorar la superficie con figuras hechas con los recortes de masa."
+    "notas": "Si quieres, puedes decorar la superficie con figuras hechas con los recortes de masa.",
+    "fechaActualizacion": "2026-12-14T17:06:27.067Z"
   },
   {
     "id": "empanada-de-verduras",
