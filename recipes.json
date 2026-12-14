@@ -24045,8 +24045,8 @@
     "imagen": "img/camposanto/camposanto-taco-atun-acevichado-wakame.jpg"
   },
   {
-    "id": "camposanto-taco-gobernador",
-    "titulo": "Taco gobernador",
+    "id": "camposanto-tacos-gobernador",
+    "titulo": "Tacos gobernador",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Mariscos salteados con queso Oaxaca y mahonesa de piquillos, servidos en tortilla de trigo.",
@@ -24131,7 +24131,8 @@
       "Lácteos",
       "Huevo"
     ],
-    "imagen": "img/camposanto/camposanto-taco-gobernador.jpg"
+    "imagen": "img/camposanto/camposanto-tacos-gobernador.jpg",
+    "fechaActualizacion": "2026-12-14T19:13:11.009Z"
   },
   {
     "id": "camposanto-burrito-quebradora",
