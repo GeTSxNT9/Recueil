@@ -23293,8 +23293,8 @@
     "fechaActualizacion": "2026-12-14T20:46:04.170Z"
   },
   {
-    "id": "camposanto-rabo-toro-shiitake-teriyaki",
-    "titulo": "Rabo de toro desmechado, shiitake y teriyaki",
+    "id": "tacos-de-rabo-de-toro",
+    "titulo": "Tacos de rabo de toro",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Rabo de toro guisado y deshilachado con shiitake salteado y glaseado teriyaki en tortilla de trigo.",
@@ -23397,7 +23397,8 @@
       "Soja",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-rabo-toro-shiitake-teriyaki.jpg"
+    "imagen": "img/camposanto/tacos-de-rabo-de-toro.jpg",
+    "fechaActualizacion": "2026-12-14T20:54:12.903Z"
   },
   {
     "id": "tacos-de-carrillera",
