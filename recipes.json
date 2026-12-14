@@ -23230,8 +23230,8 @@
     "fechaActualizacion": "2026-12-14T19:09:24.620Z"
   },
   {
-    "id": "camposanto-secreto-teruel-mango-menta",
-    "titulo": "Secreto de cerdo blanco de Teruel, mango y menta",
+    "id": "tacos-de-secreto",
+    "titulo": "Tacos de secreto",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Secreto de cerdo de Teruel a la plancha, con mango y menta fresca dentro de una tortilla de trigo.",
@@ -23289,7 +23289,8 @@
     "alergenos": [
       "Gluten"
     ],
-    "imagen": "img/camposanto/camposanto-secreto-teruel-mango-menta.jpg"
+    "imagen": "img/camposanto/tacos-de-secreto.jpg",
+    "fechaActualizacion": "2026-12-14T20:46:04.170Z"
   },
   {
     "id": "camposanto-rabo-toro-shiitake-teriyaki",
