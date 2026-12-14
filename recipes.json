@@ -10821,18 +10821,18 @@
     "notas": "Prepara la masa con la receta enlazada de masa de empanada o utiliza dos láminas compradas. Deja enfriar el relleno antes de montar para que la masa no se humedezca."
   },
   {
-    "id": "empanadillas",
-    "titulo": "Empanadillas",
+    "id": "empanadillas-de-atun",
+    "titulo": "Empanadillas de atún",
     "volumen": 12,
     "categoria": "Empanadillas",
     "ingredientes": [
       {
-        "cantidad": 16.0,
+        "cantidad": 16,
         "unidad": "ud",
         "nombre": "Obleas de empanadillas"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Huevo"
       },
@@ -10840,7 +10840,7 @@
         "grupo": "Ingredientes del relleno"
       },
       {
-        "cantidad": 3.0,
+        "cantidad": 3,
         "unidad": "latas",
         "nombre": "Atún"
       },
@@ -10850,17 +10850,17 @@
         "nombre": "Cebolla"
       },
       {
-        "cantidad": 120.0,
+        "cantidad": 120,
         "unidad": "ml",
         "nombre": "Tomate frito"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Huevo duro"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 1,
         "unidad": "cdta",
         "nombre": "Pimentón dulce"
       },
@@ -10880,8 +10880,9 @@
     "raciones": 10,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
-    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas.jpg",
-    "descripcion": "Empanadillas rellenas de atún, cebolla, tomate y huevo; se cierran y se cocinan hasta que la masa queda."
+    "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas-de-atun.jpg",
+    "descripcion": "Empanadillas rellenas de atún, cebolla, tomate y huevo; se cierran y se cocinan hasta que la masa queda.",
+    "fechaActualizacion": "2026-12-14T17:29:42.430Z"
   },
   {
     "id": "pan-prenao",
