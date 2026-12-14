@@ -23607,8 +23607,8 @@
     "imagen": "img/camposanto/camposanto-longaniza-portobello-pera.jpg"
   },
   {
-    "id": "camposanto-pastor-lemon-garden-chili",
-    "titulo": "Pastor: cerdo adobado, piña, cebolla, cilantro y lemon garden chili",
+    "id": "tacos-al-pastor",
+    "titulo": "Tacos al pastor",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Taco al pastor de aguja de cerdo adobada con achiote, piña asada y salsa cítrica de chile verde.",
@@ -23716,7 +23716,8 @@
     "alergenos": [
       "Huevo"
     ],
-    "imagen": "img/camposanto/camposanto-pastor-lemon-garden-chili.jpg"
+    "imagen": "img/camposanto/tacos-al-pastor.jpg",
+    "fechaActualizacion": "2026-12-14T19:11:18.507Z"
   },
   {
     "id": "quesabirrias-churrasco-de-res-gallega",
