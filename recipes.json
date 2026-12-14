@@ -25129,8 +25129,8 @@
     "fechaActualizacion": "2026-12-14T21:10:56.426Z"
   },
   {
-    "id": "camposanto-tarta-queso-tamarindo",
-    "titulo": "Tarta de queso, galleta y salsa de tamarindo",
+    "id": "tarta-de-queso",
+    "titulo": "Tarta de queso",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Tarta cremosa de queso sobre base de galleta digestive, acompañada de salsa agridulce de tamarindo.",
@@ -25219,6 +25219,7 @@
       "Lácteos",
       "Huevo"
     ],
-    "imagen": "img/camposanto/camposanto-tarta-queso-tamarindo.jpg"
+    "imagen": "img/camposanto/tarta-de-queso.jpg",
+    "fechaActualizacion": "2026-12-14T21:15:47.694Z"
   }
 ]
