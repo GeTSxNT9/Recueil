@@ -22195,8 +22195,8 @@
     "fechaActualizacion": "2026-12-14T18:54:35.988Z"
   },
   {
-    "id": "camposanto-aguacate-piparra-mejillon",
-    "titulo": "El aguacate, la piparra y el mejillón escabechado",
+    "id": "guacamole-el-aguacate-la-piparra-y-el-mejillon-escabechado",
+    "titulo": "Guacamole el aguacate, la piparra y el mejillón escabechado",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Guacamole tradicional con piparras vascas, mejillones en escabeche casero y salsa texturizada de su jugo.",
@@ -22305,7 +22305,8 @@
       "Moluscos",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-aguacate-piparra-mejillon.jpg"
+    "imagen": "img/camposanto/guacamole-el-aguacate-la-piparra-y-el-mejillon-escabechado.jpg",
+    "fechaActualizacion": "2026-12-14T18:56:25.248Z"
   },
   {
     "id": "camposanto-guacamole-chicharron-soriano",
