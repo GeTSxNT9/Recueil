@@ -22307,8 +22307,8 @@
     "imagen": "img/camposanto/camposanto-aguacate-piparra-mejillon.jpg"
   },
   {
-    "id": "camposanto-chicharron-soriano",
-    "titulo": "Chicharrón soriano",
+    "id": "camposanto-guacamole-chicharron-soriano",
+    "titulo": "Guacamole Chicharrón soriano",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Guacamole de lima y pimentón de la Vera coronado con chicharrón crujiente de cerdo soriano.",
@@ -22393,7 +22393,8 @@
     "alergenos": [
       "Sin alérgenos declarables según receta base"
     ],
-    "imagen": "img/camposanto/camposanto-chicharron-soriano.jpg"
+    "imagen": "img/camposanto/camposanto-guacamole-chicharron-soriano.jpg",
+    "fechaActualizacion": "2026-12-14T18:45:28.623Z"
   },
   {
     "id": "camposanto-molcajete-choriqueso",
