@@ -22118,8 +22118,8 @@
     "descripcion": "Tortillitas de camarón y gamba roja con harina de trigo y garbanzo, fritas hasta quedar crujientes."
   },
   {
-    "id": "camposanto-somos-bien-tradicionales",
-    "titulo": "Somos bien tradicionales",
+    "id": "camposanto-guacamole-somos-bien-tradicionales",
+    "titulo": "Guacamole somos bien tradicionales",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Guacamole de aguacate, lima y cilantro con pimienta rosa, pico de gallo y cacahuete salado.",
@@ -22191,7 +22191,8 @@
     "alergenos": [
       "Cacahuetes"
     ],
-    "imagen": "img/camposanto/camposanto-somos-bien-tradicionales.jpg"
+    "imagen": "img/camposanto/camposanto-guacamole-somos-bien-tradicionales.jpg",
+    "fechaActualizacion": "2026-12-14T18:54:35.988Z"
   },
   {
     "id": "camposanto-aguacate-piparra-mejillon",
