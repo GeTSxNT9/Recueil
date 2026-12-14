@@ -23044,8 +23044,8 @@
     "fechaActualizacion": "2026-12-14T18:53:02.292Z"
   },
   {
-    "id": "camposanto-pollo-tikka-masala",
-    "titulo": "Pollo tikka masala",
+    "id": "camposanto-quesabirrias-pollo-tikka-masala",
+    "titulo": "Quesabirrias pollo tikka masala",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Tacos de pollo marinado en yogur y especias tikka masala, con salsa cremosa de tomate, queso fundido.",
@@ -23151,7 +23151,8 @@
       "Gluten",
       "Lácteos"
     ],
-    "imagen": "img/camposanto/camposanto-pollo-tikka-masala.jpg"
+    "imagen": "img/camposanto/camposanto-quesabirrias-pollo-tikka-masala.jpg",
+    "fechaActualizacion": "2026-12-14T19:07:57.539Z"
   },
   {
     "id": "tacos-de-bistec-al-chipotle",
