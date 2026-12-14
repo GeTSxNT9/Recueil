@@ -23399,8 +23399,8 @@
     "imagen": "img/camposanto/camposanto-rabo-toro-shiitake-teriyaki.jpg"
   },
   {
-    "id": "taco-de-carrillera",
-    "titulo": "Taco de Carrillera",
+    "id": "tacos-de-carrillera",
+    "titulo": "Tacos de carrillera",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Carrillera de cerdo estofada y glaseada en mole poblano, con cebollitas e hilos de chile seco.",
@@ -23504,8 +23504,8 @@
       "Sésamo",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/taco-de-carrillera.jpg",
-    "fechaActualizacion": "2026-12-14T18:48:59.889Z"
+    "imagen": "img/camposanto/tacos-de-carrillera.jpg",
+    "fechaActualizacion": "2026-12-14T19:14:49.579Z"
   },
   {
     "id": "camposanto-longaniza-portobello-pera",
