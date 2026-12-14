@@ -23508,8 +23508,8 @@
     "fechaActualizacion": "2026-12-14T19:14:49.579Z"
   },
   {
-    "id": "camposanto-longaniza-portobello-pera",
-    "titulo": "Longaniza fresca, portobello, peras asadas y salsa de sus huesos asados",
+    "id": "tacos-de-longaniza-fresca",
+    "titulo": "Tacos de longaniza fresca",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Taco de longaniza desmenuzada con portobello salteado, pera asada y fondo reducido de huesos.",
@@ -23604,7 +23604,8 @@
       "Lácteos",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-longaniza-portobello-pera.jpg"
+    "imagen": "img/camposanto/tacos-de-longaniza-fresca.jpg",
+    "fechaActualizacion": "2026-12-14T20:33:17.554Z"
   },
   {
     "id": "tacos-al-pastor",
