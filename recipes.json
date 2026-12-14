@@ -23155,8 +23155,8 @@
     "fechaActualizacion": "2026-12-14T19:07:57.539Z"
   },
   {
-    "id": "tacos-de-bistec-al-chipotle",
-    "titulo": "Tacos de Bistec al Chipotle",
+    "id": "quesabirrias-bistec-al-chipotle",
+    "titulo": "Quesabirrias bistec al chipotle",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Tacos de bistec de ternera a la plancha con queso Oaxaca, cebollita y salsa cremosa de chipotle.",
@@ -23226,8 +23226,8 @@
       "Gluten",
       "Lácteos"
     ],
-    "imagen": "img/camposanto/tacos-de-bistec-al-chipotle.jpg",
-    "fechaActualizacion": "2026-12-14T18:50:33.147Z"
+    "imagen": "img/camposanto/quesabirrias-bistec-al-chipotle.jpg",
+    "fechaActualizacion": "2026-12-14T19:09:24.620Z"
   },
   {
     "id": "camposanto-secreto-teruel-mango-menta",
