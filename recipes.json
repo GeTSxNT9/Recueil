@@ -24950,8 +24950,8 @@
     "imagen": "img/camposanto/camposanto-enmoladas.jpg"
   },
   {
-    "id": "camposanto-enchiladas-vegetales",
-    "titulo": "Vegetales",
+    "id": "camposanto-enchiladas-enchiladas-vegetales",
+    "titulo": "Enchiladas Vegetales",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Tortillas de maíz rellenas de champiñones y cebolla, bañadas en salsa cremosa de nata y epazote.",
@@ -25010,7 +25010,8 @@
     "alergenos": [
       "Lácteos"
     ],
-    "imagen": "img/camposanto/camposanto-enchiladas-vegetales.jpg"
+    "imagen": "img/camposanto/camposanto-enchiladas-enchiladas-vegetales.jpg",
+    "fechaActualizacion": "2026-12-14T17:59:00.104Z"
   },
   {
     "id": "camposanto-torrija-croissant-caramelo-salado",
