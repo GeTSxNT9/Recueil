@@ -25040,8 +25040,8 @@
     "imagenPosicion": "center 68%"
   },
   {
-    "id": "camposanto-torrija-croissant-caramelo-salado",
-    "titulo": "Torrija de croissant, helado de caramelo salado y petazetas de chocolate",
+    "id": "torrija-de-croissant",
+    "titulo": "Torrija de croissant",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Croissant infusionado en leche aromatizada con cítricos y canela, caramelizado en mantequilla y azúcar.",
@@ -25125,7 +25125,8 @@
       "Huevo",
       "Soja (posible en petazetas/chocolate)"
     ],
-    "imagen": "img/camposanto/camposanto-torrija-croissant-caramelo-salado.jpg"
+    "imagen": "img/camposanto/torrija-de-croissant.jpg",
+    "fechaActualizacion": "2026-12-14T21:10:56.426Z"
   },
   {
     "id": "camposanto-tarta-queso-tamarindo",
