@@ -23843,8 +23843,8 @@
     "fechaActualizacion": "2026-12-14T19:06:09.800Z"
   },
   {
-    "id": "camposanto-tacos-cochinita-pibil",
-    "titulo": "Tacos cochinita pibil",
+    "id": "camposanto-tacos-de-cochinita-pibil",
+    "titulo": "Tacos de cochinita pibil",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Cerdo guisado al estilo yucateco con achiote y naranja agria, servido con cebolla encurtida.",
@@ -23950,8 +23950,8 @@
     "alergenos": [
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-tacos-cochinita-pibil.jpg",
-    "fechaActualizacion": "2026-12-14T20:04:00.989Z"
+    "imagen": "img/camposanto/camposanto-tacos-de-cochinita-pibil.jpg",
+    "fechaActualizacion": "2026-12-14T21:20:01.206Z"
   },
   {
     "id": "camposanto-taco-atun-acevichado-wakame",
