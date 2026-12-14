@@ -22744,8 +22744,8 @@
     "fechaActualizacion": "2026-12-14T19:00:44.375Z"
   },
   {
-    "id": "camposanto-sonora-pulled-pork",
-    "titulo": "Sonora pulled pork",
+    "id": "camposanto-nachos-sonora-pulled-pork",
+    "titulo": "Nachos sonora pulled pork",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Totopos con cerdo macerado en tequila reposado y BBQ, quesos fundentes gratinados y crema agria.",
@@ -22858,7 +22858,8 @@
       "Lácteos",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-sonora-pulled-pork.jpg"
+    "imagen": "img/camposanto/camposanto-nachos-sonora-pulled-pork.jpg",
+    "fechaActualizacion": "2026-12-14T19:02:44.854Z"
   },
   {
     "id": "camposanto-multiquesos-polen-abejas",
