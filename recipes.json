@@ -22862,8 +22862,8 @@
     "fechaActualizacion": "2026-12-14T19:02:44.854Z"
   },
   {
-    "id": "camposanto-multiquesos-polen-abejas",
-    "titulo": "Multiquesos y polen de abejas",
+    "id": "nachos-multiquesos-y-polen-de-abejas",
+    "titulo": "Nachos multiquesos y polen de abejas",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Nachos caseros con cebolla caramelizada, miel, polen, pétalos y helado de queso multiquesos.",
@@ -22954,8 +22954,9 @@
       "Lácteos",
       "Huevo (yemas opcionales)"
     ],
-    "imagen": "img/camposanto/camposanto-multiquesos-polen-abejas.jpg",
-    "imagenPosicion": "center 82%"
+    "imagen": "img/camposanto/nachos-multiquesos-y-polen-de-abejas.jpg",
+    "imagenPosicion": "center 82%",
+    "fechaActualizacion": "2026-12-14T19:04:04.447Z"
   },
   {
     "id": "quesabirria-churrasco-de-res-gallega",
