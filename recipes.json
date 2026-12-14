@@ -24491,8 +24491,8 @@
     "imagen": "img/camposanto/camposanto-burrito-camposanto.jpg"
   },
   {
-    "id": "camposanto-arroz-pulpo-achiote-rejos-burrata",
-    "titulo": "Pulpo, achiote, rejos fritos y burrata",
+    "id": "cazuela-de-arroz-meloso-de-pulpo",
+    "titulo": "Cazuela de arroz meloso de pulpo",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Arroz meloso con sofrito de achiote y fumet marinero, pulpo tierno, rejos fritos y burrata fresca.",
@@ -24586,7 +24586,8 @@
       "Lácteos",
       "Gluten (verificar fritura compartida)"
     ],
-    "imagen": "img/camposanto/camposanto-arroz-pulpo-achiote-rejos-burrata.jpg"
+    "imagen": "img/camposanto/cazuela-de-arroz-meloso-de-pulpo.jpg",
+    "fechaActualizacion": "2026-12-14T20:51:55.798Z"
   },
   {
     "id": "camposanto-arroz-pato-foie-maiz-trigueros",
