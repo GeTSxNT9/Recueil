@@ -23954,8 +23954,8 @@
     "fechaActualizacion": "2026-12-14T21:20:01.206Z"
   },
   {
-    "id": "camposanto-taco-atun-acevichado-wakame",
-    "titulo": "Taco crujiente de atún acevichado con algas wakame",
+    "id": "tacos-crujientes-de-atun",
+    "titulo": "Tacos crujientes de atún",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Dados de atún rojo marinados en cítricos, sobre wakame y sésamo en tortillas de maíz crujientes.",
@@ -24046,7 +24046,8 @@
       "Sésamo",
       "Gluten"
     ],
-    "imagen": "img/camposanto/camposanto-taco-atun-acevichado-wakame.jpg"
+    "imagen": "img/camposanto/tacos-crujientes-de-atun.jpg",
+    "fechaActualizacion": "2026-12-14T21:22:42.288Z"
   },
   {
     "id": "camposanto-tacos-gobernador",
