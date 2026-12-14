@@ -24591,8 +24591,8 @@
     "fechaActualizacion": "2026-12-14T20:51:55.798Z"
   },
   {
-    "id": "camposanto-arroz-pato-foie-maiz-trigueros",
-    "titulo": "Pato, foie, maíz dulce y trigueros asados",
+    "id": "cazuela-de-arroz-meloso-de-pato",
+    "titulo": "Cazuela de arroz meloso de pato",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Arroz meloso de pato con magret, maíz dulce, espárragos trigueros asados y escalope de foie fresco.",
@@ -24679,7 +24679,8 @@
       "Pato/Ave",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-arroz-pato-foie-maiz-trigueros.jpg"
+    "imagen": "img/camposanto/cazuela-de-arroz-meloso-de-pato.jpg",
+    "fechaActualizacion": "2026-12-14T20:56:16.593Z"
   },
   {
     "id": "camposanto-enchiladas-rojas-suiza",
