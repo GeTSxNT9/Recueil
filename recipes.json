@@ -23718,8 +23718,8 @@
     "imagen": "img/camposanto/camposanto-pastor-lemon-garden-chili.jpg"
   },
   {
-    "id": "camposanto-lomo-vaca-manzana-foie",
-    "titulo": "Lomo de vaca rustido, manzana en compota y foie fresco",
+    "id": "quesabirrias-churrasco-de-res-gallega",
+    "titulo": "Quesabirrias churrasco de res gallega",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Lomo de vaca rustido con compota artesana de manzana reineta y escalope de foie fresco marcado.",
@@ -23834,7 +23834,8 @@
       "Gluten",
       "Sulfitos"
     ],
-    "imagen": "img/camposanto/camposanto-lomo-vaca-manzana-foie.jpg"
+    "imagen": "img/camposanto/quesabirrias-churrasco-de-res-gallega.jpg",
+    "fechaActualizacion": "2026-12-14T19:06:09.800Z"
   },
   {
     "id": "camposanto-cochinita-pibil",
