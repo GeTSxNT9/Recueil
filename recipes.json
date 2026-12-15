@@ -24684,8 +24684,8 @@
     "fechaActualizacion": "2026-12-14T20:56:16.593Z"
   },
   {
-    "id": "camposanto-enchiladas-rojas-suiza",
-    "titulo": "Enchiladas Rojas de suiza",
+    "id": "enchiladas-rojas",
+    "titulo": "Enchiladas Rojas",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
     "descripcion": "Tortillas de maíz rellenas de pollo, bañadas en piperrada cremosa y gratinadas con queso fundido.",
@@ -24796,7 +24796,8 @@
       "Lácteos",
       "Huevo"
     ],
-    "imagen": "img/camposanto/camposanto-enchiladas-rojas-suiza.jpg"
+    "imagen": "img/camposanto/enchiladas-rojas.jpg",
+    "fechaActualizacion": "2026-12-15T08:19:18.715Z"
   },
   {
     "id": "camposanto-enchiladas-enmoladas",
