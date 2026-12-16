@@ -234,3 +234,15 @@ Al elegir un ingrediente se compara con la **familia** de cada ingrediente de la
 
 ## Recetas con varias fotografías
 Si una receta tiene `imagen` e `imagenes`, la ficha las muestra como un carrusel en el sitio de la foto principal: se desliza con el dedo, tiene contador, puntos y, con ratón, flechas. `leyendas` (opcional, una por foto en el mismo orden: primero `imagen`, luego `imagenes`) rotula cada punto, por ejemplo `["Trufa", "Azafrán"]`.
+
+
+## Renombrado de recetas y fotografías (transaccional)
+
+Al editar el título de una receta, la aplicación calcula el nuevo identificador (conservando prefijos como `camposanto-`) y publica **un único commit** con:
+`recipes.json` actualizado (id, rutas de foto y enlaces internos de otras recetas) y el traslado de la foto original (`.jpg/.jpeg/.png`), su `.webp` y su miniatura de `img/thumbs/`.
+Nunca sobrescribe archivos (si el nombre está ocupado usa `-2`, `-3`…), no mueve fotos compartidas por varias recetas y, si la foto aún no está subida, solo cambia la ruta prevista y avisa.
+Tras el commit se vuelve a leer GitHub y se comprueba que las rutas antiguas han desaparecido y las nuevas existen; si no se puede comprobar, no se da por guardado.
+
+Las fotos que ninguna receta usa se conservan en `img/_archivo_sin_referencia/` (ver `INFORME.md` y `manifest.json` de esa carpeta); `scripts/archive_unreferenced_images.py` las analiza/archiva/restaura sin borrar nada.
+
+Pruebas: `node --test "tests/js/*.test.js"` y `python -m unittest discover -s tests/python`.

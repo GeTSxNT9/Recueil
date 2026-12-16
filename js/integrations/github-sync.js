@@ -123,6 +123,123 @@
     return m ? ruta.slice(0, -m[1].length) + '-' + n + m[1] : ruta + '-' + n;
   }
 
+  /* ---------- Fotografías de una receta: original, WebP y miniatura ---------- */
+  // Las fotos retiradas del catálogo se conservan en img/_archivo_sin_referencia/ (ver scripts/archive_unreferenced_images.py).
+  const ARCHIVO_FOTOS = 'img/_archivo_sin_referencia/';
+  const EXT_IMAGEN = /\.(?:jpe?g|png|webp)$/i;
+  const extMin = k => { const m = /\.[A-Za-z0-9]+$/.exec(String(k)); return m ? m[0].toLowerCase() : ''; };
+  const sinExtension = k => String(k).replace(/\.[A-Za-z0-9]+$/, '');
+  // «img/a/foto» -> «img/thumbs/a/foto» (el optimizador guarda la miniatura de img/<ruta>.jpg en img/thumbs/<ruta>.webp)
+  const raizMiniatura = raiz => 'img/thumbs/' + String(raiz).slice(4);
+  const esMiniatura = k => String(k).startsWith('img/thumbs/');
+
+  // Todos los archivos del repositorio que pertenecen a la misma fotografía (misma raíz, cualquier extensión de imagen):
+  // originales (.jpg/.jpeg/.png), su .webp y la miniatura de img/thumbs/.
+  function miembrosDeFoto(claves, raiz) {
+    const r = String(raiz).toLowerCase(), rMin = raizMiniatura(r);
+    const originales = [], miniaturas = [];
+    for (const k of claves) {
+      if (!EXT_IMAGEN.test(k)) continue;
+      const rk = raizImagen(k);
+      if (esMiniatura(k)) { if (rk === rMin) miniaturas.push(k); }
+      else if (rk === r) originales.push(k);
+    }
+    originales.sort(); miniaturas.sort();
+    return { originales, miniaturas, todos: [...originales, ...miniaturas] };
+  }
+
+  // Decide, SIN tocar nada, qué archivos de foto hay que trasladar cuando la receta pasa a tener el id «idFinal».
+  //  · Solo se traslada la foto si es de esta receta (no compartida) y existe en GitHub; el original, su WebP y su miniatura se mueven juntos.
+  //  · Si hay una segunda foto «<nombre>-2.jpg» en la misma receta (carrusel), sigue a la principal.
+  //  · Nunca se pisa un archivo: si el nombre está ocupado (por cualquier foto, WebP, miniatura o ruta de otra receta) se usa -2, -3…
+  //  · Si la foto aún no está subida, solo cambia su ruta y se devuelve en «pendientes».
+  function planificarFotos(entradas, lista, idx, idFinal, rutaDe) {
+    const plan = { motivo: null, movimientos: [], rutas: new Map(), pendientes: [], avisos: [], archivosPrincipal: 0 };
+    if (!rutaDe) return plan;
+    const receta = lista[idx];
+    const dirDe = rutaDe.slice(0, rutaDe.lastIndexOf('/') + 1);
+    const raizPrincipal = raizImagen(rutaDe);
+    const baseNueva = dirDe + idFinal;
+    if (raizImagen(baseNueva) === raizPrincipal) return plan;   // ya tiene el nombre del id (solo cambiaría la mayúscula de la extensión)
+    if (rutaDe.startsWith(ARCHIVO_FOTOS)) { plan.motivo = 'archivada'; return plan; }
+
+    // Raíces de foto usadas por otras recetas, existan o no todavía en el repositorio (una foto pendiente de otra receta también cuenta).
+    const refsOtras = new Set();
+    lista.forEach((r, i) => { if (i !== idx) imagenesDeReceta(r).forEach(x => { const p = rutaImagenRepositorio(x); if (p) refsOtras.add(raizImagen(p)); }); });
+    if (refsOtras.has(raizPrincipal)) { plan.motivo = 'compartida'; return plan; }
+
+    const propias = imagenesDeReceta(receta).map(rutaImagenRepositorio).filter(Boolean);
+    const grupo = new Map([[raizPrincipal, '']]);   // raíz antigua -> sufijo que conserva («» la principal, «-2» la segunda…)
+    const largoRaiz = sinExtension(rutaDe).length;
+    for (const p of propias) {
+      const r = raizImagen(p);
+      if (r === raizPrincipal || grupo.has(r)) continue;
+      if (p.startsWith(dirDe) && r.startsWith(raizPrincipal + '-')) {
+        if (refsOtras.has(r)) plan.avisos.push('La foto ' + p + ' la usa otra receta y no se ha renombrado.');
+        else grupo.set(r, sinExtension(p).slice(largoRaiz));
+      }
+    }
+    const ocupadas = raicesOcupadas(entradas);
+    for (const p of propias) { const r = raizImagen(p); if (!grupo.has(r)) ocupadas.add(r); }
+    const libre = raiz => { const r = raizImagen(raiz); return !ocupadas.has(r) && !ocupadas.has(raizMiniatura(r)) && !refsOtras.has(r); };
+    const nuevaRaiz = (sufijo, n) => baseNueva + (n > 1 ? '-' + n : '') + sufijo;
+    let n = 1;
+    while (![...grupo.values()].every(suf => libre(nuevaRaiz(suf, n)))) {
+      if (++n > 99) throw new ErrorGitHub('Ya existen demasiados archivos con ese nombre en el repositorio.', 'rechazada');
+    }
+    const destinos = new Set();
+    for (const [raizVieja, sufijo] of grupo) {
+      const nueva = nuevaRaiz(sufijo, n);
+      const miembros = miembrosDeFoto(entradas.keys(), raizVieja);
+      for (const k of miembros.todos) {
+        const a = esMiniatura(k) ? raizMiniatura(nueva) + extMin(k) : nueva + extMin(k);
+        if (destinos.has(a.toLowerCase()) || entradas.has(a)) throw new ErrorGitHub('El nombre de destino ' + a + ' ya existe; no se ha cambiado nada.', 'rechazada');
+        destinos.add(a.toLowerCase());
+        const e = entradas.get(k);
+        plan.movimientos.push({ de: k, a, sha: e.sha, mode: e.mode || '100644' });
+        if (raizVieja === raizPrincipal) plan.archivosPrincipal++;
+      }
+      for (const p of propias) {
+        if (raizImagen(p) !== raizVieja) continue;
+        const nuevaRuta = nueva + extMin(p);
+        plan.rutas.set(p, nuevaRuta);
+        if (!miembros.todos.length) plan.pendientes.push(nuevaRuta);
+        else if (!entradas.has(p)) plan.avisos.push('El original ' + p + ' no estaba en GitHub (solo sus derivados): se han trasladado y falta subir el original como ' + nuevaRuta + '.');
+      }
+    }
+    if (!plan.archivosPrincipal) plan.motivo = 'ausente';   // la foto principal todavía no está subida: solo cambia su ruta
+    return plan;
+  }
+
+  // Comprobación previa al envío: el catálogo resultante solo difiere del actual en lo previsto.
+  function comprobarCatalogoResultante(antes, despues, esperado) {
+    const falla = m => { throw new ErrorGitHub(m + ' No se ha enviado nada.', 'verificacion'); };
+    if (!Array.isArray(despues) || despues.length !== antes.length) falla('El catálogo resultante tiene un número distinto de recetas.');
+    const idsDespues = despues.map(r => String(r && r.id));
+    if (new Set(idsDespues).size !== idsDespues.length) falla('El catálogo resultante tendría identificadores duplicados.');
+    const tocadas = new Set([esperado.idx, ...(esperado.indicesEnlaces || [])]);
+    antes.forEach((r, i) => {
+      if (tocadas.has(i)) return;
+      if (canonico(r) !== canonico(despues[i])) falla('La receta «' + (r && r.id) + '» habría cambiado sin que se pidiera.');
+    });
+    if (String(despues[esperado.idx].id) !== String(esperado.idFinal)) falla('La receta editada no tiene el identificador esperado.');
+    const idsAntes = new Set(antes.map(r => String(r && r.id))), idsNuevos = new Set(idsDespues);
+    const colgantes = lst => { const s = new Set(); lst.forEach(r => (Array.isArray(r && r.ingredientes) ? r.ingredientes : []).forEach(i => { if (i && typeof i === 'object' && typeof i.enlace === 'string' && !(lst === despues ? idsNuevos : idsAntes).has(i.enlace)) s.add(i.enlace); })); return s; };
+    const antesCol = colgantes(antes);
+    for (const c of colgantes(despues)) if (!antesCol.has(c)) falla('El cambio dejaría un enlace interno roto hacia «' + c + '».');
+    if (String(esperado.idFinal) !== String(esperado.id)) {
+      for (const r of despues) for (const i of (Array.isArray(r && r.ingredientes) ? r.ingredientes : [])) {
+        if (i && typeof i === 'object' && i.enlace === String(esperado.id)) falla('Quedaría un enlace interno con el identificador anterior en «' + r.id + '».');
+      }
+    }
+  }
+
+  // Huella de una receta sin los campos que cambian al renombrar (id y fotos): sirve para reconocer un cambio ya aplicado.
+  function huellaSinIdNiFotos(r) {
+    const c = JSON.parse(JSON.stringify(r)); delete c.id; delete c.imagen; delete c.imagenes;
+    return canonico(c);
+  }
+
   // JSON con las claves ordenadas: sirve para comparar dos recetas sin depender del orden de sus campos.
   function canonico(v) {
     if (Array.isArray(v)) return '[' + v.map(canonico).join(',') + ']';
@@ -163,11 +280,36 @@
     return { encontrada: true, receta, texto: nuevo };
   }
 
+  // Cuando cambia el identificador de una receta, actualiza en el mismo catálogo
+  // todos los ingredientes que la enlazan. Así no quedan referencias huérfanas
+  // ni falla después la validación del catálogo en GitHub Actions.
+  function actualizarEnlacesReceta(texto, restantes, idAnterior, idNuevo) {
+    if (String(idAnterior) === String(idNuevo)) return { texto, actualizados: [] };
+    let textoFinal = texto;
+    const actualizados = [];
+    for (const otra of restantes || []) {
+      if (!Array.isArray(otra.ingredientes) ||
+          !otra.ingredientes.some(i => i && typeof i === 'object' && i.enlace === String(idAnterior))) continue;
+      const copia = JSON.parse(JSON.stringify(otra));
+      copia.ingredientes.forEach(i => {
+        if (i && typeof i === 'object' && i.enlace === String(idAnterior)) i.enlace = String(idNuevo);
+      });
+      const reemplazo = reemplazarRecetaEnTexto(textoFinal, otra.id, copia);
+      if (!reemplazo.encontrada) {
+        throw new ErrorGitHub('No se pudo actualizar un enlace interno al renombrar la receta; no se ha enviado nada.', 'verificacion');
+      }
+      textoFinal = reemplazo.texto;
+      actualizados.push(String(otra.id));
+    }
+    return { texto: textoFinal, actualizados };
+  }
+
   /* ---------- Cliente ---------- */
   function crearCliente(opciones) {
     const owner = opciones.owner, repo = opciones.repo, rama = opciones.rama || 'main';
     const fetchImpl = opciones.fetch || ((...a) => global.fetch(...a));
     const archivoCatalogo = opciones.archivoCatalogo || 'recipes.json';
+    const dormir = opciones.esperar || esperar;
     let token = null;   // el módulo solo lo guarda en memoria; si debe persistir, lo decide y lo cifra la aplicación
 
     const limpiar = t => {
@@ -220,6 +362,18 @@
       throw new ErrorGitHub('Error de GitHub (' + estado + ')' + (detalle ? ': ' + detalle : '.'), 'http', { estado });
     }
 
+    // Lecturas y creación de objetos Git (blobs, árboles, commits) son idempotentes: ante un fallo de red o un 5xx se repiten.
+    // La única operación que cambia el repositorio (mover la rama) NO pasa por aquí: tiene su propia comprobación en moverRama().
+    const transitorio = e => e instanceof ErrorGitHub && (e.codigo === 'red' || (e.codigo === 'http' && e.estado >= 500));
+    async function pedirSeguro(metodo, ruta, cuerpo) {
+      let ultimo = null;
+      for (let n = 1; n <= MAX_REINTENTOS; n++) {
+        try { return await pedir(metodo, ruta, cuerpo); }
+        catch (e) { ultimo = e; if (!transitorio(e) || n === MAX_REINTENTOS) throw e; await dormir(500 * n); }
+      }
+      throw ultimo;
+    }
+
     const rutaRepo = '/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo);
     const rutaRama = () => rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama);
 
@@ -239,11 +393,11 @@
         await pedir('PATCH', rutaRepo + '/git/refs/heads/' + encodeURIComponent(rama), { sha: commitSha, force: false });
       } catch (e) {
         if (e.codigo === 'rechazada' || e.codigo === 'conflicto') throw new ErrorGitHub('La rama cambió mientras se preparaba el commit.', 'carrera');
-        if (e.codigo !== 'red') throw e;
+        if (!transitorio(e)) throw e;   // red cortada o 5xx: la respuesta se perdió, pero GitHub pudo aplicar el cambio
         let aplicado = null;
         for (let n = 1; n <= 3 && aplicado === null; n++) {
           try { aplicado = await ramaContiene(commitSha); }
-          catch (_) { if (n < 3) await esperar(1000 * n); }
+          catch (_) { if (n < 3) await dormir(1000 * n); }
         }
         if (aplicado === true) return;
         if (aplicado === null) throw new ErrorGitHub('Se perdió la conexión justo al enviar el cambio y no se ha podido comprobar si GitHub lo aplicó. No repitas la operación todavía: recarga la aplicación cuando haya conexión y revisa el repositorio.', 'incierto');
@@ -287,18 +441,18 @@
     function conectado() { return !!token; }
 
     async function leerBlobTexto(sha) {
-      const b = await pedir('GET', rutaRepo + '/git/blobs/' + sha);
+      const b = await pedirSeguro('GET', rutaRepo + '/git/blobs/' + sha);
       if (!b || b.encoding !== 'base64') throw new ErrorGitHub('Formato de archivo inesperado en GitHub.', 'formato');
       return deBase64(b.content);
     }
 
     async function intento(id) {
       // 1. Estado actual de la rama y de su árbol.
-      const ref = await pedir('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
+      const ref = await pedirSeguro('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
       const cabeza = ref.object.sha;
-      const commit = await pedir('GET', rutaRepo + '/git/commits/' + cabeza);
+      const commit = await pedirSeguro('GET', rutaRepo + '/git/commits/' + cabeza);
       const arbolBase = commit.tree.sha;
-      const arbol = await pedir('GET', rutaRepo + '/git/trees/' + arbolBase + '?recursive=1');
+      const arbol = await pedirSeguro('GET', rutaRepo + '/git/trees/' + arbolBase + '?recursive=1');
       if (arbol.truncated) throw new ErrorGitHub('El repositorio es demasiado grande para listarlo de una vez; no se ha cambiado nada.', 'formato');
       const entradas = new Map(arbol.tree.filter(e => e.type === 'blob').map(e => [e.path, e]));
       const cat = entradas.get(archivoCatalogo);
@@ -351,12 +505,12 @@
       }
 
       // 5. Un único commit: recipes.json sin la receta y, en el mismo árbol, sin sus fotografías (sha null = archivo eliminado).
-      const blob = await pedir('POST', rutaRepo + '/git/blobs', { content: aBase64(textoFinal), encoding: 'base64' });
+      const blob = await pedirSeguro('POST', rutaRepo + '/git/blobs', { content: aBase64(textoFinal), encoding: 'base64' });
       const elementos = [{ path: archivoCatalogo, mode: cat.mode || '100644', type: 'blob', sha: blob.sha },
         ...informe.eliminadas.map(path => ({ path, mode: '100644', type: 'blob', sha: null }))];
-      const nuevoArbol = await pedir('POST', rutaRepo + '/git/trees', { base_tree: arbolBase, tree: elementos });
+      const nuevoArbol = await pedirSeguro('POST', rutaRepo + '/git/trees', { base_tree: arbolBase, tree: elementos });
       const titulo = cambio.receta.titulo ? String(cambio.receta.titulo) : String(id);
-      const nuevoCommit = await pedir('POST', rutaRepo + '/git/commits', {
+      const nuevoCommit = await pedirSeguro('POST', rutaRepo + '/git/commits', {
         message: 'Eliminar receta: ' + titulo + ' (' + id + ')',
         tree: nuevoArbol.sha,
         parents: [cabeza]
@@ -369,7 +523,7 @@
     async function verificar(r) {
       // La rama puede haber avanzado después de nuestro commit: basta con que lo contenga como cabeza o antecesor.
       if (!(await ramaContiene(r.commit))) return false;
-      const arbol = await pedir('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
+      const arbol = await pedirSeguro('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
       const mapa = new Map(arbol.tree.map(e => [e.path, e.sha]));
       return mapa.get(archivoCatalogo) === r.blob && r.informe.eliminadas.every(p => !mapa.has(p));
     }
@@ -381,12 +535,10 @@
         try {
           const r = await intento(String(id));
           if (r.yaEliminada) return { yaEliminada: true, verificado: true, advertencias: [], informe: { eliminadas: [], conservadasPorCompartidas: [], conservadasPorSeguridad: [], ausentes: [], externas: [], enlacesLimpiados: [] } };
-          let verificado = false;
-          try { verificado = await verificar(r); } catch (_) { verificado = null; }
+          const verificado = await verificarConReintentos(verificar, r);
+          if (verificado === null) throw new ErrorGitHub(mensajeIncierto, 'incierto');
           if (verificado === false) throw new ErrorGitHub('GitHub no confirma que el cambio esté en la rama. No se ha modificado nada en este dispositivo; vuelve a intentarlo.', 'sin-confirmar');
-          const advertencias = r.advertencias.slice();
-          if (verificado === null) advertencias.push('El commit fue aceptado, pero no se pudo releer para confirmarlo por una incidencia de red.');
-          return { yaEliminada: false, verificado: verificado === true, commit: r.commit, informe: r.informe, advertencias, texto: r.texto, titulo: r.titulo };
+          return { yaEliminada: false, verificado: true, commit: r.commit, informe: r.informe, advertencias: r.advertencias.slice(), texto: r.texto, titulo: r.titulo };
         } catch (e) {
           ultimo = e;
           if (!(e instanceof ErrorGitHub) || e.codigo !== 'carrera') break;
@@ -399,24 +551,37 @@
       throw new ErrorGitHub('Error inesperado: ' + limpiar(ultimo && ultimo.message), 'inesperado');
     }
 
-    /* ----- Guardar una receta: contenido completo y, si cambia el título, nuevo id + foto con el nombre del id; todo en un único commit ----- */
+    /* ----- Guardar una receta: contenido completo y, si cambia el título, nuevo id + fotos con el nombre del id + enlaces; todo en un único commit ----- */
     async function intentoGuardar(datos, id, nuevoIdDeseado, de) {
-      const ref = await pedir('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
+      // 1. Estado actual de la rama y árbol completo.
+      const ref = await pedirSeguro('GET', rutaRepo + '/git/ref/heads/' + encodeURIComponent(rama));
       const cabeza = ref.object.sha;
-      const commit = await pedir('GET', rutaRepo + '/git/commits/' + cabeza);
+      const commit = await pedirSeguro('GET', rutaRepo + '/git/commits/' + cabeza);
       const arbolBase = commit.tree.sha;
-      const arbol = await pedir('GET', rutaRepo + '/git/trees/' + arbolBase + '?recursive=1');
+      const arbol = await pedirSeguro('GET', rutaRepo + '/git/trees/' + arbolBase + '?recursive=1');
       if (arbol.truncated) throw new ErrorGitHub('El repositorio es demasiado grande para listarlo de una vez; no se ha cambiado nada.', 'formato');
       const entradas = new Map(arbol.tree.filter(e => e.type === 'blob').map(e => [e.path, e]));
       const cat = entradas.get(archivoCatalogo);
       if (!cat) throw new ErrorGitHub('No existe ' + archivoCatalogo + ' en la rama ' + rama + '.', 'no-encontrado');
       const texto = await leerBlobTexto(cat.sha);
       const lista = JSON.parse(texto);
-      const idx = Array.isArray(lista) ? lista.findIndex(r => r && String(r.id) === id) : -1;
-      if (idx < 0) return { guardada: false, motivo: 'receta-ausente' };
+      if (!Array.isArray(lista)) throw new ErrorGitHub('recipes.json no contiene una lista de recetas.', 'formato');
+      const idx = lista.findIndex(r => r && String(r.id) === id);
+      if (idx < 0) {
+        // ¿Se aplicó ya este mismo cambio (p. ej. el commit se aceptó pero la respuesta se perdió y se reintenta)? Entonces no se repite.
+        const previo = nuevoIdDeseado ? lista.find(r => r && (String(r.id) === nuevoIdDeseado || new RegExp('^' + nuevoIdDeseado.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '-\\d+$').test(String(r.id))) &&
+          huellaSinIdNiFotos(r) === huellaSinIdNiFotos(datos.receta)) : null;
+        if (!previo) return { guardada: false, motivo: 'receta-ausente' };
+        const rutas = {};
+        const propias = imagenesDeReceta(datos.receta), remotas = imagenesDeReceta(previo);
+        propias.forEach((x, i) => { const a = rutaImagenRepositorio(x), b = rutaImagenRepositorio(remotas[i]); if (a && b && a !== b) rutas[a] = b; });
+        const principalAntes = rutaImagenRepositorio(datos.receta.imagen), principalAhora = rutaImagenRepositorio(previo.imagen);
+        return { guardada: true, sinCambios: true, yaAplicado: true, id: String(previo.id), idAnterior: id, de: principalAntes && principalAhora && principalAntes !== principalAhora ? principalAntes : null,
+          a: principalAntes && principalAhora && principalAntes !== principalAhora ? principalAhora : null, rutas, fotoMovida: false, motivoFoto: null, trasladados: [], receta: previo, advertencias: [] };
+      }
       const remota = lista[idx];
 
-      // 1. Identificador final (nunca se reutiliza el de otra receta: se añade -2, -3…).
+      // 2. Identificador final (nunca se reutiliza el de otra receta: se añade -2, -3…).
       let idFinal = id;
       if (nuevoIdDeseado && nuevoIdDeseado !== id) {
         const usados = new Set(lista.map(r => String(r && r.id)));
@@ -426,81 +591,110 @@
           idFinal = nuevoIdDeseado + '-' + n;
         }
       }
-      // 2. Foto: mismo nombre que el id, en la misma carpeta. Nunca se pisa otro archivo ni se elimina el original.
-      let fotoDe = null, fotoA = null, mover = false, motivoFoto = null;
+      // 3. Fotografías: el original, su WebP y su miniatura se trasladan juntos al nombre del id.
+      let plan = { motivo: null, movimientos: [], rutas: new Map(), pendientes: [], avisos: [], archivosPrincipal: 0 };
+      let motivoFoto = null;
       const rutaDe = rutaImagenRepositorio(de);
       if (rutaDe) {
-        const usa = r => imagenesDeReceta(r).some(x => rutaImagenRepositorio(x) === rutaDe);
-        if (!usa(remota)) motivoFoto = 'distinta';
-        else if (lista.some((r, i) => i !== idx && usa(r))) motivoFoto = 'compartida';
-        else {
-          let destino = rutaFotoParaId(rutaDe, idFinal);
-          // Si solo cambia la mayúscula de la extensión (.JPG → .jpg), la foto ya tiene el nombre correcto: no se copia.
-          if (destino && destino !== rutaDe && raizImagen(destino) !== raizImagen(rutaDe)) {
-            const raices = raicesOcupadas(entradas);
-            if (entradas.has(rutaDe)) {
-              const base = destino;
-              for (let n = 2; raices.has(raizImagen(destino)); n++) {
-                if (n > 99) throw new ErrorGitHub('Ya existen demasiados archivos con ese nombre en el repositorio.', 'rechazada');
-                destino = conSufijo(base, n);
-              }
-              fotoDe = rutaDe; fotoA = destino; mover = true;
-            } else if (raices.has(raizImagen(destino))) motivoFoto = 'ocupada';
-            else { fotoDe = rutaDe; fotoA = destino; motivoFoto = 'ausente'; }   // la foto aún no está subida: solo se actualiza su ruta
-          }
-        }
+        const raizDe = raizImagen(rutaDe);
+        if (!imagenesDeReceta(remota).some(x => { const p = rutaImagenRepositorio(x); return p && raizImagen(p) === raizDe; })) motivoFoto = 'distinta';
+        else { plan = planificarFotos(entradas, lista, idx, idFinal, rutaDe); motivoFoto = plan.motivo; }
       }
-      // 3. Receta final: el contenido editado con el id y la ruta de foto definitivos.
+      // 4. Receta final: el contenido editado con el id y las rutas de foto definitivos.
       const final = JSON.parse(JSON.stringify(datos.receta));
       final.id = idFinal;
-      if (fotoA) {
-        if (typeof final.imagen === 'string' && rutaImagenRepositorio(final.imagen) === fotoDe) final.imagen = fotoA;
-        if (Array.isArray(final.imagenes)) final.imagenes = final.imagenes.map(x => (typeof x === 'string' && rutaImagenRepositorio(x) === fotoDe ? fotoA : x));
-      }
-      const resultadoBase = { id: idFinal, idAnterior: id, de: fotoDe, a: fotoA, fotoMovida: mover, motivoFoto };
-      // 4. ¿Ya está publicada tal cual? (p. ej. el cambio se envió y la respuesta se perdió, o se reintenta una edición ya publicada)
-      if (canonico(remota) === canonico(final) && idFinal === id) return { guardada: true, sinCambios: true, ...resultadoBase, receta: final };
-      // 5. ¿Cambió la receta en GitHub desde la versión sobre la que se editó? Entonces no se pisa.
+      const cambiarRuta = x => { const p = typeof x === 'string' ? rutaImagenRepositorio(x) : null; return p && plan.rutas.has(p) ? plan.rutas.get(p) : x; };
+      if (typeof final.imagen === 'string') final.imagen = cambiarRuta(final.imagen);
+      if (Array.isArray(final.imagenes)) final.imagenes = final.imagenes.map(cambiarRuta);
+      const fotoA = rutaDe && plan.rutas.has(rutaDe) ? plan.rutas.get(rutaDe) : null;
+      const rutas = Object.fromEntries(plan.rutas);
+      const resultadoBase = { id: idFinal, idAnterior: id, de: fotoA ? rutaDe : null, a: fotoA, rutas, fotoMovida: plan.archivosPrincipal > 0, motivoFoto,
+        trasladados: plan.movimientos.map(m => ({ de: m.de, a: m.a })), pendientesSubir: plan.pendientes.slice() };
+      // 5. ¿Ya está publicada tal cual? (p. ej. se reintenta una edición ya publicada)
+      if (canonico(remota) === canonico(final) && idFinal === id && !plan.movimientos.length) return { guardada: true, sinCambios: true, ...resultadoBase, receta: final, advertencias: [] };
+      // 6. ¿Cambió la receta en GitHub desde la versión sobre la que se editó? Entonces no se pisa.
       const bases = (Array.isArray(datos.bases) ? datos.bases : []).filter(b => b && typeof b === 'object');
       if (bases.length && !bases.some(b => canonico(b) === canonico(remota))) return { guardada: false, motivo: 'conflicto' };
 
+      // 7. Catálogo nuevo: la receta editada y los enlaces internos que apuntaban al id anterior.
       const cambio = reemplazarRecetaEnTexto(texto, id, final);
       if (!cambio.encontrada) return { guardada: false, motivo: 'receta-ausente' };
+      const enlaces = actualizarEnlacesReceta(cambio.texto, cambio.restantes || lista.filter((_, i) => i !== idx), id, idFinal);
+      const textoFinal = enlaces.texto;
+      const listaFinal = JSON.parse(textoFinal);
+      comprobarCatalogoResultante(lista, listaFinal, { idx, id, idFinal, indicesEnlaces: enlaces.actualizados.map(x => lista.findIndex(r => r && String(r.id) === x)) });
 
-      const advertencias = [];
-      if (fotoDe) {
+      const advertencias = plan.avisos.slice();
+      const rutasViejas = [...plan.rutas.keys()];
+      if (rutasViejas.length) {
         const otros = [...entradas.values()].filter(e => /^[^/]+\.json$/.test(e.path) && e.path !== archivoCatalogo &&
           e.path !== 'manifest.webmanifest' && (e.size == null || e.size < 1024 * 1024));
         for (const e of otros) {
-          try { if ((await leerBlobTexto(e.sha)).includes(fotoDe)) advertencias.push('El archivo ' + e.path + ' todavía menciona ' + fotoDe + '; revísalo a mano.'); }
+          try { const t = await leerBlobTexto(e.sha); const cita = rutasViejas.find(p => t.includes(p)); if (cita) advertencias.push('El archivo ' + e.path + ' todavía menciona ' + cita + '; revísalo a mano.'); }
           catch (_) { advertencias.push('No se pudo revisar ' + e.path + ' en busca de referencias.'); }
         }
       }
-      const blob = await pedir('POST', rutaRepo + '/git/blobs', { content: aBase64(cambio.texto), encoding: 'base64' });
+      // 8. Un único commit: recipes.json nuevo + archivos de foto en su ruta nueva + rutas antiguas eliminadas (sha null).
+      const blob = await pedirSeguro('POST', rutaRepo + '/git/blobs', { content: aBase64(textoFinal), encoding: 'base64' });
       const elementos = [{ path: archivoCatalogo, mode: cat.mode || '100644', type: 'blob', sha: blob.sha }];
-      let shaFoto = null;
-      if (mover) {
-        const origen = entradas.get(fotoDe); shaFoto = origen.sha;
-        elementos.push({ path: fotoA, mode: origen.mode || '100644', type: 'blob', sha: origen.sha });
+      for (const m of plan.movimientos) {
+        elementos.push({ path: m.a, mode: m.mode, type: 'blob', sha: m.sha });
+        elementos.push({ path: m.de, mode: m.mode, type: 'blob', sha: null });
       }
-      const nuevoArbol = await pedir('POST', rutaRepo + '/git/trees', { base_tree: arbolBase, tree: elementos });
-      const extra = (idFinal !== id ? '; id ' + id + ' -> ' + idFinal : '') + (mover ? '; foto ' + fotoDe + ' -> ' + fotoA : (fotoA ? '; ruta de foto ' + fotoDe + ' -> ' + fotoA : ''));
-      const nuevoCommit = await pedir('POST', rutaRepo + '/git/commits', {
+      const nuevoArbol = await pedirSeguro('POST', rutaRepo + '/git/trees', { base_tree: arbolBase, tree: elementos });
+      const extra = (idFinal !== id ? '; id ' + id + ' -> ' + idFinal : '') + (enlaces.actualizados.length ? '; enlaces actualizados: ' + enlaces.actualizados.length : '') +
+        plan.movimientos.filter(m => !esMiniatura(m.de)).map(m => '; foto ' + m.de + ' -> ' + m.a).join('') + (plan.movimientos.some(m => esMiniatura(m.de)) ? '; miniaturas trasladadas' : '') +
+        (plan.pendientes.length && !plan.movimientos.length ? '; ruta de foto -> ' + plan.pendientes[0] : '');
+      const nuevoCommit = await pedirSeguro('POST', rutaRepo + '/git/commits', {
         message: 'Editar receta: ' + (final.titulo || id) + '\n\nId: ' + id + extra.replace(/^; /, '\n').replace(/; /g, '\n'),
         tree: nuevoArbol.sha,
         parents: [cabeza]
       });
+      // force:false → si la rama avanzó mientras tanto, GitHub lo rechaza y se vuelve a empezar con los datos nuevos.
       await moverRama(nuevoCommit.sha);
-      return { guardada: true, sinCambios: false, ...resultadoBase, receta: final, commit: nuevoCommit.sha, arbol: nuevoArbol.sha, blob: blob.sha, shaFoto, advertencias };
+      return { guardada: true, sinCambios: false, ...resultadoBase, receta: final, commit: nuevoCommit.sha, cabeza, arbol: nuevoArbol.sha, blob: blob.sha,
+        movimientos: plan.movimientos, entradasBase: new Map([...entradas].map(([k, v]) => [k, v.sha])), enlacesActualizados: enlaces.actualizados, advertencias };
     }
 
+    // Comprueba en GitHub que el commit está en la rama y que su árbol es exactamente el esperado:
+    // recipes.json nuevo, cada archivo trasladado en su ruta nueva con el MISMO contenido, las rutas antiguas AUSENTES, y nada más ha cambiado.
+    // Devuelve true (verificado) o false (GitHub no lo confirma); si no se puede consultar GitHub lanza el error de red.
     async function verificarGuardado(r) {
       if (!(await ramaContiene(r.commit))) return false;
-      const arbol = await pedir('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
-      const mapa = new Map(arbol.tree.map(e => [e.path, e.sha]));
+      const c = await pedirSeguro('GET', rutaRepo + '/git/commits/' + r.commit);
+      if (!c || !c.tree || c.tree.sha !== r.arbol || !Array.isArray(c.parents) || c.parents.length !== 1 || c.parents[0].sha !== r.cabeza) return false;
+      const arbol = await pedirSeguro('GET', rutaRepo + '/git/trees/' + r.arbol + '?recursive=1');
+      if (arbol.truncated) return false;
+      const mapa = new Map(arbol.tree.filter(e => e.type === 'blob').map(e => [e.path, e.sha]));
       if (mapa.get(archivoCatalogo) !== r.blob) return false;
-      return !r.fotoMovida || (mapa.get(r.a) === r.shaFoto && mapa.get(r.de) === r.shaFoto);
+      const nuevas = new Map(r.movimientos.map(m => [m.a, m.sha])), viejas = new Set(r.movimientos.map(m => m.de));
+      for (const [ruta, sha] of nuevas) if (mapa.get(ruta) !== sha) return false;          // el archivo nuevo existe y es el mismo contenido
+      for (const ruta of viejas) if (mapa.has(ruta)) return false;                        // el archivo antiguo ha desaparecido
+      for (const [ruta, sha] of r.entradasBase) {                                         // nada más ha cambiado ni se ha perdido
+        if (ruta === archivoCatalogo || viejas.has(ruta)) continue;
+        if (mapa.get(ruta) !== sha) return false;
+      }
+      for (const ruta of mapa.keys()) if (!r.entradasBase.has(ruta) && !nuevas.has(ruta)) return false;
+      // El catálogo tal como quedó en GitHub.
+      const lista = JSON.parse(await leerBlobTexto(r.blob));
+      const quedada = lista.find(x => x && String(x.id) === String(r.id));
+      if (!quedada || canonico(quedada) !== canonico(r.receta)) return false;
+      if (String(r.id) !== String(r.idAnterior)) {
+        if (lista.some(x => x && String(x.id) === String(r.idAnterior))) return false;
+        for (const x of lista) for (const i of (Array.isArray(x && x.ingredientes) ? x.ingredientes : [])) if (i && typeof i === 'object' && i.enlace === String(r.idAnterior)) return false;
+      }
+      return true;
     }
+
+    // Verifica con reintentos. Devuelve true/false, o null si no se pudo consultar GitHub (resultado desconocido).
+    async function verificarConReintentos(fn, r) {
+      for (let n = 1; n <= 3; n++) {
+        try { return await fn(r); }
+        catch (e) { if (!transitorio(e) || n === 3) return null; await dormir(1000 * n); }
+      }
+      return null;
+    }
+    const mensajeIncierto = 'El cambio se envió a GitHub pero no se ha podido comprobar que se aplicara (se perdió la conexión). No se da por guardado: no repitas la operación todavía, recarga la aplicación cuando haya conexión y revisa el repositorio.';
 
     // datos = { id, receta (contenido completo, tal como va en recipes.json), bases?: [versiones sobre las que se editó], nuevoId?, de? }
     async function guardarReceta(datos) {
@@ -515,13 +709,11 @@
         try {
           const r = await intentoGuardar(datos, String(id), nuevoId, de);
           if (!r.guardada || r.sinCambios) return r;
-          let verificado = false;
-          try { verificado = await verificarGuardado(r); } catch (_) { verificado = null; }
+          const verificado = await verificarConReintentos(verificarGuardado, r);
+          if (verificado === null) throw new ErrorGitHub(mensajeIncierto, 'incierto');
           if (verificado === false) throw new ErrorGitHub('GitHub no confirma que el cambio esté en la rama. No se ha modificado nada en este dispositivo; vuelve a intentarlo.', 'sin-confirmar');
-          const advertencias = r.advertencias.slice();
-          if (verificado === null) advertencias.push('El commit fue aceptado, pero no se pudo releer para confirmarlo por una incidencia de red.');
-          return { guardada: true, sinCambios: false, id: r.id, idAnterior: r.idAnterior, de: r.de, a: r.a, fotoMovida: r.fotoMovida, motivoFoto: r.motivoFoto,
-            receta: r.receta, commit: r.commit, verificado: verificado === true, advertencias };
+          return { guardada: true, sinCambios: false, id: r.id, idAnterior: r.idAnterior, de: r.de, a: r.a, rutas: r.rutas, fotoMovida: r.fotoMovida, motivoFoto: r.motivoFoto,
+            trasladados: r.trasladados, pendientesSubir: r.pendientesSubir, receta: r.receta, commit: r.commit, verificado: true, advertencias: r.advertencias.slice() };
         } catch (e) {
           ultimo = e;
           if (!(e instanceof ErrorGitHub) || e.codigo !== 'carrera') break;
@@ -537,7 +729,8 @@
     return Object.freeze({ conectar, restaurar, verificar: comprobarConexion, desconectar, conectado, eliminarReceta, guardarReceta, repositorio: owner + '/' + repo, rama });
   }
 
-  const api = { crearCliente, ErrorGitHub, quitarRecetaDelTexto, reemplazarRecetaEnTexto, canonico, nuevoIdDesdeTitulo, rutaFotoParaId, slugTitulo, rutaImagenRepositorio, imagenesDeReceta, aBase64, deBase64 };
+  const api = { crearCliente, ErrorGitHub, quitarRecetaDelTexto, reemplazarRecetaEnTexto, actualizarEnlacesReceta, canonico, nuevoIdDesdeTitulo, rutaFotoParaId, slugTitulo, rutaImagenRepositorio, imagenesDeReceta, aBase64, deBase64,
+    miembrosDeFoto, planificarFotos, comprobarCatalogoResultante, raizImagen, raicesOcupadas };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.RecueilGitHub = Object.freeze(api);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

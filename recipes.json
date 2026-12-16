@@ -666,7 +666,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-a-la-riojana.jpg",
-    "descripcion": "Guiso riojano de patata y chorizo con pimiento y cebolla; se cocina a fuego suave para que la patata.",
+    "descripcion": "Guiso riojano de patata y chorizo con pimiento y cebolla, cocinado hasta que la patata quede tierna.",
     "notas": "Si quieres espesar el guiso, retira unas patatas, machácalas hasta hacerlas puré e intégralas de nuevo en la olla."
   },
   {
@@ -981,7 +981,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/pure-de-patata.jpg",
-    "descripcion": "Puré clásico de patata cocida, leche y mantequilla; se tritura o prensa hasta conseguir una textura."
+    "descripcion": "Puré de patata cocida con leche y mantequilla, triturado hasta obtener una crema fina y homogénea."
   },
   {
     "id": "revuelto-de-judias-verdes-con-jamon",
@@ -1038,7 +1038,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/revuelto-de-judias-verdes-con-jamon.jpg",
-    "descripcion": "Judías verdes cocidas y salteadas con jamón y huevo; se termina en sartén hasta que el huevo queda."
+    "descripcion": "Judías verdes cocidas y salteadas con jamón, huevo y un toque de nata, cuajadas suavemente en sartén."
   },
   {
     "id": "tartiflette-o-tartifflette",
@@ -1595,7 +1595,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/garbanzos-al-curry.jpg",
-    "descripcion": "Garbanzos guisados con cebolla, curry y especias en una salsa aromática; se cocinan hasta integrar los."
+    "descripcion": "Garbanzos cocidos en leche de coco con curry, cúrcuma, mango, lima, jengibre y un toque picante."
   },
   {
     "id": "garbanzos-provenzales",
@@ -1993,7 +1993,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/lentejas-con-chorizo.jpg",
-    "descripcion": "Lentejas guisadas con chorizo, jamón y hortalizas; se cuecen a fuego suave hasta que la legumbre queda."
+    "descripcion": "Lentejas guisadas con chorizo, jamón, patata y hortalizas, cocidas a fuego suave hasta quedar tiernas."
   },
   {
     "id": "lentejas-lionesas",
@@ -2163,7 +2163,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-03-arroces-y-paellas/arroz-a-la-zamorana.jpg",
     "notas": "El arroz debe quedar con un punto gelatinoso. Puedes añadir también chorizo, salchichas, oreja y manitas",
-    "descripcion": "Arroz tradicional zamorano con costilla adobada y jamón; se cocina en un fondo sabroso hasta quedar."
+    "descripcion": "Arroz tradicional zamorano con costilla adobada, tocino y jamón, cocinado en fondo de carne especiado."
   },
   {
     "id": "paella-valenciana",
@@ -3252,7 +3252,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/albondigas-en-salsa-de-almendras.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Albóndigas de carne con panceta, ligadas con una salsa de almendras y caldo; se doran y se terminan."
+    "descripcion": "Albóndigas de carne y panceta, doradas y guisadas en salsa de almendras, ajo, azafrán y vino blanco."
   },
   {
     "id": "albondigas-almondigas",
@@ -4100,7 +4100,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/guiso-de-lomo-con-patatas.jpg",
-    "descripcion": "Guiso de lomo de cerdo con patatas, chorizo y hortalizas; se cocina a fuego suave hasta que la patata."
+    "descripcion": "Guiso de lomo de cerdo con patatas, chorizo y hortalizas, cocinado en fondo blanco y vino tinto."
   },
   {
     "id": "lomo-al-pedro-ximenez",
@@ -7142,7 +7142,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/trucha-en-escabeche-de-citricos.jpg",
-    "descripcion": "Trucha cocinada en un escabeche suave de cítricos y hortalizas; se deja reposar para que absorba los."
+    "descripcion": "Trucha en escabeche de limón y naranja, con puerro, zanahoria, ajo, laurel y vino blanco aromático."
   },
   {
     "id": "vasito-de-pulpo-a-feira",
@@ -7433,7 +7433,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-curry-con-shiitake-y-gambas.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Crema de patata y curry con shiitake salteado y gambas; se sirve caliente, con el sabor del fondo y las."
+    "descripcion": "Crema de patata, curry y leche de coco, con shiitake salteado, gambas, sésamo y jengibre fresco."
   },
   {
     "id": "crema-de-esparragos-trigueros",
@@ -7562,7 +7562,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-pollo.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Crema de pollo con cebolla, zanahoria y fondo blanco; se cuece y se tritura para conseguir una textura."
+    "descripcion": "Crema de pollo con cebolla, zanahoria, patata y fondo blanco, ligada con roux, nata y mantequilla."
   },
   {
     "id": "crema-de-zanahoria-y-naranja",
@@ -8892,7 +8892,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/tabule.jpg",
-    "descripcion": "Ensalada fresca de cuscús con tomate, perejil, menta y limón; se hidrata la sémola y se mezcla con las."
+    "descripcion": "Ensalada de cuscús con tomate, perejil, menta, cebolla y limón, aliñada con aceite de oliva."
   },
   {
     "id": "zorongollo",
@@ -9228,7 +9228,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/croquetas-de-pollo.jpg",
-    "descripcion": "Croquetas caseras de pollo asado y bechamel, aromatizadas con ralladura de limón; se enfría la masa, se."
+    "descripcion": "Croquetas de pollo asado ligadas con bechamel, rebozadas en huevo y pan rallado y fritas hasta dorar."
   },
   {
     "id": "esferas-de-parmesano",
@@ -10104,7 +10104,7 @@
     "imagen": "img/volumen-11-entrantes-y-aperitivos/rollitos-de-primavera.jpg",
     "racionesCalculadas": true,
     "notas": "Puedes sustituir la pasta wonton por pasta filo",
-    "descripcion": "Rollitos de pasta fina rellenos de repollo, shiitake, zanahoria y cebolleta salteados; se cierran y se."
+    "descripcion": "Rollitos de pasta wonton rellenos de repollo, shiitake, zanahoria y cebolleta salteados al wok."
   },
   {
     "id": "rollitos-vietnamitas",
@@ -10756,7 +10756,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada-de-bonito.jpg",
-    "descripcion": "Empanada casera de masa fermentada rellena de bonito, pimiento y tomate; se hornea hasta que la masa.",
+    "descripcion": "Empanada de bonito con pimiento, cebolla y tomate, envuelta en masa casera fermentada y horneada.",
     "notas": "Si quieres, puedes decorar la superficie con figuras hechas con los recortes de masa.",
     "fechaActualizacion": "2026-12-14T17:06:27.067Z"
   },
@@ -10881,7 +10881,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas-de-atun.jpg",
-    "descripcion": "Empanadillas rellenas de atún, cebolla, tomate y huevo; se cierran y se cocinan hasta que la masa queda.",
+    "descripcion": "Empanadillas rellenas de atún, cebolla, tomate y huevo duro, cerradas y fritas hasta dorar.",
     "fechaActualizacion": "2026-12-14T17:29:42.430Z"
   },
   {
@@ -11276,7 +11276,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/spanakopita.jpg",
     "notas": "Escurre bien las espinacas, apretándolas con las manos, para que la masa no quede húmeda",
-    "descripcion": "Pastel griego de pasta filo relleno de espinacas, queso feta y hierbas; se hornea hasta que las capas."
+    "descripcion": "Pastel griego de pasta filo relleno de espinacas, queso feta, queso crema, cebolla y eneldo fresco."
   },
   {
     "id": "arepas",
@@ -11477,7 +11477,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/bizcocho-soletilla.jpg",
-    "descripcion": "Bizcochos ligeros de huevo, azúcar y harina, de textura seca y aireada; se escudillan en tiras y se."
+    "descripcion": "Bizcochos ligeros de huevo, azúcar y harina, aromatizados con vainilla y ralladura de limón."
   },
   {
     "id": "bollo-berlin",
@@ -11548,7 +11548,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/bollo-berlin.jpg",
-    "descripcion": "Bollos dulces de masa fermentada y enriquecida con leche, huevo y mantequilla; se fríen hasta quedar."
+    "descripcion": "Bollo dulce de masa fermentada, relleno de crema pastelera, frito hasta dorar y cubierto de azúcar glas."
   },
   {
     "id": "chapata",
@@ -12601,7 +12601,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/arroz-con-leche-de-coco.jpg",
     "tipo": "Postres y repostería / Postres lácteos",
-    "descripcion": "Arroz cocido en leche de coco infusionada con citronela y lima kéfir; un postre aromático de textura."
+    "descripcion": "Arroz cocido en leche de coco infusionada con citronela y lima kéfir; se sirve frío y cremoso."
   },
   {
     "id": "baba-al-ron",
@@ -12884,7 +12884,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/banana-cream-pie.jpg",
-    "descripcion": "Tarta de plátano con base de galleta, crema pastelera de vainilla y nata montada; se monta en frío y se."
+    "descripcion": "Tarta de plátano con base de galleta, crema pastelera de vainilla y nata montada en capas."
   },
   {
     "id": "bizcocho-de-calabaza-con-sopa-de-chocolate-blanco",
@@ -13212,7 +13212,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/bollycao.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Bollo tierno de masa enriquecida y fermentada, relleno de crema de chocolate; se hornea hasta quedar."
+    "descripcion": "Bollo tierno de masa enriquecida con leche, huevo y mantequilla, relleno de crema de chocolate."
   },
   {
     "id": "briouats-de-frutos-secos",
@@ -13269,7 +13269,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/briouats-de-frutos-secos.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Pastelitos marroquíes de pasta filo rellenos de frutos secos, miel y canela; se hornean o fríen y se."
+    "descripcion": "Pastelitos marroquíes de pasta filo con frutos secos, miel, azúcar, canela y agua de azahar."
   },
   {
     "id": "brownie",
@@ -13792,7 +13792,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/cinnamon-rolls.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Bollos de masa fermentada enrollados con mantequilla, azúcar moreno y canela; se hornean y se cubren."
+    "descripcion": "Bollos de masa fermentada enrollados con canela y azúcar moreno, cubiertos con glaseado de queso crema."
   },
   {
     "id": "cookies",
@@ -13975,7 +13975,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/coulant-jordi-roca.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Bizcocho individual de chocolate negro con interior fundente; se hornea brevemente para que el centro."
+    "descripcion": "Bizcocho individual de chocolate negro con interior fundente y avellanas tostadas, horneado brevemente."
   },
   {
     "id": "crema-catalana",
@@ -14025,7 +14025,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/crema-catalana.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Crema catalana de leche, yemas, azúcar y cítricos, aromatizada con canela; se cuece suavemente y se."
+    "descripcion": "Crema catalana de leche, yemas, azúcar y maicena, aromatizada con canela y piel de limón, bien fría."
   },
   {
     "id": "crema-inglesa",
@@ -14115,7 +14115,7 @@
     "imagen": "img/volumen-14-postres-y-reposteria/crema-pastelera.jpg",
     "racionesCalculadas": true,
     "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela",
-    "descripcion": "Crema pastelera de leche, nata, yemas y maicena, aromatizada con vainilla; se cuece hasta espesar y se."
+    "descripcion": "Crema pastelera de leche, nata, yemas y maicena, enriquecida con mantequilla y cocida hasta espesar."
   },
   {
     "id": "crepes",
@@ -14246,7 +14246,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/crespillos-de-borraja.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Hojas de borraja rebozadas en una masa dulce de harina, leche, huevo y anís; se fríen y se espolvorean."
+    "descripcion": "Hojas de borraja en masa dulce de harina, leche, huevo y anís, fritas y terminadas con azúcar y canela."
   },
   {
     "id": "dorayaki",
@@ -15334,7 +15334,7 @@
     "imagen": "img/monasterio-de-piedra/mousse-tiramisu.jpg",
     "notas": "Para convertirla en un tiramisú clásico, sirve la mousse sobre bizcocho empapado en café",
     "tipo": "Postres y repostería / Mousses",
-    "descripcion": "Mousse de mascarpone y queso crema con yema, azúcar y licor de avellana; se mezcla con suavidad y se."
+    "descripcion": "Mousse de mascarpone y queso crema con nata, yema, azúcar y licor de avellana Frangelico, aireada."
   },
   {
     "id": "natillas",
@@ -15825,7 +15825,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/quesada-pasiega.jpg",
-    "descripcion": "Tarta horneada de leche, nata, cuajada, huevo y harina; se mezcla, se vierte en un molde bajo y se.",
+    "descripcion": "Tarta pasiega horneada de leche, nata, cuajada, huevo y harina, con una textura suave y cremosa.",
     "notas": "Puedes decorar con nata montada, chocolate, mermelada de melocotón, azúcar glas o canela."
   },
   {
@@ -15928,7 +15928,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/salsa-de-chocolate.jpg",
     "tipo": "Postres y repostería / Tartas y pasteles",
-    "descripcion": "Salsa de chocolate negro y cacao ligada con nata, agua y mantequilla; se emulsiona hasta quedar."
+    "descripcion": "Salsa de chocolate negro y cacao ligada con nata, agua, azúcar y mantequilla; queda brillante y fluida."
   },
   {
     "id": "salsa-inglesa",
@@ -16152,7 +16152,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/suspiros-de-amante-de-teruel.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Pastelitos turolenses de queso, mantequilla y huevo sobre una base de masa; se hornean y se espolvorean."
+    "descripcion": "Pastelitos turolenses de queso y mantequilla sobre masa quebrada, horneados y cubiertos con azúcar glas."
   },
   {
     "id": "tarta-de-3-chocolates",
@@ -16536,7 +16536,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tartaletas-de-almendras-garrapinadas.jpg",
-    "descripcion": "Tartaletas de masa dulce rellenas de almendras garrapiñadas y nata; se hornean hasta dorar la base y se.",
+    "descripcion": "Tartaletas de masa dulce rellenas de almendras garrapiñadas y nata montada, horneadas hasta dorar.",
     "notas": "La versión original utiliza solo nata en el relleno. Si quieres aprovechar las almendras garrapiñadas, pícalas e incorpóralas a la masa quebrada o úsalas para decorar."
   },
   {
@@ -16752,7 +16752,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/zabaione.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Crema italiana ligera de yemas montadas con azúcar y vino Marsala; se bate al baño maría hasta quedar."
+    "descripcion": "Crema italiana de yemas montadas con azúcar, vino Marsala y naranja, cocinada suavemente al baño maría."
   },
   {
     "id": "bandeja-paisa",
@@ -17142,7 +17142,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/cuscus.jpg",
     "notas": "Acompaña con cilantro, perejil, ras el hanout o kefta",
-    "descripcion": "Cuscús tradicional de sémola con garbanzos, hortalizas y caldo especiado; se cocina por separado y se."
+    "descripcion": "Cuscús especiado con garbanzos, verduras, dátiles y carne de ternera, cordero o pollo, con caldo."
   },
   {
     "id": "duelos-y-quebrantos",
@@ -17345,7 +17345,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/matoke.jpg",
     "notas": "El matoke es un puré de plátanos verdes cocidos que se mezcla con carne, especias y verdura. Es un buen acompañamiento Tradicionalmente, el matoke se acompaña con una guarnición de espinacas y calabacín.",
-    "descripcion": "Guiso de plátano verde con pollo, tomate, cebolla y especias; se cocina hasta que el plátano queda."
+    "descripcion": "Guiso de plátano verde con pollo, tomate, cebolla y curry, cocinado en caldo y leche hasta quedar tierno."
   },
   {
     "id": "migas-al-pastor",
@@ -17603,7 +17603,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/shakshuka.jpg",
-    "descripcion": "Huevos cuajados sobre una salsa especiada de tomate, cebolla y pimiento; se cocinan a fuego suave y se."
+    "descripcion": "Huevos cuajados en salsa especiada de tomate, cebolla y pimientos, con comino, cúrcuma y perejil."
   },
   {
     "id": "sushi",
@@ -18187,7 +18187,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/pico-de-gallo.jpg",
-    "descripcion": "Salsa fresca mexicana de tomate, cebolla, chile, cilantro y lima; se pican los ingredientes y se."
+    "descripcion": "Salsa fresca mexicana de tomate, cebolla morada, jalapeño, cilantro y zumo de lima recién exprimido."
   },
   {
     "id": "salmorreta",
@@ -18873,7 +18873,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-tartara.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Salsa fría de mayonesa con huevo cocido, alcaparras, pepinillos, cebolla y hierbas; se pican los."
+    "descripcion": "Salsa fría de mayonesa con huevo, alcaparras, pepinillos, mostaza y hierbas frescas picadas."
   },
   {
     "id": "tzatziki",
@@ -22122,7 +22122,7 @@
     "titulo": "Guacamole somos bien tradicionales",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Guacamole de aguacate, lima y cilantro con pimienta rosa, pico de gallo y cacahuete salado.",
+    "descripcion": "Guacamole de aguacate, lima y cilantro con pimienta rosa, pico de gallo y cacahuete salado crujiente.",
     "ingredientes": [
       {
         "cantidad": 3,
@@ -22199,7 +22199,7 @@
     "titulo": "Guacamole el aguacate, la piparra y el mejillón escabechado",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Guacamole tradicional con piparras vascas, mejillones en escabeche casero y salsa texturizada de su jugo.",
+    "descripcion": "Guacamole tradicional con piparras vascas, mejillones en escabeche y salsa texturizada de su jugo.",
     "ingredientes": [
       {
         "cantidad": 3,
@@ -22313,7 +22313,7 @@
     "titulo": "Guacamole chicharrón soriano",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Guacamole de lima y pimentón de la Vera coronado con chicharrón crujiente de cerdo soriano.",
+    "descripcion": "Guacamole tradicional con lima y pimentón de la Vera, coronado con chicharrón crujiente de cerdo soriano.",
     "ingredientes": [
       {
         "cantidad": 350,
@@ -22403,7 +22403,7 @@
     "titulo": "Molcajete de choriqueso",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Quesos fundidos con chorizo y rajas de poblano en crema, servidos calientes en molcajete con totopos.",
+    "descripcion": "Quesos fundidos con chorizo y rajas en crema de leche, servidos calientes en molcajete con totopos.",
     "ingredientes": [
       {
         "cantidad": 180,
@@ -22471,7 +22471,7 @@
     "titulo": "Alitas de pollo en adobo secreto",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Alitas marinadas en adobo de achiote y cítricos, rebozadas en harina de maíz y fritas hasta dorar.",
+    "descripcion": "Alitas de pollo crujientes, rebozadas en copos de maíz y ensartadas para servir en el puñal brasero.",
     "ingredientes": [
       {
         "cantidad": 16,
@@ -22568,7 +22568,7 @@
     "titulo": "Empanadillas caseras",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Empanadillas de masa fina casera, rellenas de carnes o verduras especiadas según la propuesta semanal.",
+    "descripcion": "Empanadillas caseras cuyo relleno cambia cada semana; consulta al equipo qué sabor está disponible.",
     "ingredientes": [
       {
         "cantidad": 300,
@@ -22644,7 +22644,7 @@
     "titulo": "Nachos nostalgia quebradora",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Totopos caseros con cheddar fundido, chile con carne, crema agria y guacamole para compartir.",
+    "descripcion": "Totopos caseros con salsa cheddar, chile con carne, crema agria y guacamole, ideales para compartir.",
     "ingredientes": [
       {
         "cantidad": 300,
@@ -22745,10 +22745,10 @@
   },
   {
     "id": "camposanto-nachos-sonora-pulled-pork",
-    "titulo": "Nachos sonora pulled pork",
+    "titulo": "Nachos Sonora pulled pork",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Totopos con cerdo macerado en tequila reposado y BBQ, quesos fundentes gratinados y crema agria.",
+    "descripcion": "Totopos con pulled pork macerado en tequila reposado y BBQ, quesos fundentes gratinados y crema agria.",
     "ingredientes": [
       {
         "cantidad": 800,
@@ -22866,7 +22866,7 @@
     "titulo": "Nachos multiquesos y polen de abejas",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Nachos caseros con cebolla caramelizada, miel, polen, pétalos y helado de queso multiquesos.",
+    "descripcion": "Nachos caseros fritos con salsa de quesos, helado de queso, cebolla caramelizada, miel, polen y pétalos.",
     "ingredientes": [
       {
         "cantidad": 100,
@@ -22960,10 +22960,10 @@
   },
   {
     "id": "quesabirrias-de-churrasco-de-res-gallega",
-    "titulo": "Quesabirrias de Churrasco de Res Gallega",
+    "titulo": "Quesabirrias de churrasco de res gallega",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Tortillas de trigo rellenas de churrasco de ternera gallega a la plancha, queso Patamulo fundido.",
+    "descripcion": "Tortillas de trigo con churrasco de res gallega, queso Patamulo y consomé con cebollita y cilantro.",
     "ingredientes": [
       {
         "cantidad": 240,
@@ -23048,7 +23048,7 @@
     "titulo": "Quesabirrias de pollo tikka masala",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Tacos de pollo marinado en yogur y especias tikka masala, con salsa cremosa de tomate, queso fundido.",
+    "descripcion": "Tortillas de trigo con pollo tikka masala, queso, consomé de tikka, tomatillos y albahaca.",
     "ingredientes": [
       {
         "cantidad": 240,
@@ -23159,7 +23159,7 @@
     "titulo": "Quesabirrias de bistec al chipotle",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Tacos de bistec de ternera a la plancha con queso Oaxaca, cebollita y salsa cremosa de chipotle.",
+    "descripcion": "Tortillas de trigo con bistec de ternera a la plancha, queso, cebolla y salsa de nata y chile chipotle.",
     "ingredientes": [
       {
         "cantidad": 240,
@@ -23234,7 +23234,7 @@
     "titulo": "Tacos de secreto",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Secreto de cerdo de Teruel a la plancha, con mango y menta fresca dentro de una tortilla de trigo.",
+    "descripcion": "Tacos de secreto de cerdo blanco de Teruel con mango y menta fresca, servidos en tortilla de trigo.",
     "ingredientes": [
       {
         "cantidad": 240,
@@ -23297,7 +23297,7 @@
     "titulo": "Tacos de rabo de toro",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Rabo de toro guisado y deshilachado con shiitake salteado y glaseado teriyaki en tortilla de trigo.",
+    "descripcion": "Tacos de rabo de toro desmechado con shiitake salteado y salsa teriyaki, en tortilla de trigo.",
     "ingredientes": [
       {
         "cantidad": 600,
@@ -23405,7 +23405,7 @@
     "titulo": "Tacos de carrillera",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Carrillera de cerdo estofada y glaseada en mole poblano, con cebollitas e hilos de chile seco.",
+    "descripcion": "Tacos de carrillera de cerdo enmolada, con cebollitas asadas e hilos de chile seco en tortilla de trigo.",
     "ingredientes": [
       {
         "cantidad": 500,
@@ -23447,7 +23447,7 @@
         "cantidad": 120,
         "unidad": "g",
         "nombre": "Pasta de mole poblano concentrado",
-        "enlace": "camposanto-enmoladas"
+        "enlace": "camposanto-enchiladas-enmoladas"
       },
       {
         "grupo": "Guarnición"
@@ -23514,7 +23514,7 @@
     "titulo": "Tacos de longaniza fresca",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Taco de longaniza desmenuzada con portobello salteado, pera asada y fondo reducido de huesos.",
+    "descripcion": "Tacos de longaniza fresca con portobello, peras asadas y salsa elaborada con sus huesos asados.",
     "ingredientes": [
       {
         "cantidad": 500,
@@ -23614,7 +23614,7 @@
     "titulo": "Tacos al pastor",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Taco al pastor de aguja de cerdo adobada con achiote, piña asada y salsa cítrica de chile verde.",
+    "descripcion": "Tacos de cerdo adobado al pastor con piña asada, cebolla y cilantro, en tortilla de maíz azul.",
     "ingredientes": [
       {
         "cantidad": 300,
@@ -23727,7 +23727,7 @@
     "titulo": "Tacos de lomo de vaca rustido",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Lomo de vaca rustido con compota artesana de manzana reineta y escalope de foie fresco marcado.",
+    "descripcion": "Tacos de lomo de vaca rustido con compota de manzana reineta y foie fresco marcado a la plancha.",
     "ingredientes": [
       {
         "cantidad": 300,
@@ -23847,7 +23847,7 @@
     "titulo": "Tacos de cochinita pibil",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Cerdo guisado al estilo yucateco con achiote y naranja agria, servido con cebolla encurtida.",
+    "descripcion": "Tacos de cerdo guisado con achiote, naranja agria y cebolla morada, al estilo tradicional yucateco.",
     "ingredientes": [
       {
         "cantidad": 450,
@@ -23958,7 +23958,7 @@
     "titulo": "Tacos crujientes de atún",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Dados de atún rojo marinados en cítricos, sobre wakame y sésamo en tortillas de maíz crujientes.",
+    "descripcion": "Tacos de atún rojo acevichado con algas wakame, servidos sobre tortillas de maíz crujientes.",
     "ingredientes": [
       {
         "cantidad": 180,
@@ -24054,7 +24054,7 @@
     "titulo": "Tacos gobernador",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Mariscos salteados con queso Oaxaca y mahonesa de piquillos, servidos en tortilla de trigo.",
+    "descripcion": "Tacos de camarones, vieira y calamares con queso y mahonesa de piquillos, en tortilla de trigo.",
     "ingredientes": [
       {
         "cantidad": 90,
@@ -24144,7 +24144,7 @@
     "titulo": "Burrito Quebradora",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Burrito grande de trigo relleno de cochinita pibil, arroz, frijoles negros, lechuga, crema agria.",
+    "descripcion": "Burrito de cochinita pibil con arroz, frijoles, lechuga, crema agria, cebolla morada y salsa verde.",
     "ingredientes": [
       {
         "grupo": "Relleno principal"
@@ -24153,7 +24153,7 @@
         "cantidad": 300,
         "unidad": "g",
         "nombre": "Cochinita pibil cocinada",
-        "enlace": "camposanto-cochinita-pibil"
+        "enlace": "camposanto-tacos-de-cochinita-pibil"
       },
       {
         "cantidad": 60,
@@ -24291,7 +24291,7 @@
     "titulo": "Burrito Camposanto",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Burrito grande de trigo relleno de rabo de toro guisado y desmechado, arroz, frijoles negros, lechuga.",
+    "descripcion": "Burrito de rabo de toro desmechado con arroz, frijoles, lechuga, crema agria, cebolla y guacamole.",
     "ingredientes": [
       {
         "grupo": "Rabo de toro guisado"
@@ -24497,7 +24497,7 @@
     "titulo": "Cazuela de arroz meloso de pulpo",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Arroz meloso con sofrito de achiote y fumet marinero, pulpo tierno, rejos fritos y burrata fresca.",
+    "descripcion": "Arroz meloso con pulpo, rejos fritos y burrata, elaborado con sofrito de achiote y fumet marinero.",
     "ingredientes": [
       {
         "cantidad": 180,
@@ -24596,7 +24596,7 @@
     "titulo": "Cazuela de arroz meloso de pato",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Arroz meloso de pato con magret, maíz dulce, espárragos trigueros asados y escalope de foie fresco.",
+    "descripcion": "Arroz meloso de pato con magret, foie fresco, maíz dulce y espárragos trigueros asados al horno.",
     "ingredientes": [
       {
         "cantidad": 180,
@@ -24685,10 +24685,10 @@
   },
   {
     "id": "enchiladas-rojas",
-    "titulo": "Enchiladas Rojas",
+    "titulo": "Enchiladas rojas",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Tortillas de maíz rellenas de pollo, bañadas en piperrada cremosa y gratinadas con queso fundido.",
+    "descripcion": "Tortillas de maíz con pollo al chilindrón, helado de albahaca y salsa de piperrada de tomatillos rojos.",
     "ingredientes": [
       {
         "cantidad": 250,
@@ -24804,7 +24804,7 @@
     "titulo": "Enchiladas enmoladas",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Tortillas de maíz rellenas de tinga de pollo y cubiertas con mole casero de chiles, frutos secos, frutas.",
+    "descripcion": "Tortillas de maíz con tinga de pollo, cubiertas de mole con chocolate, chiles, frutas y frutos secos.",
     "ingredientes": [
       {
         "grupo": "Tinga de pollo"
@@ -24981,7 +24981,7 @@
     "titulo": "Enchiladas vegetales",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Tortillas de maíz rellenas de champiñones y cebolla, bañadas en salsa cremosa de nata y epazote.",
+    "descripcion": "Tortillas de maíz rellenas de champiñones y cebolla salteada, con salsa ligera de nata y epazote.",
     "ingredientes": [
       {
         "cantidad": 180,
@@ -25046,7 +25046,7 @@
     "titulo": "Torrija de croissant",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Croissant infusionado en leche aromatizada con cítricos y canela, caramelizado en mantequilla y azúcar.",
+    "descripcion": "Torrija de croissant caramelizada, acompañada de helado de caramelo salado y petazetas de chocolate.",
     "ingredientes": [
       {
         "cantidad": 4,
@@ -25135,7 +25135,7 @@
     "titulo": "Tarta de queso",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Tarta cremosa de queso sobre base de galleta digestive, acompañada de salsa agridulce de tamarindo.",
+    "descripcion": "Tarta cremosa de queso sobre una base de galleta, acompañada de salsa agridulce de tamarindo.",
     "ingredientes": [
       {
         "cantidad": 180,

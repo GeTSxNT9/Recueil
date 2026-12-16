@@ -1,0 +1,1097 @@
+{
+  "version": 1,
+  "descripcion": "Fotografías originales que ninguna receta del catálogo referenciaba. Se conservan con sus WebP y miniaturas; no se ha borrado nada.",
+  "fecha": "2026-12-15",
+  "total_fotos": 34,
+  "total_archivos": 102,
+  "fotos": [
+    {
+      "foto": "img/camposanto/camposanto-arroz-pulpo-achiote-rejos-burrata.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-arroz-pulpo-achiote-rejos-burrata.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-arroz-pulpo-achiote-rejos-burrata.jpg",
+          "tipo": "original",
+          "sha256": "2bd8299f5615689d5886e651de2c4af8a96da2ff347d000d5f05a1a63f439357",
+          "bytes": 929933
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-arroz-pulpo-achiote-rejos-burrata.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-arroz-pulpo-achiote-rejos-burrata.webp",
+          "tipo": "webp",
+          "sha256": "f651a4ea0d1217ddbf567fc4da461158f667098d7336c6fda9fef479ac11f8ec",
+          "bytes": 333990
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-arroz-pulpo-achiote-rejos-burrata.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-arroz-pulpo-achiote-rejos-burrata.webp",
+          "tipo": "miniatura",
+          "sha256": "edf80d094e5707d2f64c1bd27ece53b3f9e2cacdddc669530471d9ea618c20a0",
+          "bytes": 55882
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/cazuela-de-arroz-meloso-de-pulpo.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-bistec-chipotle.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-bistec-chipotle.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-bistec-chipotle.jpg",
+          "tipo": "original",
+          "sha256": "af8f00015ad13adfe204f61a82f2f92f33489c7eca13193b1ff9b88dc4438927",
+          "bytes": 172370
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-bistec-chipotle.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-bistec-chipotle.webp",
+          "tipo": "webp",
+          "sha256": "83e90a1447990d469f682cfc0cbcd3f299ca093634cf1d6dafcab7f57e3d7876",
+          "bytes": 71530
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-bistec-chipotle.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-bistec-chipotle.webp",
+          "tipo": "miniatura",
+          "sha256": "0413f0fd79686fa60c1378e4aeb7687d5727c5811aa0a0cf5d5f43ba7908f754",
+          "bytes": 24528
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/quesabirrias-de-bistec-al-chipotle.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-carrillera-enmolada.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-carrillera-enmolada.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-carrillera-enmolada.jpg",
+          "tipo": "original",
+          "sha256": "b3a2a65637a5be928d1d47813824f2d610a42b75297d6d663d5512af6e139964",
+          "bytes": 83832
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-carrillera-enmolada.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-carrillera-enmolada.webp",
+          "tipo": "webp",
+          "sha256": "d00f1f594c46019e4339fa5154d8eaa79dc9e9e509090146327573dfbbbed449",
+          "bytes": 17248
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-carrillera-enmolada.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-carrillera-enmolada.webp",
+          "tipo": "miniatura",
+          "sha256": "56aee1e9628114a9e60978a16fd68b66b48afb11bf556b94163bae3a5d551cfe",
+          "bytes": 15224
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tacos-de-carrillera.jpg",
+        "img/camposanto/tacos-de-rabo-de-toro.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-chicharron-soriano.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-chicharron-soriano.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-chicharron-soriano.jpg",
+          "tipo": "original",
+          "sha256": "f162dbfe7a077a5e91b6d239aa086ceee062f8c1593adf511f5defda4ff9c928",
+          "bytes": 297799
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-chicharron-soriano.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-chicharron-soriano.webp",
+          "tipo": "webp",
+          "sha256": "05e94797c4e192da56672c264a81f9232fdc6997aab6f8c88f557bf9ab466192",
+          "bytes": 80194
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-chicharron-soriano.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-chicharron-soriano.webp",
+          "tipo": "miniatura",
+          "sha256": "a3a5a33f3c0e635d0eb689722971dc405575f4ecdec3c21eb9690d43a7014825",
+          "bytes": 32398
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/camposanto-guacamole-chicharron-soriano.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-churrasco-res-gallega.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-churrasco-res-gallega.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-churrasco-res-gallega.jpg",
+          "tipo": "original",
+          "sha256": "8e96075aa662d46d0b89d428e066332ed0d3c2cdabcbc738e7dae9261a88f345",
+          "bytes": 154741
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-churrasco-res-gallega.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-churrasco-res-gallega.webp",
+          "tipo": "webp",
+          "sha256": "0abe091d4fcd969a2fd832669c3d5b8757714e305d67dccfbd5862f5347246d9",
+          "bytes": 61918
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-churrasco-res-gallega.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-churrasco-res-gallega.webp",
+          "tipo": "miniatura",
+          "sha256": "b27dcbdfd07abe9ad6588d969ac0a07b1b1c888940270b216d53cb7c4949f083",
+          "bytes": 21234
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/quesabirrias-de-churrasco-de-res-gallega.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-cochinita-pibil.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-cochinita-pibil.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-cochinita-pibil.jpg",
+          "tipo": "original",
+          "sha256": "84be77fca3f16ba2e47d53cb03dd4173a397bdbaf6fd5b003c7e7d36506d29eb",
+          "bytes": 150545
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-cochinita-pibil.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-cochinita-pibil.webp",
+          "tipo": "webp",
+          "sha256": "6deb97b1772c8b820252488762e951a99d94f88daee1392a60b7e4d16d21584a",
+          "bytes": 58090
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-cochinita-pibil.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-cochinita-pibil.webp",
+          "tipo": "miniatura",
+          "sha256": "f5e719a5d315c257308a679536732a7ddfc7c7cc11a9bbc340afb77a0283a84b",
+          "bytes": 18864
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/camposanto-tacos-de-cochinita-pibil.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-enchiladas-rojas-suiza.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-enchiladas-rojas-suiza.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-enchiladas-rojas-suiza.jpg",
+          "tipo": "original",
+          "sha256": "faf0e076bc418e79fdc7ecddddf90950f947350f8d218da4d82d9b83909b2db7",
+          "bytes": 225127
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-enchiladas-rojas-suiza.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-enchiladas-rojas-suiza.webp",
+          "tipo": "webp",
+          "sha256": "cffa3d32cdb8cfe36f8f7c1d731214b0d359ad8894902ed6ef69fde870bc9604",
+          "bytes": 71876
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-enchiladas-rojas-suiza.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-enchiladas-rojas-suiza.webp",
+          "tipo": "miniatura",
+          "sha256": "13df3746b6a20c27f7352b81159d911847bdc35b2f087dff9546f9676d1c916f",
+          "bytes": 23762
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/enchiladas-rojas.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-enmoladas.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-enmoladas.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-enmoladas.jpg",
+          "tipo": "original",
+          "sha256": "1c3e5f38ac6142f2059ee016ddaf2f0c53334678e346cf995ab089cabb39c787",
+          "bytes": 412489
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-enmoladas.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-enmoladas.webp",
+          "tipo": "webp",
+          "sha256": "46c842a24db429833093edb551451f68537787697e554c0e042d604e51bc7f29",
+          "bytes": 171590
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-enmoladas.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-enmoladas.webp",
+          "tipo": "miniatura",
+          "sha256": "99379efdd00677a56abbdacd7ac0070a310effa2a1c17f70587cd385f995cddd",
+          "bytes": 49662
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/camposanto-enchiladas-enmoladas.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-lomo-vaca-manzana-foie.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-lomo-vaca-manzana-foie.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-lomo-vaca-manzana-foie.jpg",
+          "tipo": "original",
+          "sha256": "fd1e9009d4eefa942ae8541d53c44d8e181383a3e34ce02dd4f720652cec4118",
+          "bytes": 290846
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-lomo-vaca-manzana-foie.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-lomo-vaca-manzana-foie.webp",
+          "tipo": "webp",
+          "sha256": "781653fed0b6c276b25cb5eb99bbc930c2654d2424f34f9d8dc75b79bc4f611f",
+          "bytes": 81878
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-lomo-vaca-manzana-foie.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-lomo-vaca-manzana-foie.webp",
+          "tipo": "miniatura",
+          "sha256": "11531ab52dc0962c614f70f76b2f58b369439714c48f00b11bf33e4bff1d1a6b",
+          "bytes": 36096
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tacos-de-lomo-de-vaca-rustido.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-longaniza-portobello-pera.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-longaniza-portobello-pera.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-longaniza-portobello-pera.jpg",
+          "tipo": "original",
+          "sha256": "964c7a02d6c6b6ebc5d14c4fedf697731c93ddf67acd5356baae3e0f6f1d3858",
+          "bytes": 872217
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-longaniza-portobello-pera.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-longaniza-portobello-pera.webp",
+          "tipo": "webp",
+          "sha256": "7c695143137cf916b522a1b4e132d60639dce40b5417f7ed548f88051f035ff3",
+          "bytes": 219958
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-longaniza-portobello-pera.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-longaniza-portobello-pera.webp",
+          "tipo": "miniatura",
+          "sha256": "faff90681dc9c9ac27ebe251d1b2b5cd96d332a95b5f763dffb7c42cdc1ccef7",
+          "bytes": 28322
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tacos-de-longaniza-fresca.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-multiquesos-polen-abejas.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-multiquesos-polen-abejas.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-multiquesos-polen-abejas.jpg",
+          "tipo": "original",
+          "sha256": "50cc13fa0cb7fe2a9ce245bf66f373d7be8995ac06bac1c0294c07336cf77f01",
+          "bytes": 625341
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-multiquesos-polen-abejas.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-multiquesos-polen-abejas.webp",
+          "tipo": "webp",
+          "sha256": "b848298a2c439364106edfa0ef0afd9c27743dcc8192d90500be288e0b08527c",
+          "bytes": 147124
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-multiquesos-polen-abejas.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-multiquesos-polen-abejas.webp",
+          "tipo": "miniatura",
+          "sha256": "4707fbea899250a215d8f39994c95e8021b6c9ee1f94098d8f84318e36285f18",
+          "bytes": 27072
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/nachos-multiquesos-y-polen-de-abejas.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-nostalgia-quebradora.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-nostalgia-quebradora.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-nostalgia-quebradora.jpg",
+          "tipo": "original",
+          "sha256": "e36144a3e27f3799d33eca5743e43c60ce7c86e28a2a1bbb09a1f69ab16d05c1",
+          "bytes": 154197
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-nostalgia-quebradora.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-nostalgia-quebradora.webp",
+          "tipo": "webp",
+          "sha256": "aeb57148c251492d6e3e48b7ade78f9cae98ded057b625a9320b083f76e27917",
+          "bytes": 60710
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-nostalgia-quebradora.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-nostalgia-quebradora.webp",
+          "tipo": "miniatura",
+          "sha256": "12aa5c5015ca7d88eabcc8afbbba7e282d5b65fc07807e89d7344f577051ec9a",
+          "bytes": 20396
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/camposanto-nachos-nostalgia-quebradora.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-pastor-lemon-garden-chili.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-pastor-lemon-garden-chili.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-pastor-lemon-garden-chili.jpg",
+          "tipo": "original",
+          "sha256": "15445d488f9ceacda77e6028d542d95a1bfc0077f87b80b61f22d775dadd3c68",
+          "bytes": 169244
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-pastor-lemon-garden-chili.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-pastor-lemon-garden-chili.webp",
+          "tipo": "webp",
+          "sha256": "8830776bfb920e6ae8e97fb40e2c905ebc9708d7bf1c23532400ea8d3d79dc19",
+          "bytes": 73282
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-pastor-lemon-garden-chili.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-pastor-lemon-garden-chili.webp",
+          "tipo": "miniatura",
+          "sha256": "72f05d48a1bfd34c9c8784c1caf0a44b3c70fcbd84b345700cb9f45111bf2373",
+          "bytes": 22354
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tacos-al-pastor.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-pollo-tikka-masala.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-pollo-tikka-masala.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-pollo-tikka-masala.jpg",
+          "tipo": "original",
+          "sha256": "a540af05b4b9daabf32adbac435c1a91751471d986e7087b5c5e61d1382aa96a",
+          "bytes": 175910
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-pollo-tikka-masala.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-pollo-tikka-masala.webp",
+          "tipo": "webp",
+          "sha256": "ede65354453f09c7cefe1502300dba80de3fd56f3b97350e47a58f5ede4e6b9f",
+          "bytes": 73238
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-pollo-tikka-masala.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-pollo-tikka-masala.webp",
+          "tipo": "miniatura",
+          "sha256": "32a0e2abd1635e122ef960a3f2fc6c159aa8bfbdc34133e93a6c4cb2bb895edc",
+          "bytes": 25442
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/camposanto-quesabirrias-de-pollo-tikka-masala.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-quesabirrias-pollo-tikka-masala.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-quesabirrias-pollo-tikka-masala.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-quesabirrias-pollo-tikka-masala.jpg",
+          "tipo": "original",
+          "sha256": "a540af05b4b9daabf32adbac435c1a91751471d986e7087b5c5e61d1382aa96a",
+          "bytes": 175910
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-quesabirrias-pollo-tikka-masala.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-quesabirrias-pollo-tikka-masala.webp",
+          "tipo": "webp",
+          "sha256": "ede65354453f09c7cefe1502300dba80de3fd56f3b97350e47a58f5ede4e6b9f",
+          "bytes": 73238
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-quesabirrias-pollo-tikka-masala.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-quesabirrias-pollo-tikka-masala.webp",
+          "tipo": "miniatura",
+          "sha256": "32a0e2abd1635e122ef960a3f2fc6c159aa8bfbdc34133e93a6c4cb2bb895edc",
+          "bytes": 25442
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/camposanto-quesabirrias-de-pollo-tikka-masala.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-rabo-toro-shiitake-teriyaki.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-rabo-toro-shiitake-teriyaki.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-rabo-toro-shiitake-teriyaki.jpg",
+          "tipo": "original",
+          "sha256": "b3a2a65637a5be928d1d47813824f2d610a42b75297d6d663d5512af6e139964",
+          "bytes": 83832
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-rabo-toro-shiitake-teriyaki.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-rabo-toro-shiitake-teriyaki.webp",
+          "tipo": "webp",
+          "sha256": "d00f1f594c46019e4339fa5154d8eaa79dc9e9e509090146327573dfbbbed449",
+          "bytes": 17248
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-rabo-toro-shiitake-teriyaki.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-rabo-toro-shiitake-teriyaki.webp",
+          "tipo": "miniatura",
+          "sha256": "56aee1e9628114a9e60978a16fd68b66b48afb11bf556b94163bae3a5d551cfe",
+          "bytes": 15224
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tacos-de-carrillera.jpg",
+        "img/camposanto/tacos-de-rabo-de-toro.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-secreto-teruel-mango-menta.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-secreto-teruel-mango-menta.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-secreto-teruel-mango-menta.jpg",
+          "tipo": "original",
+          "sha256": "685f545292476191f8532ac7a222e92d7d99ba69ea5aab332f154129d153d4bd",
+          "bytes": 85905
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-secreto-teruel-mango-menta.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-secreto-teruel-mango-menta.webp",
+          "tipo": "webp",
+          "sha256": "b7fab7c494f5db89c0df8511480639f38063834387b38d2283156cc5a2f8a6dc",
+          "bytes": 19800
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-secreto-teruel-mango-menta.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-secreto-teruel-mango-menta.webp",
+          "tipo": "miniatura",
+          "sha256": "ba069c50296cbe0be93a10df7f2c3c49b2a94e34b9129a5d32cc923e889881f3",
+          "bytes": 17222
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tacos-de-secreto.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-somos-bien-tradicionales.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-somos-bien-tradicionales.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-somos-bien-tradicionales.jpg",
+          "tipo": "original",
+          "sha256": "16da746d6fd9961596193591710fe9eb68655968635d91664b2d1ff9cb9a0818",
+          "bytes": 132309
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-somos-bien-tradicionales.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-somos-bien-tradicionales.webp",
+          "tipo": "webp",
+          "sha256": "b8195b48869653de136dae275f44700bcc9aa718375cc3272d240dff7b747d46",
+          "bytes": 51748
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-somos-bien-tradicionales.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-somos-bien-tradicionales.webp",
+          "tipo": "miniatura",
+          "sha256": "16f4d851e67c6765a92c72fd0d52f9e0b5521fd37c90554f8eb22df4371ca6f4",
+          "bytes": 15506
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/camposanto-guacamole-somos-bien-tradicionales.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-sonora-pulled-pork.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-sonora-pulled-pork.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-sonora-pulled-pork.jpg",
+          "tipo": "original",
+          "sha256": "0ae2794af2a1437d1b7522c01c5d8a848e9b397968ddc9767c48db9deda3a948",
+          "bytes": 340006
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-sonora-pulled-pork.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-sonora-pulled-pork.webp",
+          "tipo": "webp",
+          "sha256": "42e978c12691fa231a163ee6aaec1d5ce771ffd79b5c70b7a8e15ed36fc8f4b6",
+          "bytes": 156934
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-sonora-pulled-pork.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-sonora-pulled-pork.webp",
+          "tipo": "miniatura",
+          "sha256": "c6eeb8a2dd297dab9b3e026d5fba98097d3740674b5a149ef7d7dd0d42ab7546",
+          "bytes": 40306
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/camposanto-nachos-sonora-pulled-pork.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-taco-atun-acevichado-wakame.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-taco-atun-acevichado-wakame.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-taco-atun-acevichado-wakame.jpg",
+          "tipo": "original",
+          "sha256": "26d1208cd4e0a7f919717e9153d8f3c5911e2f97382a972e15e02c3b6a82d2ad",
+          "bytes": 436461
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-taco-atun-acevichado-wakame.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-taco-atun-acevichado-wakame.webp",
+          "tipo": "webp",
+          "sha256": "a55813eea74648d8341f50c82626c1ff98b847a7d830e43e5173d12026fba9ce",
+          "bytes": 153758
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-taco-atun-acevichado-wakame.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-taco-atun-acevichado-wakame.webp",
+          "tipo": "miniatura",
+          "sha256": "d4ebac4ae81d1cc5ad59e2db192fc07db931beca59305af65924fb03c987aa44",
+          "bytes": 42524
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tacos-crujientes-de-atun.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-taco-gobernador.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-taco-gobernador.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-taco-gobernador.jpg",
+          "tipo": "original",
+          "sha256": "1239440388cfabb7cf41c34b2c3c8d0a29eaa7296fa014839bb1f1063ebed455",
+          "bytes": 160807
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-taco-gobernador.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-taco-gobernador.webp",
+          "tipo": "webp",
+          "sha256": "eb434094fd6d6aaf495fc455e63d5f9d47cf07664041396ad42d66fa5ea0c5b8",
+          "bytes": 66894
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-taco-gobernador.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-taco-gobernador.webp",
+          "tipo": "miniatura",
+          "sha256": "08e5819ff6e1ab1afc9088244c235a5ea537f221662a6fe076008612dd31ea6c",
+          "bytes": 21552
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/camposanto-tacos-gobernador.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-tacos-cochinita-pibil.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-tacos-cochinita-pibil.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-tacos-cochinita-pibil.jpg",
+          "tipo": "original",
+          "sha256": "84be77fca3f16ba2e47d53cb03dd4173a397bdbaf6fd5b003c7e7d36506d29eb",
+          "bytes": 150545
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-tacos-cochinita-pibil.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-tacos-cochinita-pibil.webp",
+          "tipo": "webp",
+          "sha256": "6deb97b1772c8b820252488762e951a99d94f88daee1392a60b7e4d16d21584a",
+          "bytes": 58090
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-tacos-cochinita-pibil.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-tacos-cochinita-pibil.webp",
+          "tipo": "miniatura",
+          "sha256": "f5e719a5d315c257308a679536732a7ddfc7c7cc11a9bbc340afb77a0283a84b",
+          "bytes": 18864
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/camposanto-tacos-de-cochinita-pibil.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-tarta-queso-tamarindo.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-tarta-queso-tamarindo.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-tarta-queso-tamarindo.jpg",
+          "tipo": "original",
+          "sha256": "1ad233b372075483a585b57af435ddd77496d2bafadea1f690306c054625d79d",
+          "bytes": 133478
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-tarta-queso-tamarindo.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-tarta-queso-tamarindo.webp",
+          "tipo": "webp",
+          "sha256": "c7befa82d08202cf2b2a337b1921e8df47282f609fe174aae5a30ad71ad15cea",
+          "bytes": 50948
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-tarta-queso-tamarindo.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-tarta-queso-tamarindo.webp",
+          "tipo": "miniatura",
+          "sha256": "0d5d8c44d3a8a9b2eb4295c801e2291f2ea2a0f79df3ea82fc6f7041439615fa",
+          "bytes": 16184
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tarta-de-queso.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/camposanto-torrija-croissant-caramelo-salado.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/camposanto-torrija-croissant-caramelo-salado.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-torrija-croissant-caramelo-salado.jpg",
+          "tipo": "original",
+          "sha256": "da5b6c3031311b61907688e6782048274c0b4183e3704744411eb704f8cd81df",
+          "bytes": 349460
+        },
+        {
+          "ruta_original": "img/camposanto/camposanto-torrija-croissant-caramelo-salado.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/camposanto-torrija-croissant-caramelo-salado.webp",
+          "tipo": "webp",
+          "sha256": "b292f352c27f885a53fd7ee72a6b5780fc83445373965cd7056256deb10f4612",
+          "bytes": 192432
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/camposanto-torrija-croissant-caramelo-salado.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/camposanto-torrija-croissant-caramelo-salado.webp",
+          "tipo": "miniatura",
+          "sha256": "a442805c0990a085417bba22af7a9e533e675e646259c23583f9fb103b90aa34",
+          "bytes": 50284
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/torrija-de-croissant.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/quesabirria-churrasco-de-res-gallega.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/quesabirria-churrasco-de-res-gallega.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/quesabirria-churrasco-de-res-gallega.jpg",
+          "tipo": "original",
+          "sha256": "8e96075aa662d46d0b89d428e066332ed0d3c2cdabcbc738e7dae9261a88f345",
+          "bytes": 154741
+        },
+        {
+          "ruta_original": "img/camposanto/quesabirria-churrasco-de-res-gallega.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/quesabirria-churrasco-de-res-gallega.webp",
+          "tipo": "webp",
+          "sha256": "0abe091d4fcd969a2fd832669c3d5b8757714e305d67dccfbd5862f5347246d9",
+          "bytes": 61918
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/quesabirria-churrasco-de-res-gallega.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/quesabirria-churrasco-de-res-gallega.webp",
+          "tipo": "miniatura",
+          "sha256": "b27dcbdfd07abe9ad6588d969ac0a07b1b1c888940270b216d53cb7c4949f083",
+          "bytes": 21234
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/quesabirrias-de-churrasco-de-res-gallega.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/quesabirrias-bistec-al-chipotle.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/quesabirrias-bistec-al-chipotle.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/quesabirrias-bistec-al-chipotle.jpg",
+          "tipo": "original",
+          "sha256": "af8f00015ad13adfe204f61a82f2f92f33489c7eca13193b1ff9b88dc4438927",
+          "bytes": 172370
+        },
+        {
+          "ruta_original": "img/camposanto/quesabirrias-bistec-al-chipotle.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/quesabirrias-bistec-al-chipotle.webp",
+          "tipo": "webp",
+          "sha256": "83e90a1447990d469f682cfc0cbcd3f299ca093634cf1d6dafcab7f57e3d7876",
+          "bytes": 71530
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/quesabirrias-bistec-al-chipotle.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/quesabirrias-bistec-al-chipotle.webp",
+          "tipo": "miniatura",
+          "sha256": "0413f0fd79686fa60c1378e4aeb7687d5727c5811aa0a0cf5d5f43ba7908f754",
+          "bytes": 24528
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/quesabirrias-de-bistec-al-chipotle.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/quesabirrias-churrasco-de-res-gallega.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/quesabirrias-churrasco-de-res-gallega.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/quesabirrias-churrasco-de-res-gallega.jpg",
+          "tipo": "original",
+          "sha256": "fd1e9009d4eefa942ae8541d53c44d8e181383a3e34ce02dd4f720652cec4118",
+          "bytes": 290846
+        },
+        {
+          "ruta_original": "img/camposanto/quesabirrias-churrasco-de-res-gallega.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/quesabirrias-churrasco-de-res-gallega.webp",
+          "tipo": "webp",
+          "sha256": "781653fed0b6c276b25cb5eb99bbc930c2654d2424f34f9d8dc75b79bc4f611f",
+          "bytes": 81878
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/quesabirrias-churrasco-de-res-gallega.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/quesabirrias-churrasco-de-res-gallega.webp",
+          "tipo": "miniatura",
+          "sha256": "11531ab52dc0962c614f70f76b2f58b369439714c48f00b11bf33e4bff1d1a6b",
+          "bytes": 36096
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tacos-de-lomo-de-vaca-rustido.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/quesabirrias-de-churrasco-de-res.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/quesabirrias-de-churrasco-de-res.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/quesabirrias-de-churrasco-de-res.jpg",
+          "tipo": "original",
+          "sha256": "fd1e9009d4eefa942ae8541d53c44d8e181383a3e34ce02dd4f720652cec4118",
+          "bytes": 290846
+        },
+        {
+          "ruta_original": "img/camposanto/quesabirrias-de-churrasco-de-res.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/quesabirrias-de-churrasco-de-res.webp",
+          "tipo": "webp",
+          "sha256": "781653fed0b6c276b25cb5eb99bbc930c2654d2424f34f9d8dc75b79bc4f611f",
+          "bytes": 81878
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/quesabirrias-de-churrasco-de-res.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/quesabirrias-de-churrasco-de-res.webp",
+          "tipo": "miniatura",
+          "sha256": "11531ab52dc0962c614f70f76b2f58b369439714c48f00b11bf33e4bff1d1a6b",
+          "bytes": 36096
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tacos-de-lomo-de-vaca-rustido.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/taco-de-carrillera.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/taco-de-carrillera.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/taco-de-carrillera.jpg",
+          "tipo": "original",
+          "sha256": "b3a2a65637a5be928d1d47813824f2d610a42b75297d6d663d5512af6e139964",
+          "bytes": 83832
+        },
+        {
+          "ruta_original": "img/camposanto/taco-de-carrillera.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/taco-de-carrillera.webp",
+          "tipo": "webp",
+          "sha256": "71086fa89f01cdbc26d858139250db5a77c80d997fa89b4a26682b68ffb594a8",
+          "bytes": 19754
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/taco-de-carrillera.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/taco-de-carrillera.webp",
+          "tipo": "miniatura",
+          "sha256": "56aee1e9628114a9e60978a16fd68b66b48afb11bf556b94163bae3a5d551cfe",
+          "bytes": 15224
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/tacos-de-carrillera.jpg",
+        "img/camposanto/tacos-de-rabo-de-toro.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/camposanto/tacos-de-bistec-al-chipotle.jpg",
+      "carpeta": "camposanto",
+      "archivos": [
+        {
+          "ruta_original": "img/camposanto/tacos-de-bistec-al-chipotle.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/tacos-de-bistec-al-chipotle.jpg",
+          "tipo": "original",
+          "sha256": "af8f00015ad13adfe204f61a82f2f92f33489c7eca13193b1ff9b88dc4438927",
+          "bytes": 172370
+        },
+        {
+          "ruta_original": "img/camposanto/tacos-de-bistec-al-chipotle.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/camposanto/tacos-de-bistec-al-chipotle.webp",
+          "tipo": "webp",
+          "sha256": "83e90a1447990d469f682cfc0cbcd3f299ca093634cf1d6dafcab7f57e3d7876",
+          "bytes": 71530
+        },
+        {
+          "ruta_original": "img/thumbs/camposanto/tacos-de-bistec-al-chipotle.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/camposanto/tacos-de-bistec-al-chipotle.webp",
+          "tipo": "miniatura",
+          "sha256": "0413f0fd79686fa60c1378e4aeb7687d5727c5811aa0a0cf5d5f43ba7908f754",
+          "bytes": 24528
+        }
+      ],
+      "copia_identica_de": [
+        "img/camposanto/quesabirrias-de-bistec-al-chipotle.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada.jpg",
+      "carpeta": "volumen-12-empanadas-y-elaboraciones-saladas",
+      "archivos": [
+        {
+          "ruta_original": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/volumen-12-empanadas-y-elaboraciones-saladas/empanada.jpg",
+          "tipo": "original",
+          "sha256": "e877d414e12557f26f0e4c44710d48dd7e8749abffaabeb3c3da1b326d8c988b",
+          "bytes": 232505
+        },
+        {
+          "ruta_original": "img/thumbs/volumen-12-empanadas-y-elaboraciones-saladas/empanada.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/volumen-12-empanadas-y-elaboraciones-saladas/empanada.webp",
+          "tipo": "miniatura",
+          "sha256": "75fcabcbc35524f70cef8d33ec5b72b5df9adc393d48d6d9b6464858972b5a5c",
+          "bytes": 39654
+        },
+        {
+          "ruta_original": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/volumen-12-empanadas-y-elaboraciones-saladas/empanada.webp",
+          "tipo": "webp",
+          "sha256": "c2a4d6c5e660decfe9d932d9e43abcddce6836e609edfcad94e1b1376ff2be31",
+          "bytes": 146280
+        }
+      ],
+      "copia_identica_de": [],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas.jpg",
+      "carpeta": "volumen-12-empanadas-y-elaboraciones-saladas",
+      "archivos": [
+        {
+          "ruta_original": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas.jpg",
+          "tipo": "original",
+          "sha256": "9e4f6a01b1d9ed99d7ebd88d407c65da6e696624f0c147b9f078da2f24defc7c",
+          "bytes": 131643
+        },
+        {
+          "ruta_original": "img/thumbs/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas.webp",
+          "tipo": "miniatura",
+          "sha256": "3aabd7be9750ba320ff845adc3e772a9ae5a56a2b3a58aa1d7862090aa29fc6a",
+          "bytes": 27382
+        },
+        {
+          "ruta_original": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas.webp",
+          "tipo": "webp",
+          "sha256": "8ba393c1062a26a73d3e5d9c97854c5278a562b46e54a4a16c83873c74102fc7",
+          "bytes": 77130
+        }
+      ],
+      "copia_identica_de": [
+        "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas-de-atun.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/volumen-14-postres-y-reposteria/bizcocho-de-sifon.jpg",
+      "carpeta": "volumen-14-postres-y-reposteria",
+      "archivos": [
+        {
+          "ruta_original": "img/volumen-14-postres-y-reposteria/bizcocho-de-sifon.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/volumen-14-postres-y-reposteria/bizcocho-de-sifon.jpg",
+          "tipo": "original",
+          "sha256": "603ae545a55608b5712500cb5543a016095e774f96fde0ab6647a6f49da52eef",
+          "bytes": 45911
+        },
+        {
+          "ruta_original": "img/thumbs/volumen-14-postres-y-reposteria/bizcocho-de-sifon.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/volumen-14-postres-y-reposteria/bizcocho-de-sifon.webp",
+          "tipo": "miniatura",
+          "sha256": "f61bf1f0ccbf78ea551a2cfb8c01af977b900244240e55bad998a9b6dff7973b",
+          "bytes": 7978
+        },
+        {
+          "ruta_original": "img/volumen-14-postres-y-reposteria/bizcocho-de-sifon.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/volumen-14-postres-y-reposteria/bizcocho-de-sifon.webp",
+          "tipo": "webp",
+          "sha256": "103a1085b0d5fa458a4ce85da482b36dc4c4a70a498e21ff05bd27c1424e15df",
+          "bytes": 23188
+        }
+      ],
+      "copia_identica_de": [],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    },
+    {
+      "foto": "img/volumen-14-postres-y-reposteria/pancakes-con-sifon.jpg",
+      "carpeta": "volumen-14-postres-y-reposteria",
+      "archivos": [
+        {
+          "ruta_original": "img/volumen-14-postres-y-reposteria/pancakes-con-sifon.jpg",
+          "ruta_archivo": "img/_archivo_sin_referencia/volumen-14-postres-y-reposteria/pancakes-con-sifon.jpg",
+          "tipo": "original",
+          "sha256": "746c4416395e28f78674716f601d8ac1432083a7dfeb33b9c4a015e8e7d51271",
+          "bytes": 117545
+        },
+        {
+          "ruta_original": "img/thumbs/volumen-14-postres-y-reposteria/pancakes-con-sifon.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/thumbs/volumen-14-postres-y-reposteria/pancakes-con-sifon.webp",
+          "tipo": "miniatura",
+          "sha256": "6b61a6742929496204fafbcaad073c8142cb02b851bc02d38aeabf7c58eb4339",
+          "bytes": 20244
+        },
+        {
+          "ruta_original": "img/volumen-14-postres-y-reposteria/pancakes-con-sifon.webp",
+          "ruta_archivo": "img/_archivo_sin_referencia/volumen-14-postres-y-reposteria/pancakes-con-sifon.webp",
+          "tipo": "webp",
+          "sha256": "3afdc5d9d05406f8f22e7c66fa4951265345e0cda1596015dce89794bfca8806",
+          "bytes": 75890
+        }
+      ],
+      "copia_identica_de": [
+        "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/pancakes-con-sifon.jpg"
+      ],
+      "tiene_webp": true,
+      "tiene_miniatura": true
+    }
+  ],
+  "restauradas": []
+}

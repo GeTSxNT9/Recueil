@@ -1245,9 +1245,10 @@ function editarReceta(r) {
         const l = ['Publicado en GitHub. Receta renombrada:'];
         if (cambioId) l.push('· Identificador: ' + original.id + ' → ' + publicado.id);
         if (publicado.a) l.push('· Foto: ' + nombreArchivo(publicado.de) + ' → ' + nombreArchivo(publicado.a));
+        if (publicado.trasladados && publicado.trasladados.length) l.push('· Archivos trasladados en el mismo commit: ' + publicado.trasladados.length + ' (original, WebP y miniatura).');
         const motivosFoto = { 'ausente': 'La foto todavía no está subida a GitHub: solo se ha cambiado su ruta. Cuando la subas, guárdala como ' + (publicado.a || '') + '.',
           'ocupada': 'No se ha cambiado la ruta de la foto porque ya existe otro archivo con el nombre nuevo.', 'compartida': 'La foto no se ha renombrado porque la usan otras recetas.',
-          'distinta': 'La foto no se ha renombrado porque en GitHub esta receta usa otra foto distinta a la de este dispositivo.' };
+          'distinta': 'La foto no se ha renombrado porque en GitHub esta receta usa otra foto distinta a la de este dispositivo.', 'archivada': 'La foto está en el archivo sin referencia y no se ha renombrado.' };
         if (motivosFoto[publicado.motivoFoto]) l.push(motivosFoto[publicado.motivoFoto]);
         l.push('GitHub Pages puede tardar uno o dos minutos en mostrarlo a todos.' + (cambioId ? ' Los enlaces antiguos a esta receta (#' + original.id + ') dejarán de funcionar.' : ''));
         avisos.unshift(l.join('\n'), ...(publicado.advertencias || []));
@@ -1982,7 +1983,7 @@ function reemplazarClave(coleccion, viejo, nuevo, transformar) {
 // no se modifica nada de la memoria de la sesión (y la transacción de IndexedDB es atómica).
 async function aplicarRenombrado(original, nuevo, res) {
   const viejo = String(original.id), nid = String(res.id);
-  const cambiarRuta = x => (res.de && res.a && x === res.de ? res.a : x);
+  const cambiarRuta = x => (res.rutas && typeof x === 'string' && Object.prototype.hasOwnProperty.call(res.rutas, x) ? res.rutas[x] : (res.de && res.a && x === res.de ? res.a : x));
   nuevo.id = nid;
   if (typeof nuevo.imagen === 'string') nuevo.imagen = cambiarRuta(nuevo.imagen);
   if (Array.isArray(nuevo.imagenes)) nuevo.imagenes = nuevo.imagenes.map(cambiarRuta);

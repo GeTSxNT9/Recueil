@@ -2,6 +2,7 @@
 """Valida la integridad estructural del catálogo Recueil sin modificar datos."""
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -9,6 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_EXTS = {'.jpg', '.jpeg', '.png'}
+# Fotografías sin receta que se conservan aparte (ver scripts/archive_unreferenced_images.py). No son fotografías activas.
+ARCHIVE_NAME = '_archivo_sin_referencia'
+ARCHIVE_DIR = f'img/{ARCHIVE_NAME}'
 ID_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 
 
@@ -27,6 +31,51 @@ def normalized_image(value):
     if p.is_absolute() or '..' in p.parts or '\\' in value or not value.startswith('img/'):
         return None
     return p.as_posix()
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open('rb') as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def audit_archive(root: Path, referenced: set, errors: list, warnings: list) -> dict:
+    """Comprueba que el archivo de fotografías sin referencia está íntegro: cada archivo del manifiesto existe y no ha cambiado."""
+    folder = root / 'img' / ARCHIVE_NAME
+    info = {'fotos': 0, 'archivos': 0}
+    if not folder.exists():
+        return info
+    manifest_path = folder / 'manifest.json'
+    if not manifest_path.exists():
+        errors.append(f'{ARCHIVE_DIR}/ existe pero falta manifest.json: no se puede comprobar que se conserven todas las fotografías')
+        return info
+    try:
+        manifest = load_json(manifest_path)
+    except ValueError as exc:
+        errors.append(str(exc)); return info
+    listed = set()
+    for group in manifest.get('fotos', []):
+        info['fotos'] += 1
+        kinds = {e.get('tipo') for e in group.get('archivos', [])}
+        if 'original' not in kinds: errors.append(f"Archivo: {group.get('foto')} no tiene original en el manifiesto")
+        for entry in group.get('archivos', []):
+            info['archivos'] += 1
+            dest, origin = entry.get('ruta_archivo', ''), entry.get('ruta_original', '')
+            listed.add(dest)
+            path = root / dest
+            if not dest.startswith(ARCHIVE_DIR + '/'):
+                errors.append(f'Archivo: ruta fuera del archivo en el manifiesto: {dest}'); continue
+            if not path.is_file(): errors.append(f'Archivo: falta {dest} (antes {origin})'); continue
+            if sha256_file(path) != entry.get('sha256'): errors.append(f'Archivo: {dest} ha cambiado respecto al manifiesto')
+            if origin in referenced: errors.append(f'Archivo: {origin} está archivada pero una receta la referencia')
+    if manifest.get('total_archivos') != info['archivos']:
+        errors.append(f"Archivo: el manifiesto declara {manifest.get('total_archivos')} archivos y lista {info['archivos']}")
+    for p in folder.rglob('*'):
+        if p.is_file() and p.name not in ('manifest.json', 'INFORME.md') and p.relative_to(root).as_posix() not in listed:
+            warnings.append(f'Archivo: {p.relative_to(root).as_posix()} no figura en el manifiesto')
+    return info
 
 
 def audit(root: Path = ROOT):
@@ -58,6 +107,13 @@ def audit(root: Path = ROOT):
         if '_old' in recipe: errors.append(f'{label} ({rid}): campo heredado _old presente')
         for field in ('titulo', 'categoria'):
             if not isinstance(recipe.get(field), str) or not recipe[field].strip(): errors.append(f'{label} ({rid}): {field} debe ser texto no vacío')
+        descripcion = recipe.get('descripcion')
+        if not isinstance(descripcion, str) or not descripcion.strip():
+            errors.append(f'{label} ({rid}): descripcion debe ser texto no vacío')
+        elif not 90 <= len(descripcion.strip()) <= 105:
+            errors.append(f'{label} ({rid}): descripcion debe tener entre 90 y 105 caracteres (tiene {len(descripcion.strip())})')
+        elif descripcion.strip()[-1] not in '.!?':
+            errors.append(f'{label} ({rid}): descripcion debe terminar con puntuación')
         vol = recipe.get('volumen')
         if not isinstance(vol, int) or isinstance(vol, bool) or vol not in volume_ids: errors.append(f'{label} ({rid}): volumen inexistente o inválido: {vol!r}')
         ingredients = recipe.get('ingredientes')
@@ -87,6 +143,8 @@ def audit(root: Path = ROOT):
             if not normalized:
                 warnings.append(f'Referencia de imagen externa/no normalizable conservada ({rid}): {raw!r}')
                 continue
+            if normalized.startswith(ARCHIVE_DIR + '/'):
+                errors.append(f'{rid}: referencia una fotografía del archivo sin referencia ({normalized}); devuélvela a su sitio con scripts/archive_unreferenced_images.py --restore')
             refs_by_recipe[normalized].append(rid)
             refs_count[normalized] += 1
 
@@ -108,18 +166,24 @@ def audit(root: Path = ROOT):
             elif target == rid: errors.append(f'{rid}: ingrediente {j} enlaza con la propia receta')
 
     img = root / 'img'
-    # img/thumbs contiene las miniaturas generadas (una por foto): no cuentan como originales ni como WebP sueltos.
+    # img/thumbs contiene las miniaturas generadas (una por foto) e img/_archivo_sin_referencia las fotos retiradas del catálogo:
+    # ninguna de las dos cuenta como fotografía activa (original ni WebP suelto).
+    inactive = lambda p: p.relative_to(img).parts[0] in ('thumbs', ARCHIVE_NAME)
     in_thumbs = lambda p: p.relative_to(img).parts[0] == 'thumbs'
-    originals = {p.relative_to(root).as_posix() for p in img.rglob('*') if p.is_file() and p.suffix.lower() in IMAGE_EXTS and not in_thumbs(p)} if img.exists() else set()
-    webps = {p.relative_to(root).as_posix() for p in img.rglob('*.webp') if p.is_file() and not in_thumbs(p)} if img.exists() else set()
+    originals = {p.relative_to(root).as_posix() for p in img.rglob('*') if p.is_file() and p.suffix.lower() in IMAGE_EXTS and not inactive(p)} if img.exists() else set()
+    webps = {p.relative_to(root).as_posix() for p in img.rglob('*.webp') if p.is_file() and not inactive(p)} if img.exists() else set()
     thumbs_missing = sorted(w for w in webps if not (root / 'img' / 'thumbs' / Path(w).relative_to('img')).is_file())
     referenced = set(refs_by_recipe)
     missing = sorted(ref for ref in referenced if not (root / ref).is_file())
-    existing_unused = sorted(originals - referenced)
+    existing_unused = sorted(o for o in originals if o not in referenced and Path(o).with_suffix('').as_posix().lower() not in {Path(r).with_suffix('').as_posix().lower() for r in referenced})
     originals_without_webp = sorted(p for p in originals if (root / Path(p).with_suffix('.webp')).exists() is False)
     # Se compara por nombre sin extensión y sin distinguir mayúsculas: «foto.JPG» sí es el original de «foto.webp».
     original_stems = {Path(p).with_suffix('').as_posix().lower() for p in originals}
     webp_without_original = sorted(p for p in webps if Path(p).with_suffix('').as_posix().lower() not in original_stems)
+    # Miniaturas cuyo original ya no existe (p. ej. tras borrar una foto a mano): acumulan archivos sin uso.
+    thumbs_without_original = sorted(
+        p.relative_to(root).as_posix() for p in (img / 'thumbs').rglob('*') if p.is_file()
+        and ('img/' + Path(p.relative_to(img / 'thumbs')).with_suffix('').as_posix()).lower() not in original_stems) if (img / 'thumbs').exists() else []
     # Dos originales con el mismo nombre y distinta extensión (foto.jpg y foto.png) generarían el mismo foto.webp y uno pisaría al otro.
     stem_groups = defaultdict(list)
     for p in originals: stem_groups[Path(p).with_suffix('').as_posix().lower()].append(p)
@@ -127,12 +191,20 @@ def audit(root: Path = ROOT):
         if len(group) > 1: warnings.append(f'Originales con el mismo nombre que compartirían WebP: {", ".join(sorted(group))}')
     shared = {p: sorted(rs) for p, rs in refs_by_recipe.items() if len(rs) > 1}
     pending = [p for p in missing if Path(p).suffix.lower() in IMAGE_EXTS]
+    if existing_unused:
+        warnings.append(f'{len(existing_unused)} fotografía(s) activa(s) sin ninguna receta que las use: archívalas con scripts/archive_unreferenced_images.py --apply')
+    if webp_without_original:
+        warnings.append(f'{len(webp_without_original)} WebP sin original (derivados huérfanos): {", ".join(webp_without_original[:3])}…')
+    if thumbs_without_original:
+        warnings.append(f'{len(thumbs_without_original)} miniatura(s) sin original (derivados huérfanos): {", ".join(thumbs_without_original[:3])}…')
+    archive_info = audit_archive(root, referenced, errors, warnings)
 
     report = {
         'recetas': len(recipes), 'volumenes': len(volumes), 'ids_unicos': len(ids),
         'originales': len(originals), 'webp': len(webps), 'referencias_imagen': len(referenced),
         'pendientes_fotografia': pending, 'imagenes_existentes_sin_uso': existing_unused,
         'originales_sin_webp': originals_without_webp, 'miniaturas_faltantes': thumbs_missing, 'webp_sin_original': webp_without_original,
+        'miniaturas_sin_original': thumbs_without_original, 'archivo': archive_info,
         'referencias_compartidas': shared, 'errores': errors, 'avisos': warnings,
     }
     return report
@@ -150,7 +222,8 @@ def main():
     else:
         print(f"Recetas: {result['recetas']} | Volúmenes: {result['volumenes']} | IDs únicos: {result['ids_unicos']}")
         print(f"Originales: {result['originales']} | WebP: {result['webp']} | Fotografías pendientes: {len(result['pendientes_fotografia'])}")
-        for key, title in [('imagenes_existentes_sin_uso','Imágenes existentes sin uso'),('originales_sin_webp','Originales sin WebP'),('miniaturas_faltantes','Fotos sin miniatura'),('webp_sin_original','WebP sin original'),('referencias_compartidas','Referencias compartidas')]:
+        print(f"Archivo sin referencia: {result['archivo']['fotos']} fotografías, {result['archivo']['archivos']} archivos (originales, WebP y miniaturas)")
+        for key, title in [('imagenes_existentes_sin_uso','Imágenes existentes sin uso'),('originales_sin_webp','Originales sin WebP'),('miniaturas_faltantes','Fotos sin miniatura'),('webp_sin_original','WebP sin original'),('miniaturas_sin_original','Miniaturas sin original'),('referencias_compartidas','Referencias compartidas')]:
             print(f'{title}: {len(result[key])}')
         for error in result['errores']: print('ERROR:', error)
         for warning in result['avisos']: print('AVISO:', warning)
