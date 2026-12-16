@@ -56,6 +56,7 @@ class CatalogoReal(unittest.TestCase):
                 self.assertFalse(v and "_archivo_sin_referencia" in v)
 
 
+@unittest.skipUnless((ROOT / "img/_archivo_sin_referencia/manifest.json").exists(), "el archivo de fotos sin referencia no está en este repositorio (opcional)")
 class ArchivoSinReferencia(unittest.TestCase):
     ARCH = ROOT / "img/_archivo_sin_referencia"
 

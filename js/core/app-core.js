@@ -360,7 +360,7 @@ function ordenadas(l) {
 const esVolumenRestaurantes = r => /^0(?:0)?(?:\.|$)/.test(String(r.volumen ?? ''));
 const tarjeta = r => {
   const restaurante = esVolumenRestaurantes(r);
-  return `<a class="tarjeta" href="#${esc(r.id)}">${marco(r)}<div class="tc-texto">${selloFicha(r)}<h2>${esc(r.titulo)}</h2>${!restaurante && r.tipo ? `<p class="meta">${esc(r.tipo)}</p>` : ''}</div></a>`;
+  return `<a class="tarjeta" href="#${esc(r.id)}">${marco(r)}<div class="tc-texto">${selloFicha(r) || '<span class="sello sello-vacio" aria-hidden="true">&nbsp;</span>'}<h2>${esc(r.titulo)}</h2>${!restaurante && r.tipo ? `<p class="meta">${esc(r.tipo)}</p>` : ''}</div></a>`;
 };
 const fila = r => {
   const restaurante = esVolumenRestaurantes(r);
@@ -1330,7 +1330,7 @@ async function anadirCompra(r) {
 async function mostrarCompra(){
   const items=(await dbAll('compra')).sort((a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0));
   const overlay=document.createElement('div');overlay.className='panel compra-overlay';overlay.style.zIndex='40';
-  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros compra-dialog" role="dialog" aria-modal="true" aria-label="Lista de la compra"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Lista de la compra</h3><i></i></div><p class="compra-intro">Los ingredientes están organizados por receta. Si un producto pertenece a varias recetas, aparecerá en cada grupo correspondiente.</p><div id="compra-items"></div><section class="compra-nuevo"><h4>Añadir producto manual</h4><div class="compra-nuevo-grid"><label>Producto<input id="compra-nuevo" placeholder="Producto" maxlength="180"></label><label>Cantidad<input id="compra-cantidad" inputmode="decimal" placeholder="Opcional"></label><label>Unidad<input id="compra-unidad" placeholder="g, ml, ud…"></label></div><button id="compra-add" class="boton">Añadir producto</button></section><div class="compra-herramientas"><button id="compra-copiar" class="texto">Copiar</button><button id="compra-compartir" class="texto">Compartir</button><button id="compra-imprimir" class="texto">Imprimir</button></div></div><div class="pie-filtros"><button id="compra-cerrar" class="texto">Cerrar</button><button id="compra-limpiar" class="texto">Vaciar lista</button></div></section>`;
+  overlay.innerHTML=`<div class="velo"></div><section class="hoja-filtros compra-dialog" role="dialog" aria-modal="true" aria-label="Lista de la compra"><div class="cuerpo-filtros"><div class="sec"><i></i><h3>Lista de la compra</h3><i></i></div><p class="compra-intro">Los ingredientes están organizados por receta. Si un producto pertenece a varias recetas, aparecerá en cada grupo correspondiente.</p><div id="compra-items"></div><details class="compra-nuevo"><summary>Añadir producto manual</summary><div class="compra-nuevo-grid"><label>Producto<input id="compra-nuevo" placeholder="Producto" maxlength="180"></label><label>Cantidad<input id="compra-cantidad" inputmode="decimal" placeholder="Opcional"></label><label>Unidad<input id="compra-unidad" placeholder="g, ml, ud…"></label></div><button id="compra-add" class="boton">Añadir producto</button></details><div class="compra-herramientas"><button id="compra-copiar" class="texto">Copiar</button><button id="compra-compartir" class="texto">Compartir</button><button id="compra-imprimir" class="texto">Imprimir</button></div></div><div class="pie-filtros"><button id="compra-cerrar" class="texto">Cerrar</button><button id="compra-limpiar" class="texto">Vaciar lista</button></div></section>`;
   document.body.append(overlay);document.body.classList.add('compra-abierta');
   const cont=overlay.querySelector('#compra-items');
   const render=()=>{
@@ -1950,8 +1950,8 @@ function abrirAjustes() {
     <div class="aj-lista">
       <button id="aj-datos" class="aj-fila" type="button"><span>Datos y sincronización</span><i aria-hidden="true">›</i></button>
       <button id="aj-github" class="aj-fila" type="button"><span>Sincronización con GitHub <span id="aj-gh-chip" class="gh-chip"></span></span><i aria-hidden="true">›</i></button>
-      <button id="aj-exportar" class="aj-fila" type="button"><span>Exportar</span></button>
-      <button id="aj-importar" class="aj-fila" type="button"><span>Importar copia</span></button>
+      <button id="aj-exportar" class="aj-fila" type="button"><span>Exportar</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></i></button>
+      <button id="aj-importar" class="aj-fila" type="button"><span>Importar copia</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14"/></svg></i></button>
       <button id="aj-tema" class="aj-fila" type="button"><span>Apariencia</span><span id="aj-tema-txt" class="aj-valor"></span></button>
     </div>
     <div class="datos-acciones"><button id="aj-cerrar" class="texto" type="button">Cerrar</button></div></div>`);

@@ -219,3 +219,42 @@ button svg[fill="none"]{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:ro
 .galeria-punto[aria-current="true"]{color:var(--texto);font-weight:600}
 .galeria-punto span:empty{display:none}
 @media print{.galeria-pista{display:block;overflow:visible}.galeria-slide:not(:first-child),.galeria-cont,.galeria-flecha,.galeria-puntos{display:none}}
+
+
+/* ===== Ajustes de usabilidad ===== */
+/* Zonas táctiles de al menos 44 px (el aspecto apenas cambia) */
+.btn-circ{width:2.75rem;height:2.75rem}
+.pildora-editar{min-height:2.75rem}
+.escalador .esc-ctrl button{position:relative}
+.escalador .esc-ctrl button::after{content:"";position:absolute;inset:-4px}   /* zona táctil de 44 px sin ensanchar la fila */
+.vista button{min-height:2.75rem}
+.boton,.peligro,.texto{min-height:2.75rem}
+.compra-fila-acciones button{width:2.75rem;height:2.75rem}
+.compra-nuevo-grid input{min-height:2.75rem}
+/* «Originales» ya activo: se ve como estado, no como botón apagado */
+.escalador .esc-orig:disabled{opacity:1;color:var(--suave);background:var(--superficie-2)}
+/* Textos mínimos de 12 px */
+.tabbar button{font-size:.75rem}
+.sello{font-size:.75rem}
+.sello-vacio{visibility:hidden}
+/* Compra: formulario manual plegable y herramientas como botones */
+.compra-nuevo{padding:0;border:0}
+.compra-nuevo>summary{display:flex;align-items:center;min-height:2.75rem;padding:0 1rem;cursor:pointer;font-size:.8rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;list-style:none}
+.compra-nuevo>summary::-webkit-details-marker{display:none}
+.compra-nuevo>summary::before{content:"+";margin-right:.6rem;font-size:1.2rem;line-height:1}
+.compra-nuevo[open]>summary::before{content:"\2212"}
+.compra-nuevo[open]{padding-bottom:1rem}
+.compra-nuevo[open]>*:not(summary){margin-left:1rem;margin-right:1rem}
+.compra-herramientas{gap:.5rem}
+.compra-herramientas button{min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--linea);border-radius:12px;font-size:.88rem}
+/* Ajustes: iconos de Exportar / Importar alineados con los chevrons */
+.aj-fila i svg{display:block}
+/* Pantallas interiores: cabecera más compacta (se mantiene el buscador) */
+main:has(#nav:not([hidden])) .intro{padding-top:.5rem;padding-bottom:.25rem}
+main:has(#nav:not([hidden])) .intro h1{transform:scale(.72);transform-origin:center top;margin-bottom:-.9rem}
+main:has(#nav:not([hidden])) #abrir-ingredientes{display:none}
+/* Compra: casillas y campos de cada producto más fáciles de tocar */
+.compra-fila-check input{width:1.6rem;height:1.6rem;margin:0}
+.compra-fila{grid-template-columns:1.6rem minmax(0,1fr) auto}
+.compra-fila input.compra-editar-nombre,.compra-cantidades input{min-height:2.75rem}
+@media(max-width:560px){.compra-fila{grid-template-columns:1.6rem minmax(0,1fr)}}
