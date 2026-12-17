@@ -791,7 +791,7 @@ function abrir(r) {
       <div id="ings"></div>
       ${sec('Elaboración')}
       ${pasosHTML(r.pasos)}
-      ${r.notas ? sec('Notas') + `<div class="notas"><p>${esc(Array.isArray(r.notas)?r.notas.join('\n'):r.notas)}</p></div>` : ''}
+      ${r.notas ? sec('Consejos') + `<div class="notas"><p>${esc(Array.isArray(r.notas)?r.notas.join('\n'):r.notas)}</p></div>` : ''}
       <section class="notas-personales" aria-label="Notas personales">${sec('Mis notas')}<textarea id="nota-personal" rows="4" maxlength="10000" placeholder="Tus observaciones privadas sobre esta receta…"></textarea><div class="nota-acciones"><button id="nota-guardar" class="boton solido" type="button">Guardar nota</button><button id="nota-borrar" class="texto peligro-txt" type="button">Eliminar nota</button></div><p id="nota-estado" class="nota-estado" aria-live="polite"></p></section>
       <div class="zona-borrar"><button id="eliminar" class="peligro" type="button">Eliminar receta</button></div>
     </div>`;
@@ -1043,7 +1043,7 @@ function editarReceta(r) {
         </section>
         <section class="editor-section"><div class="editor-section-head"><h3>Ingredientes</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-ingredient>+ Añadir ingrediente</button><button type="button" class="editor-add" data-add-ingredient-group>+ Añadir grupo</button></div></div><p class="editor-help">Se conservan los campos adicionales de cada ingrediente, aunque no estén representados aquí.</p><div id="editor-ingredients"></div></section>
         <section class="editor-section"><div class="editor-section-head"><h3>Elaboración</h3><div class="editor-actions"><button type="button" class="editor-add" data-add-step>+ Añadir paso</button><button type="button" class="editor-add" data-add-group>+ Añadir grupo</button></div></div><div id="editor-steps"></div></section>
-        <section class="editor-section"><h3>Notas y consejos</h3><label class="editor-field editor-wide"><textarea name="notas" rows="4" placeholder="Consejos, conservación, presentación…"></textarea></label></section>
+        <section class="editor-section"><h3>Consejos</h3><label class="editor-field editor-wide"><textarea name="notas" rows="4" placeholder="Trucos, conservación, presentación…"></textarea></label></section>
         <footer class="editor-footer"><span>Al cambiar el título, GitHub también renombra el identificador y la foto.</span><div><button type="button" class="editor-cancel" data-editor-close>Cancelar</button><button type="submit" class="editor-save">Guardar cambios</button></div></footer>
       </form>
     </section>`;
