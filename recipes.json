@@ -54,7 +54,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/escalivada.jpg",
-    "notas": "Sirve la escalivada a temperatura ambiente con un buen chorro de aceite de oliva virgen extra; está aún mejor al día siguiente. El tiempo de asado depende del tamaño de las verduras: están listas cuando la piel se ennegrece y la carne cede al pincharla",
+    "notas": "Asa las verduras enteras hasta que la piel se ennegrezca y la carne ceda al pincharla; el tiempo varía con el tamaño. Déjalas templar tapadas para pelarlas con facilidad y sírvelas con aceite de oliva virgen extra.",
     "descripcion": "Verduras asadas —berenjena, pimiento rojo y cebolla— hasta quedar tiernas y ligeramente ahumadas."
   },
   {
@@ -111,7 +111,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/fritada-aragonesa.jpg",
-    "notas": "Fríe cada verdura por separado y escúrrela sobre papel absorbente: así conserva su textura y la fritada no queda aceitosa",
+    "notas": "Fríe cada verdura por separado y escúrrela sobre papel absorbente: así conserva su textura y el plato no queda aceitoso.",
     "descripcion": "Plato aragonés de patata, pimiento y calabacín, fritos por separado y reunidos al final para servir."
   },
   {
@@ -174,6 +174,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/hamburguesa-de-soja-texturizada.jpg",
+    "notas": "Deja reposar la mezcla 15 minutos en la nevera antes de formar las hamburguesas: la soja absorbe la humedad y se compactan mejor en la plancha.",
     "descripcion": "Hamburguesas vegetales de soja hidratada, huevo y pan rallado; se forman y se doran a la plancha."
   },
   {
@@ -234,6 +235,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/judias-verdes-con-kimchi.jpg",
+    "notas": "Enfría las judías en agua con hielo tras cocerlas para fijar su color y mantenerlas crujientes. Prueba antes de salar: el kimchi y la salsa de soja ya aportan bastante sal.",
     "descripcion": "Judías verdes cocidas y salteadas con kimchi, ajo tierno, miel y sésamo; un acompañamiento de sabor."
   },
   {
@@ -321,8 +323,8 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/kimchi.jpg",
     "racionesCalculadas": true,
-    "notas": "La velocidad de fermentación depende de la temperatura: en una cocina cálida puede bastar un día; en una más fresca, necesitará más. Usa utensilios limpios, mantén el kimchi refrigerado una vez iniciada la fermentación y no lo trates como una conserva estable a temperatura ambiente.",
-    "descripcion": "Col china fermentada con daikon, zanahoria, cebolleta, ajo, jengibre y gochugaru; se sala, se mezcla."
+    "notas": "La fermentación depende de la temperatura: en una cocina cálida bastan unas 24 horas y en una fresca necesitará más. Usa utensilios limpios, guárdalo en la nevera una vez fermentado y no lo trates como una conserva estable a temperatura ambiente.",
+    "descripcion": "Col china fermentada con daikon, zanahoria, cebolleta, ajo, jengibre y gochugaru, salada y reposada."
   },
   {
     "id": "menestra-de-verduras",
@@ -406,7 +408,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/menestra-de-verduras.jpg",
-    "notas": "Adapta las verduras a la temporada. Puedes añadir ajo al salteado y, si prefieres una menestra más caldosa, incorporar fondo de carne o tomate triturado. Su equivalente francés es el panaché.",
+    "notas": "Cuece cada verdura por separado, porque cada una necesita un tiempo distinto, y adapta la selección a la temporada. Si prefieres una menestra más caldosa, añade un poco de fondo o de tomate triturado.",
     "descripcion": "Menestra de verduras de temporada con guisantes y patata; cada hortaliza se cuece por separado."
   },
   {
@@ -475,6 +477,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/panache.jpg",
+    "notas": "Corta las verduras de tamaño parecido para que se cuezan a la vez. Termínalas con mantequilla y unas gotas de limón justo antes de servir.",
     "descripcion": "Guarnición de verduras variadas: zanahoria, coles de Bruselas, judías verdes y nabo, cocidos juntos."
   },
   {
@@ -509,7 +512,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/papas-arrugas-con-mojo-verde-y-mojo-picon.jpg",
-    "notas": "Agita la olla en lugar de remover, para que las patatas no se rompan. Sírvelas con mojo rojo y mojo verde (Volumen 16)",
+    "notas": "Agita la olla en lugar de remover para no romper las patatas y sécalas unos minutos al fuego hasta que la sal forme una capa blanca. Sírvelas con mojo verde y mojo picón.",
     "descripcion": "Patatas pequeñas cocidas con abundante sal hasta arrugar la piel, acompañadas de mojo verde y mojo picón."
   },
   {
@@ -598,7 +601,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-a-la-importancia.jpg",
-    "notas": "Receta tradicional de origen palentino. Muchas versiones añaden azafrán al caldo",
+    "notas": "Seca bien las rodajas antes de pasarlas por harina y huevo para que el rebozado agarre. Muchas versiones añaden unas hebras de azafrán al caldo.",
     "descripcion": "Rodajas de patata rebozadas, doradas y guisadas en un caldo aromático hasta quedar tiernas."
   },
   {
@@ -667,7 +670,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-a-la-riojana.jpg",
     "descripcion": "Guiso riojano de patata y chorizo con pimiento y cebolla, cocinado hasta que la patata quede tierna.",
-    "notas": "Si quieres espesar el guiso, retira unas patatas, machácalas hasta hacerlas puré e intégralas de nuevo en la olla."
+    "notas": "Si quieres espesar el guiso, retira unas patatas, machácalas hasta hacerlas puré e intégralas de nuevo en la olla. Reposa unas horas y gana sabor."
   },
   {
     "id": "patatas-a-lo-pobre",
@@ -723,7 +726,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-a-lo-pobre.jpg",
-    "descripcion": "Patatas y cebolla cocinadas lentamente con aceite, ajo, perejil y vinagre; quedan tiernas y ligeramente."
+    "notas": "Cocina las patatas a fuego suave, sin que lleguen a freírse, y añade el vinagre al final para que aporte frescor sin dominar el plato.",
+    "descripcion": "Patatas y cebolla cocinadas despacio en aceite con ajo y perejil, y avivadas con vinagre; quedan tiernas."
   },
   {
     "id": "patatas-hasselback-con-creme-fraiche-sazonada",
@@ -806,7 +810,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-hasselback-con-creme-fraiche-sazonada.jpg",
-    "notas": "Apoya cada patata entre dos palillos o cucharas de madera antes de cortarla: así el cuchillo no atraviesa la base. El MSG es opcional",
+    "notas": "Apoya cada patata entre dos palillos o cucharas de madera antes de laminarla: así el cuchillo no atraviesa la base. Pincela con aceite entre las láminas y ten en cuenta que el MSG es opcional.",
     "descripcion": "Patatas laminadas sin llegar a la base, asadas hasta quedar crujientes y servidas con crème fraîche."
   },
   {
@@ -868,6 +872,7 @@
     "raciones": 4,
     "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-revolconas.jpg",
     "racionesEstimadas": false,
+    "notas": "Machaca la patata aún caliente y mezcla el pimentón fuera del fuego para que no se queme y amargue. Añade los torreznos al servir para que sigan crujientes.",
     "descripcion": "Patata cocida y machacada con pimentón y aceite, servida con torreznos crujientes por encima."
   },
   {
@@ -936,7 +941,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/pisto-manchego.jpg",
     "descripcion": "Guiso manchego de tomate, pimiento y calabacín, cocinados lentamente hasta quedar melosos.",
-    "notas": "Puedes completar el pisto con un huevo cocinado a tu gusto."
+    "notas": "Cocínalo a fuego suave y con paciencia: gana sabor al reposar y está aún mejor al día siguiente. Puedes completarlo con un huevo cocinado a tu gusto."
   },
   {
     "id": "pure-de-patata",
@@ -981,6 +986,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/pure-de-patata.jpg",
+    "notas": "Escurre bien las patatas y pásalas aún calientes; añade la leche caliente y la mantequilla poco a poco. No lo batas en exceso o quedará pegajoso.",
     "descripcion": "Puré de patata cocida con leche y mantequilla, triturado hasta obtener una crema fina y homogénea."
   },
   {
@@ -1038,6 +1044,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/revuelto-de-judias-verdes-con-jamon.jpg",
+    "notas": "Retira la sartén del fuego cuando el huevo aún esté ligeramente jugoso: terminará de cuajar con el calor residual. Prueba antes de salar, porque el jamón ya aporta sal.",
     "descripcion": "Judías verdes cocidas y salteadas con jamón, huevo y un toque de nata, cuajadas suavemente en sartén."
   },
   {
@@ -1106,7 +1113,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/tartiflette-o-tartifflette.jpg",
-    "notas": "Tradicionalmente se prepara con queso reblochon. Para que la patata quede bien tierna, puedes cocerla antes con piel y hornearla a 180-200 °C durante 20-30 minutos",
+    "notas": "Para un sabor auténtico usa queso reblochon. Si quieres que la patata quede más tierna, cuécela antes con piel y hornéala a 180-200 °C durante 20-30 minutos.",
     "descripcion": "Gratinado saboyano de patata, panceta y queso Reblochon; se hornea hasta que la superficie queda dorada."
   },
   {
@@ -1167,7 +1174,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/tumbet.jpg",
-    "notas": "Algunas versiones lo terminan en el horno",
+    "notas": "Fríe las verduras a fuego medio y escúrrelas sobre papel absorbente antes de montar las capas. Algunas versiones lo terminan en el horno.",
     "descripcion": "Plato mallorquín de patata, berenjena, calabacín y pimiento fritos, montados en capas con tomate."
   },
   {
@@ -1223,7 +1230,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/alubias-estofadas-en-blanco.jpg",
     "descripcion": "Alubias blancas guisadas con zanahoria, cebolla y aromáticos; se cuecen lentamente hasta quedar tiernas.",
-    "notas": "Deja las alubias en remojo entre 8 y 12 horas. El tiempo de cocción depende de la variedad y de la antigüedad de la legumbre; comprueba que estén tiernas antes de apagar el fuego. Si quieres un caldo más espeso, tritura las hortalizas cocidas y reincorpóralas a la olla."
+    "notas": "Deja las alubias en remojo entre 8 y 12 horas; el tiempo de cocción varía con la variedad y la antigüedad, así que comprueba que estén tiernas antes de apagar. Para un caldo más espeso, tritura parte de las hortalizas y devuélvelas a la olla."
   },
   {
     "id": "cocido",
@@ -1306,6 +1313,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/cocido.jpg",
+    "notas": "Retira la espuma del caldo durante los primeros minutos y mantén un hervor suave para que quede limpio. Sirve primero la sopa con los fideos y después los garbanzos, las verduras y las carnes.",
     "descripcion": "Cocido completo de carnes, garbanzos y verduras, cocidos lentamente; se sirve en varios vuelcos."
   },
   {
@@ -1375,6 +1383,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/dhal-curri-de-lentejas-y-coco.jpg",
+    "notas": "Tuesta el curri un minuto en el aceite antes de añadir el líquido para despertar sus aromas. Acompáñalo con arroz blanco.",
     "descripcion": "Guiso especiado de lentejas con leche de coco y curry; se cocina hasta que las lentejas quedan tiernas."
   },
   {
@@ -1445,7 +1454,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/fabada-asturiana.jpg",
     "descripcion": "Guiso asturiano de fabes con chorizo, morcilla y tocino, cocinado hasta quedar tierno y mantecoso.",
-    "notas": "Para reducir la grasa del plato, cuece el compango aparte durante 10-15 minutos para que suelte parte de la grasa y añádelo después a la olla."
+    "notas": "Cocina a fuego muy suave y agita la cazuela en lugar de remover para que las fabes no se rompan. Para reducir la grasa, cuece el compango aparte 10-15 minutos y añádelo después."
   },
   {
     "id": "falafel",
@@ -1515,6 +1524,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/falafel.jpg",
+    "notas": "Deja reposar la masa 30 minutos en la nevera antes de formar las bolas: se compacta y no se deshace al freír. Fríelas en aceite bien caliente, sin amontonar.",
     "descripcion": "Bocados de garbanzo con cebolla, hierbas y especias, formados y fritos hasta quedar crujientes."
   },
   {
@@ -1595,6 +1605,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/garbanzos-al-curry.jpg",
+    "notas": "Añade la lima al final, fuera del fuego, para que conserve su frescor. Ajusta el picante con la guindilla y prueba antes de salar.",
     "descripcion": "Garbanzos cocidos en leche de coco con curry, cúrcuma, mango, lima, jengibre y un toque picante."
   },
   {
@@ -1678,6 +1689,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/garbanzos-provenzales.jpg",
+    "notas": "Gratina hasta que la superficie esté bien dorada y deja reposar 5 minutos antes de servir para que se asiente.",
     "descripcion": "Garbanzos gratinados con berenjena, tomate y tartufata, cubiertos de queso, pan y hierbas."
   },
   {
@@ -1736,6 +1748,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/hummus.jpg",
+    "notas": "Para una crema más fina, tritura los garbanzos aún tibios y añade agua fría poco a poco hasta lograr la textura deseada. Sirve con un chorro de aceite y pimentón.",
     "descripcion": "Crema de garbanzos y tahina triturados con limón, ajo y aceite de oliva; se sirve con una textura fina."
   },
   {
@@ -1844,6 +1857,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/lentejas.jpg",
+    "notas": "No necesitan remojo; mantén un hervor suave para que no se rompan y rectifica de sal al final. Están aún mejor al día siguiente.",
     "descripcion": "Guiso casero de lentejas con hortalizas; se cuecen lentamente hasta quedar tiernas y formar un caldo."
   },
   {
@@ -1915,6 +1929,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/lentejas-con-chipirones.jpg",
+    "notas": "Cocina las lentejas a fuego suave y remueve con delicadeza para que no se rompan. Sírvelas recién hechas: los chipirones se endurecen al recalentarlos.",
     "descripcion": "Guiso marinero de lentejas con chipirones y hortalizas, cocidos en un caldo con sabor a mar."
   },
   {
@@ -1993,6 +2008,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/lentejas-con-chorizo.jpg",
+    "notas": "Prueba antes de salar: el chorizo y el jamón ya aportan sal. Si el caldo queda muy líquido, machaca unas patatas contra la pared de la olla.",
     "descripcion": "Lentejas guisadas con chorizo, jamón, patata y hortalizas, cocidas a fuego suave hasta quedar tiernas."
   },
   {
@@ -2055,6 +2071,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/lentejas-lionesas.jpg",
+    "notas": "Cuécelas a fuego suave para que mantengan su forma y rectifica de sal al final. Un chorrito de vinagre de vino al servir realza su sabor.",
     "descripcion": "Lentejas al estilo lionés con zanahoria y cebolla; se cuecen lentamente y se terminan con su guarnición."
   },
   {
@@ -2162,7 +2179,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-03-arroces-y-paellas/arroz-a-la-zamorana.jpg",
-    "notas": "El arroz debe quedar con un punto gelatinoso. Puedes añadir también chorizo, salchichas, oreja y manitas",
+    "notas": "El arroz debe quedar con un punto gelatinoso, así que no lo cuezas en exceso. Puedes enriquecerlo con chorizo, salchichas, oreja y manitas. Si sobra, enfríalo rápido y consúmelo en 24 horas.",
     "descripcion": "Arroz tradicional zamorano con costilla adobada, tocino y jamón, cocinado en fondo de carne especiado."
   },
   {
@@ -2247,7 +2264,7 @@
     "imagen": "img/volumen-03-arroces-y-paellas/paella-valenciana.jpg",
     "racionesCalculadas": true,
     "descripcion": "Arroz seco valenciano de pollo, conejo, judía verde y garrofón, cocinado en paella con tomate.",
-    "notas": "La receta tradicional se prepara con agua y un sofrito de carne, judía verde, garrofón, tomate, pimentón y azafrán; la proporción de líquido y el tiempo de cocción dependen del diámetro de la paella y de la intensidad del fuego."
+    "notas": "Reparte el arroz de forma uniforme y no lo remuevas una vez añadido el caldo. Deja reposar 5 minutos antes de servir. El agua y el tiempo dependen del diámetro de la paella y de la intensidad del fuego. Si sobra, enfríala rápido y consúmela en 24 horas."
   },
   {
     "id": "risotto",
@@ -2327,7 +2344,8 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-03-arroces-y-paellas/risotto.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Arroz carnaroli cocinado con vino blanco y fondo, incorporado poco a poco hasta quedar cremoso."
+    "notas": "Añade el fondo caliente poco a poco y termina el risotto fuera del fuego con mantequilla fría y abundante parmesano: así queda cremoso. Sírvelo enseguida. Si sobra, enfríalo rápido y consúmelo en 24 horas.",
+    "descripcion": "Arroz carnaroli con vino y fondo añadido poco a poco, mantecado con parmesano y mantequilla; cremoso."
   },
   {
     "id": "risotto-de-pera-y-gorgonzola",
@@ -2394,6 +2412,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-03-arroces-y-paellas/risotto-de-pera-y-gorgonzola.jpg",
     "racionesCalculadas": true,
+    "notas": "Añade el gorgonzola fuera del fuego y mezcla hasta que se funda. Incorpora la pera al final, en dados, para que mantenga su textura, y prueba antes de salar: el queso ya aporta sal.",
     "descripcion": "Risotto cremoso de pera y queso Gorgonzola, elaborado con arroz carnaroli y fondo añadido poco a poco."
   },
   {
@@ -2466,6 +2485,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-03-arroces-y-paellas/tres-delicias.jpg",
     "racionesCalculadas": true,
+    "notas": "Cuece el arroz con antelación, enfríalo rápido y guárdalo en la nevera (úsalo en 24 horas): recién hecho se apelmaza. Saltea a fuego fuerte y por tandas para que quede suelto.",
     "descripcion": "Arroz salteado con gambas, jamón cocido, guisantes, zanahoria y huevo, terminado en wok al momento."
   },
   {
@@ -2559,7 +2579,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-04-pastas/canelones-de-panceta-asada-y-setas.jpg",
-    "descripcion": "Canelones de panceta asada y setas, cubiertos con bechamel y tomate y gratinados al horno."
+    "notas": "Deja reposar los canelones 5 minutos al sacarlos del horno para que se asiente la bechamel. Gratina al final, solo con calor superior, hasta que la superficie esté dorada.",
+    "descripcion": "Canelones de panceta asada y setas, cubiertos con bechamel, tomate y queso, y gratinados al horno."
   },
   {
     "id": "fideua-de-sepia-y-gambas",
@@ -2639,7 +2660,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-04-pastas/fideua-de-sepia-y-gambas.jpg",
-    "notas": "La cantidad de fumet puede variar ligeramente según el grosor de los fideos, el diámetro de la cazuela y la evaporación. Añádelo hirviendo y evita remover una vez repartidos los fideos.",
+    "notas": "La cantidad de fumet varía según el grosor de los fideos, el diámetro de la cazuela y la evaporación. Añádelo hirviendo y no remuevas una vez repartidos los fideos.",
     "descripcion": "Fideuá de sepia y gambas con sofrito y fumet; los fideos absorben el caldo y se tuestan al final."
   },
   {
@@ -2680,6 +2701,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-04-pastas/gnocchi.jpg",
+    "notas": "Deja que las patatas pierdan la humedad antes de hacer la masa, añade la harina justa y amasa lo mínimo para que queden ligeros. Sácalos en cuanto suban a la superficie.",
     "descripcion": "Ñoquis caseros de patata, yema y harina; se forma una masa tierna, se corta y se cuece para servir."
   },
   {
@@ -2788,8 +2810,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "imagen": "img/volumen-04-pastas/padthai.jpg",
-    "notas": "Sirve el pad thai recién hecho. La salsa tradicional suele llevar tamarindo, salsa de pescado y azúcar",
-    "descripcion": "Salteado tailandés de fideos de arroz con langostinos, huevo y brotes de soja; se termina con una salsa."
+    "notas": "Saltea a fuego fuerte y por tandas pequeñas para que los fideos no se apelmacen y sírvelo enseguida, con lima. El tamarindo, la salsa de pescado y el azúcar de palma dan su equilibrio de sabores: ajusta el punto al probar.",
+    "descripcion": "Salteado tailandés de fideos de arroz con langostinos, huevo y brotes de soja, aliñado con tamarindo."
   },
   {
     "id": "pasta-casera",
@@ -2829,7 +2851,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-04-pastas/pasta-casera.jpg",
-    "notas": "Deja reposar la masa tapada unos 30 minutos antes de estirarla: se vuelve más elástica y fácil de trabajar",
+    "notas": "Deja reposar la masa tapada unos 30 minutos antes de estirarla: se vuelve más elástica y fácil de trabajar. Cuécela en abundante agua con sal; la pasta fresca está lista en 2-3 minutos.",
     "descripcion": "Masa fresca de pasta elaborada con harina y huevo; se amasa, reposa y estira antes de cortarla y cocerla."
   },
   {
@@ -2896,6 +2918,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-04-pastas/tofu-marinado-con-tallarines.jpg",
+    "notas": "Presiona el tofu con papel de cocina y un peso durante 15 minutos antes de marinarlo: absorberá mejor el sabor y se dorará más.",
     "descripcion": "Tallarines salteados con tofu marinado y cebolleta; el tofu se dora y se mezcla con la pasta y su aliño."
   },
   {
@@ -2946,6 +2969,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-05-salsas-para-pasta/pesto.jpg",
     "racionesCalculadas": true,
+    "notas": "Tritura en pulsos cortos, o machaca en mortero, para que la albahaca no se caliente ni se oscurezca. Cubre la superficie con aceite para guardarlo en la nevera.",
     "descripcion": "Salsa genovesa de albahaca, piñones, ajo, parmesano y aceite de oliva, majados hasta emulsionar."
   },
   {
@@ -3000,6 +3024,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-05-salsas-para-pasta/salsa-arrabbiata.jpg",
     "racionesCalculadas": true,
+    "notas": "Añade la guindilla poco a poco y prueba: el picante se intensifica al cocinar. Mezcla la salsa con la pasta y un poco de agua de cocción.",
     "descripcion": "Salsa italiana de tomate con ajo y guindilla, cocinada brevemente para conservar un sabor fresco."
   },
   {
@@ -3087,6 +3112,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-05-salsas-para-pasta/salsa-bolonesa.jpg",
     "racionesCalculadas": true,
+    "notas": "Cuanto más lenta sea la cocción, más sabrosa queda: remueve de vez en cuando y añade fondo si se reduce demasiado. Se congela muy bien en porciones.",
     "descripcion": "Salsa de carne picada cocinada lentamente con verduras, vino y tomate hasta quedar concentrada y ligada."
   },
   {
@@ -3148,7 +3174,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-05-salsas-para-pasta/salsa-carbonara.jpg",
     "racionesCalculadas": true,
-    "notas": "Estas cantidades sirven para acompañar aproximadamente 400 g de pasta seca. Reserva agua de cocción para ajustar la emulsión y añade la mezcla de huevo y queso fuera del fuego para que no cuaje.",
+    "notas": "Estas cantidades sirven para unos 400 g de pasta seca. Reserva agua de cocción y añade la mezcla de huevo y queso fuera del fuego para que no cuaje.",
     "descripcion": "Salsa italiana de guanciale, huevo, pecorino y pimienta negra, emulsionada con agua de cocción."
   },
   {
@@ -3252,6 +3278,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/albondigas-en-salsa-de-almendras.jpg",
     "racionesCalculadas": true,
+    "notas": "Dora las albóndigas solo por fuera: terminarán de hacerse en la salsa, hasta que el centro alcance 70 °C, y quedarán jugosas. Si la salsa espesa demasiado, aclárala con un poco de fondo.",
     "descripcion": "Albóndigas de carne y panceta, doradas y guisadas en salsa de almendras, ajo, azafrán y vino blanco."
   },
   {
@@ -3390,7 +3417,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/albondigas-almondigas.jpg",
-    "notas": "Puedes añadir cebolla y zanahoria. Con setas y tocino curado se conoce como «a la cazadora»",
+    "notas": "Mezcla la carne sin amasarla en exceso para que las albóndigas queden tiernas y cocínalas hasta que el centro alcance 70 °C. Puedes añadir cebolla y zanahoria a la salsa; con setas y tocino curado se conocen como «a la cazadora».",
     "descripcion": "Albóndigas caseras de ternera y cerdo con miga de pan; se forman, se doran y se cocinan en su salsa."
   },
   {
@@ -3453,6 +3480,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/cachopo-asturiano.jpg",
+    "notas": "Cierra bien los bordes con palillos para que el queso no se escape y fríelo en aceite a 170-180 °C. Escúrrelo sobre papel absorbente y sírvelo enseguida.",
     "descripcion": "Filetes de ternera rellenos de jamón y queso, empanados y fritos hasta quedar dorados y fundentes."
   },
   {
@@ -3532,7 +3560,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/carbonada-flamenca.jpg",
     "descripcion": "Estofado belga de vacuno y cebolla cocinados con cerveza; la salsa queda intensa y ligeramente dulce.",
-    "notas": "La versión tradicional suele llevar pan untado con mostaza sobre la carne durante el estofado: se deshace y ayuda a espesar la salsa de cerveza."
+    "notas": "La versión tradicional unta pan con mostaza y lo coloca sobre la carne durante el estofado: se deshace y ayuda a espesar la salsa de cerveza. Está aún mejor al día siguiente."
   },
   {
     "id": "churrasco",
@@ -3648,7 +3676,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/churrasco.jpg",
     "descripcion": "Costilla de vacuno marinada con ajo y especias, asada a fuego vivo y servida con chimichurri de perejil.",
-    "notas": "Puedes acompañar el churrasco con patatas asadas y chimichurri. Para preparar una salsa criolla, añade tomate y cebolla picados al chimichurri."
+    "notas": "Deja reposar la carne unos 5 minutos antes de cortarla para que no pierda sus jugos. Acompáñala con patatas asadas y chimichurri; si le añades tomate y cebolla picados, se convierte en salsa criolla."
   },
   {
     "id": "costilla-carnosa-con-miel-y-mostaza",
@@ -3704,6 +3732,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/costilla-carnosa-con-miel-y-mostaza.jpg",
+    "notas": "Pincela el glaseado en la última parte de la cocción: la miel se quema si se hornea demasiado tiempo. Deja reposar 5 minutos antes de servir.",
     "descripcion": "Costillas de cerdo glaseadas con miel y mostaza, cocinadas lentamente hasta quedar tiernas y doradas."
   },
   {
@@ -3771,6 +3800,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/dados-de-lomo-en-salsa-de-lima-y-nata.jpg",
+    "notas": "Seca bien el lomo antes de saltearlo para que se dore en lugar de cocerse. Añade la lima y la nata a fuego suave para que la salsa no se corte.",
     "descripcion": "Dados de lomo de cerdo salteados con una salsa cremosa de nata y lima, de matiz cítrico y fresco."
   },
   {
@@ -3836,7 +3866,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/falda-de-ternera-a-baja-temperatura.jpg",
     "descripcion": "Falda de ternera cocinada a baja temperatura, muy tierna y acompañada de sus jugos y hortalizas.",
-    "notas": "Tras el enfriamiento rápido, conserva las bolsas cerradas en la nevera y consúmelas en un plazo corto; para una conservación más larga, congela. No prolongues la conservación refrigerada de una preparación casera al vacío sin un proceso de seguridad validado."
+    "notas": "Tras el enfriamiento rápido, guarda las bolsas cerradas en la nevera y consúmelas en pocos días; para más tiempo, congela. No prolongues la conservación en frío de una preparación casera al vacío sin un proceso de seguridad validado."
   },
   {
     "id": "flamenquines",
@@ -3901,7 +3931,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/flamenquines.jpg",
     "descripcion": "Filetes finos de lomo enrollados con jamón y queso, empanados y fritos hasta quedar crujientes.",
-    "notas": "Acompaña con una ensalada o con patatas fritas."
+    "notas": "Enrolla los filetes bien apretados y fríelos en aceite a 170-180 °C. Escúrrelos sobre papel absorbente y acompáñalos con ensalada o patatas fritas."
   },
   {
     "id": "goulash",
@@ -3998,6 +4028,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/goulash.jpg",
+    "notas": "Dora la carne por tandas para que se selle bien y añade el pimentón con el fuego apagado para que no se queme y amargue. Mejora al reposar de un día para otro.",
     "descripcion": "Guiso centroeuropeo de ternera con cebolla y pimentón, cocinado lentamente hasta quedar tierno."
   },
   {
@@ -4100,6 +4131,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/guiso-de-lomo-con-patatas.jpg",
+    "notas": "Dora el lomo antes de guisarlo para sellar sus jugos y añade el pimentón con el fuego apagado para que no amargue. Rectifica de sal al final: el chorizo ya aporta.",
     "descripcion": "Guiso de lomo de cerdo con patatas, chorizo y hortalizas, cocinado en fondo blanco y vino tinto."
   },
   {
@@ -4177,6 +4209,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/lomo-al-pedro-ximenez.jpg",
+    "notas": "Reduce la salsa a fuego suave hasta que cubra la cuchara; el Pedro Ximénez es dulce, así que prueba antes de añadir más. Deja reposar el lomo unos minutos antes de cortarlo.",
     "descripcion": "Filetes gruesos de lomo cocinados con cebolla y salsa reducida de Pedro Ximénez, de toque dulce."
   },
   {
@@ -4243,6 +4276,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/lomo-de-cerdo-con-melocoton-asado.jpg",
+    "notas": "Deja reposar el lomo 10 minutos tapado antes de cortarlo para que quede jugoso. Usa melocotones firmes para que no se deshagan al asar.",
     "descripcion": "Lomo de cerdo asado con melocotón y cebolla; combina la carne jugosa con el dulzor de la fruta."
   },
   {
@@ -4308,6 +4342,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/magras-con-tomate.jpg",
+    "notas": "No cocines el jamón en exceso: se endurece. Prueba antes de salar, porque el jamón ya aporta mucha sal.",
     "descripcion": "Lonchas gruesas de jamón curado cocinadas con tomate y cebolla, en una salsa sencilla y concentrada."
   },
   {
@@ -4443,7 +4478,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/manitas-de-cerdo-a-la-charcutera.jpg",
     "descripcion": "Manitas de cerdo cocidas y deshuesadas, ligadas con salsa charcutière de vino, mostaza y pepinillos.",
-    "notas": "La salsa charcutière se caracteriza por la mostaza y los pepinillos, que aportan acidez y equilibran la gelatina y la untuosidad de las manitas. Puedes ajustar la cantidad de salsa para que el cilindro quede firme y se pueda cortar limpiamente."
+    "notas": "La mostaza y los pepinillos de la salsa charcutière aportan acidez y equilibran la untuosidad de las manitas. Ajusta la cantidad de salsa para que el cilindro quede firme y se corte limpiamente."
   },
   {
     "id": "papada-de-cerdo-a-baja-temperatura",
@@ -4522,7 +4557,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/papada-de-cerdo-a-baja-temperatura.jpg",
     "descripcion": "Papada de cerdo cocinada a baja temperatura para fundir el colágeno y lograr una textura melosa.",
-    "notas": "Una vez frías, conserva las bolsas cerradas en la nevera y regenera a 70 °C durante 15 minutos antes de marcar la papada. Para una conservación más larga, congela; no prolongues el almacenamiento refrigerado sin un proceso de seguridad validado."
+    "notas": "Una vez frías, guarda las bolsas cerradas en la nevera y regenera a 70 °C durante 15 minutos antes de marcar la papada. Para más tiempo, congela; no prolongues el almacenamiento en frío sin un proceso de seguridad validado."
   },
   {
     "id": "papada-en-dos-cocciones",
@@ -4579,6 +4614,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/papada-en-dos-cocciones.jpg",
+    "notas": "Deja enfriar la papada en su propio jugo antes de la segunda cocción: se corta mejor y queda más jugosa. Sécala bien para que se dore.",
     "descripcion": "Papada de cerdo cocida lentamente y terminada con otra cocción para contrastar su interior meloso."
   },
   {
@@ -4707,6 +4743,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/parmentier-de-carrillera-de-ternera-con-pina-caramelizada.jpg",
+    "notas": "Escurre bien las patatas y trabaja el parmentier caliente para que quede sedoso. Carameliza la piña a fuego medio-alto, sin moverla, para que se dore.",
     "descripcion": "Carrillera de ternera guisada sobre parmentier de patata, con piña caramelizada como contraste."
   },
   {
@@ -4787,6 +4824,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/rancho-de-ternasco.jpg",
+    "notas": "Dora el cordero antes de guisarlo para sellar sus jugos. Sírvelo recién hecho: el arroz sigue absorbiendo caldo y el plato espesa al reposar.",
     "descripcion": "Guiso aragonés de ternasco con patata, chorizo y panceta, cocinado lentamente en un caldo sabroso."
   },
   {
@@ -4861,7 +4899,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/steak-tartar.jpg",
     "descripcion": "Carne de vacuno picada a cuchillo y aliñada en frío con mostaza, cebolleta, yema y condimentos.",
-    "notas": "Utiliza una pieza muy fresca de un proveedor fiable, mantenla refrigerada hasta el momento de picarla y prepara el tartar justo antes de servir. Evita la contaminación cruzada y no lo ofrezcas a personas especialmente vulnerables a infecciones alimentarias; el huevo crudo también implica riesgo."
+    "notas": "Usa carne muy fresca de un proveedor fiable, mantenla en frío hasta picarla y prepara el tartar justo antes de servir. Evita la contaminación cruzada y no lo ofrezcas a personas vulnerables: la carne y el huevo crudos implican riesgo."
   },
   {
     "id": "ternasco-asado",
@@ -4926,6 +4964,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/ternasco-asado.jpg",
     "racionesCalculadas": true,
+    "notas": "Riega el ternasco con sus jugos a mitad del asado y déjalo reposar 10 minutos tapado antes de trocearlo.",
     "descripcion": "Paletilla de ternasco asada lentamente con vino blanco hasta quedar tierna por dentro y dorada por fuera."
   },
   {
@@ -5008,7 +5047,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/vitello-tonnato.jpg",
-    "descripcion": "Ternera cocida, enfriada y cortada en lonchas finas, cubierta con una salsa cremosa de atún, anchoas."
+    "notas": "Corta la ternera en lonchas muy finas cuando esté bien fría y cúbrela con la salsa. Déjala reposar unas horas en la nevera para que los sabores se integren.",
+    "descripcion": "Ternera cocida, enfriada y laminada, cubierta con una salsa cremosa de atún, anchoas y alcaparras."
   },
   {
     "id": "zurrapa-con-manteca-colorada",
@@ -5090,8 +5130,8 @@
     "raciones": 4,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/zurrapa-con-manteca-colorada.jpg",
     "racionesEstimadas": false,
-    "descripcion": "Carne de cerdo cocinada lentamente y desmenuzada en manteca colorada, con vino y especias; se sirve.",
-    "notas": "Puedes comerla recién hecha, untada sobre pan tostado, o dejar que solidifique en frío. Consérvala refrigerada en un recipiente limpio y consúmela en pocos días; la manteca no convierte por sí sola la preparación casera en una conserva estable durante meses."
+    "descripcion": "Carne de cerdo cocinada despacio y desmenuzada en manteca colorada con vino y especias; se unta en pan.",
+    "notas": "Cómela recién hecha, untada en pan tostado, o deja que solidifique en frío. Guárdala en la nevera, en un recipiente limpio, y consúmela en 3 días como máximo: la manteca no la convierte en una conserva estable."
   },
   {
     "id": "blefl-sk",
@@ -5149,7 +5189,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/blefl-sk.jpg",
-    "descripcion": "Plato danés de panceta dorada con manzana y cebolla cocinadas en su grasa; el contraste entre la fruta."
+    "notas": "Cocina la panceta a fuego medio para que suelte su grasa y se dore sin quemarse, y saltea en ella la manzana y la cebolla. Sírvelo enseguida.",
+    "descripcion": "Panceta dorada con manzana y cebolla cocinadas en su grasa: plato danés de contraste dulce y salado."
   },
   {
     "id": "alitas-de-pollo-a-la-coca-cola",
@@ -5211,6 +5252,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/alitas-de-pollo-a-la-coca-cola.jpg",
     "racionesCalculadas": true,
+    "notas": "Reduce la salsa hasta que esté espesa y brillante y baña las alitas al final para que se glaseen sin quemarse.",
     "descripcion": "Alitas de pollo glaseadas con Coca-Cola y salsa de soja, cocinadas hasta quedar tiernas y brillantes."
   },
   {
@@ -5276,7 +5318,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/codorniz-a-la-naranja.jpg",
     "racionesCalculadas": true,
-    "notas": "Calcula 2 codornices por persona",
+    "notas": "Calcula 2 codornices por persona. Dóralas bien por todos los lados antes de añadir la naranja y reduce la salsa para concentrar su sabor.",
     "descripcion": "Codornices cocinadas con naranja y jamón, en una salsa agridulce que acompaña la carne tierna."
   },
   {
@@ -5368,7 +5410,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-07-aves-y-caza/conejo-escabechado.jpg",
-    "notas": "La cebolla es opcional: aporta agua y azúcar, por lo que conviene cocinarla bien. Mantén el escabeche refrigerado en un recipiente limpio y consúmelo en pocos días; no lo consideres una conserva estable a temperatura ambiente ni lo guardes durante meses sin un proceso de conservación validado.",
+    "notas": "Deja reposar el conejo en el escabeche de un día para otro: gana sabor. La cebolla es opcional y conviene cocinarla bien. Guárdalo en la nevera, en un recipiente limpio, y consúmelo en 3 días como máximo: no es una conserva estable.",
     "descripcion": "Conejo cocinado suavemente en escabeche de vinagre, aceite y hortalizas; reposa para tomar sabor."
   },
   {
@@ -5453,6 +5495,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/escabeche-suave-de-pollo-y-seta-de-chopo.jpg",
     "racionesCalculadas": true,
+    "notas": "Deja reposar el escabeche unas horas en la nevera: gana sabor. Guárdalo refrigerado en un recipiente limpio y consúmelo en 3 días como máximo.",
     "descripcion": "Pollo y setas de chopo cocinados en escabeche suave de vino y vinagre; reposan antes de servir."
   },
   {
@@ -5557,6 +5600,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/palomitas-de-pollo.jpg",
     "racionesCalculadas": true,
+    "notas": "Seca bien el pollo y sacude el exceso de harina antes de pasarlo por el rebozado. Fríelo en tandas, en aceite a 175-180 °C, para que quede crujiente.",
     "descripcion": "Trozos pequeños de pechuga rebozados y fritos hasta quedar crujientes por fuera y jugosos por dentro."
   },
   {
@@ -5640,6 +5684,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/pechugas-villaroy.jpg",
     "racionesCalculadas": true,
+    "notas": "Deja enfriar del todo la bechamel, mejor de un día para otro, antes de rebozar las pechugas: así se mantiene firme al freír.",
     "descripcion": "Pechugas de pollo cubiertas de bechamel espesa, empanadas y fritas; quedan cremosas por dentro."
   },
   {
@@ -5712,6 +5757,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-07-aves-y-caza/pollo-a-la-naranja.jpg",
+    "notas": "Prueba la salsa antes de ligarla: según la naranja, quizá necesite un toque de sal o de azúcar. Disuelve la maicena en frío para evitar grumos.",
     "descripcion": "Pollo guisado con naranja, cebolla y aromáticos en una salsa cítrica, dulce y de sabor intenso."
   },
   {
@@ -5804,7 +5850,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-07-aves-y-caza/pollo-al-chilindron.jpg",
-    "notas": "Calcula 2 jamoncitos por persona",
+    "notas": "Calcula 2 jamoncitos por persona. Sofríe las verduras despacio hasta que estén bien pochadas: de ahí sale el sabor de la salsa.",
     "descripcion": "Pollo guisado con tomate, pimiento y cebolla, en una salsa tradicional ligada y llena de sabor."
   },
   {
@@ -5880,6 +5926,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/pollo-al-limon.jpg",
     "racionesCalculadas": true,
+    "notas": "Seca bien el pollo antes de rebozarlo y añade la salsa de limón al final, justo antes de servir, para que el rebozado no se reblandezca.",
     "descripcion": "Pechuga de pollo cocinada con limón, miel y salsa de soja; combina notas cítricas, dulces y saladas."
   },
   {
@@ -5963,6 +6010,7 @@
     "raciones": 6,
     "imagen": "img/volumen-07-aves-y-caza/pollo-en-pepitoria.jpg",
     "racionesEstimadas": false,
+    "notas": "Tritura bien las almendras para que la salsa quede fina y, si ligas con yema, hazlo a fuego muy suave y sin hervir para que no cuaje.",
     "descripcion": "Pollo guisado en una salsa tradicional ligada con almendras, huevo y caldo, de textura untuosa."
   },
   {
@@ -6053,7 +6101,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/pollo-korma.jpg",
     "racionesCalculadas": true,
-    "notas": "El korma debe quedar aromático y suave, no excesivamente picante. Incorpora el curry poco a poco y ajusta al gusto; el yogur, la leche de coco y los cacahuetes aportan cuerpo a la salsa.",
+    "notas": "Debe quedar aromático y suave, no muy picante: añade el curry poco a poco y ajusta al gusto. Incorpora el yogur fuera del fuego para que no se corte.",
     "descripcion": "Pollo cocinado en una salsa suave de especias, leche de coco y frutos secos, de inspiración india."
   },
   {
@@ -6102,7 +6150,7 @@
     "imagen": "img/volumen-07-aves-y-caza/rulos-de-pollo-y-bacon.jpg",
     "racionesCalculadas": true,
     "descripcion": "Rollos de pechuga de pollo envueltos en bacon, cocinados hasta quedar jugosos y bien dorados.",
-    "notas": "Utiliza únicamente film o bolsas certificados para cocción y respeta su temperatura máxima. Comprueba con una sonda que el centro del pollo alcance 74 °C; no uses film doméstico no apto para calor."
+    "notas": "Usa solo film o bolsas aptos para cocción y respeta su temperatura máxima; no uses film doméstico. Comprueba con una sonda que el centro del pollo alcance 70 °C durante al menos 2 minutos."
   },
   {
     "id": "albondigas-de-bacalao",
@@ -6171,7 +6219,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/albondigas-de-bacalao.jpg",
     "descripcion": "Albóndigas de bacalao desalado con cebolla y huevo, formadas y cocinadas hasta quedar tiernas y doradas.",
-    "notas": "Puedes acompañarlas con salsa verde o salsa de almendras."
+    "notas": "Escurre y seca bien el bacalao desalado y no amases en exceso para que queden tiernas. Acompáñalas con salsa verde o salsa de almendras."
   },
   {
     "id": "bacalao-al-pil-pil",
@@ -6218,7 +6266,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/bacalao-al-pil-pil.jpg",
     "descripcion": "Lomos de bacalao confitados suavemente en aceite con ajo y guindilla; la gelatina del pescado emulsiona.",
-    "notas": "Si partes de bacalao salado, desálalo en la nevera, completamente cubierto de agua, durante 24-48 horas según el grosor; cambia el agua cada 8-12 horas. Seca muy bien los lomos antes de confitarlos."
+    "notas": "Si partes de bacalao salado, desálalo en la nevera, cubierto de agua, 24-48 horas según el grosor y cambia el agua cada 8-12. Seca bien los lomos antes de confitarlos y mueve la cazuela en círculos para emulsionar la salsa."
   },
   {
     "id": "bacalao-benedictina",
@@ -6266,7 +6314,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/bacalao-benedictina.jpg",
-    "descripcion": "Brandada de bacalao mezclada con puré de patata, gratinada hasta quedar cremosa y dorada por encima."
+    "notas": "Gratina solo hasta dorar la superficie: la brandada ya está cocinada y el exceso de horno la reseca.",
+    "descripcion": "Brandada de bacalao mezclada con puré de patata, gratinada con queso hasta quedar cremosa y dorada."
   },
   {
     "id": "bacalao-orly-en-salsa-de-pimientos-gratinado-con-alioli",
@@ -6399,6 +6448,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/bacalao-orly-en-salsa-de-pimientos-gratinado-con-alioli.jpg",
+    "notas": "Mantén la pasta Orly muy fría y fríe el bacalao en tandas, en aceite a 175-180 °C. Gratina al final solo unos minutos para que el rebozado siga crujiente.",
     "descripcion": "Bacalao rebozado en pasta Orly, acompañado de salsa de pimientos y alioli; se termina gratinado al horno."
   },
   {
@@ -6477,6 +6527,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/bonito-encebollado.jpg",
+    "notas": "Cocina el bonito brevemente: si se pasa, queda seco. Pocha la cebolla despacio hasta que esté muy tierna.",
     "descripcion": "Bonito fresco cocinado brevemente con abundante cebolla y vino blanco; se sirve jugoso con su salsa."
   },
   {
@@ -6522,6 +6573,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/brandada-de-bacalao.jpg",
+    "notas": "Añade el aceite y la leche templados, poco a poco y sin parar de remover, para que la crema emulsione. Prueba de sal solo al final.",
     "descripcion": "Crema emulsionada de bacalao desalado con aceite y leche, de textura suave; se sirve con pan tostado."
   },
   {
@@ -6592,7 +6644,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-08-pescados-y-mariscos/cazon-en-adobo.jpg",
     "racionesCalculadas": false,
-    "notas": "Deja macerar el cazón en el adobo en la nevera, tapado, durante varias horas antes de enharinarlo y freírlo",
+    "notas": "Deja macerar el cazón en el adobo, tapado y en la nevera, varias horas antes de enharinarlo. Fríelo en aceite bien caliente y escúrrelo sobre papel absorbente.",
     "descripcion": "Dados de cazón marinados en un adobo de vinagre y especias, enharinados y fritos hasta quedar dorados."
   },
   {
@@ -6666,6 +6718,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/lubina-en-salsa-verde-de-borraja.jpg",
+    "notas": "Cuece la borraja justo el tiempo necesario para que conserve su color y su textura. Sirve la lubina recién hecha: el pescado se seca si espera.",
     "descripcion": "Lubina cocinada en salsa verde con borraja y cebolla, ligada con fumet para acompañar el pescado."
   },
   {
@@ -6748,7 +6801,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/marmitako.jpg",
     "descripcion": "Guiso marinero de bonito con patata, cebolla, pimiento y tomate; la patata aporta cuerpo al caldo.",
-    "notas": "Si quieres añadir mejillones, ábrelos aparte en una olla tapada con un chorrito de vino blanco y una hoja de laurel. Retira las conchas y añádelos al marmitako al final, junto con un poco del jugo colado."
+    "notas": "Añade el bonito al final y apaga el fuego enseguida: se seca si se cuece de más. Si quieres mejillones, ábrelos aparte con vino blanco y laurel, quita las conchas y añádelos con un poco del jugo colado."
   },
   {
     "id": "merluza-a-la-vasca-o-koskera",
@@ -6837,6 +6890,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/merluza-a-la-vasca-o-koskera.jpg",
+    "notas": "Cocina la merluza solo hasta que se separe en lascas: si se pasa, queda seca. Descarta las almejas que no se abran.",
     "descripcion": "Merluza guisada en salsa de vino blanco y fumet, con almejas, guisantes y espárragos verdes."
   },
   {
@@ -6946,7 +7000,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/merluza-gratinada-con-alioli-en-salsa-de-piquillos.jpg",
     "descripcion": "Merluza acompañada de salsa de piquillos y alioli, terminada al horno hasta gratinar la superficie.",
-    "notas": "Si el alioli queda demasiado líquido, aumenta la velocidad de la batidora o añade aceite poco a poco hasta alcanzar la consistencia deseada."
+    "notas": "Si el alioli queda demasiado líquido, sube la velocidad de la batidora y añade más aceite poco a poco hasta que espese. Gratina solo unos minutos para que la merluza no se seque."
   },
   {
     "id": "pescadilla-a-la-sal",
@@ -6980,6 +7034,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/pescadilla-a-la-sal.jpg",
+    "notas": "Cubre el pescado por completo con la sal húmeda, sin dejar huecos. Rompe la costra justo al servir: la pescadilla sigue cocinándose dentro.",
     "descripcion": "Pescadilla entera horneada bajo una costra de sal húmeda, que protege el pescado durante la cocción."
   },
   {
@@ -7059,7 +7114,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/tajine-de-sepia.jpg",
-    "notas": "El tajín es una olla de barro de forma cónica, con un orificio en la parte superior, típica de Marruecos. Se usa para guisar Puedes servirlo con arroz blanco o cuscús.",
+    "notas": "Si no tienes tajín, usa una cazuela de barro con tapa. Ajusta el picante de la harissa a tu gusto y sírvelo con arroz blanco o cuscús.",
     "descripcion": "Sepia guisada con tomate, pimiento y especias en un tajín, hasta quedar tierna y llena de sabor."
   },
   {
@@ -7142,6 +7197,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/trucha-en-escabeche-de-citricos.jpg",
+    "notas": "Deja reposar la trucha en el escabeche en la nevera de un día para otro y sírvela templada o fría. Consúmela en 3 días como máximo.",
     "descripcion": "Trucha en escabeche de limón y naranja, con puerro, zanahoria, ajo, laurel y vino blanco aromático."
   },
   {
@@ -7184,6 +7240,7 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/volumen-08-pescados-y-mariscos/vasito-de-pulpo-a-feira.jpg",
+    "notas": "Sirve el puré templado y añade el pulpo, el aceite y el pimentón justo antes de servir para que no se enfríe ni se apelmace.",
     "descripcion": "Pulpo a feira sobre puré de patata, terminado con aceite de oliva y pimentón; se sirve en vasito."
   },
   {
@@ -7232,6 +7289,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/ajoblanco.jpg",
     "racionesCalculadas": true,
+    "notas": "Tritura bien las almendras y añade el aceite poco a poco para que emulsione. Sírvelo muy frío y rectifica de vinagre y de sal una vez frío, porque el frío atenúa los sabores.",
     "descripcion": "Sopa fría andaluza de almendras, pan, ajo, aceite y vinagre; se tritura hasta obtener una crema blanca."
   },
   {
@@ -7311,6 +7369,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/ajoblanco-suave-de-coco.jpg",
     "tipo": "Sopas, cremas y purés salados / Sopas frías",
+    "notas": "Sirve el ajoblanco muy frío y el granizado de piña y albahaca recién raspado, para que no se derrita. Rectifica de vinagre y de sal una vez frío.",
     "descripcion": "Ajoblanco de almendras y pan con leche de coco, triturado y emulsionado hasta quedar fino y cremoso."
   },
   {
@@ -7355,7 +7414,8 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-conde.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Crema francesa de alubias rojas con puerro y fondo, cocida y triturada hasta quedar fina; se sirve."
+    "notas": "Tritura mientras esté caliente y pásala por un colador fino para una textura sedosa. Añade la nata al final, sin que hierva.",
+    "descripcion": "Crema francesa de alubias rojas con puerro y fondo, cocida y triturada hasta quedar fina y sedosa."
   },
   {
     "id": "crema-de-curry-con-shiitake-y-gambas",
@@ -7433,6 +7493,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-curry-con-shiitake-y-gambas.jpg",
     "racionesCalculadas": true,
+    "notas": "Saltea el shiitake aparte, a fuego fuerte y sin amontonar, para que se dore. Añádelo al servir junto con las gambas.",
     "descripcion": "Crema de patata, curry y leche de coco, con shiitake salteado, gambas, sésamo y jengibre fresco."
   },
   {
@@ -7478,6 +7539,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-esparragos-trigueros.jpg",
     "racionesCalculadas": true,
+    "notas": "Retira la parte leñosa de los espárragos y reserva unas puntas para decorar. Cuece la crema poco tiempo para conservar el color verde y pásala por un colador fino si buscas una textura sedosa.",
     "descripcion": "Crema de espárragos trigueros, patata y cebolla, cocidos en fondo y triturados hasta quedar fina."
   },
   {
@@ -7562,6 +7624,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-pollo.jpg",
     "racionesCalculadas": true,
+    "notas": "Cocina el roux un par de minutos antes de añadir el fondo para eliminar el sabor a harina, y añádelo poco a poco, batiendo, para evitar grumos.",
     "descripcion": "Crema de pollo con cebolla, zanahoria, patata y fondo blanco, ligada con roux, nata y mantequilla."
   },
   {
@@ -7622,7 +7685,8 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/crema-de-zanahoria-y-naranja.jpg",
     "tipo": "Sopas, cremas y purés salados / Cremas",
-    "descripcion": "Crema de zanahoria y naranja aromatizada con especias; se cuece y se tritura hasta obtener una textura."
+    "notas": "Retira las especias enteras antes de triturar y prueba al final: un punto de sal o de azúcar equilibra la acidez de la naranja.",
+    "descripcion": "Crema de zanahoria y naranja aromatizada con clavo y anís; se cuece y se tritura hasta quedar fina."
   },
   {
     "id": "crema-esau",
@@ -7679,6 +7743,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-esau.jpg",
     "racionesCalculadas": true,
+    "notas": "Dora la panceta aparte hasta que quede crujiente y úsala como guarnición para dar contraste a la crema.",
     "descripcion": "Crema de lentejas con panceta y puerro, triturada hasta quedar espesa y reconfortante al servir."
   },
   {
@@ -7736,6 +7801,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/crema-reina.jpg",
     "racionesCalculadas": true,
+    "notas": "Liga con la yema fuera del fuego, atemperándola antes con un poco de crema caliente; no dejes que hierva para que no cuaje.",
     "descripcion": "Crema Reina de ave, ligada con roux y yema; se cocina suavemente hasta obtener una consistencia cremosa."
   },
   {
@@ -7796,6 +7862,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/gazpacho.jpg",
     "racionesCalculadas": true,
+    "notas": "Añade el aceite en hilo para que emulsione, prueba una vez frío y rectifica de sal y de vinagre. Sírvelo muy frío y guárdalo en la nevera; se conserva 3 o 4 días.",
     "descripcion": "Sopa fría andaluza de tomate, pimiento, pepino, cebolla, ajo, aceite y vinagre; se tritura y se enfría."
   },
   {
@@ -7857,7 +7924,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/purrusalda-o-porrusalda-vizcaina.jpg",
     "descripcion": "Guiso vasco de puerro, patata y bacalao, cocidos lentamente en caldo hasta quedar tiernos.",
-    "notas": "Se puede servir fría, templada o caliente. También puedes triturarla si prefieres una textura de crema."
+    "notas": "Se puede servir fría, templada o caliente. Si prefieres una textura de crema, tritúrala."
   },
   {
     "id": "ramen",
@@ -7943,8 +8010,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/ramen.jpg",
-    "notas": "Esta es una versión casera de inspiración japonesa, no un ramen regional tradicional. Cuece los fideos por separado y añádelos al bol justo antes de servir para que no absorban todo el caldo.",
-    "descripcion": "Sopa casera de inspiración japonesa con caldo de carne y pescado, fideos ramen, pollo, gambas."
+    "notas": "Cuece los fideos por separado y añádelos al bol justo antes de servir para que no absorban todo el caldo. Es una versión casera de inspiración japonesa, no un ramen regional tradicional.",
+    "descripcion": "Sopa casera de inspiración japonesa con caldo de carne y pescado, fideos ramen, pollo, gambas y huevo."
   },
   {
     "id": "salmorejo",
@@ -8004,7 +8071,8 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/salmorejo.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Crema fría cordobesa de tomate, pan, ajo y aceite de oliva; se emulsiona hasta quedar espesa y se sirve."
+    "notas": "Añade el aceite en hilo y emulsiona al final para que quede espeso y cremoso. Sírvelo bien frío, con huevo cocido y jamón picado. Guárdalo en la nevera y consúmelo en 3 o 4 días.",
+    "descripcion": "Crema fría cordobesa de tomate, pan, ajo y aceite de oliva, espesa y sedosa; se sirve con huevo y jamón."
   },
   {
     "id": "sopa-de-cebolla",
@@ -8080,6 +8148,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/sopa-de-cebolla.jpg",
     "racionesCalculadas": true,
+    "notas": "Poche la cebolla muy despacio hasta que esté dorada y caramelizada: es lo que da sabor a la sopa. Gratina el pan con el queso justo antes de servir.",
     "descripcion": "Sopa francesa de cebolla pochada en vino y fondo, servida caliente con pan y queso gratinado."
   },
   {
@@ -8147,6 +8216,7 @@
     "raciones": 4,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/sopa-de-patata-y-comino.jpg",
     "racionesEstimadas": false,
+    "notas": "Tuesta el comino un momento antes de añadirlo para realzar su aroma. Si quieres una sopa más espesa, machaca unas patatas en la olla.",
     "descripcion": "Sopa de patata aromatizada con comino y tomate, cocida en caldo hasta que las hortalizas quedan tiernas."
   },
   {
@@ -8212,6 +8282,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/sopa-de-patata-y-salmon.jpg",
+    "notas": "Añade el salmón en dados al final y apaga enseguida: se cuece con el calor del caldo y queda jugoso.",
     "descripcion": "Sopa cremosa de patata, salmón y cebolla, cocinada suavemente para mantener el pescado jugoso."
   },
   {
@@ -8256,6 +8327,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/vichysoisse.jpg",
     "racionesCalculadas": true,
+    "notas": "Tritúrala bien y pásala por un colador fino. Sírvela muy fría y rectifica de sal una vez fría: el frío atenúa los sabores.",
     "descripcion": "Crema suave de puerro, patata y caldo; se cuece, se tritura hasta quedar fina y se sirve fría o tibia."
   },
   {
@@ -8322,6 +8394,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/ensalada-de-alubias-y-atun.jpg",
+    "notas": "Aliña las alubias aún tibias para que absorban mejor el aliño y deja reposar la ensalada en la nevera. Añade el tomate justo antes de servir.",
     "descripcion": "Ensalada fría de alubias y atún con hortalizas frescas; se aliña y reposa antes de servir."
   },
   {
@@ -8422,7 +8495,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/ensalada-de-coliflor-y-naranja.jpg",
-    "notas": "Prepara la vinagreta con 3 partes de aceite por 1 de vinagre y aliña justo antes de servir El ajo picado es opcional y aporta un sabor más intenso.",
+    "notas": "Prepara la vinagreta con 3 partes de aceite por 1 de vinagre y aliña justo antes de servir. El ajo picado es opcional y aporta un sabor más intenso.",
     "descripcion": "Ensalada de coliflor, naranja y apio, aliñada con una vinagreta cítrica fresca y aromática."
   },
   {
@@ -8491,6 +8564,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/ensalada-de-garbanzos-y-morcilla.jpg",
+    "notas": "Dora la morcilla a fuego medio hasta que quede crujiente por fuera y añádela templada al servir para contrastar con el resto.",
     "descripcion": "Ensalada templada de garbanzos con morcilla, huevo duro y hortalizas, con contraste de texturas."
   },
   {
@@ -8582,6 +8656,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/ensalada-nicoise.jpg",
+    "notas": "Enfría las judías verdes en agua con hielo para conservar su color. Monta los ingredientes por separado, sin mezclarlos, y aliña justo antes de servir.",
     "descripcion": "Ensalada niçoise con atún, judías verdes, huevo y hortalizas; se monta por componentes en el plato."
   },
   {
@@ -8644,6 +8719,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/ensaladilla-rusa.jpg",
+    "notas": "Mezcla las patatas y las verduras cuando estén frías y deja reposar en la nevera unas horas para que se integren los sabores. Con mayonesa casera, consúmela en 24 horas.",
     "descripcion": "Ensaladilla de patata y hortalizas cocidas ligada con mayonesa, atún y otros acompañamientos."
   },
   {
@@ -8710,6 +8786,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/kartoffelsalat.jpg",
+    "notas": "Aliña las patatas aún tibias para que absorban mejor el aliño y deja reposar la ensalada en la nevera antes de servir.",
     "descripcion": "Ensalada alemana de patata con salchicha, pepinillos, huevo y salsa cremosa de mostaza; se sirve fría."
   },
   {
@@ -8775,7 +8852,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/pipirana.jpg",
-    "descripcion": "Ensalada andaluza de tomate, pimiento, cebolla y huevo duro, aliñada con aceite y vinagre; puede."
+    "notas": "Pica las verduras muy pequeñas y escurre el tomate para que no suelte demasiada agua. Aliña justo antes de servir y sírvela muy fría.",
+    "descripcion": "Ensalada andaluza de tomate, pimiento, cebolla y huevo duro, aliñada con aceite y vinagre; admite atún."
   },
   {
     "id": "rin-ran-de-bacalao",
@@ -8827,7 +8905,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/rin-ran-de-bacalao.jpg",
-    "descripcion": "Ensalada de bacalao desalado con ñoras, cebolla y limón; se sirve fría o a temperatura ambiente, ligada."
+    "notas": "Desala bien el bacalao en la nevera, cambiando el agua varias veces, y desmígalo en lascas. Deja reposar la ensalada en el aliño para que se integren los sabores.",
+    "descripcion": "Ensalada de bacalao desalado con ñoras, cebolla y limón, aliñada con aceite; se sirve fría o templada."
   },
   {
     "id": "tabule",
@@ -8892,6 +8971,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/tabule.jpg",
+    "notas": "Hidrata el cuscús con agua caliente, tapado, y desgránalo con un tenedor. Pica las hierbas y aliña justo antes de servir para que conserven su frescor.",
     "descripcion": "Ensalada de cuscús con tomate, perejil, menta, cebolla y limón, aliñada con aceite de oliva."
   },
   {
@@ -8957,6 +9037,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/zorongollo.jpg",
+    "notas": "Pela los pimientos asados cuando estén templados, tras dejarlos tapados un rato, y aliña la ensalada fría; mejora tras reposar unas horas.",
     "descripcion": "Ensalada extremeña de pimientos asados, tomate, cebolla y huevo, aliñada con ajo y aceite."
   },
   {
@@ -9043,6 +9124,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/bomba-de-patata.jpg",
+    "notas": "Deja enfriar bien el puré antes de formar las bolas: así no se deshacen al freír. Fríelas en aceite a 175-180 °C y sírvelas con la salsa.",
     "descripcion": "Bolas de puré de patata rellenas de carne especiada y tomate, rebozadas y fritas hasta dorar."
   },
   {
@@ -9140,6 +9222,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/croquetas-de-jamon.jpg",
+    "notas": "Deja reposar la bechamel en la nevera, mejor de un día para otro, hasta que esté firme. Fríe las croquetas por tandas en aceite bien caliente, sin amontonar.",
     "descripcion": "Croquetas de jamón con bechamel espesa, enfriadas, formadas, empanadas y fritas hasta dorar."
   },
   {
@@ -9228,6 +9311,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/croquetas-de-pollo.jpg",
+    "notas": "Cuece la bechamel removiendo sin parar para evitar grumos y déjala enfriar del todo antes de formar las croquetas. Se pueden congelar ya rebozadas y freír sin descongelar.",
     "descripcion": "Croquetas de pollo asado ligadas con bechamel, rebozadas en huevo y pan rallado y fritas hasta dorar."
   },
   {
@@ -9273,7 +9357,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/esferas-de-parmesano.jpg",
     "descripcion": "Bocados esféricos de arroz y parmesano, moldeados y dorados hasta lograr una corteza crujiente.",
-    "notas": "Puedes servir las esferas tal cual o rellenarlas antes de llevarlas a la mesa."
+    "notas": "Sírvelas calientes y recién fritas para que la corteza esté crujiente. Puedes tomarlas tal cual o rellenarlas antes de servir."
   },
   {
     "id": "latkes-con-creme-fraiche-y-salsa-de-manzana",
@@ -9351,6 +9435,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/latkes-con-creme-fraiche-y-salsa-de-manzana.jpg",
+    "notas": "Escurre bien la patata rallada, apretándola con un paño, para que los latkes queden crujientes. Fríelos por tandas y sírvelos enseguida.",
     "descripcion": "Tortitas de patata rallada y cebolla, doradas en sartén y servidas con crème fraîche y salsa de manzana."
   },
   {
@@ -9394,6 +9479,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/montadito-de-bonito-y-anchoa.jpg",
+    "notas": "Tuesta el pan para que no se reblandezca con la salsa rosa y monta los montaditos justo antes de servir.",
     "descripcion": "Montadito de pan con bonito, anchoa, huevo duro y salsa rosa, servido en pequeñas porciones."
   },
   {
@@ -9467,6 +9553,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/montadito-de-huevo.jpg",
+    "notas": "Tuesta el pan y deja enfriar el huevo duro antes de picarlo; añade la salsa justo antes de servir para que el pan se mantenga crujiente.",
     "descripcion": "Tostada o montadito de huevo cocido con salsa de tomate, mayonesa y un aliño de ajo y pimentón."
   },
   {
@@ -9515,7 +9602,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/montadito-de-morcilla-manzana-queso-de-cabra-y-membrillo.jpg",
-    "descripcion": "Montadito de morcilla con manzana, queso de cabra y membrillo, que combina sabores salados."
+    "notas": "Dora la morcilla a fuego medio para que quede crujiente por fuera. Usa una manzana ácida para equilibrar el dulzor del membrillo.",
+    "descripcion": "Montadito de morcilla con manzana, queso de cabra y membrillo, que combina lo salado con lo dulce."
   },
   {
     "id": "montaditos-de-croissant-mixto",
@@ -9556,6 +9644,7 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/montaditos-de-croissant-mixto.jpg",
+    "notas": "Calienta a fuego medio o en horno suave para que el queso se funda sin que el croissant se queme. Sírvelos recién hechos.",
     "descripcion": "Bocados de croissant de mantequilla con jamón, Gruyère y mostaza, calentados hasta fundir el queso."
   },
   {
@@ -9732,8 +9821,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/nachos-mexicanos.jpg",
-    "descripcion": "Totopos con carne picada especiada, alubias y salsa de tomate, acompañados de pico de gallo fresco.",
-    "notas": "Puedes añadir chile o alguna salsa picante si quieres un resultado más intenso."
+    "descripcion": "Totopos con carne picada especiada, alubias, queso cheddar y salsa de tomate, con pico de gallo fresco.",
+    "notas": "Monta los nachos justo antes de servir para que los totopos sigan crujientes. Añade chile o salsa picante si quieres un resultado más intenso."
   },
   {
     "id": "palitos-de-pizza",
@@ -9788,6 +9877,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/palitos-de-pizza.jpg",
+    "notas": "Corta la masa en tiras de grosor uniforme y hornéalas en una sola capa; déjalas enfriar sobre una rejilla para que queden crujientes.",
     "descripcion": "Bastones salados de masa quebrada con tomate, orégano y queso rallado; se cortan en tiras y se hornean."
   },
   {
@@ -9853,7 +9943,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/pate-de-sardinas.jpg",
-    "notas": "Sirve el paté bien frío, sobre pan tostado",
+    "notas": "Escurre bien las sardinas y los garbanzos antes de triturar. Deja reposar el paté en la nevera al menos una hora y sírvelo bien frío, sobre pan tostado.",
     "tipo": "Entrantes y aperitivos / Aperitivos",
     "descripcion": "Paté de garbanzos y sardinas con tomate, ajo, comino y pimentón, triturado con aceite de oliva."
   },
@@ -9933,6 +10023,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/pigs-in-a-blanket.jpg",
+    "notas": "Sella bien el cierre de la masa para que las salchichas no se salgan y pincela con huevo para que doren. Sírvelas templadas.",
     "descripcion": "Salchichas envueltas en masa tierna enriquecida con leche, huevo y mantequilla, horneadas hasta dorar."
   },
   {
@@ -9985,7 +10076,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/pimientos-rellenos-de-tortilla-de-patata.jpg",
     "descripcion": "Pimientos verdes rellenos de patata, cebolla y huevo, cocinados hasta cuajar bien el interior.",
-    "notas": "Como alternativa, puedes hornearlos sobre una base de tomate frito con queso rallado a 200 °C durante unos 5 minutos."
+    "notas": "Deja templar la tortilla antes de rellenar los pimientos para manejarla mejor. Como alternativa, hornéalos sobre una base de tomate frito con queso rallado a 200 °C durante unos 5 minutos."
   },
   {
     "id": "pincho-de-pollo-bacon-y-queso",
@@ -10045,6 +10136,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/pincho-de-pollo-bacon-y-queso.jpg",
+    "notas": "Enrolla el bacon bien apretado alrededor del pollo y sujétalo con el palillo para que no se abra al cocinar. Retira los palillos antes de servir.",
     "descripcion": "Pinchos de pechuga de pollo con bacon y queso fundente, acompañados de una salsa de tomate y caldo."
   },
   {
@@ -10103,7 +10195,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/rollitos-de-primavera.jpg",
     "racionesCalculadas": true,
-    "notas": "Puedes sustituir la pasta wonton por pasta filo",
+    "notas": "Escurre bien el relleno antes de enrollar para que la pasta no se humedezca y sella los bordes con agua. Puedes sustituir la pasta wonton por pasta filo.",
     "descripcion": "Rollitos de pasta wonton rellenos de repollo, shiitake, zanahoria y cebolleta salteados al wok."
   },
   {
@@ -10160,7 +10252,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/rollitos-vietnamitas.jpg",
-    "notas": "Moja los papeles de arroz solo un minuto en agua fría: si se pasan, se rompen al enrollar Puedes servirlos frescos, fritos o al vapor, acompañados de salsa de soja.",
+    "notas": "Moja los papeles de arroz solo un minuto en agua fría: si se pasan, se rompen al enrollar. Puedes servirlos frescos, fritos o al vapor, con salsa de soja.",
     "descripcion": "Rollitos frescos de papel de arroz con verduras, brotes y pollo, panceta o tofu; se sirven fríos."
   },
   {
@@ -10213,6 +10305,7 @@
     "raciones": 6,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/tortilla-espanola.jpg",
     "racionesEstimadas": false,
+    "notas": "Pocha las patatas y la cebolla a fuego suave, sin dorarlas, y escúrrelas antes de mezclarlas con el huevo. Deja reposar la mezcla 5 minutos antes de cuajarla. Si la quieres jugosa por dentro, usa huevo pasteurizado; con huevo crudo conviene cuajarla bien.",
     "descripcion": "Tortilla de patata, huevo y cebolla, cuajada en sartén hasta quedar dorada por fuera y jugosa."
   },
   {
@@ -10276,7 +10369,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/tostada-canibal.jpg",
     "descripcion": "Tostada de ternera picada aliñada en frío con mayonesa, alcaparras, pepinillos, cebolleta y huevo duro.",
-    "notas": "Al llevar carne picada cruda, utiliza carne muy fresca de un proveedor fiable, mantenla refrigerada y pícala justo antes de servir. Prepara la mezcla al momento, evita la contaminación cruzada y no la ofrezcas a personas especialmente vulnerables a infecciones alimentarias."
+    "notas": "Usa carne muy fresca de un proveedor fiable, mantenla en frío y pícala justo antes de servir. Prepara la mezcla al momento, evita la contaminación cruzada y no la ofrezcas a personas vulnerables: lleva carne cruda."
   },
   {
     "id": "tostadas-coronation-chicken",
@@ -10382,6 +10475,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/tostadas-coronation-chicken.jpg",
+    "notas": "Deja enfriar el pollo antes de mezclarlo con la salsa, ajusta el curry al gusto y sirve sobre pan bien tostado para que no se reblandezca.",
     "descripcion": "Tostadas de pollo asado con salsa cremosa de curry, tomate, yogur y mayonesa, con especias."
   },
   {
@@ -10439,6 +10533,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/tostadas-de-ricotta.jpg",
+    "notas": "Monta la ricotta con la nata hasta que esté ligera y sírvela sobre pan recién tostado. La anchoa es salada: prueba antes de añadir sal.",
     "descripcion": "Tostadas de ricotta batida con nata, aceite y limón, terminadas con anchoa para aportar sabor."
   },
   {
@@ -10518,6 +10613,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/bobotie.jpg",
+    "notas": "Remoja el pan en leche y escúrrelo antes de mezclarlo con la carne. Cubre con la mezcla de huevo y leche y hornea hasta que cuaje y se dore.",
     "descripcion": "Pastel sudafricano de carne picada con curry, pasas y chutney, cubierto con una mezcla de huevo."
   },
   {
@@ -10561,7 +10657,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/coca.jpg",
-    "notas": "Si la haces con masa madre, usa 600 g de masa madre y 20 g de sal",
+    "notas": "Si la haces con masa madre, usa 600 g de masa madre y 20 g de sal. Estira la masa fina y hornéala a temperatura alta para que quede crujiente por fuera.",
     "descripcion": "Masa de coca de harina, agua, aceite y levadura, fina y flexible; se hornea como base o acompañamiento."
   },
   {
@@ -10647,6 +10743,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/crepes-de-trigueros-con-jamon.jpg",
+    "notas": "Deja reposar la masa de los crepes 30 minutos para que queden finos y elásticos. Rellena y gratina justo antes de servir.",
     "descripcion": "Crepes salados rellenos de espárragos y jamón, ligados con bechamel y gratinados con queso."
   },
   {
@@ -10757,7 +10854,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada-de-bonito.jpg",
     "descripcion": "Empanada de bonito con pimiento, cebolla y tomate, envuelta en masa casera fermentada y horneada.",
-    "notas": "Si quieres, puedes decorar la superficie con figuras hechas con los recortes de masa.",
+    "notas": "Deja enfriar el relleno antes de montar la empanada para que la masa no se humedezca. Puedes decorar la superficie con figuras hechas con los recortes de masa.",
     "fechaActualizacion": "2026-12-14T17:06:27.067Z"
   },
   {
@@ -10881,6 +10978,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas-de-atun.jpg",
+    "notas": "Escurre bien el relleno y déjalo enfriar antes de rellenar las empanadillas; sella los bordes con un tenedor y fríelas en aceite a 175 °C hasta que doren.",
     "descripcion": "Empanadillas rellenas de atún, cebolla, tomate y huevo duro, cerradas y fritas hasta dorar.",
     "fechaActualizacion": "2026-12-14T17:29:42.430Z"
   },
@@ -10928,6 +11026,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/pan-prenao.jpg",
+    "notas": "Cierra bien la masa sobre el chorizo y deja que fermente tapada antes de hornear para que quede esponjosa. El chorizo suelta su grasa y aromatiza el pan.",
     "descripcion": "Panecillo de masa fermentada relleno de chorizo; se hornea hasta dorar la corteza y fundir la grasa."
   },
   {
@@ -11018,7 +11117,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/pastela.jpg",
-    "descripcion": "Pastel marroquí de pollo especiado, frutos secos y pasta fina; combina un relleno sabroso con notas."
+    "notas": "Pincela cada lámina de pasta con mantequilla para que quede crujiente. Si quieres el contraste tradicional, espolvorea con azúcar glas y canela al servir.",
+    "descripcion": "Pastel marroquí de pollo especiado, almendras y dátiles en pasta fina; contrasta lo salado y lo dulce."
   },
   {
     "id": "pastelillo-de-pollo-a-la-aragonesa",
@@ -11127,7 +11227,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/pastelillo-de-pollo-a-la-aragonesa.jpg",
     "descripcion": "Pastelillos aragoneses de masa enriquecida con vino y manteca, rellenos de pollo, cebolla y pasas.",
-    "notas": "Puedes añadir fruta al relleno para aportar un contraste dulce."
+    "notas": "Deja enfriar el relleno antes de cerrar los pastelillos y sella bien los bordes. Puedes añadir fruta al relleno para aportar un contraste dulce."
   },
   {
     "id": "quiche-lorraine",
@@ -11190,6 +11290,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/quiche-lorraine.jpg",
+    "notas": "Hornea la masa en ciego unos 10 minutos antes de añadir el relleno para que no quede húmeda por abajo. Retírala cuando el centro aún tiemble ligeramente.",
     "descripcion": "Tarta salada francesa de masa quebrada con panceta, queso, huevo y nata, horneada hasta cuajar."
   },
   {
@@ -11275,7 +11376,7 @@
     "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/spanakopita.jpg",
-    "notas": "Escurre bien las espinacas, apretándolas con las manos, para que la masa no quede húmeda",
+    "notas": "Escurre bien las espinacas, apretándolas con las manos, para que la masa no quede húmeda. Pincela cada hoja de filo con aceite y cubre con un paño húmedo las que esperen para que no se sequen.",
     "descripcion": "Pastel griego de pasta filo relleno de espinacas, queso feta, queso crema, cebolla y eneldo fresco."
   },
   {
@@ -11311,6 +11412,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/arepas.jpg",
+    "notas": "Amasa hasta que la masa no se agriete al formar las arepas y dóralas a fuego medio por ambos lados: están listas cuando suenan huecas al golpearlas.",
     "descripcion": "Tortas venezolanas de harina de maíz precocida y agua, formadas a mano y doradas en plancha."
   },
   {
@@ -11352,6 +11454,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/baguette.jpg",
+    "notas": "Hornea con vapor, con un recipiente de agua caliente en la base del horno, para que la corteza quede crujiente y el pan se desarrolle bien.",
     "descripcion": "Pan francés alargado de harina, agua, levadura y sal, con corteza crujiente y miga alveolada."
   },
   {
@@ -11433,6 +11536,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-13-masas-y-panaderia/bizcocho-base.jpg",
     "racionesCalculadas": true,
+    "notas": "Deja reposar el bizcocho 10 minutos en el molde antes de desmoldar. Está hecho si al pinchar con un palillo sale limpio.",
     "descripcion": "Bizcocho tierno de yogur, huevo, aceite y harina, aromatizado con vainilla y naranja; sirve como base."
   },
   {
@@ -11477,6 +11581,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/bizcocho-soletilla.jpg",
+    "notas": "Mezcla con movimientos envolventes para que la masa no pierda aire y hornea enseguida: no admite esperas.",
     "descripcion": "Bizcochos ligeros de huevo, azúcar y harina, aromatizados con vainilla y ralladura de limón."
   },
   {
@@ -11548,6 +11653,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/bollo-berlin.jpg",
+    "notas": "Fríe a fuego medio, a unos 170 °C: si el aceite está demasiado caliente, el bollo se dora por fuera y queda crudo por dentro. Rellena con la crema pastelera una vez frío.",
     "descripcion": "Bollo dulce de masa fermentada, relleno de crema pastelera, frito hasta dorar y cubierto de azúcar glas."
   },
   {
@@ -11601,6 +11707,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/chapata.jpg",
+    "notas": "Manipula la masa con delicadeza y con las manos enharinadas, sin desgasificarla, para conservar la miga alveolada.",
     "descripcion": "Pan italiano de alta hidratación, corteza fina y miga alveolada; fermenta y se hornea hasta dorar."
   },
   {
@@ -11647,6 +11754,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/focaccia.jpg",
+    "notas": "Haz los hoyos con las yemas de los dedos y riega con aceite de oliva antes de hornear: crean su textura característica. Añade las hierbas al final.",
     "descripcion": "Pan italiano plano de masa hidratada y aceite de oliva, fermentado en bandeja y horneado con hierbas."
   },
   {
@@ -11690,6 +11798,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/hogaza-de-masa-madre.jpg",
+    "notas": "Usa la masa madre activa, en su punto máximo, y hornea la hogaza en una olla con tapa precalentada para obtener una corteza crujiente.",
     "descripcion": "Hogaza de masa madre, harina de fuerza, agua y sal; fermenta lentamente y se hornea hasta dorar."
   },
   {
@@ -11731,8 +11840,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/hojaldre.jpg",
-    "notas": "Porcentajes sobre la masa: harina 41 %, sal 0,5 %, agua 25,5 % y margarina 33 %. Margarina = vegetal; mantequilla = animal; manteca = cerdo",
-    "descripcion": "Masa laminada de harina y mantequilla, trabajada con pliegues y reposos en frío para crear capas."
+    "notas": "Mantén la masa y la grasa frías en todo momento y respeta los reposos entre pliegues. Porcentajes sobre la masa: harina 41 %, sal 0,5 %, agua 25,5 % y margarina 33 %. Margarina = vegetal; mantequilla = animal; manteca = cerdo.",
+    "descripcion": "Masa laminada de harina y margarina, trabajada con pliegues y reposos en frío para crear capas."
   },
   {
     "id": "masa-de-empanada",
@@ -11786,7 +11895,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/masa-de-empanada.jpg",
-    "notas": "Si la masa queda blanda, reduce un poco el agua",
+    "notas": "Si la masa queda blanda, reduce un poco el agua. Déjala reposar tapada antes de estirarla para que sea más elástica.",
     "descripcion": "Masa salada para empanadas con harina, agua, vino y grasa; se amasa y reposa antes de estirar."
   },
   {
@@ -11824,6 +11933,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/masa-de-gyoza.jpg",
+    "notas": "Amasa hasta que esté lisa, déjala reposar tapada 30 minutos y estírala fina. Mantén los discos cubiertos para que no se resequen.",
     "descripcion": "Masa fina de harina y agua caliente para empanadillas japonesas; se amasa, reposa y estira en discos."
   },
   {
@@ -11868,6 +11978,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/masa-de-pizza.jpg",
+    "notas": "Deja fermentar la masa hasta que doble su volumen y estírala con las manos, sin rodillo, para conservar el aire.",
     "descripcion": "Masa de pizza con harina, agua, levadura, sal y aceite; se amasa y fermenta antes de estirar."
   },
   {
@@ -11918,6 +12029,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/masa-de-pizza-napolitana-65-hidr.jpg",
+    "notas": "Una fermentación larga y en frío mejora el sabor y la digestibilidad. Hornea a la máxima temperatura posible, sobre piedra o bandeja caliente.",
     "descripcion": "Masa de pizza napolitana con 65 % de hidratación; fermenta para lograr una miga ligera y aireada."
   },
   {
@@ -11959,6 +12071,7 @@
     "alias": [
       "Masa quebrada"
     ],
+    "notas": "Trabaja la masa lo justo y déjala reposar en la nevera al menos 30 minutos antes de estirarla: así no encoge al hornear.",
     "descripcion": "Masa quebrada sablée de harina, mantequilla y huevo; se trabaja poco y se enfría antes de estirar."
   },
   {
@@ -12005,6 +12118,7 @@
     "aliasDulce": [
       "Masa quebrada"
     ],
+    "notas": "Si la masa se agrieta al estirarla, déjala atemperar unos minutos. Pincha la base con un tenedor y hornea en ciego, con peso, para que no se hinche.",
     "descripcion": "Masa quebrada sucrée con azúcar glas, mantequilla y huevo; se enfría antes de estirar y hornear."
   },
   {
@@ -12057,6 +12171,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/pan-bao.jpg",
+    "notas": "Tapa los panes con un paño mientras reposan y cuécelos al vapor sobre papel de horno, sin destapar durante la cocción, para que no se arruguen.",
     "descripcion": "Panecillos asiáticos de masa fermentada, suaves y algo dulces, cocidos al vapor hasta quedar tiernos."
   },
   {
@@ -12113,8 +12228,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/pan-brioche.jpg",
-    "descripcion": "Pan brioche enriquecido con mantequilla, leche y huevo; se amasa y fermenta para obtener una miga.",
-    "notas": "Para rellenarlos, haz un corte vertical hasta la mitad. También puedes dorar los laterales en una sartén con mantequilla antes de rellenarlos."
+    "descripcion": "Pan brioche enriquecido con mantequilla, leche y huevo; se amasa y fermenta hasta lograr una miga tierna.",
+    "notas": "Amasa hasta que la masa se despegue de las paredes y añade la mantequilla poco a poco. Para rellenarlos, haz un corte vertical hasta la mitad; también puedes dorar los laterales en una sartén con mantequilla antes de rellenarlos."
   },
   {
     "id": "pan-de-hamburguesa",
@@ -12181,6 +12296,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/pan-de-hamburguesa.jpg",
+    "notas": "Pincela con huevo o leche antes de hornear para que doren y añade el sésamo después. Déjalos enfriar sobre una rejilla para que la corteza no se humedezca.",
     "descripcion": "Panecillos tiernos de hamburguesa enriquecidos con leche y huevo, cubiertos de sésamo y horneados."
   },
   {
@@ -12231,7 +12347,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/pan-pita.jpg",
     "descripcion": "Pan plano de harina y levadura, horneado a alta temperatura para formar un bolsillo interior.",
-    "notas": "También puedes cocinarlas a la plancha o en una sartén."
+    "notas": "Estira los discos con grosor uniforme y hornéalos a temperatura muy alta para que se inflen. También puedes cocinarlos en una plancha o en una sartén."
   },
   {
     "id": "porras",
@@ -12276,6 +12392,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/porras.jpg",
+    "notas": "Fríe las porras en aceite caliente sin que humee y escúrrelas sobre papel absorbente. Sírvelas recién hechas, con azúcar o mojadas en chocolate.",
     "descripcion": "Masa espesa de harina, agua y sal, aireada con impulsor; se escudilla en aceite caliente y se fríe."
   },
   {
@@ -12315,6 +12432,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/tortillas-de-trigo.jpg",
+    "notas": "Cuécelas en una sartén bien caliente, sin aceite, y guárdalas envueltas en un paño para que se mantengan blandas.",
     "descripcion": "Tortillas finas de harina de trigo, agua y mantequilla; se amasan, reposan y cocinan en sartén o plancha."
   },
   {
@@ -12376,6 +12494,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/totopos.jpg",
+    "notas": "Fríe u hornea los totopos en una sola capa, sin amontonar, y escúrrelos bien: se vuelven crujientes al enfriar.",
     "descripcion": "Triángulos de masa de maíz sazonada, fritos u horneados hasta quedar crujientes; ideales para dipear."
   },
   {
@@ -12409,6 +12528,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/almendras-garrapinadas.jpg",
     "racionesCalculadas": true,
+    "notas": "Remueve sin parar cuando el azúcar empiece a caramelizar y extiende las almendras enseguida sobre papel de horno para que no se peguen entre sí.",
     "descripcion": "Almendras cubiertas de azúcar caramelizado, cocidas con agua y azúcar hasta formar una capa crujiente."
   },
   {
@@ -12497,6 +12617,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/apple-crumble.jpg",
+    "notas": "Mezcla la mantequilla con la harina con las yemas de los dedos hasta obtener migas gruesas y no la trabajes en exceso para que quede crujiente. Sírvelo templado.",
     "descripcion": "Postre de manzana especiada con base dulce y cobertura desmigada de harina, mantequilla y azúcar."
   },
   {
@@ -12546,6 +12667,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/arroz-con-leche.jpg",
     "racionesCalculadas": true,
+    "notas": "Cocínalo a fuego suave, removiendo a menudo para que no se pegue, y retíralo cuando aún esté algo líquido: espesa al enfriar.",
     "descripcion": "Arroz cocido lentamente en leche con azúcar, canela y piel de cítricos; queda cremoso y se sirve frío."
   },
   {
@@ -12601,6 +12723,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/arroz-con-leche-de-coco.jpg",
     "tipo": "Postres y repostería / Postres lácteos",
+    "notas": "Retira la citronela y la lima kéfir antes de servir. Remueve a menudo para que no se pegue y sírvelo bien frío.",
     "descripcion": "Arroz cocido en leche de coco infusionada con citronela y lima kéfir; se sirve frío y cremoso."
   },
   {
@@ -12683,6 +12806,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/baba-al-ron.jpg",
     "racionesCalculadas": true,
+    "notas": "Empapa los babás con el almíbar templado, dándoles la vuelta para que se impregnen por igual, y añade el ron fuera del fuego para que no se evapore.",
     "descripcion": "Pequeños bizcochos fermentados de masa enriquecida, empapados en almíbar de ron y cítricos."
   },
   {
@@ -12752,7 +12876,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/baklava.jpg",
-    "descripcion": "Pastel de capas crujientes de pasta filo con frutos secos, mantequilla y miel; se hornea y se termina."
+    "notas": "Pincela cada lámina de filo con mantequilla y corta el baklava antes de hornearlo. Báñalo con el almíbar frío cuando salga del horno, aún caliente, para que quede crujiente.",
+    "descripcion": "Pastel de capas de pasta filo con frutos secos y mantequilla, horneado y bañado en almíbar de miel."
   },
   {
     "id": "banana-cream-pie",
@@ -12884,6 +13009,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/banana-cream-pie.jpg",
+    "notas": "Cubre la crema pastelera con film a contacto mientras se enfría para que no forme costra y corta el plátano justo antes de montar para que no se oxide.",
     "descripcion": "Tarta de plátano con base de galleta, crema pastelera de vainilla y nata montada en capas."
   },
   {
@@ -12966,7 +13092,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/bizcocho-de-calabaza-con-sopa-de-chocolate-blanco.jpg",
-    "descripcion": "Bizcocho húmedo de calabaza acompañado de una sopa ligera de chocolate blanco; combina una miga."
+    "notas": "Escurre bien la calabaza para que el bizcocho no quede pesado. Sirve la sopa de chocolate blanco tibia, sin que hierva, para que no se corte.",
+    "descripcion": "Bizcocho húmedo de calabaza con una sopa ligera de chocolate blanco que contrasta con su miga tierna."
   },
   {
     "id": "bizcocho-de-sifon",
@@ -13010,7 +13137,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/bizcocho-de-sifon.jpg",
-    "notas": "El bizcocho se cuece en vasos de plástico, que sirven de molde",
+    "notas": "El bizcocho se cuece en vasos de plástico, que sirven de molde. Agita bien el sifón antes de rellenar los vasos.",
     "descripcion": "Bizcocho aireado preparado con una mezcla ligera cargada en sifón; se escudilla en vasos y se cuece."
   },
   {
@@ -13081,6 +13208,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/bizcocho.jpg",
     "tipo": "Postres y repostería / Bizcochos",
+    "notas": "No abras el horno durante los primeros 25 minutos o el bizcocho se hundirá. Comprueba el punto pinchando con un palillo: debe salir limpio.",
     "descripcion": "Bizcocho de yogur, huevo, harina y aceite, de miga tierna; se bate la mezcla y se hornea hasta cuajar."
   },
   {
@@ -13140,6 +13268,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/bizcocho-marmolado.jpg",
     "racionesCalculadas": true,
+    "notas": "Vierte las dos masas a cucharadas alternas y mézclalas con un palillo con pocos movimientos: si remueves demasiado, se pierde el dibujo.",
     "descripcion": "Bizcocho de vainilla y cacao, con las dos masas mezcladas para crear su característico dibujo."
   },
   {
@@ -13212,6 +13341,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/bollycao.jpg",
     "racionesCalculadas": true,
+    "notas": "Deja fermentar la masa en un lugar templado hasta que doble su volumen. Pincela con huevo antes de hornear para que doren y queden brillantes.",
     "descripcion": "Bollo tierno de masa enriquecida con leche, huevo y mantequilla, relleno de crema de chocolate."
   },
   {
@@ -13269,6 +13399,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/briouats-de-frutos-secos.jpg",
     "racionesCalculadas": true,
+    "notas": "Cubre la pasta filo con un paño húmedo mientras trabajas para que no se seque. Cierra bien los triángulos para que el relleno no se escape.",
     "descripcion": "Pastelitos marroquíes de pasta filo con frutos secos, miel, azúcar, canela y agua de azahar."
   },
   {
@@ -13318,7 +13449,8 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/brownie.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Clásico de chocolate negro, mantequilla, azúcar y huevo; se hornea lo justo para lograr un interior."
+    "notas": "Hornéalo lo justo: el centro debe quedar algo húmedo, porque sigue cocinándose al enfriar. Déjalo enfriar antes de cortarlo para obtener porciones limpias.",
+    "descripcion": "Clásico de chocolate negro, mantequilla, azúcar y huevo; se hornea lo justo para un interior fundente."
   },
   {
     "id": "bunuelos-de-viento",
@@ -13370,6 +13502,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/bunuelos-de-viento.jpg",
     "racionesCalculadas": true,
+    "notas": "Cuece la masa escaldada hasta que se despegue de las paredes del cazo y añade los huevos de uno en uno. Fríelos a fuego medio para que se inflen y queden huecos.",
     "descripcion": "Buñuelos de masa escaldada con harina, agua, mantequilla y huevo; se fríen y se espolvorean con azúcar."
   },
   {
@@ -13566,8 +13699,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/carrot-cake.jpg",
-    "notas": "Deja enfriar el bizcocho por completo antes de cubrirlo con el frosting para que no se derrita",
-    "descripcion": "Bizcocho de zanahoria con canela y jengibre, húmedo y tierno; se enfría antes de cubrir con crema."
+    "notas": "Deja enfriar el bizcocho por completo antes de cubrirlo con el frosting para que no se derrita. Ralla la zanahoria fina para una miga más húmeda y uniforme.",
+    "descripcion": "Bizcocho de zanahoria con canela y jengibre, húmedo y tierno; se enfría antes del frosting de queso."
   },
   {
     "id": "casadiellas",
@@ -13653,6 +13786,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/casadiellas.jpg",
     "racionesCalculadas": true,
+    "notas": "Cierra bien los bordes con un tenedor para que el relleno no se escape al freír y fríelas a fuego medio. Espolvorea con azúcar glas al servir.",
     "descripcion": "Dulces asturianos de masa fina rellenos de nueces, azúcar y anís; se fríen y se terminan con azúcar glas."
   },
   {
@@ -13686,6 +13820,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/chantilly.jpg",
     "racionesCalculadas": true,
+    "notas": "Monta la nata muy fría, en un bol frío, y deja de batir cuando forme picos suaves para que no se corte. Añade el azúcar y la vainilla al final.",
     "descripcion": "Nata montada con azúcar y vainilla, batida hasta lograr una crema aireada y estable para postres."
   },
   {
@@ -13792,6 +13927,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/cinnamon-rolls.jpg",
     "racionesCalculadas": true,
+    "notas": "Enrolla la masa bien apretada y corta los rollos con un hilo o un cuchillo afilado para no aplastarlos. Cubre con el glaseado cuando estén templados.",
     "descripcion": "Bollos de masa fermentada enrollados con canela y azúcar moreno, cubiertos con glaseado de queso crema."
   },
   {
@@ -13863,6 +13999,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/cookies.jpg",
     "racionesCalculadas": true,
+    "notas": "Deja reposar la masa en la nevera al menos 30 minutos antes de hornear para que no se extiendan demasiado. Retíralas cuando los bordes estén dorados y el centro aún blando.",
     "descripcion": "Galletas de mantequilla, azúcar moreno, avena y pepitas de chocolate; se hornean hasta dorar los bordes."
   },
   {
@@ -13920,6 +14057,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/copa-danone.jpg",
     "racionesCalculadas": true,
+    "notas": "Cubre la crema con film a contacto mientras se enfría para que no forme nata y monta las capas en frío. Añade la nata montada justo antes de servir.",
     "descripcion": "Postre en copa de crema de chocolate y nata montada; se prepara una base espesa y se sirve fría en capas."
   },
   {
@@ -13975,6 +14113,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/coulant-jordi-roca.jpg",
     "racionesCalculadas": true,
+    "notas": "Respeta el tiempo de horno: si se pasa, no habrá interior fundente. Desmolda con cuidado nada más sacarlo y sírvelo enseguida.",
     "descripcion": "Bizcocho individual de chocolate negro con interior fundente y avellanas tostadas, horneado brevemente."
   },
   {
@@ -14025,6 +14164,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/crema-catalana.jpg",
     "racionesCalculadas": true,
+    "notas": "Enfría bien la crema y quema el azúcar con un soplete justo antes de servir para que la capa caramelizada quede crujiente. Guárdala en la nevera y consúmela en 1 o 2 días.",
     "descripcion": "Crema catalana de leche, yemas, azúcar y maicena, aromatizada con canela y piel de limón, bien fría."
   },
   {
@@ -14063,7 +14203,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/crema-inglesa.jpg",
     "racionesCalculadas": true,
-    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela",
+    "notas": "Cocina a fuego suave removiendo sin parar, sin que hierva, hasta que cubra la cuchara: si hierve, se corta. Aromatiza con ralladura de limón, esencia de vainilla o canela. Guárdala en la nevera y consúmela en 1 o 2 días.",
     "descripcion": "Salsa dulce de leche, nata y yemas, cocinada suavemente hasta napar la cuchara; ideal para postres."
   },
   {
@@ -14114,7 +14254,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/crema-pastelera.jpg",
     "racionesCalculadas": true,
-    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela",
+    "notas": "Cúbrela con film a contacto mientras se enfría para que no se forme costra. Aromatiza con ralladura de limón, esencia de vainilla o canela. Guárdala en la nevera y consúmela en 1 o 2 días.",
     "descripcion": "Crema pastelera de leche, nata, yemas y maicena, enriquecida con mantequilla y cocida hasta espesar."
   },
   {
@@ -14168,6 +14308,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/crepes.jpg",
     "racionesCalculadas": true,
+    "notas": "Deja reposar la masa 30 minutos y cuaja los crepes en una sartén antiadherente caliente con poca mantequilla; el primero suele salir peor.",
     "descripcion": "Crepes finos de leche, harina y huevo, con mantequilla y brandy; se cuajan en sartén por ambos lados."
   },
   {
@@ -14246,6 +14387,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/crespillos-de-borraja.jpg",
     "racionesCalculadas": true,
+    "notas": "Seca bien las hojas de borraja para evitar salpicaduras y fríelos en aceite caliente. Escúrrelos sobre papel absorbente y espolvorea con azúcar y canela.",
     "descripcion": "Hojas de borraja en masa dulce de harina, leche, huevo y anís, fritas y terminadas con azúcar y canela."
   },
   {
@@ -14326,6 +14468,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/dorayaki.jpg",
     "racionesCalculadas": true,
+    "notas": "Cocina los discos a fuego bajo para que doren de forma uniforme y se mantengan tiernos. Rellena con la pasta de judía cuando estén fríos.",
     "descripcion": "Pastelitos japoneses formados por dos discos tiernos de masa, unidos por un relleno dulce de judía."
   },
   {
@@ -14408,6 +14551,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/dulce-real.jpg",
+    "notas": "Cubre con un paño húmedo las hojas de filo que esperan para que no se sequen. Prepara el almíbar con antelación y deja que se enfríe antes de usarlo.",
     "descripcion": "Dulce de capas de pasta filo con crema de leche, miel y azahar, horneado hasta quedar dorado."
   },
   {
@@ -14457,6 +14601,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/filloas.jpg",
+    "notas": "Deja reposar la masa y cuaja las filloas en una sartén bien caliente, con una capa fina de grasa; dales la vuelta cuando se despeguen.",
     "descripcion": "Tortitas gallegas finas elaboradas con huevo, leche y harina; se cuajan en una sartén y se sirven."
   },
   {
@@ -14504,6 +14649,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/flan-de-huevo.jpg",
     "racionesCalculadas": true,
+    "notas": "Cuece al baño maría a fuego suave: si el agua hierve, el flan queda con agujeros. Déjalo enfriar y reposar varias horas en la nevera antes de desmoldar.",
     "descripcion": "Flan clásico de leche, huevo, azúcar y vainilla, cuajado al baño maría y enfriado antes de desmoldar."
   },
   {
@@ -14554,7 +14700,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/flan-de-huevo-y-nata.jpg",
     "racionesCalculadas": true,
-    "notas": "Deja enfriar el flan y guárdalo varias horas en la nevera antes de desmoldar; pasa un cuchillo fino por el borde del molde para despegarlo",
+    "notas": "Cuela la mezcla antes de hornear para lograr una textura lisa. Deja enfriar el flan varias horas en la nevera y pasa un cuchillo fino por el borde del molde antes de desmoldar.",
     "descripcion": "Flan suave de leche, nata y huevo con vainilla, horneado al baño maría sobre una base de caramelo."
   },
   {
@@ -14605,7 +14751,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/flan-de-queso.jpg",
     "racionesCalculadas": true,
-    "notas": "Deja enfriar el flan y guárdalo varias horas en la nevera antes de desmoldar; pasa un cuchillo fino por el borde del molde para despegarlo",
+    "notas": "Tritura bien la mezcla para que no queden grumos de queso. Deja enfriar el flan varias horas en la nevera y pasa un cuchillo fino por el borde del molde antes de desmoldar.",
     "descripcion": "Flan cremoso de queso crema, leche y huevo, con caramelo en la base; se cuece al baño maría y se enfría."
   },
   {
@@ -14686,6 +14832,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/flao-ibicenco.jpg",
+    "notas": "Usa hierbabuena fresca y, si puedes, deja reposar el flaó unas horas: el sabor se asienta. Se sirve frío o a temperatura ambiente.",
     "descripcion": "Tarta ibicenca de queso fresco, huevo y hierbabuena, sobre una base dulce aromatizada con anís."
   },
   {
@@ -14794,8 +14941,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/hotteok.jpg",
-    "descripcion": "Versión salada de los hotteok coreanos: tortitas de masa fermentada y ligeramente elástica.",
-    "notas": "El hotteok más conocido es dulce y suele rellenarse de azúcar moreno, canela y frutos secos. Esta receta es una variante salada: se cocina en sartén, no al horno."
+    "descripcion": "Versión salada del hotteok coreano: tortitas de masa fermentada rellenas de carne picada y jengibre.",
+    "notas": "Es una variante salada: se cocina en sartén, no al horno. La versión más conocida es dulce y se rellena de azúcar moreno, canela y frutos secos. Aplana los hotteok con una espátula al dorarlos."
   },
   {
     "id": "intxaursaltsa",
@@ -14834,6 +14981,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/intxaursaltsa.jpg",
     "racionesCalculadas": true,
+    "notas": "Tritura las nueces con parte de la leche y cuece a fuego suave, sin dejar de remover, para que no se pegue. Sírvela fría o templada.",
     "descripcion": "Crema tradicional vasca de nueces cocidas en leche con azúcar y canela; se sirve fría o templada."
   },
   {
@@ -14903,6 +15051,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/leche-frita.jpg",
     "racionesCalculadas": true,
+    "notas": "Deja enfriar la crema del todo, hasta que esté firme, antes de cortarla. Reboza bien las porciones y fríelas a fuego medio.",
     "descripcion": "Crema de leche, azúcar y cítricos, enfriada, cortada, rebozada y frita hasta quedar dorada."
   },
   {
@@ -14942,6 +15091,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/lemon-curd.jpg",
     "racionesCalculadas": true,
+    "notas": "Cocina a fuego muy suave, removiendo sin parar, para que las yemas no cuajen y cuela antes de guardar. Consérvalo en un tarro limpio en la nevera y consúmelo en 3 o 4 días.",
     "descripcion": "Crema inglesa de limón elaborada con zumo, ralladura, yemas, azúcar y mantequilla; se cocina suavemente."
   },
   {
@@ -15023,6 +15173,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/magdalenas-naturales.jpg",
+    "notas": "Deja reposar la masa en la nevera antes de hornear y llena los moldes dos tercios. El horno muy caliente al principio ayuda a formar el moño.",
     "descripcion": "Magdalenas de huevo, azúcar, aceite y harina, con una masa batida y horneada hasta quedar esponjosa."
   },
   {
@@ -15076,6 +15227,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/manjar-blanco.jpg",
     "racionesCalculadas": true,
+    "notas": "Remueve sin parar mientras espesa para que no se pegue ni haga grumos, y retira la canela y la piel de cítrico antes de servir.",
     "descripcion": "Crema dulce de leche de almendras, azúcar y maicena, aromatizada con canela y cítricos hasta espesar."
   },
   {
@@ -15110,7 +15262,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/merengue-frances.jpg",
     "racionesCalculadas": true,
-    "notas": "Unas gotas de limón, de vinagre o un poco de cremor tártaro estabilizan las claras y mejoran el merengue",
+    "notas": "Monta las claras en un bol limpio y seco, sin restos de yema. Unas gotas de limón, de vinagre o un poco de cremor tártaro las estabilizan y mejoran el merengue.",
     "descripcion": "Merengue de claras y azúcar batidos hasta formar picos firmes; se utiliza fresco para decorar."
   },
   {
@@ -15143,6 +15295,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/merengue-italiano.jpg",
     "racionesCalculadas": true,
+    "notas": "Vierte el almíbar a 118 °C en hilo fino sobre las claras ya semimontadas, sin tocar las varillas, y bate hasta que enfríe. Usa un termómetro de cocina.",
     "descripcion": "Merengue de claras montadas con almíbar a 118 °C; queda brillante y firme, ideal para decorar."
   },
   {
@@ -15183,7 +15336,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/merengue-suizo.jpg",
     "racionesCalculadas": true,
-    "notas": "Unas gotas de limón, de vinagre o un poco de cremor tártaro estabilizan las claras y mejoran el merengue",
+    "notas": "Calienta las claras con el azúcar al baño maría, removiendo, hasta que el azúcar se disuelva y bate hasta que enfríe. Unas gotas de limón, de vinagre o un poco de cremor tártaro estabilizan el merengue.",
     "descripcion": "Merengue de claras y azúcar calentados al baño maría y montados después hasta quedar firme."
   },
   {
@@ -15224,7 +15377,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/mochis.jpg",
-    "descripcion": "Bocados japoneses de masa elástica de arroz glutinoso, agua y azúcar; se cuecen al vapor, se porcionan.",
+    "descripcion": "Bocados japoneses de masa elástica de arroz glutinoso, agua y azúcar; se cuecen al vapor y se porcionan.",
     "notas": "La masa de mochi es muy pegajosa: utiliza maicena solo para manipularla y retira el exceso antes de servir. Si añades relleno, prepáralo por separado y úsalo frío."
   },
   {
@@ -15280,7 +15433,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/mousse-limon.jpg",
-    "notas": "Incorpora la nata montada con movimientos envolventes para que no pierda aire",
+    "notas": "Incorpora la nata montada con movimientos envolventes para que no pierda aire. Deja cuajar la mousse en la nevera varias horas antes de servir.",
     "tipo": "Postres y repostería / Mousses",
     "descripcion": "Mousse ligera de limón y yogur, aireada con nata y estabilizada con gelatina; se sirve fría."
   },
@@ -15332,7 +15485,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/mousse-tiramisu.jpg",
-    "notas": "Para convertirla en un tiramisú clásico, sirve la mousse sobre bizcocho empapado en café",
+    "notas": "Incorpora el mascarpone con suavidad para que no se corte. Para convertirla en un tiramisú clásico, sirve la mousse sobre bizcocho empapado en café.",
     "tipo": "Postres y repostería / Mousses",
     "descripcion": "Mousse de mascarpone y queso crema con nata, yema, azúcar y licor de avellana Frangelico, aireada."
   },
@@ -15374,7 +15527,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/natillas.jpg",
     "racionesCalculadas": true,
-    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela",
+    "notas": "Cocina a fuego suave, removiendo sin parar y sin que hierva, hasta que espesen y cubran la cuchara. Aromatiza con ralladura de limón, esencia de vainilla o canela. Guárdalas en la nevera y consúmelas en 1 o 2 días.",
     "descripcion": "Postre de leche y huevo aromatizado, cocinado suavemente hasta lograr una crema fina y ligada."
   },
   {
@@ -15433,6 +15586,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/oreo-milk-shake.jpg",
     "racionesCalculadas": true,
+    "notas": "Tritura primero las galletas con la leche y añade el helado al final, en pulsos cortos, para que el batido quede espeso y no se licúe.",
     "descripcion": "Batido frío de helado de vainilla, leche y galletas Oreo, terminado con nata montada y vainilla."
   },
   {
@@ -15487,6 +15641,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/pain-perdu.jpg",
     "racionesCalculadas": true,
+    "notas": "Usa pan del día anterior y empápalo lo justo para que no se deshaga. Dóralo en mantequilla a fuego medio y sírvelo caliente.",
     "descripcion": "Rebanadas de pan empapadas en leche, nata y huevo, doradas en mantequilla y servidas calientes."
   },
   {
@@ -15540,7 +15695,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/pancakes.jpg",
     "racionesCalculadas": true,
-    "notas": "Aromatiza con ralladura de limón, esencia de vainilla o canela",
+    "notas": "No mezcles en exceso: unos pocos grumos son normales y mantienen los pancakes esponjosos. Dales la vuelta cuando se formen burbujas en la superficie.",
     "descripcion": "Tortitas americanas esponjosas de leche, harina y huevo, con impulsor químico; se cocinan en sartén."
   },
   {
@@ -15588,6 +15743,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/pancakes-con-sifon.jpg",
     "racionesCalculadas": true,
+    "notas": "Agita bien el sifón antes de usarlo y escudilla directamente sobre la plancha caliente. Dales la vuelta con cuidado: son más delicados que los pancakes tradicionales.",
     "descripcion": "Pancakes ligeros preparados con una masa cargada en sifón; se escudillan directamente sobre la plancha."
   },
   {
@@ -15645,7 +15801,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/pasta-frola-con-dulce-de-leche.jpg",
     "descripcion": "Tarta argentina de masa dulce y relleno de dulce de leche; se hornea hasta que la masa queda dorada.",
-    "notas": "Utiliza dulce de leche ya preparado o una receta específica de dulce de leche. No hiervas una lata cerrada de leche condensada: puede acumular presión si el agua se evapora y provocar quemaduras."
+    "notas": "Usa dulce de leche ya preparado o una receta específica de dulce de leche. No hiervas una lata cerrada de leche condensada: si el agua se evapora, la presión puede provocar quemaduras."
   },
   {
     "id": "pave-de-cacau",
@@ -15701,6 +15857,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/pave-de-cacau.jpg",
+    "notas": "Empapa las soletillas solo un instante para que no se deshagan y deja reposar el pavê en la nevera varias horas, mejor de un día para otro.",
     "descripcion": "Postre brasileño de capas de bizcochos empapados y crema de cacao, montado en frío y reposado.",
     "imagenPosicion": "center 68%"
   },
@@ -15765,6 +15922,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/polvorones.jpg",
+    "notas": "Tuesta la harina a fuego suave, removiendo, hasta que tome un tono dorado y déjala enfriar antes de mezclarla con la manteca. Presiona bien la masa para que no se desmenuce al cortarla.",
     "descripcion": "Dulces tradicionales de harina tostada, almendra y manteca, aromatizados con canela y cítricos."
   },
   {
@@ -15826,7 +15984,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/quesada-pasiega.jpg",
     "descripcion": "Tarta pasiega horneada de leche, nata, cuajada, huevo y harina, con una textura suave y cremosa.",
-    "notas": "Puedes decorar con nata montada, chocolate, mermelada de melocotón, azúcar glas o canela."
+    "notas": "Deja enfriar la tarta antes de desmoldarla: se asienta y se corta mejor. Puedes decorarla con nata montada, chocolate, mermelada de melocotón, azúcar glas o canela."
   },
   {
     "id": "refollaus",
@@ -15878,6 +16036,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/refollaus.jpg",
     "racionesCalculadas": true,
+    "notas": "Estira la masa fina y cocínala sobre una superficie caliente; espolvorea el azúcar mientras aún esté tibia para que se adhiera.",
     "descripcion": "Masa dulce fermentada de harina, agua, aceite y azúcar; se estira, se cocina y se termina con azúcar."
   },
   {
@@ -15928,6 +16087,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/salsa-de-chocolate.jpg",
     "tipo": "Postres y repostería / Tartas y pasteles",
+    "notas": "Añade la mantequilla al final, fuera del fuego, para que quede brillante. Sírvela templada; si espesa al enfriar, caliéntala suavemente.",
     "descripcion": "Salsa de chocolate negro y cacao ligada con nata, agua, azúcar y mantequilla; queda brillante y fluida."
   },
   {
@@ -15973,7 +16133,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/salsa-inglesa.jpg",
-    "notas": "Cocina la crema a 82-84 °C: es el punto en que cubre la cuchara. Si pasa de esa temperatura, se corta",
+    "notas": "Cocina la crema a 82-84 °C: es el punto en que cubre la cuchara. Si pasa de esa temperatura, se corta; ayúdate de un termómetro de cocina. Guárdala en la nevera y consúmela en 1 o 2 días.",
     "tipo": "Postres y repostería / Cremas dulces",
     "descripcion": "Crema inglesa de leche, yema y vainilla, cocinada suavemente hasta napar la cuchara sin hervir."
   },
@@ -16030,6 +16190,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/smoothie-de-melocoton.jpg",
     "tipo": "Postres y repostería / Batidos y smoothies",
+    "notas": "Tritura el melocotón bien frío, con el almíbar, hasta que no queden grumos. Sírvelo enseguida: se separa si espera.",
     "descripcion": "Batido frío de melocotón, nata vegetal y vainilla, triturado con almíbar hasta quedar cremoso."
   },
   {
@@ -16079,6 +16240,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/smoothie-de-oreo.jpg",
     "tipo": "Postres y repostería / Batidos y smoothies",
+    "notas": "Tritura las galletas con la leche hasta que no queden trozos grandes y sírvelo enseguida, bien frío.",
     "descripcion": "Batido frío de galletas Oreo, leche, nata y vainilla, triturado hasta quedar espeso y cremoso."
   },
   {
@@ -16152,6 +16314,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/suspiros-de-amante-de-teruel.jpg",
     "racionesCalculadas": true,
+    "notas": "Deja enfriar la masa quebrada antes de estirarla y no rellenes en exceso para que el relleno no se desborde. Espolvorea el azúcar glas cuando estén fríos.",
     "descripcion": "Pastelitos turolenses de queso y mantequilla sobre masa quebrada, horneados y cubiertos con azúcar glas."
   },
   {
@@ -16217,6 +16380,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-de-3-chocolates.jpg",
+    "notas": "Deja que cada capa enfríe y cuaje antes de añadir la siguiente para que no se mezclen. Desmolda con la tarta muy fría y corta con un cuchillo caliente.",
     "descripcion": "Tarta fría de tres chocolates sobre base de galleta; las capas se cuajan por separado y se enfrían."
   },
   {
@@ -16267,6 +16431,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-de-queso-cremosa.jpg",
+    "notas": "Hornea a temperatura moderada y déjala enfriar dentro del horno apagado con la puerta entreabierta: así no se agrieta. Resérvala en la nevera al menos 6 horas antes de desmoldar.",
     "descripcion": "Tarta de queso de textura muy cremosa, elaborada con queso crema, mascarpone, nata y huevo.",
     "imagenPosicion": "center 66%"
   },
@@ -16317,6 +16482,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-pavlova.jpg",
+    "notas": "Hornea a baja temperatura y deja enfriar el merengue dentro del horno apagado para que no se agriete. Rellena con la nata y las fresas justo antes de servir para que se mantenga crujiente.",
     "descripcion": "Nido de merengue horneado a baja temperatura, relleno de nata montada y fresas frescas de temporada.",
     "imagenPosicion": "center 67%"
   },
@@ -16422,6 +16588,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-san-marcos.jpg",
+    "notas": "Empapa el bizcocho con el almíbar de forma uniforme y deja reposar la tarta en frío. Tuesta la yema con un soplete justo antes de servir.",
     "descripcion": "Tarta de bizcocho con capas de nata y trufa de cacao, terminada con una cubierta de yema tostada.",
     "imagenPosicion": "center 82%"
   },
@@ -16471,6 +16638,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-tatin.jpg",
+    "notas": "Vigila el caramelo: debe quedar ámbar, no oscuro. Pincha la masa para que salga el vapor y desmolda aún caliente, porque si se enfría el caramelo se pega.",
     "descripcion": "Tarta francesa invertida de manzana caramelizada y masa quebrada, horneada y desmoldada al revés."
   },
   {
@@ -16612,6 +16780,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/tiramisu-jordi-roca.jpg",
     "racionesCalculadas": true,
+    "notas": "Empapa los bizcochos solo un instante en el café para que no se deshagan y deja reposar el tiramisú en la nevera varias horas. Espolvorea el cacao justo antes de servir.",
     "descripcion": "Tiramisú de mascarpone, yema y café con bizcochos empapados y cacao; se monta por capas y reposa en frío."
   },
   {
@@ -16678,6 +16847,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/torrijas.jpg",
     "racionesCalculadas": true,
+    "notas": "Usa pan del día anterior y empápalo bien sin que se deshaga. Fríelas a fuego medio y escúrrelas sobre papel absorbente antes de pasarlas por azúcar y canela.",
     "descripcion": "Rebanadas de pan infusionadas en leche aromatizada con canela y cítricos, rebozadas en huevo y doradas."
   },
   {
@@ -16713,7 +16883,7 @@
     "imagen": "img/volumen-14-postres-y-reposteria/yogur.jpg",
     "racionesCalculadas": true,
     "descripcion": "Yogur casero de leche y fermento natural, mantenido templado hasta cuajar y enfriado después.",
-    "notas": "No superes los 45 °C durante la incubación: una temperatura demasiado alta puede dañar los cultivos. El tiempo depende de la actividad del yogur iniciador y de la temperatura constante."
+    "notas": "Mantén una temperatura constante, sin superar los 45 °C durante la incubación: el calor excesivo daña los cultivos. El tiempo depende de la actividad del yogur iniciador y de esa temperatura. Una vez cuajado, enfríalo en la nevera."
   },
   {
     "id": "zabaione",
@@ -16752,6 +16922,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/zabaione.jpg",
     "racionesCalculadas": true,
+    "notas": "Bate sin parar al baño maría, a fuego suave y sin que el agua hierva, hasta que la crema esté espesa y espumosa. Sírvelo enseguida, aún templado.",
     "descripcion": "Crema italiana de yemas montadas con azúcar, vino Marsala y naranja, cocinada suavemente al baño maría."
   },
   {
@@ -16867,7 +17038,8 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/bandeja-paisa.jpg",
-    "descripcion": "Plato colombiano abundante que reúne arroz, frijoles, carne picada, chorizo, panceta, huevo frito."
+    "notas": "Prepara cada componente por separado y sírvelos a la vez para que cada uno mantenga su textura y su temperatura.",
+    "descripcion": "Plato colombiano abundante de arroz, frijoles, carne picada, chorizo, panceta, huevo frito y plátano."
   },
   {
     "id": "causa-limena",
@@ -16944,7 +17116,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/causa-limena.jpg",
     "descripcion": "Pastel frío peruano de patata aliñada con ají amarillo, lima y aceite; se monta en capas con relleno.",
-    "notas": "En Perú, el cítrico de esta preparación suele llamarse «limón», pero corresponde a la lima verde que se encuentra habitualmente en España. Ajusta el ají amarillo al picante de la pasta que utilices."
+    "notas": "Usa lima en lugar de limón: en Perú se la llama «limón». Ajusta el ají amarillo al picante de la pasta que utilices y sirve la causa bien fría."
   },
   {
     "id": "couscous-de-verduras",
@@ -17026,6 +17198,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/couscous-de-verduras.jpg",
+    "notas": "Hidrata el cuscús con agua o caldo caliente, tapado, y desgránalo con un tenedor antes de servir. Cuece las verduras empezando por las más duras.",
     "descripcion": "Cuscús de berenjena, zanahoria, garbanzos y especias, servido con sémola hidratada y caldo."
   },
   {
@@ -17141,7 +17314,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/cuscus.jpg",
-    "notas": "Acompaña con cilantro, perejil, ras el hanout o kefta",
+    "notas": "Hidrata el cuscús con caldo caliente y desgránalo con un tenedor. Acompaña con cilantro, perejil, ras el hanout o kefta.",
     "descripcion": "Cuscús especiado con garbanzos, verduras, dátiles y carne de ternera, cordero o pollo, con caldo."
   },
   {
@@ -17200,6 +17373,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/duelos-y-quebrantos.jpg",
+    "notas": "Cocina antes el chorizo y el tocino para que suelten su grasa y añade el huevo a fuego suave, removiendo poco, para que quede cremoso.",
     "descripcion": "Revuelto manchego de huevo, chorizo y tocino; se cocina en sartén hasta que el huevo queda cremoso."
   },
   {
@@ -17250,7 +17424,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/farinetas.jpg",
     "racionesCalculadas": true,
-    "notas": "Puedes acompañarlas con longaniza, lomo, chorizo, huevo frito o setas",
+    "notas": "Añade la harina poco a poco, removiendo sin parar, para evitar grumos. Puedes acompañarlas con longaniza, lomo, chorizo, huevo frito o setas.",
     "descripcion": "Gachas aragonesas de harina de maíz y trigo cocidas en caldo, con ajo, jamón y pan; se sirven calientes."
   },
   {
@@ -17344,7 +17518,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/matoke.jpg",
-    "notas": "El matoke es un puré de plátanos verdes cocidos que se mezcla con carne, especias y verdura. Es un buen acompañamiento Tradicionalmente, el matoke se acompaña con una guarnición de espinacas y calabacín.",
+    "notas": "El matoke se prepara con plátano verde cocido, que se mezcla con carne, especias y verdura. Tradicionalmente se acompaña con espinacas y calabacín.",
     "descripcion": "Guiso de plátano verde con pollo, tomate, cebolla y curry, cocinado en caldo y leche hasta quedar tierno."
   },
   {
@@ -17412,7 +17586,7 @@
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/migas-al-pastor.jpg",
     "racionesEstimadas": false,
     "racionesCalculadas": false,
-    "notas": "Puedes acompañar las migas con huevo frito, pimiento, uvas, sardinas, naranja, manzana, piña o chocolate.",
+    "notas": "Humedece el pan y déjalo reposar antes de saltearlo, removiendo con paciencia hasta que quede suelto y dorado. Acompaña con huevo frito, pimiento, uvas, sardinas, naranja, manzana, piña o chocolate.",
     "descripcion": "Migas tradicionales de pan seco salteado con ajo y grasa, acompañadas de longaniza, chorizo y pimentón."
   },
   {
@@ -17505,6 +17679,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/morteruelo.jpg",
+    "notas": "Cuece las carnes hasta que estén muy tiernas antes de picarlas. Sírvelo caliente, con pan tostado.",
     "descripcion": "Paté caliente de caza y cerdo, ligado con pan rallado y especias; se cuece hasta quedar untuoso."
   },
   {
@@ -17603,6 +17778,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/shakshuka.jpg",
+    "notas": "Cuaja los huevos con la sartén tapada y a fuego suave hasta que la clara esté firme y la yema jugosa. Sirve en la propia sartén, con pan para mojar.",
     "descripcion": "Huevos cuajados en salsa especiada de tomate, cebolla y pimientos, con comino, cúrcuma y perejil."
   },
   {
@@ -17650,7 +17826,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/sushi.jpg",
     "descripcion": "Arroz japonés de grano corto, cocido al vapor y aliñado con vinagre de arroz, azúcar y sal.",
-    "notas": "Esta receta prepara únicamente el arroz de sushi, no las piezas ni sus rellenos. Utiliza arroz japonés de grano corto, no arroz glutinoso. Mantén el arroz cubierto y úsalo el mismo día; no lo dejes a temperatura ambiente durante periodos prolongados."
+    "notas": "Esta receta prepara solo el arroz de sushi, no las piezas ni sus rellenos. Usa arroz japonés de grano corto, no glutinoso, mantenlo cubierto y úsalo el mismo día: no lo dejes mucho tiempo a temperatura ambiente."
   },
   {
     "id": "tacos",
@@ -17741,7 +17917,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/tacos.jpg",
     "descripcion": "Tortillas de maíz rellenas de panceta y verduras salteadas, con salsa o guarnición de judías.",
-    "notas": "También puedes añadir queso rallado o guacamole."
+    "notas": "Calienta las tortillas en una plancha seca justo antes de rellenarlas para que no se rompan. También puedes añadir queso rallado o guacamole."
   },
   {
     "id": "chutney-de-mango",
@@ -17823,7 +17999,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/chutney-de-mango.jpg",
     "descripcion": "Conserva agridulce de mango cocido con cebolla, apio, jengibre, pasas, vinagre y especias.",
-    "notas": "Puedes ajustar la cantidad de guindilla al punto de picante que prefieras. Utiliza siempre un tarro limpio y conserva el chutney en la nevera."
+    "notas": "Ajusta la guindilla al punto de picante que prefieras. Guárdalo en un tarro limpio, en la nevera, y no lo trates como una conserva estable a temperatura ambiente."
   },
   {
     "id": "chutney-de-melocoton",
@@ -17910,7 +18086,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/chutney-de-melocoton.jpg",
-    "notas": "Puedes utilizar otras frutas en lugar de melocotón. Sírvelo con carnes o pescados, en trozos o triturado según la textura que busques. Para conservarlo durante más tiempo, utiliza un procedimiento de envasado y tratamiento térmico validado; refrigerarlo en un tarro no lo convierte en una conserva estable a temperatura ambiente.",
+    "notas": "Puedes usar otras frutas en lugar de melocotón. Sírvelo con carnes o pescados, en trozos o triturado. Para conservarlo más tiempo hace falta un envasado con tratamiento térmico validado: en la nevera no es una conserva estable.",
     "descripcion": "Conserva agridulce de melocotón cocido con cebolla, zanahoria, apio, jengibre, curry y vinagre."
   },
   {
@@ -17973,7 +18149,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/guacamole.jpg",
     "racionesCalculadas": true,
-    "notas": "Para evitar que se oxide, cubre la superficie del guacamole con un papel de cocina humedecido, pegado a la piel, y tapa además con film transparente. Guárdalo en la nevera y consúmelo en 24 horas",
+    "notas": "Para evitar que se oxide, cubre la superficie del guacamole con un papel de cocina humedecido, pegado a la piel, y tapa además con film transparente. Guárdalo en la nevera y consúmelo en 24 horas.",
     "descripcion": "Guacamole mexicano de aguacate machacado con tomate, cebolla, chile serrano, lima y cilantro."
   },
   {
@@ -18033,7 +18209,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/mojo-rojo.jpg",
     "descripcion": "Mojo canario de pimiento rojo asado, ajo, comino, pimentón y pan, triturado con aceite y vinagre.",
-    "notas": "Como alternativa al mortero, puedes triturar todos los ingredientes con una batidora."
+    "notas": "Machaca los ingredientes en el mortero para una textura más rústica; como alternativa, tritúralos con una batidora. Déjalo reposar unas horas en la nevera: gana sabor."
   },
   {
     "id": "mojo-verde",
@@ -18087,7 +18263,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/mojo-verde.jpg",
     "descripcion": "Mojo canario de cilantro, ajo, comino, vinagre y aceite de oliva; se tritura hasta conseguir una salsa.",
-    "notas": "Como alternativa al mortero, puedes triturar todos los ingredientes con una batidora."
+    "notas": "Machaca los ingredientes en el mortero para una textura más rústica; como alternativa, tritúralos con una batidora. Prepáralo con antelación y sírvelo a temperatura ambiente."
   },
   {
     "id": "pesto-de-nueces",
@@ -18140,6 +18316,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/pesto-de-nueces.jpg",
     "tipo": "Salsas para pasta / Pestos",
+    "notas": "Tuesta las nueces un par de minutos en seco para suavizar su amargor y tritura en pulsos cortos. Cubre con aceite para guardarlo en la nevera.",
     "descripcion": "Pesto de nueces, albahaca y queso curado, emulsionado con aceite de oliva y limón, de textura untuosa."
   },
   {
@@ -18187,6 +18364,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/pico-de-gallo.jpg",
+    "notas": "Escurre el tomate para que no suelte agua y pica todo del mismo tamaño. Añade la sal y la lima justo antes de servir: está mejor recién hecho.",
     "descripcion": "Salsa fresca mexicana de tomate, cebolla morada, jalapeño, cilantro y zumo de lima recién exprimido."
   },
   {
@@ -18230,6 +18408,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salmorreta.jpg",
     "racionesCalculadas": true,
+    "notas": "Fríe las ñoras a fuego suave durante unos segundos: si se queman, amargan. Guárdala en la nevera, cubierta con una capa de aceite.",
     "descripcion": "Sofrito concentrado de ñoras, ajo y tomate, típico de los arroces alicantinos; se cocina y se tritura."
   },
   {
@@ -18288,6 +18467,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-agridulce.jpg",
     "racionesCalculadas": true,
+    "notas": "Prueba antes de ligar y ajusta el equilibrio entre azúcar y vinagre. Añade la maicena disuelta en agua fría y remueve hasta que espese.",
     "descripcion": "Salsa agridulce de azúcar, vinagre, agua, kétchup y tomate, ligada con maicena; se cocina brevemente."
   },
   {
@@ -18392,7 +18572,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-barbacoa.jpg",
     "racionesCalculadas": true,
-    "notas": "Una pizca de café soluble en el caramelo aporta profundidad y un punto amargo",
+    "notas": "Una pizca de café soluble en el caramelo aporta profundidad y un punto amargo. Deja reposar la salsa un día en la nevera: los sabores se integran.",
     "descripcion": "Salsa barbacoa casera de cebolla, ajo, hierbas, especias, vinagre y un toque ahumado hasta espesar."
   },
   {
@@ -18443,7 +18623,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-bechamel.jpg",
     "racionesCalculadas": true,
-    "notas": "Para una versión sin gluten, puedes sustituir la harina por maicena disuelta en parte de la leche; el resultado tendrá una textura algo distinta a la bechamel clásica.",
+    "notas": "Cocina el roux un par de minutos y añade la leche templada poco a poco, batiendo, para evitar grumos. Para una versión sin gluten, sustituye la harina por maicena disuelta en parte de la leche; la textura será algo distinta.",
     "descripcion": "Bechamel clásica de mantequilla, harina y leche; se cocina el roux y se añade la leche poco a poco.",
     "alias": [
       "Bechamel"
@@ -18511,6 +18691,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-brava.jpg",
     "racionesCalculadas": true,
+    "notas": "Ajusta el picante con la cayena y el pimentón picante y prueba la salsa una vez reducida. Sírvela templada sobre patatas recién fritas.",
     "descripcion": "Salsa brava de tomate, ajo, cayena y pimentón picante, reducida hasta quedar espesa y sabrosa."
   },
   {
@@ -18559,6 +18740,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-de-yogur.jpg",
     "racionesCalculadas": true,
+    "notas": "Escurre el yogur unos minutos si quieres una salsa más espesa. Déjala reposar en la nevera para que se integren los sabores.",
     "descripcion": "Salsa fría de yogur, ajo, limón, aceite y perejil; se mezcla hasta quedar cremosa para ensaladas."
   },
   {
@@ -18614,6 +18796,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-de-zanahoria.jpg",
     "racionesCalculadas": true,
+    "notas": "Pocha la verdura despacio, sin que tome color, y tritura en caliente; pásala por un colador para una textura fina. Rectifica de sal al final.",
     "descripcion": "Salsa de zanahoria pochada con cebolla, vino blanco, fondo y nata, cocinada y triturada para carnes."
   },
   {
@@ -18651,6 +18834,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/salsa-mantequilla.jpg",
     "tipo": "Salsas generales y fondos / Salsas calientes y bases",
+    "notas": "Tritura en caliente hasta que quede fina y no la dejes hervir una vez añadida la mantequilla para que no se corte. Sírvela enseguida.",
     "descripcion": "Salsa emulsionada de patata, caldo, nata y mantequilla, triturada en caliente hasta quedar fina."
   },
   {
@@ -18702,6 +18886,7 @@
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/salsa-meuniere.jpg",
     "tipo": "Salsas generales y fondos / Salsas calientes y bases",
+    "notas": "Cocina la mantequilla hasta que huela a avellana y tome un tono dorado, sin que se queme, y añade el limón y el perejil al final. Sírvela enseguida sobre el pescado.",
     "descripcion": "Salsa francesa para pescado con mantequilla avellana, zumo de limón y perejil fresco, servida caliente."
   },
   {
@@ -18768,6 +18953,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-romescu.jpg",
+    "notas": "Asa los tomates y los ajos hasta que estén tiernos y tuesta los frutos secos sin que se quemen. Añade el aceite en hilo al triturar y rectifica de vinagre al final.",
     "descripcion": "Salsa catalana de tomate y ajo asados, ñora, frutos secos y pan, triturados con aceite y vinagre."
   },
   {
@@ -18819,6 +19005,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-rosa.jpg",
     "racionesCalculadas": true,
+    "notas": "Ajusta la proporción de kétchup y de mostaza al gusto. Guárdala en la nevera; si la mayonesa es casera, consúmela en 24 horas.",
     "descripcion": "Salsa fría de mayonesa, kétchup, mostaza, whisky y naranja, mezclada hasta lograr un acabado cremoso."
   },
   {
@@ -18873,6 +19060,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-tartara.jpg",
     "racionesCalculadas": true,
+    "notas": "Pica los encurtidos muy finos y escúrrelos bien para que no aguaden la salsa. Déjala reposar en la nevera unos 30 minutos antes de servir.",
     "descripcion": "Salsa fría de mayonesa con huevo, alcaparras, pepinillos, mostaza y hierbas frescas picadas."
   },
   {
@@ -18927,6 +19115,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/tzatziki.jpg",
     "racionesCalculadas": true,
+    "notas": "Ralla el pepino y escúrrelo apretándolo con las manos o con un paño para que no suelte agua. Déjalo reposar en la nevera para que se integren los sabores.",
     "descripcion": "Salsa griega fresca de yogur, pepino, ajo y menta; se mezcla y se sirve fría como acompañamiento."
   },
   {
@@ -18965,6 +19154,7 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/coral.jpg",
     "racionesCalculadas": true,
+    "notas": "Cocina la mezcla en sartén a fuego medio hasta que se seque y quede crujiente. Es muy frágil: manipúlala con cuidado y guárdala en un recipiente hermético.",
     "descripcion": "Crujiente fino de aspecto coralino elaborado con agua, aceite y harina; la mezcla se cocina en sartén."
   },
   {
@@ -19149,7 +19339,7 @@
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/espuma-de-pure-de-patatas-con-sifon.jpg",
-    "notas": "Para las yemas curadas, cúbrelas con una mezcla de 3 partes de sal y 2 de azúcar y déjalas curar hasta que adquieran la textura deseada. Enfría y manipula siempre la preparación con higiene. Mantén el sifón al baño maría, sin superar la temperatura indicada por el fabricante.",
+    "notas": "Para las yemas curadas, cúbrelas con una mezcla de 3 partes de sal y 2 de azúcar y déjalas curar hasta lograr la textura deseada. Mantén el sifón al baño maría, sin superar la temperatura indicada por el fabricante, y manipula la preparación con higiene.",
     "descripcion": "Tortilla de patata deconstruida en capas de cebolla, crema de huevo y espuma caliente de patata."
   },
   {
@@ -19205,7 +19395,8 @@
     "racionesEstimadas": false,
     "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/pasta-orly.jpg",
     "racionesCalculadas": true,
-    "descripcion": "Masa de rebozado ligera con harina, cerveza y huevo; se mezcla y se utiliza para cubrir alimentos antes."
+    "notas": "Mantén la masa muy fría y úsala nada más prepararla; seca bien el alimento antes de bañarlo. Fríe a unos 175-180 °C, en tandas.",
+    "descripcion": "Masa de rebozado ligera de harina, cerveza y huevo; se mezcla y cubre los alimentos antes de freírlos."
   },
   {
     "id": "piruleta-galleta-crujiente-de-queso",
@@ -19241,7 +19432,7 @@
     "racionesCalculadas": true,
     "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/piruleta-galleta-crujiente-de-queso.jpg",
     "descripcion": "Láminas finas de queso curado horneadas hasta quedar doradas y crujientes; se sirven como aperitivo.",
-    "notas": "Puedes presentarlo como una teja o darle forma de piruleta con un palillo. También queda bien como elemento crujiente en platos cuyo sabor y textura complemente."
+    "notas": "Déjalo enfriar sobre papel de horno hasta que endurezca. Puedes presentarlo como una teja o darle forma de piruleta con un palillo, y usarlo como elemento crujiente en otros platos."
   },
   {
     "id": "tempura",
@@ -19398,7 +19589,7 @@
       "Une el sofrito con el caramelo, el tomate frito, la salsa BBQ, el agua y la sal.",
       "Lleva a ebullición y rectifica de sal."
     ],
-    "notas": "Es una receta de producción: usa el escalador de raciones para reducirla a la cantidad que necesites",
+    "notas": "Es una receta de producción: usa el escalador de raciones para reducirla a la cantidad que necesites. Deja reposar la salsa un día en la nevera para que se integren los sabores.",
     "descripcion": "Salsa barbacoa de producción elaborada con tomate, cebolla, ajo, hierbas, especias, vinagre y caramelo."
   },
   {
@@ -19546,8 +19737,8 @@
       "Hornea a 180 °C de 13 a 15 minutos, hasta que el hojaldre esté dorado y crujiente.",
       "Carga una jeringa con la salsa de mostaza y miel e inyéctala en cada empanada caliente, delante del cliente."
     ],
-    "notas": "Asegura un sellado hermético en el cierre de la empanada para evitar fugas de queso fundido durante el horneado. Mantén el relleno frío antes del montaje: facilita el sellado y evita que el hojaldre se humedezca. Sirve con los palitos orientados hacia el mismo lado",
-    "descripcion": "Empanadas argentinas de hojaldre rellenas de pulled pork especiado, cerradas y horneadas hasta dorar."
+    "notas": "Sella bien el cierre para evitar fugas de queso fundido durante el horneado. Monta con el relleno frío: facilita el sellado y evita que el hojaldre se humedezca. Sirve con los palitos orientados hacia el mismo lado.",
+    "descripcion": "Empanadas argentinas de hojaldre rellenas de pulled pork especiado y queso cheddar, horneadas."
   },
   {
     "id": "argentinas-vegetarianas",
@@ -19649,7 +19840,7 @@
       "Pon en un vaso batidor el aceite, los piñones, la albahaca y una pizca de sal. Procesa a velocidad media hasta obtener una salsa fina y fluida.",
       "Carga una jeringa con el pesto e inyéctalo en el corazón de cada empanada, delante del comensal."
     ],
-    "notas": "Escurre ligeramente el tomate tras picarlo para que el exceso de jugo no humedezca el hojaldre antes del horneado",
+    "notas": "Escurre ligeramente el tomate tras picarlo para que el exceso de jugo no humedezca el hojaldre antes del horneado. Sella bien los bordes para que el queso no se escape.",
     "descripcion": "Empanadillas vegetarianas de hojaldre rellenas de tomate especiado, mozzarella, albahaca y piñones."
   },
   {
@@ -19785,7 +19976,7 @@
       "Lleva a la mesa, sobre una bandeja, las verduras salteadas, la ternera marinada y la yema.",
       "Delante del cliente, añade las verduras, la ternera y la yema sobre el arroz ardiente. Agrega la salsa gochujang al gusto y mezcla con energía, para que el calor de la piedra cocine la carne y la yema."
     ],
-    "notas": "El secreto del plato está en calentar el dolsot hasta que el arroz del fondo forme una capa dorada y crujiente, el nurungji. Sirve el dolsot muy caliente y advierte al comensal de su temperatura",
+    "notas": "El secreto está en calentar el dolsot hasta que el arroz del fondo forme una capa dorada y crujiente, el nurungji. Sírvelo muy caliente y avisa de su temperatura: el cuenco quema.",
     "descripcion": "Bibimbap de arroz con ternera marinada, vegetales salteados, huevo y salsa gochujang, servido en cuenco."
   },
   {
@@ -19879,7 +20070,7 @@
       "Dibuja sobre una bandeja plana rectangular blanca la bandera de Aragón: 5 barras amarillas de mermelada de melocotón alternadas con 4 barras rojas de reducción de Garnacha.",
       "Desmolda los bombones congelados y dispón 5 alineados sobre el plato. Decora con sal negra y acompaña con tostas de pan a la parrilla."
     ],
-    "notas": "Desmolda los bombones directamente congelados para mantener la precisión del relieve. Para comensales celíacos, sustituye el pan por yuca frita crujiente",
+    "notas": "Desmolda los bombones directamente congelados para conservar el relieve. Para celíacos, sustituye el pan por yuca frita crujiente.",
     "descripcion": "Bombones de foie gras mi-cuit marinados con vinos generosos y brandy, servidos con mermelada."
   },
   {
@@ -20011,8 +20202,8 @@
       "Haz un hueco circular en el centro de cada brownie y rellénalo con una porción generosa de arroz con leche frío.",
       "Coloca el brownie en un recipiente metálico curvo y un molde cilíndrico abierto encima. Vierte la cobertura caliente dentro y cubre con nueces picadas. Retira el cilindro delante del cliente para que fluya el chocolate."
     ],
-    "notas": "Controla el tiempo de horneado a 140 °C para que el brownie quede tierno y húmedo en los bordes. Prepara el arroz con leche con antelación y enfríalo rápidamente en un recipiente poco profundo",
-    "descripcion": "Postre de capas con arroz con leche aromatizado y brownie de chocolate negro; se hornea a baja."
+    "notas": "Controla el tiempo de horneado a 140 °C para que el brownie quede tierno y húmedo. Prepara el arroz con leche con antelación y enfríalo rápidamente en un recipiente poco profundo.",
+    "descripcion": "Postre en capas de arroz con leche aromatizado y brownie de chocolate negro, horneado a baja temperatura."
   },
   {
     "id": "canastas-de-cochinita-pibil",
@@ -20143,7 +20334,7 @@
       "Fríe las hojas de borraja limpias y secas en aceite a 180 °C de 20 a 30 segundos, hasta que queden crujientes y traslúcidas. Escúrrelas sobre papel absorbente.",
       "Rellena las canastas calientes con la cochinita, corona con la cebolla encurtida, inserta una hoja de borraja frita y termina con un hilo de salsa LOU."
     ],
-    "notas": "Seca perfectamente las hojas de borraja antes de freírlas para evitar salpicaduras y conseguir un crujiente uniforme. Fríe las canastas justo antes del pase para conservar su textura",
+    "notas": "Seca perfectamente las hojas de borraja antes de freírlas para evitar salpicaduras y conseguir un crujiente uniforme. Fríe las canastas justo antes de servir para conservar su textura.",
     "descripcion": "Canastas crujientes de borraja rellenas de cochinita pibil y cebolla morada encurtida al estilo yucateco."
   },
   {
@@ -20265,7 +20456,7 @@
       "Corta el plátano macho en trozos finos y fríelo hasta obtener chips crujientes.",
       "Dispón las verduras cocidas y crudas en la base de un plato hondo, combinando volúmenes. Vierte la leche de tigre muy fría por el contorno y corona con los chips de plátano macho en vertical."
     ],
-    "notas": "Mantén la leche de tigre a 2 °C hasta el momento de servir: así resalta su carácter cítrico",
+    "notas": "Usa pescado previamente congelado a -20 °C durante al menos 24 horas (5 días en un congelador doméstico) para prevenir el anisakis. Mantén la leche de tigre a 2 °C hasta el momento de servir: así resalta su carácter cítrico.",
     "descripcion": "Ceviche de vegetales, frutas y setas con leche de tigre de lima y cilantro, servido bien frío."
   },
   {
@@ -20360,7 +20551,7 @@
       "Separa el hueso con un cuchillo de trinchar y corta el lomo en tiras de 1,5 cm de grosor.",
       "Sobre una pizarra caliente, apoya el hueso en forma de L, dispón los cortes en abanico y coloca las patatas y el escabeche en el extremo opuesto. Corona el hueso con los chicharrones de grasa madurada."
     ],
-    "notas": "Respeta los 3 minutos de reposo tras el asado para que la carne no suelte sus jugos sobre la piedra de servicio. El tiempo de parrilla depende del grosor de la pieza y de la intensidad del fuego: usa una sonda si lo necesitas",
+    "notas": "Respeta los 3 minutos de reposo tras el asado para que la carne no suelte sus jugos sobre la piedra de servicio. El tiempo de parrilla depende del grosor de la pieza y de la intensidad del fuego: usa una sonda si lo necesitas.",
     "descripcion": "Chuletón de vacuno madurado a la parrilla, acompañado de patata baby, piquillo, chalota y tomate."
   },
   {
@@ -20526,7 +20717,7 @@
       "Pasa los muslitos por panko y fríelos a 170 °C de 1 a 2 minutos, hasta que doren y se recalienten por completo.",
       "Sirve la crema de borraja tibia en cuencos individuales y coloca encima los muslitos de pie, en vertical."
     ],
-    "notas": "Limpia bien el extremo del hueso para lograr el acabado de chupa-chups. Comprueba que el interior del pollo alcanza una temperatura segura tras la fritura",
+    "notas": "Limpia bien el extremo del hueso para lograr el acabado de chupa-chups. Comprueba con una sonda que el interior del pollo alcanza 70 °C durante al menos 2 minutos tras la fritura.",
     "descripcion": "Muslitos de pollo especiados y fritos en panko, servidos sobre crema de borraja y leche de coco."
   },
   {
@@ -20601,7 +20792,7 @@
       "Ensarta los 4 churro-gosi en una brocheta o espada sujeta a un soporte de mesa, con la pieza más pequeña arriba y la más grande en la base.",
       "Pon en el plato base metálico una capa de chocolate con leche fundido y encima otra de chocolate blanco. Sirve en mesa junto a una jarrita con el chocolate rubí caliente, para verterlo desde arriba y que discurra por toda la torre."
     ],
-    "notas": "Respeta el orden decreciente de tamaño al ensartar: así el hilo continuo de chocolate rubí baña todas las esferas",
+    "notas": "Respeta el orden decreciente de tamaño al ensartar: así el hilo continuo de chocolate rubí baña todas las esferas.",
     "descripcion": "Churros de masa escaldada, fritos y bañados en chocolates con leche, blanco y rubí, servidos en brocheta."
   },
   {
@@ -20709,7 +20900,7 @@
       "Sobre la base del pan, pon una cucharada de salsa de shiitake, la hamburguesa con el queso, el huevo de codorniz frito y trufa negra rallada por encima.",
       "Presenta las dos minihamburguesas semiabiertas, para que se vea el interior."
     ],
-    "notas": "Corta el pan perfectamente paralelo para que no se incline al emplatar. No presiones la carne durante la cocción: así conserva sus jugos",
+    "notas": "Corta el pan perfectamente paralelo para que no se incline al montar. No presiones la carne durante la cocción: así conserva sus jugos.",
     "descripcion": "Mini hamburguesas de vacuno Black Angus con queso trufado, huevo de codorniz y trufa negra."
   },
   {
@@ -20805,7 +20996,7 @@
       "Trincha el secreto en 8 lonchas oblicuas.",
       "Extiende el puré en un extremo del plato y haz un hueco central para la bola de helado de tomate, como si fuera un huevo frito. Coloca al lado las lonchas de secreto con sal negra, la rodaja de pomelo marcada en la parrilla y las hojas de menta."
     ],
-    "notas": "No prolongues la maceración más de lo necesario: la acidez del pomelo puede modificar la textura de la carne. Mantén el puré caliente y coloca la bola de helado en el último instante, para crear contraste térmico",
+    "notas": "No prolongues la maceración más de lo necesario: la acidez del pomelo puede modificar la textura de la carne. Mantén el puré caliente y coloca la bola de helado en el último instante para crear contraste térmico.",
     "descripcion": "Secreto de cerdo Duroc marinado con pomelo, mostaza y avellana, marcado a la plancha y jugoso."
   },
   {
@@ -20875,7 +21066,7 @@
       "Dispón las lonchas de tataki en un lateral de un plato redondo y coloca en el centro una quenelle o bola de helado de wasabi.",
       "Reparte el alga wakame en semicírculo, añade cucharadas del aire de soja y sazona el atún con escamas de sal negra."
     ],
-    "notas": "Utiliza atún apto para consumo en crudo y sometido al tratamiento de congelación exigido para prevenir anisakis cuando corresponda. Mantén la cadena de frío y marca el pescado justo antes de servir.",
+    "notas": "Usa atún apto para consumo en crudo y, salvo que el proveedor garantice que no lo necesita, congélalo antes a -20 °C durante al menos 24 horas (5 días en un congelador doméstico) para prevenir el anisakis. Marca el pescado justo antes de servir.",
     "descripcion": "Tataki de atún rojo marcado brevemente, acompañado de helado de wasabi, wakame y salsa cítrica."
   },
   {
@@ -21034,7 +21225,7 @@
       "Fríe el papadum en aceite muy caliente solo 5 segundos por lado y escúrrelo sobre papel absorbente.",
       "Retira el aro y emplata en un plato hondo de ala ancha. Cubre con bechamel trufada, coloca 5 lascas de trufa de Teruel e inserta el papadum en vertical. En sala, el camarero lo rompe delante del comensal."
     ],
-    "notas": "Para la versión de lasaña de azafrán, infusiona la leche con 10 hebras de azafrán en lugar del aroma de trufa. Prepara por separado las dos bechameles y etiquétalas para evitar confusiones en el pase",
+    "notas": "Para la versión de azafrán, infusiona la leche con 10 hebras de azafrán en lugar del aroma de trufa. Prepara por separado las dos bechameles y etiquétalas para no confundirlas.",
     "imagenes": [
       "img/vertico/lasana-trufada-anjali-mudra-2.jpg"
     ],
@@ -21042,7 +21233,7 @@
       "Trufa",
       "Azafrán"
     ],
-    "descripcion": "Lasaña de morcillo guisado con manzana y pimiento choricero, cubierta de bechamel trufada."
+    "descripcion": "Lasaña de morcillo guisado con manzana y pimiento choricero, cubierta de bechamel trufada y queso."
   },
   {
     "id": "manitas-viajeras",
@@ -21269,7 +21460,7 @@
       "Corta los cilindros en medallones, pásalos por huevo batido y pan rallado y fríelos a 180 °C hasta que doren.",
       "Emplata los medallones sobre un espejo de salsa korma, coloca encima la gelatina y derrítela con soplete delante del cliente."
     ],
-    "notas": "Enfría por completo los cilindros antes de cortarlos para que no se desarmen, y mantén la gelatina bien fría antes de cortarla en bloques. El garam masala casero se prepara tostando y triturando cilantro, clavo, canela, cardamomo, comino, pimienta negra, hinojo y laurel",
+    "notas": "Enfría por completo los cilindros antes de cortarlos para que no se desarmen y mantén la gelatina bien fría antes de cortarla en bloques. El garam masala casero se prepara tostando y triturando cilantro, clavo, canela, cardamomo, comino, pimienta negra, hinojo y laurel.",
     "descripcion": "Manitas de cerdo rellenas de ternasco al korma, yogur, nata y pasas; se cortan en medallones."
   },
   {
@@ -21411,7 +21602,7 @@
       "Forma cilindros rectangulares con la bechamel fría, imitando bolas de arroz de nigiri, y pásalos por harina, huevo y panko. Fríelos a 180 °C.",
       "Decora el plato rectangular con líneas de mayonesa de chile, coloca encima las croquetas y, sobre cada una, una tira de trucha con la piel hacia arriba. Espolvorea con cebolla crujiente."
     ],
-    "notas": "Para comensales que no quieran picante, sustituye la mayonesa de chile por salsa teriyaki reducida. Extiende la bechamel en una capa uniforme para facilitar el formado",
+    "notas": "Si no quieres picante, sustituye la mayonesa de chile por salsa teriyaki reducida. Extiende la bechamel en una capa uniforme para facilitar el formado.",
     "descripcion": "Bocado de trucha marinada sobre croqueta de bechamel de kimchi, con mayonesa de chile y cebolla."
   },
   {
@@ -21488,7 +21679,7 @@
       "En un plato plano cuadrado blanco, traza una V con la galleta Lotus y el pistacho, ayudándote de una plantilla.",
       "Coloca la perla en una esquina, dispón gotas de mermelada de tamaño decreciente y los cubos de gelatina de café en un lateral."
     ],
-    "notas": "Dibuja la V de galleta con una regla o una espátula de repostería para que el trazo quede geométrico",
+    "notas": "Dibuja la V de galleta con una regla o una espátula de repostería para que el trazo quede geométrico.",
     "descripcion": "Bocado esférico de crema de mascarpone y café con gelatina, mermelada de melocotón, galleta y pistacho."
   },
   {
@@ -21673,7 +21864,7 @@
       },
       "Lava y seca las hojas de cogollo. Coloca una porción de panceta en cada hoja, añade una pequeña bola de helado de cebolla y termina con mahonesa de kimchi y perejil."
     ],
-    "notas": "Indica que se come con las manos, envolviendo la panceta y sus acompañamientos en la hoja de cogollo. Si no se sirve enseguida, enfría la panceta rápidamente tras la cocción y consérvala refrigerada.",
+    "notas": "Se come con las manos, envolviendo la panceta y sus acompañamientos en la hoja de cogollo. Si no se sirve enseguida, enfría la panceta rápidamente tras la cocción y guárdala en la nevera.",
     "descripcion": "Saam de panceta ibérica a baja temperatura, glaseada con Char Siu y servida en hojas de cogollo."
   },
   {
@@ -21776,7 +21967,7 @@
       "Coloca la fritada y la crema de shiitake en el centro del plato. Apoya las 5 costillas sobre sus huesos, formando una estructura en forma de tipi.",
       "Aplica una gota de gel flambeador con jeringa en la cúspide y enciéndela con soplete 3 segundos antes de llegar a la mesa."
     ],
-    "notas": "Usa solo gel flambeador alimentario homologado, en cantidad mínima, lejos de materiales combustibles y por personal formado. Nunca añadas alcohol directamente en la mesa",
+    "notas": "Usa solo gel flambeador alimentario homologado, en cantidad mínima y lejos de materiales combustibles. Nunca añadas alcohol directamente en la mesa.",
     "descripcion": "Costillas de ternasco de Aragón con verduras salteadas y setas, marcadas y terminadas con flambeado."
   },
   {
@@ -21945,7 +22136,7 @@
       "Pica y mezcla los aguacates, el cilantro, la cebolla, el jalapeño, el zumo de lima, el aceite y la sal. Rellena una manga pastelera.",
       "Cubre el fondo del cofre de madera con alubias negras secas. Rellena 6 vasos de chupito con salsa roja y coloca una croqueta sobre cada uno, con una roseta de guacamole. Activa el hielo seco con agua caliente en un tubo lateral y cierra el cofre antes de servir."
     ],
-    "notas": "El hielo seco debe permanecer aislado del alimento y de los recipientes que el cliente pueda tocar o beber; úsalo únicamente en un compartimento técnico separado para generar humo. Manipúlalo con guantes térmicos y pinzas, con ventilación adecuada, y nunca lo ingieras ni permitas que entre en contacto directo con la comida.",
+    "notas": "Mantén el hielo seco aislado del alimento y de los recipientes que puedan tocarse o beberse: úsalo solo en un compartimento separado para generar humo. Manipúlalo con guantes térmicos y pinzas, con buena ventilación, y no lo ingieras ni lo pongas en contacto directo con la comida.",
     "descripcion": "Bocado de longaniza de Graus y cebolla de Fuentes con almendra, servido sobre salsa de tomate asado."
   },
   {
@@ -22114,7 +22305,7 @@
       "Mezcla los aguacates con el cilantro, la cebolla, el jalapeño, el zumo de lima y la sal.",
       "Dispón 3 tortillitas bien escurridas en un plato plano blanco. Coloca encima los cuerpos de gamba marinados, cucharadas de aguachile y rosetas de guacamole, y corona cada una con una cabeza de gamba erguida."
     ],
-    "notas": "Fríe las tortillitas en porciones pequeñas para conseguir bordes finos y crujientes, y escúrrelas bien antes de emplatar. Recomienda al cliente presionar primero la cabeza de la gamba para extraer sus jugos sobre el guacamole",
+    "notas": "Fríe las tortillitas en porciones pequeñas para conseguir bordes finos y crujientes y escúrrelas bien antes de servir. Presiona primero la cabeza de la gamba para extraer sus jugos sobre el guacamole.",
     "descripcion": "Tortillitas de camarón y gamba roja con harina de trigo y garbanzo, fritas hasta quedar crujientes."
   },
   {
@@ -22187,7 +22378,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Preparar como máximo 10 min antes del pase y proteger con film a contacto. Mantener la rabaneta fría y seca",
+    "notas": "Prepáralo como máximo 10 minutos antes de servir y protégelo con film a contacto. Mantén la rabaneta fría y seca para que no pierda su crujiente.",
     "alergenos": [
       "Cacahuetes"
     ],
@@ -22300,7 +22491,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "No hervir en exceso los mejillones. La xantana es opcional; sin ella, reducir el escabeche a jarabe ligero",
+    "notas": "No hiervas los mejillones en exceso. La xantana es opcional: sin ella, reduce el escabeche hasta obtener un jarabe ligero.",
     "alergenos": [
       "Moluscos",
       "Sulfitos"
@@ -22391,7 +22582,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Mantener el chicharrón separado hasta el pase. Para piel crujiente extra, dar un golpe de horno a 210 °C durante 5 min",
+    "notas": "Mantén el chicharrón separado hasta justo antes de servir. Para una piel aún más crujiente, dale un golpe de horno a 210 °C durante 5 minutos.",
     "alergenos": [
       "Sin alérgenos declarables según receta base"
     ],
@@ -22460,7 +22651,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Fundir el queso a fuego bajo para evitar que se separe la grasa de la proteína. Verificar que el molcajete soporte choque térmico",
+    "notas": "Funde el queso a fuego bajo para que no se separe la grasa. Comprueba que el molcajete resista el choque térmico antes de calentarlo.",
     "alergenos": [
       "Lácteos"
     ],
@@ -22557,7 +22748,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Servir inmediatamente para no perder el crujiente y evitar bajar la temperatura del aceite",
+    "notas": "Sírvelas inmediatamente para que no pierdan el crujiente y fríelas en tandas pequeñas para no bajar la temperatura del aceite.",
     "alergenos": [
       "Verificar adobo comercial; sin alérgenos directos declarables"
     ],
@@ -22632,7 +22823,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Mantener el relleno completamente frío antes de montar para no humedecer la masa. Adaptar el relleno a la oferta semanal",
+    "notas": "Deja el relleno completamente frío antes de montar para no humedecer la masa. Adapta el relleno a la oferta semanal.",
     "alergenos": [
       "Gluten",
       "Huevo"
@@ -22736,7 +22927,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Montar los totopos justo en el pase. Servir la salsa cheddar a 55-60 °C",
+    "notas": "Monta los totopos justo antes de servir. Sirve la salsa de cheddar a 55-60 °C.",
     "alergenos": [
       "Lácteos"
     ],
@@ -22853,7 +23044,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Regenerar el pulled pork con parte de su salsa concentrada para asegurar jugosidad sin ablandar los totopos",
+    "notas": "Recalienta el pulled pork con parte de su salsa concentrada para que quede jugoso sin ablandar los totopos.",
     "alergenos": [
       "Lácteos",
       "Sulfitos"
@@ -22949,7 +23140,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Colocar el helado en el último instante para garantizar el contraste frío-caliente",
+    "notas": "Coloca el helado en el último instante para conservar el contraste entre frío y caliente.",
     "alergenos": [
       "Lácteos",
       "Huevo (yemas opcionales)"
@@ -23034,7 +23225,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Respetar la identidad del queso Patamulo de oveja; fundir con calor suave o salamandra sin sustituir por pasta hilada",
+    "notas": "Respeta el carácter del queso Patamulo de oveja: fúndelo con calor suave o bajo el grill, sin sustituirlo por queso de pasta hilada.",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -23146,7 +23337,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "El contramuslo aporta mayor jugosidad que la pechuga. Añadir la albahaca al final",
+    "notas": "El contramuslo queda más jugoso que la pechuga. Añade la albahaca al final.",
     "alergenos": [
       "Gluten",
       "Lácteos"
@@ -23221,7 +23412,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Mantener la salsa de chipotle en recipiente aparte para que el comensal decida el nivel de untado",
+    "notas": "Mantén la salsa de chipotle en un recipiente aparte para que cada uno decida cuánto añadir.",
     "alergenos": [
       "Gluten",
       "Lácteos"
@@ -23285,7 +23476,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Conservar la jugosidad del secreto evitando la sobrecocción; temperatura central orientativa de 65 °C con reposo",
+    "notas": "Evita la sobrecocción para conservar la jugosidad del secreto: apunta a una temperatura central de unos 65 °C y deja reposar la carne antes de cortarla.",
     "alergenos": [
       "Gluten"
     ],
@@ -23391,7 +23582,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Limpiar meticulosamente los cartílagos al deshuesar el rabo en caliente",
+    "notas": "Limpia con cuidado los cartílagos al deshuesar el rabo, aún caliente, para que el relleno quede tierno y sin trozos duros.",
     "alergenos": [
       "Gluten",
       "Soja",
@@ -23498,7 +23689,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "La carrillera debe ceder al tenedor. Equilibrar el mole con fondo de cocción para que resulte untuoso y no pesado",
+    "notas": "La carrillera debe deshacerse al presionarla con el tenedor. Equilibra el mole con fondo de cocción para que quede untuoso y no pesado.",
     "alergenos": [
       "Gluten",
       "Frutos de cáscara",
@@ -23600,7 +23791,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Reducir el fondo de huesos hasta consistencia de jarabe denso natural sin usar almidones añadidos",
+    "notas": "Reduce el fondo de huesos hasta obtener una consistencia de jarabe denso, sin añadir almidones.",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -23715,7 +23906,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "La tortilla de maíz azul es un requisito obligatorio de carta por perfil visual y de sabor",
+    "notas": "La tortilla de maíz azul es parte esencial de la receta, por su aspecto y su sabor.",
     "alergenos": [
       "Huevo"
     ],
@@ -23834,7 +24025,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Marcar el foie inmediatamente antes del pase para servirlo caliente sin que pierda volumen",
+    "notas": "Marca el foie justo antes de servir para que llegue caliente y sin perder volumen.",
     "alergenos": [
       "Gluten",
       "Sulfitos"
@@ -23946,7 +24137,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Conservar la cochinita en sus propios jugos de cocción para evitar que se reseque al regenerar",
+    "notas": "Conserva la cochinita en sus propios jugos de cocción para que no se reseque al recalentarla.",
     "alergenos": [
       "Sulfitos"
     ],
@@ -24039,7 +24230,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Utiliza atún apto para consumo en crudo y sometido al tratamiento de congelación exigido para prevenir anisakis cuando corresponda. Mantén la cadena de frío y aliña el pescado justo antes de servir.",
+    "notas": "Usa atún apto para consumo en crudo y, salvo que el proveedor garantice que no lo necesita, congélalo antes a -20 °C durante al menos 24 horas (5 días en un congelador doméstico) para prevenir el anisakis. Aliña el pescado justo antes de servir.",
     "alergenos": [
       "Pescado",
       "Soja",
@@ -24128,7 +24319,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "Controlar la cocción de vieiras y calamar a fuego vivo y breve para mantener una textura tierna",
+    "notas": "Cocina las vieiras y el calamar a fuego vivo y muy poco tiempo para que queden tiernos.",
     "alergenos": [
       "Crustáceos",
       "Moluscos",
@@ -24279,7 +24470,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "notas": "No sobrecargues el interior de salsa para evitar que la tortilla se rompa al cerrar. La cochinita pibil se prepara en su receta enlazada y puede cocinarse con antelación.",
+    "notas": "No sobrecargues el interior de salsa para que la tortilla no se rompa al cerrar. La cochinita pibil se prepara en su receta enlazada y puede cocinarse con antelación.",
     "alergenos": [
       "Gluten",
       "Lácteos"
@@ -24485,7 +24676,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "notas": "Escurre el exceso de jugo del rabo antes de montar para mantener firme el burrito. El guiso puede prepararse el día anterior; conserva la carne refrigerada en su salsa y regenera hasta que esté bien caliente antes de servir.",
+    "notas": "Escurre el exceso de jugo del rabo antes de montar para que el burrito quede firme. El guiso puede prepararse el día anterior: guarda la carne en la nevera, en su salsa, y caliéntala bien antes de servir.",
     "alergenos": [
       "Gluten",
       "Lácteos"
@@ -24581,7 +24772,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "notas": "Freír los rejos justo al servir para que no pierdan textura crujiente con el vapor del arroz meloso",
+    "notas": "Fríe los rejos justo al servir para que no pierdan el crujiente con el vapor del arroz meloso. Si sobra arroz, enfríalo rápido y consúmelo en 24 horas.",
     "alergenos": [
       "Moluscos",
       "Pescado",
@@ -24675,7 +24866,7 @@
     ],
     "raciones": 2,
     "racionesEstimadas": false,
-    "notas": "Retirar el exceso de grasa fundida del magret para que el arroz mantenga la melosidad sin resultar pesado",
+    "notas": "Retira el exceso de grasa fundida del magret para que el arroz mantenga la melosidad sin resultar pesado. Si sobra arroz, enfríalo rápido y consúmelo en 24 horas.",
     "alergenos": [
       "Pato/Ave",
       "Sulfitos"
@@ -24688,7 +24879,7 @@
     "titulo": "Enchiladas rojas",
     "volumen": 0,
     "categoria": "Camposanto Fusión Mex",
-    "descripcion": "Tortillas de maíz con pollo al chilindrón, helado de albahaca y salsa de piperrada de tomatillos rojos.",
+    "descripcion": "Tortillas de maíz con pollo al chilindrón y queso gratinado, helado de albahaca y salsa de tomatillos.",
     "ingredientes": [
       {
         "cantidad": 250,
@@ -24791,7 +24982,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "El formato “de suiza” demanda baño cremoso y queso gratinado. Colocar el helado al pase sin que toque el gratinado caliente",
+    "notas": "En el formato «de suiza», baña las enchiladas con salsa cremosa y gratina el queso. Coloca el helado al servir, sin que toque el gratinado caliente.",
     "alergenos": [
       "Lácteos",
       "Huevo"
@@ -24965,7 +25156,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "El mole reposado 24 horas en frío gana madurez y redondez de sabores",
+    "notas": "Deja reposar el mole 24 horas en la nevera: gana madurez y redondez de sabor.",
     "alergenos": [
       "Frutos de cáscara",
       "Cacahuetes",
@@ -25033,7 +25224,7 @@
     ],
     "raciones": 1,
     "racionesEstimadas": false,
-    "notas": "No lavar los champiñones con agua directa para no restar dorado y sabor al salteado",
+    "notas": "No laves los champiñones bajo el grifo: límpialos con un paño húmedo para no restar dorado y sabor al salteado.",
     "alergenos": [
       "Lácteos"
     ],
@@ -25120,7 +25311,7 @@
     ],
     "raciones": 4,
     "racionesEstimadas": false,
-    "notas": "Añadir las petazetas en el último segundo y alejadas de la humedad para mantener la efervescencia",
+    "notas": "Añade las petazetas en el último segundo y lejos de la humedad para que mantengan la efervescencia.",
     "alergenos": [
       "Gluten",
       "Lácteos",
@@ -25215,7 +25406,7 @@
     ],
     "raciones": 8,
     "racionesEstimadas": false,
-    "notas": "No batir en exceso el relleno de queso para prevenir grietas al hornear",
+    "notas": "No batas en exceso el relleno de queso para evitar que se agriete al hornear.",
     "alergenos": [
       "Gluten",
       "Lácteos",
