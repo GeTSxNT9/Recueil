@@ -1,4 +1,4 @@
-const CACHE = 'recueil-shell-v29';
+const CACHE = 'recueil-shell-v30';
 const IMAGE_CACHE = 'recueil-images-v3';
 // Fotografías guardadas a propósito desde «Datos → Guardar fotografías para uso sin conexión». La aplicación escribe aquí y este service worker
 // las lee; no se recorta ni se borra al actualizar (solo la persona puede vaciarla borrando los datos del sitio).

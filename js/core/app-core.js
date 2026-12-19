@@ -730,13 +730,6 @@ const sec = t => `<div class="sec"><i></i><h3>${esc(t)}</h3><i></i></div>`;
 
 /* ---------- Detalle ---------- */
 // Cabecera de la ficha sin repeticiones: solo se muestra lo que aporta algo distinto del título y la categoría.
-function lineaVolumen(r) {
-  const v = String(r.volumen ?? '');
-  if (!v || /^00\b/.test(v)) return '';                       // Restaurantes: la categoría ya nombra el establecimiento
-  const nombre = v.replace(/^\d+\.\s*/, '');
-  if (norm(nombre) === norm(r.categoria)) return '';          // volumen y categoría coinciden
-  return v.replace(/^\d+\.\s*/, 'Volumen ' + v.slice(0, 2) + ': ');
-}
 function tipoUtil(r) {
   // Camposanto: el «tipo» solo era la sección de su carta (Burritos, Nachos…) y no aporta nada.
   if (norm(r.categoria).startsWith('camposanto')) return '';
@@ -776,10 +769,9 @@ function abrir(r) {
     <div class="ficha">
       ${selloFicha(r)}
       <h2>${esc(r.titulo)}</h2>
-      ${lineaVolumen(r) ? `<p class="datos">${esc(lineaVolumen(r))}</p>` : ''}
+      ${r.alergenos && r.alergenos.length ? `<p class="datos">Alérgenos: <b>${esc(r.alergenos.join(', '))}</b></p>` : ''}
       ${tipoUtil(r) ? `<p class="datos">${esc(tipoUtil(r))}</p>` : ''}
       ${r.etiquetas && r.etiquetas.length ? `<p class="datos">${esc(r.etiquetas.map(cap).join(' / '))}</p>` : ''}
-      ${r.alergenos && r.alergenos.length ? `<p class="datos">Alérgenos: <b>${esc(r.alergenos.join(', '))}</b></p>` : ''}
       ${galeriaHTML(r)}
       <div class="acciones-receta">
         <button id="anadir-compra" class="accion primaria" type="button">${ICO.mas1}<span>Añadir a la compra</span></button>

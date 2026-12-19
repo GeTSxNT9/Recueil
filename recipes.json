@@ -4,6 +4,9 @@
     "titulo": "Escalivada",
     "volumen": 1,
     "categoria": "Verduras asadas y guisadas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -50,7 +53,7 @@
       "Quita la piel y separa las verduras en tiras a mano.",
       "Sirve en frío, como una ensalada."
     ],
-    "raciones": 7,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/escalivada.jpg",
@@ -62,6 +65,9 @@
     "titulo": "Fritada",
     "volumen": 1,
     "categoria": "Verduras salteadas, fritas y cocidas",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 8.0,
@@ -107,7 +113,7 @@
       "Fríe la cebolla y el pimiento cortados en mirepoix. Cuando estén tiernos, añádelos a la fuente.",
       "Sazona y añade el huevo duro cortado."
     ],
-    "raciones": 13,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/fritada-aragonesa.jpg",
@@ -119,6 +125,11 @@
     "titulo": "Hamburguesa de Soja Texturizada",
     "volumen": 1,
     "categoria": "Elaboraciones vegetales",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Soja"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -170,7 +181,7 @@
       "Deja reposar la mezcla 10 minutos para que el pan rallado absorba la humedad. Forma las hamburguesas con las manos o con un aro, compactándolas sin aplastarlas en exceso.",
       "Cocínalas en una plancha ligeramente engrasada a fuego medio durante 3-4 minutos por cada lado, hasta que estén doradas y el centro quede firme y bien caliente."
     ],
-    "raciones": 2,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/hamburguesa-de-soja-texturizada.jpg",
@@ -182,6 +193,11 @@
     "titulo": "Judías Verdes con Kimchi",
     "volumen": 1,
     "categoria": "Verduras salteadas, fritas y cocidas",
+    "alergenos": [
+      "Gluten",
+      "Soja",
+      "Sésamo"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -231,7 +247,7 @@
       "Agrega las semillas de sésamo y la salsa de soja. Cuando empiecen a tostarse, añade las judías escurridas.",
       "Emplata y en la misma sartén echa el kimchi con la miel,viértelo encima de las judías."
     ],
-    "raciones": 5,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/judias-verdes-con-kimchi.jpg",
@@ -243,6 +259,11 @@
     "titulo": "Kimchi",
     "volumen": 17,
     "categoria": "Fermentados y conservas",
+    "alergenos": [
+      "Gluten",
+      "Pescado",
+      "Soja"
+    ],
     "ingredientes": [
       {
         "cantidad": 1,
@@ -319,7 +340,7 @@
       "Mezcla la col y las hortalizas con el aliño, usando guantes para repartirlo bien. Introduce en un tarro limpio, presiona para eliminar bolsas grandes de aire y deja espacio libre en la parte superior.",
       "Deja fermentar el tarro a temperatura ambiente, protegido de la luz y sobre un plato por si rebosa, durante 1-2 días. Cuando empiece a desarrollar burbujas y un aroma ácido agradable, pásalo a la nevera y deja que madure allí. Mantén siempre las verduras sumergidas en sus jugos."
     ],
-    "raciones": 20,
+    "raciones": 10,
     "racionesEstimadas": false,
     "imagen": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/kimchi.jpg",
     "racionesCalculadas": true,
@@ -331,6 +352,10 @@
     "titulo": "Menestra de Verduras",
     "volumen": 1,
     "categoria": "Verduras asadas y guisadas",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -404,7 +429,7 @@
       "Separa la coliflor en ramilletes, escáldalos 3-4 minutos, escúrrelos, pásalos ligeramente por harina y fríelos hasta dorar.",
       "Reúne las patatas, los champiñones, los espárragos, los guisantes y la zanahoria en una cazuela amplia. Calienta suavemente y rectifica de sal. Termina con la coliflor, los pimientos del piquillo en tiras y el huevo duro."
     ],
-    "raciones": 16,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/menestra-de-verduras.jpg",
@@ -416,6 +441,9 @@
     "titulo": "Panaché",
     "volumen": 1,
     "categoria": "Verduras asadas y guisadas",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -473,7 +501,7 @@
       "Reúne las hortalizas en una bandeja, reparte la mantequilla en dados y calienta en el horno a 120 °C durante unos 10 minutos, o saltea cada verdura por separado con la mantequilla.",
       "Sirve una selección de cada hortaliza en cada plato, procurando que mantengan su forma y no se mezclen en exceso."
     ],
-    "raciones": 12,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/panache.jpg",
@@ -485,6 +513,9 @@
     "titulo": "Papas Arrugadas con Mojo Verde y Mojo Picón",
     "volumen": 1,
     "categoria": "Patatas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -520,6 +551,12 @@
     "titulo": "Patatas a la Importancia",
     "volumen": 1,
     "categoria": "Patatas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Frutos de cáscara",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -597,7 +634,7 @@
       "Añade una cucharada de harina y el vino blanco, y mezcla bien.",
       "Añade el fondo, el perejil, rectifica de sal si es necesario, mete las patatas, cocina destapado a fuego medio durante 15 minutos y otros 10 minutos tapado."
     ],
-    "raciones": 7,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-a-la-importancia.jpg",
@@ -609,6 +646,9 @@
     "titulo": "Patatas a la Riojana",
     "volumen": 1,
     "categoria": "Patatas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.2,
@@ -665,7 +705,7 @@
       "Cubre todo con agua o caldo, rectifica de sal, agrega la hoja de laurel y lleva a ebullición con la olla tapada.",
       "Reduce el fuego a medio y deja cocer con la olla destapada para que el caldo vaya reduciendo hasta que las patatas estén en su punto."
     ],
-    "raciones": 8,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-a-la-riojana.jpg",
@@ -677,6 +717,9 @@
     "titulo": "Patatas a lo Pobre",
     "volumen": 1,
     "categoria": "Patatas",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -722,7 +765,7 @@
       "En el mismo aceite, fríe la cebolla y añádela sobre las patatas.",
       "Reparte el majado de ajo, sal y perejil sobre las patatas y aclara el mortero con el vinagre. Distribuye el vinagre sobre la bandeja y métela al horno a 160 °C durante 20 minutos. Finalmente, sirve."
     ],
-    "raciones": 6,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/patatas-a-lo-pobre.jpg",
@@ -734,6 +777,10 @@
     "titulo": "Patatas Hasselback con Crème Fraîche Sazonada",
     "volumen": 1,
     "categoria": "Patatas",
+    "alergenos": [
+      "Pescado",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 4.0,
@@ -818,6 +865,9 @@
     "titulo": "Patatas Revolconas",
     "volumen": 1,
     "categoria": "Patatas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -880,6 +930,9 @@
     "titulo": "Pisto Manchego",
     "volumen": 1,
     "categoria": "Verduras asadas y guisadas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -936,7 +989,7 @@
       "Ve añadiendo, en este orden, el pimiento verde, el rojo, la berenjena y el calabacín (cortados en dados) y, por último, el tomate triturado.",
       "Cuece 15 minutos más, destapado, y salpimienta."
     ],
-    "raciones": 7,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/pisto-manchego.jpg",
@@ -948,6 +1001,9 @@
     "titulo": "Puré de Patata",
     "volumen": 1,
     "categoria": "Patatas",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -994,6 +1050,10 @@
     "titulo": "Revuelto de Judías Verdes con Jamón",
     "volumen": 1,
     "categoria": "Verduras salteadas, fritas y cocidas",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -1052,6 +1112,10 @@
     "titulo": "Tartiflette",
     "volumen": 1,
     "categoria": "Patatas",
+    "alergenos": [
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1109,7 +1173,7 @@
       "Corta el Reblochon por la mitad en sentido horizontal y colócalo sobre la superficie con la corteza hacia arriba.",
       "Hornea a 180 °C durante 20-30 minutos, hasta que el queso esté fundido y la superficie dorada. Sirve caliente."
     ],
-    "raciones": 10,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/tartiflette-o-tartifflette.jpg",
@@ -1121,6 +1185,9 @@
     "titulo": "Tumbet",
     "volumen": 1,
     "categoria": "Verduras asadas y guisadas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 5.0,
@@ -1170,7 +1237,7 @@
       "Las ve colocando en una fuente, en capas, en el mismo orden en que salen de la sartén.",
       "Termina poniendo por encima la salsa de tomate."
     ],
-    "raciones": 10,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-01-verduras-y-hortalizas/tumbet.jpg",
@@ -1182,6 +1249,9 @@
     "titulo": "Alubias Estofadas en Blanco",
     "volumen": 2,
     "categoria": "Alubias y fabadas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1225,7 +1295,7 @@
       "Hidrata las alubias, escúrrelas y ponlas en una olla cubiertas de agua fría. Cuando empiecen a hervir, desespuma y asústalas.",
       "Agrega el resto de los ingredientes enteros y pelados, tapa y mantén a fuego lento durante 40 minutos. Destapa y si las alubias están tiernas, retira las hortalizas y añade la sal."
     ],
-    "raciones": 7,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/alubias-estofadas-en-blanco.jpg",
@@ -1237,6 +1307,9 @@
     "titulo": "Cocido",
     "volumen": 2,
     "categoria": "Cocidos y potajes",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1309,7 +1382,7 @@
       "Fríe el ajo y sofríe las carnes troceadas con las hortalizas.",
       "Sirve los garbanzos en una bandeja, las carnes en otra y la sopa en un puchero."
     ],
-    "raciones": 6,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/cocido.jpg",
@@ -1321,6 +1394,9 @@
     "titulo": "Dhal",
     "volumen": 2,
     "categoria": "Lentejas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 300.0,
@@ -1391,6 +1467,9 @@
     "titulo": "Fabada Asturiana",
     "volumen": 2,
     "categoria": "Alubias y fabadas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -1449,7 +1528,7 @@
       "En el segundo asustado, saca la cebolla, tritura, vuelve a echar y la ultima hora de deja la olla cociendo destapada.",
       "Saca el compango, córtalo y sírvelo en un plato aparte, o devuélvelo a la olla. Rectifica de sal y sirve."
     ],
-    "raciones": 7,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/fabada-asturiana.jpg",
@@ -1461,6 +1540,9 @@
     "titulo": "Falafel",
     "volumen": 2,
     "categoria": "Garbanzos",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1520,7 +1602,7 @@
       "Deja reposar la mezcla durante 30 minutos y forma bolas del tamaño de una pelota de golf.",
       "Aplástalas un poco y fríelas de 2 a 3 minutos."
     ],
-    "raciones": 7,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/falafel.jpg",
@@ -1532,6 +1614,9 @@
     "titulo": "Garbanzos al Curry",
     "volumen": 2,
     "categoria": "Garbanzos",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1601,7 +1686,7 @@
       "Pocha la cebolla picada con la mantequilla. Añade la guindilla y el jengibre rallado. Echa las especias en la sartén y cuando se hayan tostado, añade la leche de coco y los garbanzos cocidos.",
       "Cuando empiece a hervir, trocea el mango y repártelo en la preparación. Ajusta el punto de sal y espolvorea con cilantro rallado, ralladura de lima y su zumo."
     ],
-    "raciones": 7,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/garbanzos-al-curry.jpg",
@@ -1613,6 +1698,10 @@
     "titulo": "Garbanzos Provenzales",
     "volumen": 2,
     "categoria": "Garbanzos",
+    "alergenos": [
+      "Gluten",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1697,6 +1786,9 @@
     "titulo": "Hummus",
     "volumen": 2,
     "categoria": "Garbanzos",
+    "alergenos": [
+      "Sésamo"
+    ],
     "ingredientes": [
       {
         "cantidad": 250,
@@ -1756,6 +1848,9 @@
     "titulo": "Lentejas",
     "volumen": 2,
     "categoria": "Lentejas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1865,6 +1960,10 @@
     "titulo": "Lentejas con Chipirones",
     "volumen": 2,
     "categoria": "Lentejas",
+    "alergenos": [
+      "Apio",
+      "Moluscos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -1925,7 +2024,7 @@
       "Incorpora las lentejas escurridas y la hoja de laurel. Cubre con agua fría, lleva a ebullición y cocina a fuego suave hasta que estén tiernas, añadiendo agua si hace falta.",
       "Devuelve los chipirones a la cazuela durante los últimos minutos. Ajusta de sal y sirve caliente."
     ],
-    "raciones": 2,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/lentejas-con-chipirones.jpg",
@@ -1937,6 +2036,9 @@
     "titulo": "Lentejas con Chorizo",
     "volumen": 2,
     "categoria": "Lentejas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2004,7 +2106,7 @@
       "Añade la patata cortada en cuadros, las lentejas, la hoja de laurel y pon el fuego al mínimo durante 45 minutos.",
       "Finalmente, añade la sal y sirve con un poco de aceite por encima del plato."
     ],
-    "raciones": 4,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-02-legumbres/lentejas-con-chorizo.jpg",
@@ -2016,6 +2118,9 @@
     "titulo": "Lentejas Lionesas",
     "volumen": 2,
     "categoria": "Lentejas",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2079,6 +2184,9 @@
     "titulo": "Arroz a la Zamorana",
     "volumen": 3,
     "categoria": "Arroces melosos",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -2187,6 +2295,9 @@
     "titulo": "Paella Valenciana",
     "volumen": 3,
     "categoria": "Paellas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 500,
@@ -2271,6 +2382,11 @@
     "titulo": "Risotto",
     "volumen": 3,
     "categoria": "Risottos",
+    "alergenos": [
+      "Lácteos",
+      "Apio",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -2352,6 +2468,10 @@
     "titulo": "Risotto de Pera y Gorgonzola",
     "volumen": 3,
     "categoria": "Risottos",
+    "alergenos": [
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -2420,6 +2540,12 @@
     "titulo": "Arroz Tres Delicias",
     "volumen": 15,
     "categoria": "Cocina asiática",
+    "alergenos": [
+      "Gluten",
+      "Crustáceos",
+      "Huevos",
+      "Soja"
+    ],
     "ingredientes": [
       {
         "cantidad": 400,
@@ -2493,6 +2619,11 @@
     "titulo": "Canelones de Panceta Asada y Setas",
     "volumen": 4,
     "categoria": "Canelones",
+    "alergenos": [
+      "Gluten",
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 15.0,
@@ -2575,7 +2706,7 @@
       "Reparte el tomate frito en una bandeja de horno, coloca los canelones de tres en tres, cúbrelos con la bechamel y el queso rallado.",
       "Gratina durante 10 minutos a 220 °C."
     ],
-    "raciones": 12,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-04-pastas/canelones-de-panceta-asada-y-setas.jpg",
@@ -2587,6 +2718,12 @@
     "titulo": "Fideuá de Sepia y Gambas",
     "volumen": 4,
     "categoria": "Fideuás",
+    "alergenos": [
+      "Gluten",
+      "Crustáceos",
+      "Pescado",
+      "Moluscos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2668,6 +2805,10 @@
     "titulo": "Ñoquis",
     "volumen": 4,
     "categoria": "Ñoquis",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2697,7 +2838,7 @@
       "Espolvorea harina sobre la mesa, toma una porción de masa y forma un cilindro. Córtalo en trozos de aproximadamente un dedo de largo.",
       "Cuece los ñoquis en agua hirviendo hasta que floten. Retíralos y sirve con la salsa deseada."
     ],
-    "raciones": 4,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-04-pastas/gnocchi.jpg",
@@ -2709,6 +2850,14 @@
     "titulo": "Pad Thai",
     "volumen": 15,
     "categoria": "Cocina asiática",
+    "alergenos": [
+      "Gluten",
+      "Crustáceos",
+      "Huevos",
+      "Pescado",
+      "Cacahuetes",
+      "Soja"
+    ],
     "ingredientes": [
       {
         "cantidad": 250,
@@ -2818,6 +2967,10 @@
     "titulo": "Pasta Casera",
     "volumen": 4,
     "categoria": "Pasta fresca",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2859,6 +3012,13 @@
     "titulo": "Tofu Marinado con Tallarines",
     "volumen": 15,
     "categoria": "Cocina asiática",
+    "alergenos": [
+      "Gluten",
+      "Cacahuetes",
+      "Soja",
+      "Sésamo",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -2926,6 +3086,10 @@
     "titulo": "Pesto Genovés",
     "volumen": 5,
     "categoria": "Pestos",
+    "alergenos": [
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 50,
@@ -2965,7 +3129,7 @@
       "Incorpora la albahaca poco a poco y maja con movimientos giratorios, sin calentar la mezcla.",
       "Añade el queso rallado y vierte el aceite de oliva en hilo, mezclando hasta obtener una salsa ligada. Ajusta la textura con un poco más de aceite si es necesario."
     ],
-    "raciones": 3,
+    "raciones": 5,
     "racionesEstimadas": false,
     "imagen": "img/volumen-05-salsas-para-pasta/pesto.jpg",
     "racionesCalculadas": true,
@@ -2977,6 +3141,9 @@
     "titulo": "Salsa Arrabbiata",
     "volumen": 5,
     "categoria": "Salsas de tomate",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -3020,7 +3187,7 @@
       "Cocina tapado a fuego suave durante 20 minutos.",
       "Con el fuego apagado, añade unas hojas de albahaca para que aromaticen la salsa."
     ],
-    "raciones": 7,
+    "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/volumen-05-salsas-para-pasta/salsa-arrabbiata.jpg",
     "racionesCalculadas": true,
@@ -3032,6 +3199,10 @@
     "titulo": "Salsa Boloñesa",
     "volumen": 5,
     "categoria": "Salsas de carne",
+    "alergenos": [
+      "Apio",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -3108,7 +3279,7 @@
       "Desglasa con el vino tinto y añade el tomate frito y el fondo blanco.",
       "Cocina a fuego lento durante media hora y rectifica de sal."
     ],
-    "raciones": 11,
+    "raciones": 5,
     "racionesEstimadas": false,
     "imagen": "img/volumen-05-salsas-para-pasta/salsa-bolonesa.jpg",
     "racionesCalculadas": true,
@@ -3120,6 +3291,11 @@
     "titulo": "Salsa Carbonara",
     "volumen": 5,
     "categoria": "Salsas de huevo y queso",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -3170,7 +3346,7 @@
       "Incorpora la pasta a la sartén con el guanciale y mezcla. Añade un poco de agua de cocción para humedecerla.",
       "Fuera del fuego, vierte la mezcla de huevo y queso y remueve enérgicamente. Ajusta la textura con más agua de cocción hasta obtener una salsa cremosa, sin que el huevo cuaje."
     ],
-    "raciones": 5,
+    "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/volumen-05-salsas-para-pasta/salsa-carbonara.jpg",
     "racionesCalculadas": true,
@@ -3182,6 +3358,13 @@
     "titulo": "Albóndigas en Salsa de Almendras",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Frutos de cáscara",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 750.0,
@@ -3274,7 +3457,7 @@
       "Vierte el resto del fondo, lleva a ebullición suave y devuelve las albóndigas. Cocina tapado 15-20 minutos, hasta que estén hechas y la salsa haya ligado.",
       "Rectifica de sal y sirve con perejil picado."
     ],
-    "raciones": 7,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/albondigas-en-salsa-de-almendras.jpg",
     "racionesCalculadas": true,
@@ -3286,6 +3469,12 @@
     "titulo": "Albóndigas",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 250,
@@ -3413,7 +3602,7 @@
       "Devuelve las albóndigas a la cazuela y cocina a fuego suave 15-20 minutos, hasta que estén hechas y la salsa espese.",
       "Para la guarnición, corta las patatas en dados y fríelas. Cuece los guisantes y mézclalos con el huevo duro picado y el perejil. Sirve junto a las albóndigas."
     ],
-    "raciones": 10,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/albondigas-almondigas.jpg",
@@ -3425,6 +3614,11 @@
     "titulo": "Cachopo Asturiano",
     "volumen": 6,
     "categoria": "Carnes de ternera y vacuno",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -3488,6 +3682,11 @@
     "titulo": "Carbonada Flamenca",
     "volumen": 6,
     "categoria": "Guisos de carne",
+    "alergenos": [
+      "Gluten",
+      "Lácteos",
+      "Mostaza"
+    ],
     "ingredientes": [
       {
         "cantidad": 12.0,
@@ -3555,7 +3754,7 @@
       "Tapa y cocina a fuego muy suave durante 1-1,5 horas, hasta que la carne esté tierna y el pan se haya deshecho en la salsa. Remueve suavemente para ligar.",
       "Sirve con las patatas hervidas o cocidas aparte."
     ],
-    "raciones": 13,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/carbonada-flamenca.jpg",
@@ -3567,6 +3766,9 @@
     "titulo": "Churrasco",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "grupo": "Churrasco"
@@ -3683,6 +3885,11 @@
     "titulo": "Costilla Carnosa con Miel y Mostaza",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
+    "alergenos": [
+      "Gluten",
+      "Soja",
+      "Mostaza"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -3728,7 +3935,7 @@
       "Saca las costillas del horno, vuélvelas a pincelar con la mezcla y devuélvelas al horno, aumentando la temperatura a 200 °C.",
       "Retíralas del horno cada 10 minutos para volver a pincelarlas, repitiendo el proceso 2 o 3 veces hasta que se agote la salsa y déjalas en el horno apagado hasta el momento de servir."
     ],
-    "raciones": 7,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/costilla-carnosa-con-miel-y-mostaza.jpg",
@@ -3740,6 +3947,10 @@
     "titulo": "Dados de Lomo en Salsa de Lima y Nata",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
+    "alergenos": [
+      "Gluten",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -3808,6 +4019,9 @@
     "titulo": "Falda de Ternera a Baja Temperatura",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -3861,7 +4075,7 @@
       "Para servir, abre las bolsas y recupera los jugos. Seca la carne y márcala por ambos lados en una plancha muy caliente.",
       "Reduce los jugos y sírvelos por encima de la carne."
     ],
-    "raciones": 10,
+    "raciones": 7,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/falda-de-ternera-a-baja-temperatura.jpg",
@@ -3873,6 +4087,11 @@
     "titulo": "Flamenquines",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -3938,6 +4157,10 @@
     "titulo": "Goulash",
     "volumen": 6,
     "categoria": "Guisos de carne",
+    "alergenos": [
+      "Gluten",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4024,7 +4247,7 @@
       "Una vez que las verduras estén pochadas, se agrega la carne con la harina y las especias.",
       "Añade el vino y, cuando haya hervido, se cubre con el caldo y se deja cocer a fuego lento tapado durante 1 hora y media."
     ],
-    "raciones": 7,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/goulash.jpg",
@@ -4036,6 +4259,10 @@
     "titulo": "Guiso de Lomo con Patatas",
     "volumen": 6,
     "categoria": "Guisos de carne",
+    "alergenos": [
+      "Gluten",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4127,7 +4354,7 @@
       "Añade los trozos de lomo, cubre con el fondo blanco, lleva a ebullición y cocina en la olla express durante aproximadamente 30 minutos.",
       "Luego de liberar la presión de la olla, agrega las patatas chascadas y deja cocer durante otros 15 minutos. Prueba y ajusta el punto de sal antes de servir."
     ],
-    "raciones": 7,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/guiso-de-lomo-con-patatas.jpg",
@@ -4139,6 +4366,10 @@
     "titulo": "Lomo al Pedro Ximénez",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
+    "alergenos": [
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4205,7 +4436,7 @@
       "Cubre con el vino y agrega la manzana pelada y troceada.",
       "Tritura la mezcla y añade el caldo con la maicena disuelta. Prueba el punto de sal, incorpora los filetes y añade la nata hasta que comience a hervir."
     ],
-    "raciones": 9,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/lomo-al-pedro-ximenez.jpg",
@@ -4217,6 +4448,9 @@
     "titulo": "Lomo de Cerdo con Melocotón Asado",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.5,
@@ -4272,7 +4506,7 @@
       "Pela los melocotones, córtalos en ocho partes y colócalos alrededor de la carne. Hornea a 180 °C hasta que el centro del lomo alcance 63-65 °C; como orientación, calcula 35-50 minutos según el grosor. Deja reposar 5-10 minutos antes de cortar.",
       "Sirve el lomo en lonchas con los melocotones asados y los jugos de la bandeja."
     ],
-    "raciones": 10,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/lomo-de-cerdo-con-melocoton-asado.jpg",
@@ -4284,6 +4518,9 @@
     "titulo": "Magras con Tomate",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4350,6 +4587,13 @@
     "titulo": "Manitas de Cerdo a la Charcutera",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Mostaza",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "grupo": "Cocción de las manitas"
@@ -4473,7 +4717,7 @@
       "Corta el cilindro en medallones. Pásalos por harina, huevo batido y pan rallado. Fríelos en aceite a 170-175 °C hasta que estén dorados y calientes en el centro.",
       "Sirve los medallones recién fritos con el resto de la salsa charcutière caliente."
     ],
-    "raciones": 3,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/manitas-de-cerdo-a-la-charcutera.jpg",
@@ -4485,6 +4729,10 @@
     "titulo": "Papada de Cerdo a Baja Temperatura",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
+    "alergenos": [
+      "Gluten",
+      "Soja"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4552,7 +4800,7 @@
       "Tras la cocción, enfría rápidamente las bolsas cerradas en un baño de agua con hielo. Conserva refrigerado o congela.",
       "Para servir, regenera la bolsa en un baño a 70 °C hasta que el centro esté bien caliente, abre, seca la papada y márcala a fuego muy fuerte por sus seis caras."
     ],
-    "raciones": 13,
+    "raciones": 10,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/papada-de-cerdo-a-baja-temperatura.jpg",
@@ -4564,6 +4812,9 @@
     "titulo": "Papada en Dos Cocciones",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4622,6 +4873,10 @@
     "titulo": "Parmentier de Carrillera de Ternera con Piña Caramelizada",
     "volumen": 6,
     "categoria": "Carnes de ternera y vacuno",
+    "alergenos": [
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4751,6 +5006,9 @@
     "titulo": "Rancho de Ternasco",
     "volumen": 6,
     "categoria": "Guisos de carne",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4832,6 +5090,12 @@
     "titulo": "Steak Tartar",
     "volumen": 6,
     "categoria": "Carnes de ternera y vacuno",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Pescado",
+      "Mostaza"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -4906,6 +5170,9 @@
     "titulo": "Ternasco Asado",
     "volumen": 6,
     "categoria": "Asados y carnes a baja temperatura",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 3.0,
@@ -4960,7 +5227,7 @@
       "Saca las bandejas, retira las paletillas, cuela y liga el jugo.",
       "Regenera a 220 °C durante 14 minutos con la piel hacia arriba."
     ],
-    "raciones": 4,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/ternasco-asado.jpg",
     "racionesCalculadas": true,
@@ -4972,6 +5239,12 @@
     "titulo": "Vitello Tonnato",
     "volumen": 6,
     "categoria": "Carnes de ternera y vacuno",
+    "alergenos": [
+      "Pescado",
+      "Lácteos",
+      "Apio",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -5055,6 +5328,9 @@
     "titulo": "Zurrapa con Manteca Colorada",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -5127,7 +5403,7 @@
       "Ve desmenuzándolo con la carne, añade las especias y la grasa que queda encima o sobre el caldo y mueve en la sartén.",
       "Dale el punto de sal y resérvalo en una cazuela de barro."
     ],
-    "raciones": 4,
+    "raciones": 6,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/zurrapa-con-manteca-colorada.jpg",
     "racionesEstimadas": false,
     "descripcion": "Carne de cerdo cocinada despacio y desmenuzada en manteca colorada con vino y especias; se unta en pan.",
@@ -5138,6 +5414,9 @@
     "titulo": "Æbleflæsk",
     "volumen": 6,
     "categoria": "Carnes de cerdo",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -5185,7 +5464,7 @@
       "Sobre la bandeja, coloca una rejilla donde distribuye la panceta y hornea durante 15 minutos a 200 °C.",
       "Retira del horno, transfiere la panceta a un plato y mezcla la manzana con el azúcar."
     ],
-    "raciones": 3,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-06-carnes-rojas-y-asados/blefl-sk.jpg",
@@ -5197,6 +5476,10 @@
     "titulo": "Alitas de Pollo a la Coca-Cola",
     "volumen": 7,
     "categoria": "Pollo",
+    "alergenos": [
+      "Gluten",
+      "Soja"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -5248,7 +5531,7 @@
       "A los 15 minutos, riégalas con la mitad de la salsa y hornea 10 minutos más.",
       "Dar la vuelta a las alitas, rocíalas con el resto de la salsa y hornea hasta que se doren."
     ],
-    "raciones": 5,
+    "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/alitas-de-pollo-a-la-coca-cola.jpg",
     "racionesCalculadas": true,
@@ -5260,6 +5543,9 @@
     "titulo": "Codorniz a la Naranja",
     "volumen": 7,
     "categoria": "Codorniz y otras aves",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -5326,6 +5612,10 @@
     "titulo": "Conejo Escabechado",
     "volumen": 7,
     "categoria": "Conejo y caza",
+    "alergenos": [
+      "Apio",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -5418,6 +5708,9 @@
     "titulo": "Escabeche Suave de Pollo y Seta de Chopo",
     "volumen": 7,
     "categoria": "Pollo",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -5503,6 +5796,11 @@
     "titulo": "Palomitas de Pollo",
     "volumen": 7,
     "categoria": "Pollo",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -5596,7 +5894,7 @@
       "Mezcla los ingredientes del rebozado (harina, maicena y especias).",
       "Escurre los trozos de pollo, pásalos por el rebozado y fríelos en aceite caliente hasta que estén dorados."
     ],
-    "raciones": 2,
+    "raciones": 3,
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/palomitas-de-pollo.jpg",
     "racionesCalculadas": true,
@@ -5608,6 +5906,11 @@
     "titulo": "Pechugas Villaroy",
     "volumen": 7,
     "categoria": "Pollo",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -5680,7 +5983,7 @@
       "Filetea las pechugas, cúbrelas por completo con la bechamel y colócalas en una bandeja ligeramente engrasada. Enfría hasta que la cobertura esté firme.",
       "Pasa las piezas por harina, huevo batido y pan rallado. Fríelas en aceite caliente hasta que el empanado esté dorado y el interior bien caliente."
     ],
-    "raciones": 2,
+    "raciones": 3,
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/pechugas-villaroy.jpg",
     "racionesCalculadas": true,
@@ -5692,6 +5995,10 @@
     "titulo": "Pollo a la Naranja",
     "volumen": 7,
     "categoria": "Pollo",
+    "alergenos": [
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 4.0,
@@ -5765,6 +6072,10 @@
     "titulo": "Pollo al Chilindrón",
     "volumen": 7,
     "categoria": "Pollo",
+    "alergenos": [
+      "Gluten",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -5858,6 +6169,11 @@
     "titulo": "Pollo al Limón",
     "volumen": 7,
     "categoria": "Pollo",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Soja"
+    ],
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -5934,6 +6250,12 @@
     "titulo": "Pollo en Pepitoria",
     "volumen": 7,
     "categoria": "Pollo",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Frutos de cáscara",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -6018,6 +6340,10 @@
     "titulo": "Pollo Korma",
     "volumen": 7,
     "categoria": "Pollo",
+    "alergenos": [
+      "Cacahuetes",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -6097,7 +6423,7 @@
       "Añade el yogur y la leche de coco, lleva a ebullición y rectifica de sal.",
       "Sirve con el cilantro picado por encima."
     ],
-    "raciones": 2,
+    "raciones": 3,
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/pollo-korma.jpg",
     "racionesCalculadas": true,
@@ -6109,6 +6435,9 @@
     "titulo": "Rulos de Pollo y Bacon",
     "volumen": 7,
     "categoria": "Pollo",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 300.0,
@@ -6145,7 +6474,7 @@
       "Enfría rápidamente si no se van a servir de inmediato. Retira el envoltorio, seca los rulos y dóralos por todos sus lados en una sartén con un poco de aceite.",
       "Corta en medallones y sirve."
     ],
-    "raciones": 2,
+    "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/volumen-07-aves-y-caza/rulos-de-pollo-y-bacon.jpg",
     "racionesCalculadas": true,
@@ -6157,6 +6486,12 @@
     "titulo": "Albóndigas de Bacalao",
     "volumen": 8,
     "categoria": "Bacalao",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Pescado",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6214,7 +6549,7 @@
       "Desmenuza el bacalao desalado y mézclalo en un bol con la cebolla pochada, el pan remojado, el perejil picado y el huevo batido. Deja reposar la masa durante 30 minutos.",
       "Forma albóndigas con la masa y pásalas por harina antes de freírlas."
     ],
-    "raciones": 3,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/albondigas-de-bacalao.jpg",
@@ -6226,6 +6561,9 @@
     "titulo": "Bacalao al Pil-Pil",
     "volumen": 8,
     "categoria": "Bacalao",
+    "alergenos": [
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6261,7 +6599,7 @@
       "Retira el bacalao y deja templar el aceite. Añade poco a poco el aceite templado a la gelatina del fondo de la cazuela, moviendo en círculos o con un colador, hasta formar un pil-pil ligado.",
       "Devuelve el bacalao a la cazuela y calienta suavemente sin que hierva. Termina con los ajos y la guindilla reservados."
     ],
-    "raciones": 4,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/bacalao-al-pil-pil.jpg",
@@ -6273,6 +6611,10 @@
     "titulo": "Bacalao Benedictina",
     "volumen": 8,
     "categoria": "Bacalao",
+    "alergenos": [
+      "Pescado",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500,
@@ -6310,7 +6652,7 @@
       "Reparte en cazuelas individuales, cubre con el queso rallado y gratina a 220 °C hasta que la superficie esté dorada.",
       "Sirve inmediatamente."
     ],
-    "raciones": 3,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/bacalao-benedictina.jpg",
@@ -6322,6 +6664,11 @@
     "titulo": "Bacalao Orly en Salsa de Pimientos Gratinado con Alioli",
     "volumen": 8,
     "categoria": "Bacalao",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6456,6 +6803,10 @@
     "titulo": "Bonito Encebollado",
     "volumen": 8,
     "categoria": "Pescados azules",
+    "alergenos": [
+      "Pescado",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6523,7 +6874,7 @@
       "Cuando la preparación comience a hervir, corrige la sazón con sal y pimienta según sea necesario, y deja reducir sin tapar durante unos 5 minutos.",
       "Por último, añade el bonito a la preparación y deja que vuelva a hervir. Una vez que haya recuperado el hervor, retira la sartén del fuego y sirve."
     ],
-    "raciones": 7,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/bonito-encebollado.jpg",
@@ -6535,6 +6886,11 @@
     "titulo": "Brandada de Bacalao",
     "volumen": 8,
     "categoria": "Bacalao",
+    "alergenos": [
+      "Gluten",
+      "Pescado",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6569,7 +6925,7 @@
       "Cuela el aceite y reserva.",
       "A continuación, echa el bacalao en un bol con la leche y ve batiendo con unas varillas, añadiendo el aceite poco a poco hasta conseguir una emulsión espesa. Finalmente, unta esta emulsión sobre las rebanadas."
     ],
-    "raciones": 3,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/brandada-de-bacalao.jpg",
@@ -6581,6 +6937,10 @@
     "titulo": "Cazón en Adobo",
     "volumen": 8,
     "categoria": "Pescados blancos",
+    "alergenos": [
+      "Pescado",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 750,
@@ -6652,6 +7012,11 @@
     "titulo": "Lubina en Salsa Verde de Borraja",
     "volumen": 8,
     "categoria": "Pescados blancos",
+    "alergenos": [
+      "Gluten",
+      "Pescado",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6726,6 +7091,9 @@
     "titulo": "Marmitako",
     "volumen": 8,
     "categoria": "Pescados azules",
+    "alergenos": [
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6796,7 +7164,7 @@
       "Agrega el laurel y el perejil picado. Vierte el fumet caliente hasta cubrir las patatas y cuece a fuego suave durante unos 15-20 minutos, hasta que estén casi tiernas.",
       "Corta el bonito en dados grandes, incorpóralo y cocina 2-4 minutos, según el tamaño, hasta que quede justo hecho. Ajusta de sal y deja reposar unos minutos antes de servir."
     ],
-    "raciones": 3,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/marmitako.jpg",
@@ -6808,6 +7176,13 @@
     "titulo": "Merluza a la Vasca",
     "volumen": 8,
     "categoria": "Pescados blancos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Pescado",
+      "Sulfitos",
+      "Moluscos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -6886,7 +7261,7 @@
       "Coloca las rodajas de merluza en la salsa y cocina a fuego suave 3-4 minutos por lado, según el grosor. Incorpora los guisantes y los espárragos y mueve la cazuela suavemente para ligar.",
       "Termina con los cuartos de huevo duro y perejil picado. Sirve caliente."
     ],
-    "raciones": 2,
+    "raciones": 3,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/merluza-a-la-vasca-o-koskera.jpg",
@@ -6898,6 +7273,11 @@
     "titulo": "Merluza Gratinada con Alioli en Salsa de Piquillos",
     "volumen": 8,
     "categoria": "Pescados blancos",
+    "alergenos": [
+      "Gluten",
+      "Pescado",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes de la merluza"
@@ -7007,6 +7387,9 @@
     "titulo": "Pescadilla a la Sal",
     "volumen": 8,
     "categoria": "Pescados blancos",
+    "alergenos": [
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7042,6 +7425,9 @@
     "titulo": "Tajine de Sepia",
     "volumen": 8,
     "categoria": "Mariscos y moluscos",
+    "alergenos": [
+      "Moluscos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.5,
@@ -7110,7 +7496,7 @@
       "Tiene que quedar como un guiso.",
       "Si está muy caldoso, déjalo cocer destapado para que reduzca."
     ],
-    "raciones": 10,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-08-pescados-y-mariscos/tajine-de-sepia.jpg",
@@ -7122,6 +7508,10 @@
     "titulo": "Trucha en Escabeche de Cítricos",
     "volumen": 8,
     "categoria": "Pescados azules",
+    "alergenos": [
+      "Pescado",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7205,6 +7595,9 @@
     "titulo": "Vasito de Pulpo a Feira",
     "volumen": 8,
     "categoria": "Mariscos y moluscos",
+    "alergenos": [
+      "Moluscos"
+    ],
     "ingredientes": [
       {
         "cantidad": null,
@@ -7248,6 +7641,11 @@
     "titulo": "Ajoblanco",
     "volumen": 9,
     "categoria": "Sopas frías",
+    "alergenos": [
+      "Gluten",
+      "Frutos de cáscara",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -7297,6 +7695,11 @@
     "titulo": "Ajoblanco Suave de Coco",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Gluten",
+      "Frutos de cáscara",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes del ajoblanco"
@@ -7364,7 +7767,7 @@
       "Tritura todo, cuela y congela.",
       "Tritura de nuevo en pequeñas cantidades durante pocos segundos."
     ],
-    "raciones": 11,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/ajoblanco-suave-de-coco.jpg",
@@ -7377,6 +7780,9 @@
     "titulo": "Crema Condé",
     "volumen": 9,
     "categoria": "Cremas",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -7422,6 +7828,12 @@
     "titulo": "Crema de Curry con Shiitake y Gambas",
     "volumen": 9,
     "categoria": "Cremas",
+    "alergenos": [
+      "Gluten",
+      "Crustáceos",
+      "Soja",
+      "Sésamo"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7501,6 +7913,9 @@
     "titulo": "Crema de Espárragos Trigueros",
     "volumen": 9,
     "categoria": "Cremas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -7547,6 +7962,11 @@
     "titulo": "Crema de Pollo",
     "volumen": 9,
     "categoria": "Cremas",
+    "alergenos": [
+      "Gluten",
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7632,45 +8052,48 @@
     "titulo": "Crema de Zanahoria y Naranja",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
-        "cantidad": 5.0,
-        "unidad": "kg",
+        "cantidad": 750,
+        "unidad": "g",
         "nombre": "Zanahoria"
       },
       {
-        "cantidad": 40.0,
+        "cantidad": 6,
         "unidad": "g",
         "nombre": "Sal"
       },
       {
-        "cantidad": 350.0,
+        "cantidad": 50,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 12.0,
+        "cantidad": 2,
         "unidad": "ud",
         "nombre": "Clavos"
       },
       {
-        "cantidad": 5.0,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Anís"
       },
       {
-        "cantidad": 1.5,
-        "unidad": "L",
+        "cantidad": 225,
+        "unidad": "ml",
         "nombre": "Nata vegetal"
       },
       {
-        "cantidad": 2.0,
-        "unidad": "L",
+        "cantidad": 300,
+        "unidad": "ml",
         "nombre": "Zumo de naranja"
       },
       {
-        "cantidad": 5.0,
-        "unidad": "L",
+        "cantidad": 750,
+        "unidad": "ml",
         "nombre": "Agua"
       }
     ],
@@ -7680,7 +8103,7 @@
       "Vuelca en la olla express, cierra y cuenta 30 minutos desde que pille presión.",
       "Quita presión mientras en otra olla echa la nata, ve triturando la zanahoria con el jugo y ve volcando con la nata, levanta y corrige el punto de sal."
     ],
-    "raciones": 52,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/crema-de-zanahoria-y-naranja.jpg",
@@ -7693,6 +8116,9 @@
     "titulo": "Crema Esaú",
     "volumen": 9,
     "categoria": "Cremas",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -7751,6 +8177,11 @@
     "titulo": "Crema Reina",
     "volumen": 9,
     "categoria": "Cremas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -7809,6 +8240,9 @@
     "titulo": "Gazpacho",
     "volumen": 9,
     "categoria": "Sopas frías",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 900.0,
@@ -7870,6 +8304,9 @@
     "titulo": "Porrusalda Vizcaína",
     "volumen": 9,
     "categoria": "Sopas",
+    "alergenos": [
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -7919,7 +8356,7 @@
       "Cuando las patatas estén cocidas, reparte el bacalao y da un hervor fuerte removiendo.",
       "Rectifica el punto de sal y pimienta."
     ],
-    "raciones": 8,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/purrusalda-o-porrusalda-vizcaina.jpg",
@@ -7931,6 +8368,13 @@
     "titulo": "Ramen",
     "volumen": 15,
     "categoria": "Cocina asiática",
+    "alergenos": [
+      "Gluten",
+      "Crustáceos",
+      "Huevos",
+      "Pescado",
+      "Soja"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.5,
@@ -8006,7 +8450,7 @@
       "Cuece los fideos ramen en una olla aparte siguiendo las instrucciones del envase. Escúrrelos.",
       "Reparte los fideos en cuatro cuencos. Vierte el caldo caliente y coloca encima el pollo, las gambas, el huevo partido por la mitad y la cebolleta picada."
     ],
-    "raciones": 13,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/ramen.jpg",
@@ -8018,6 +8462,11 @@
     "titulo": "Salmorejo",
     "volumen": 9,
     "categoria": "Sopas frías",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8079,6 +8528,11 @@
     "titulo": "Sopa de Cebolla",
     "volumen": 9,
     "categoria": "Sopas",
+    "alergenos": [
+      "Gluten",
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -8156,6 +8610,9 @@
     "titulo": "Sopa de Patata y Comino",
     "volumen": 9,
     "categoria": "Sopas",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 3.0,
@@ -8224,6 +8681,10 @@
     "titulo": "Sopa de Patata y Salmón",
     "volumen": 9,
     "categoria": "Sopas",
+    "alergenos": [
+      "Pescado",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8278,7 +8739,7 @@
       "Echa el salmón troceado sin espinas y el eneldo. Apaga el fuego, mezcla la nata, salpimienta y sirve.",
       "* la combinación del salmón con el eneldo es muy típico y muy utilizado solo en esta zona."
     ],
-    "raciones": 7,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-09-sopas-cremas-y-pures-salados/sopa-de-patata-y-salmon.jpg",
@@ -8290,6 +8751,9 @@
     "titulo": "Vichyssoise",
     "volumen": 9,
     "categoria": "Cremas",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.5,
@@ -8335,6 +8799,11 @@
     "titulo": "Ensalada de Alubias y Atún",
     "volumen": 10,
     "categoria": "Ensaladas",
+    "alergenos": [
+      "Huevos",
+      "Pescado",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8390,7 +8859,7 @@
       "Pica el pimiento, el tomate, la cebolla, los huevos cocidos y el atún al tamaño de las alubias.",
       "Mezcla todo, aliña con aceite, vinagre y sal, y deja reposar 1 hora en la nevera."
     ],
-    "raciones": 5,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/ensalada-de-alubias-y-atun.jpg",
@@ -8402,6 +8871,11 @@
     "titulo": "Ensalada de Coliflor y Naranja",
     "volumen": 10,
     "categoria": "Ensaladas",
+    "alergenos": [
+      "Apio",
+      "Mostaza",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8491,7 +8965,7 @@
       "Prepara una vinagreta con la cebolla caramelizada, la mostaza, la miel, el aceite, el vinagre y la sal.",
       "En el momento de servir, coloca la coliflor templada, reparte por encima la cebolla y el apio, aliña con la vinagreta y decora con la naranja y el perejil picado."
     ],
-    "raciones": 7,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/ensalada-de-coliflor-y-naranja.jpg",
@@ -8503,6 +8977,10 @@
     "titulo": "Ensalada de Garbanzos y Morcilla",
     "volumen": 10,
     "categoria": "Ensaladas",
+    "alergenos": [
+      "Huevos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -8572,6 +9050,12 @@
     "titulo": "Ensalada Niçoise",
     "volumen": 10,
     "categoria": "Ensaladas",
+    "alergenos": [
+      "Huevos",
+      "Pescado",
+      "Mostaza",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8652,7 +9136,7 @@
       "Monta la ensalada formando cuencos con las hojas enteras de lechuga iceberg. Coloca en el interior el resto de los ingredientes: las patatas, las judías, el atún, los huevos duros, los tomates cherry, las aceitunas, las alcaparras y las anchoas.",
       "Aliña con la vinagreta al gusto justo antes de servir."
     ],
-    "raciones": 10,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-10-ensaladas/ensalada-nicoise.jpg",
@@ -8664,6 +9148,10 @@
     "titulo": "Ensaladilla Rusa",
     "volumen": 10,
     "categoria": "Ensaladillas",
+    "alergenos": [
+      "Huevos",
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -8727,6 +9215,10 @@
     "titulo": "Kartoffelsalat",
     "volumen": 10,
     "categoria": "Ensaladas",
+    "alergenos": [
+      "Huevos",
+      "Mostaza"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8794,6 +9286,11 @@
     "titulo": "Pipirrana",
     "volumen": 10,
     "categoria": "Ensaladas",
+    "alergenos": [
+      "Huevos",
+      "Pescado",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -8860,6 +9357,9 @@
     "titulo": "Rin Ran de Bacalao",
     "volumen": 10,
     "categoria": "Ensaladas",
+    "alergenos": [
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "cantidad": 300.0,
@@ -8913,6 +9413,9 @@
     "titulo": "Tabulé",
     "volumen": 10,
     "categoria": "Ensaladas",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -8979,6 +9482,10 @@
     "titulo": "Zorongollo",
     "volumen": 10,
     "categoria": "Ensaladas",
+    "alergenos": [
+      "Huevos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 4.0,
@@ -9045,6 +9552,11 @@
     "titulo": "Bomba de Patata",
     "volumen": 11,
     "categoria": "Tapas calientes",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9132,6 +9644,11 @@
     "titulo": "Croquetas de Jamón",
     "volumen": 11,
     "categoria": "Croquetas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9230,6 +9747,11 @@
     "titulo": "Croquetas de Pollo",
     "volumen": 11,
     "categoria": "Croquetas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9307,7 +9829,7 @@
       "Forma las croquetas y pásalas por harina, huevo batido y pan rallado.",
       "Fríe en abundante aceite caliente hasta que estén doradas. Escurre sobre papel absorbente y sirve."
     ],
-    "raciones": 12,
+    "raciones": 10,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/croquetas-de-pollo.jpg",
@@ -9319,6 +9841,9 @@
     "titulo": "Esferas de Parmesano",
     "volumen": 11,
     "categoria": "Fritos y bocaditos",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9364,6 +9889,11 @@
     "titulo": "Latkes con Crème Fraîche y Salsa de Manzana",
     "volumen": 11,
     "categoria": "Tapas calientes",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 4.0,
@@ -9431,7 +9961,7 @@
       "Finalmente, deja enfriar en la nevera o con el método de baño maría inverso.",
       "Para emplatar, coloca los latkes, añade una cucharadita de crema fresca con un hueco en el centro y rellena el hueco con la salsa de manzana."
     ],
-    "raciones": 10,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/latkes-con-creme-fraiche-y-salsa-de-manzana.jpg",
@@ -9443,6 +9973,11 @@
     "titulo": "Montadito de Bonito y Anchoa",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -9475,7 +10010,7 @@
       "Ralla el huevo duro por encima y coloca el atún y la anchoa.",
       "Termina con una gota de salsa rosa."
     ],
-    "raciones": 5,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/montadito-de-bonito-y-anchoa.jpg",
@@ -9487,6 +10022,9 @@
     "titulo": "Montadito de Huevo",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -9549,7 +10087,7 @@
       "Añade la passata, la mayonesa, el aceite de oliva virgen extra (aceite de oliva virgen extra), el vinagre, la sal, el tabasco y el pimentón. Remueve bien la mezcla.",
       "Rellena los huevos con la mezcla y decora con pimentón por encima."
     ],
-    "raciones": 3,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/montadito-de-huevo.jpg",
@@ -9561,6 +10099,11 @@
     "titulo": "Montadito de Morcilla, Manzana, Queso de Cabra y Membrillo",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -9610,6 +10153,11 @@
     "titulo": "Montaditos de Croissant Mixto",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
+    "alergenos": [
+      "Gluten",
+      "Lácteos",
+      "Mostaza"
+    ],
     "ingredientes": [
       {
         "cantidad": 4,
@@ -9652,6 +10200,10 @@
     "titulo": "Nachos Mexicanos",
     "volumen": 11,
     "categoria": "Aperitivos",
+    "alergenos": [
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes del pico de gallo"
@@ -9817,7 +10369,7 @@
       "Agrega el queso al cazo y remueve continuamente hasta que el queso se haya disuelto completamente en la mezcla.",
       "Monta el plato con los nachos, añade el chili con carne, la salsa de queso cheddar, el cremoso de aguacate y finalmente, el pico de gallo."
     ],
-    "raciones": 14,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/nachos-mexicanos.jpg",
@@ -9829,6 +10381,11 @@
     "titulo": "Palitos de Pizza",
     "volumen": 11,
     "categoria": "Fritos y bocaditos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -9873,7 +10430,7 @@
       "Estira la masa sobre una superficie ligeramente enharinada hasta dejarla fina. Corta tiras y colócalas separadas en una bandeja de horno.",
       "Pinta con un poco de tomate frito, espolvorea orégano y queso rallado y hornea a 200 °C durante 10-15 minutos, hasta que estén doradas y crujientes."
     ],
-    "raciones": 1,
+    "raciones": 3,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/palitos-de-pizza.jpg",
@@ -9885,49 +10442,52 @@
     "titulo": "Paté de Garbanzos y Sardinas",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Pescado"
+    ],
     "ingredientes": [
       {
-        "cantidad": 1.6,
-        "unidad": "kg",
+        "cantidad": 800,
+        "unidad": "g",
         "nombre": "Garbanzos cocidos"
       },
       {
-        "cantidad": 2,
-        "unidad": "latas",
+        "cantidad": 1,
+        "unidad": "lata",
         "nombre": "Sardinas en aceite"
       },
       {
-        "cantidad": 200.0,
+        "cantidad": 100,
         "unidad": "ml",
         "nombre": "Aceite de oliva virgen extra"
       },
       {
-        "cantidad": 0.5,
+        "cantidad": 0.25,
         "unidad": "cdta",
         "nombre": "Comino"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 0.5,
         "unidad": "cda",
         "nombre": "Pimentón dulce"
       },
       {
-        "cantidad": 1.0,
-        "unidad": "dientes",
+        "cantidad": 1,
+        "unidad": "diente",
         "nombre": "Ajo"
       },
       {
-        "cantidad": 4.0,
+        "cantidad": 2,
         "unidad": "cda",
         "nombre": "Orégano"
       },
       {
-        "cantidad": 450.0,
+        "cantidad": 225,
         "unidad": "ml",
         "nombre": "Tomate frito"
       },
       {
-        "cantidad": 12,
+        "cantidad": 6,
         "unidad": "g",
         "nombre": "Sal"
       }
@@ -9939,7 +10499,7 @@
       "Con la batidora en marcha, incorpora el aceite de oliva virgen extra en hilo fino hasta conseguir un paté fino y homogéneo. Rectifica de sal.",
       "Reserva en frío unas horas y sirve, por ejemplo, sobre pan tostado."
     ],
-    "raciones": 17,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/pate-de-sardinas.jpg",
@@ -9952,6 +10512,12 @@
     "titulo": "Pigs in a Blanket",
     "volumen": 11,
     "categoria": "Fritos y bocaditos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Sésamo"
+    ],
     "ingredientes": [
       {
         "cantidad": 300.0,
@@ -10019,7 +10585,7 @@
       "Barniza los bollitos con huevo, espolvorea con sésamo y hornea a 180 °C en la parte inferior del horno de 20 a 25 minutos.",
       "Finalmente, deja enfriar, corta en rodajas y sirve con la salsa de nuestra elección."
     ],
-    "raciones": 11,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/pigs-in-a-blanket.jpg",
@@ -10031,6 +10597,9 @@
     "titulo": "Pimientos Rellenos de Tortilla de Patata",
     "volumen": 11,
     "categoria": "Tapas calientes",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -10071,7 +10640,7 @@
       "Lava los pimientos, corta la parte superior y retira las semillas. Rellénalos con cuidado con la mezcla de tortilla y coloca de nuevo la tapa o cierra la abertura con un palillo.",
       "Dispón los pimientos en una fuente ligeramente engrasada y hornéalos a 180 °C durante 25-35 minutos, girándolos a mitad de cocción, hasta que el pimiento esté tierno y el huevo cuajado. Comprueba el centro antes de servir."
     ],
-    "raciones": 11,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/pimientos-rellenos-de-tortilla-de-patata.jpg",
@@ -10083,6 +10652,9 @@
     "titulo": "Pincho de Pollo, Bacon y Queso",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -10132,7 +10704,7 @@
       "Enrolla las pechugas con la loncha de queso y el bacon, sujétalas con un palillo y hornéalas a 180 °C durante 5 minutos.",
       "Salsea con la mezcla que ha quedado en la sartén."
     ],
-    "raciones": 2,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/pincho-de-pollo-bacon-y-queso.jpg",
@@ -10144,6 +10716,9 @@
     "titulo": "Rollitos de Primavera",
     "volumen": 15,
     "categoria": "Cocina asiática",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 15.0,
@@ -10191,7 +10766,7 @@
       "Distribuye el relleno sobre la pasta y dobla los bordes hacia dentro.",
       "Fríe en aceite muy caliente."
     ],
-    "raciones": 16,
+    "raciones": 5,
     "racionesEstimadas": false,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/rollitos-de-primavera.jpg",
     "racionesCalculadas": true,
@@ -10203,6 +10778,11 @@
     "titulo": "Rollitos Vietnamitas",
     "volumen": 15,
     "categoria": "Cocina asiática",
+    "alergenos": [
+      "Gluten",
+      "Soja",
+      "Sésamo"
+    ],
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -10248,7 +10828,7 @@
       "Colócalos sobre la tabla y pon en el centro una línea con todos los ingredientes.",
       "Enrolla metiendo los bordes hacia el centro."
     ],
-    "raciones": 6,
+    "raciones": 3,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/rollitos-vietnamitas.jpg",
@@ -10260,6 +10840,9 @@
     "titulo": "Tortilla Española",
     "volumen": 11,
     "categoria": "Tapas calientes",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -10313,6 +10896,10 @@
     "titulo": "Tostada Caníbal",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -10364,7 +10951,7 @@
       "Pica los condimentos y mezcla con la carne y la mayonesa.",
       "Unta la mezcla sobre las rebanadas de pan."
     ],
-    "raciones": 3,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-11-entrantes-y-aperitivos/tostada-canibal.jpg",
@@ -10376,6 +10963,13 @@
     "titulo": "Tostadas Coronation Chicken",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Mostaza",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": null,
@@ -10483,6 +11077,11 @@
     "titulo": "Tostadas de Ricotta",
     "volumen": 11,
     "categoria": "Montaditos y tostadas",
+    "alergenos": [
+      "Gluten",
+      "Pescado",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": null,
@@ -10541,6 +11140,11 @@
     "titulo": "Bobotie",
     "volumen": 15,
     "categoria": "Cocina africana",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -10609,7 +11213,7 @@
       "Mezcla bien y agrega la pimienta y el zumo de limón. Apaga el fuego y incorpora el pan de molde troceado y remojado en leche, el chutney y, finalmente, el huevo batido.",
       "Transfiere la mezcla a una bandeja para horno y extiende otro huevo batido por la superficie. Hornea durante 30 minutos a 180 °C y sirve acompañado de más chutney."
     ],
-    "raciones": 10,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/bobotie.jpg",
@@ -10621,6 +11225,9 @@
     "titulo": "Coca",
     "volumen": 12,
     "categoria": "Quiches y tartas saladas",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 350.0,
@@ -10665,6 +11272,11 @@
     "titulo": "Crepes de Trigueros con Jamón",
     "volumen": 12,
     "categoria": "Panes y crepes rellenos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes de los crepes"
@@ -10751,6 +11363,11 @@
     "titulo": "Empanada de bonito",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes del guiso"
@@ -10849,7 +11466,7 @@
       "Cubre con la segunda parte de masa, sella los bordes y haz un pequeño orificio en el centro para que salga el vapor. Decora con recortes de masa y pinta con huevo batido si lo tienes previsto.",
       "Hornea a 190 °C durante 30-40 minutos, hasta que la masa esté bien cocida y dorada. Deja reposar antes de cortar."
     ],
-    "raciones": 12,
+    "raciones": 10,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada-de-bonito.jpg",
@@ -10862,6 +11479,10 @@
     "titulo": "Empanada de Verduras",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1,
@@ -10922,6 +11543,11 @@
     "titulo": "Empanadillas de atún",
     "volumen": 12,
     "categoria": "Empanadillas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "cantidad": 16,
@@ -10974,7 +11600,7 @@
       "Apaga el fuego, añade el pimentón y la sal, y deja que se enfríe.",
       "Coloca las obleas sobre la mesa y pon una cucharadita de relleno en cada una. Cierra con un tenedor, pintando con huevo batido para unir las dos partes, y fríe."
     ],
-    "raciones": 10,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas-de-atun.jpg",
@@ -10987,6 +11613,9 @@
     "titulo": "Pan Preñao",
     "volumen": 12,
     "categoria": "Panes y crepes rellenos",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -11022,7 +11651,7 @@
       "Coloca las piezas en una bandeja de horno y deja fermentar durante 1 hora, tapadas con un paño húmedo.",
       "Finalmente, hornea a 220 °C durante 20 minutos."
     ],
-    "raciones": 8,
+    "raciones": 10,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/pan-prenao.jpg",
@@ -11034,6 +11663,12 @@
     "titulo": "Pastela",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -11125,6 +11760,11 @@
     "titulo": "Pastelillo de Pollo a la Aragonesa",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes de la masa"
@@ -11234,6 +11874,11 @@
     "titulo": "Quiche Lorraine",
     "volumen": 12,
     "categoria": "Quiches y tartas saladas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -11286,7 +11931,7 @@
       "Corta la panceta en dados y saltéala en una sartén. Añade la leche, la nuez moscada y la pimienta, y apaga el fuego.",
       "Bate los huevos y incorpórales la nata. Mezcla esto con la panceta, la leche y rellena la masa quebrada. Cubre con queso rallado y hornea durante 25 minutos a 180 °C."
     ],
-    "raciones": 4,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/quiche-lorraine.jpg",
@@ -11298,6 +11943,11 @@
     "titulo": "Spanakopita",
     "volumen": 12,
     "categoria": "Empanadas y hojaldres rellenos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 10,
@@ -11373,7 +12023,7 @@
       "Distribuye uniformemente el relleno y coloca la otra mitad de pasta filo encima, untando con aceite entre capa y capa.",
       "Hornea a 180 °C hasta que se dore."
     ],
-    "raciones": 4,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-12-empanadas-y-elaboraciones-saladas/spanakopita.jpg",
     "notas": "Escurre bien las espinacas, apretándolas con las manos, para que la masa no quede húmeda. Pincela cada hoja de filo con aceite y cubre con un paño húmedo las que esperen para que no se sequen.",
@@ -11384,6 +12034,9 @@
     "titulo": "Arepas",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 200,
@@ -11408,7 +12061,7 @@
       "Cocina en una plancha o sartén ligeramente engrasada a fuego medio durante 5-7 minutos por lado, hasta que se forme una costra dorada.",
       "Si las arepas son gruesas, termina la cocción en el horno a 180 °C durante 8-10 minutos. Deja reposar unos minutos y abre para rellenar."
     ],
-    "raciones": 2,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/arepas.jpg",
@@ -11420,6 +12073,9 @@
     "titulo": "Baguette",
     "volumen": 13,
     "categoria": "Panes",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 400,
@@ -11462,6 +12118,11 @@
     "titulo": "Bizcocho Base",
     "volumen": 13,
     "categoria": "Masas abizcochadas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -11532,7 +12193,7 @@
       "Mezcla los secos, añade poco a poco integrando a la mezcla y emulsiona con el aceite.",
       "Rellena un molde, espolvorea azúcar por encima, coloca en la parte inferior del horno a 175 °C con aire, pulveriza con agua, hornea durante 35 minutos y otros 10 minutos cubierto con papel albal."
     ],
-    "raciones": 4,
+    "raciones": 8,
     "racionesEstimadas": false,
     "imagen": "img/volumen-13-masas-y-panaderia/bizcocho-base.jpg",
     "racionesCalculadas": true,
@@ -11544,6 +12205,10 @@
     "titulo": "Bizcocho Soletilla",
     "volumen": 13,
     "categoria": "Masas abizcochadas",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -11577,7 +12242,7 @@
       "Junta las dos mezclas suavemente sin aplastarlas, y mientras mezcla, ve añadiendo poco a poco la harina.",
       "Extiende la mezcla en una placa de horno forrada con papel de horno o engrasada y enharinada. Hornea a 170 °C durante 5 minutos."
     ],
-    "raciones": 1,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/bizcocho-soletilla.jpg",
@@ -11589,6 +12254,11 @@
     "titulo": "Bollo Berlín",
     "volumen": 13,
     "categoria": "Masas fritas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500,
@@ -11649,7 +12319,7 @@
       "Fríe por tandas en aceite a 170 °C, 2-3 minutos por lado, hasta que estén doradas y cocidas en el centro. Escurre sobre papel absorbente y deja templar.",
       "Rellena con crema pastelera utilizando una manga con boquilla fina. Espolvorea con azúcar glas."
     ],
-    "raciones": 7,
+    "raciones": 12,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/bollo-berlin.jpg",
@@ -11661,6 +12331,9 @@
     "titulo": "Chapata",
     "volumen": 13,
     "categoria": "Panes",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -11715,6 +12388,9 @@
     "titulo": "Focaccia",
     "volumen": 13,
     "categoria": "Pizzas y focaccias",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 10.0,
@@ -11762,6 +12438,9 @@
     "titulo": "Hogaza de Masa Madre",
     "volumen": 13,
     "categoria": "Panes",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -11806,24 +12485,27 @@
     "titulo": "Hojaldre",
     "volumen": 13,
     "categoria": "Masas quebradas y de hojaldre",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
-        "cantidad": 1000,
+        "cantidad": 500,
         "unidad": "g",
         "nombre": "Harina de media fuerza"
       },
       {
-        "cantidad": 10,
+        "cantidad": 5,
         "unidad": "g",
         "nombre": "Sal"
       },
       {
-        "cantidad": 600,
+        "cantidad": 300,
         "unidad": "ml",
         "nombre": "Agua (aprox.)"
       },
       {
-        "cantidad": 800,
+        "cantidad": 400,
         "unidad": "g",
         "nombre": "Margarina"
       }
@@ -11836,7 +12518,7 @@
       "Extiende la masa en forma de cruz, coloca la margarina en el centro y cierra las cuatro solapas para envolverla por completo.",
       "Estira con rodillo formando un rectángulo y realiza los pliegues previstos, respetando los reposos en frío entre vueltas para evitar que la grasa se funda."
     ],
-    "raciones": 14,
+    "raciones": 7,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/hojaldre.jpg",
@@ -11848,6 +12530,10 @@
     "titulo": "Masa de Empanada",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
+    "alergenos": [
+      "Gluten",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 10,
@@ -11903,6 +12589,9 @@
     "titulo": "Masa de Gyoza",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 620.0,
@@ -11941,6 +12630,9 @@
     "titulo": "Masa de Pizza",
     "volumen": 13,
     "categoria": "Pizzas y focaccias",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 30.0,
@@ -11974,7 +12666,7 @@
       "Después del reposo, estira la masa sobre una mesa enharinada, dándole forma redonda, y déjala fermentar nuevamente durante 30 minutos, tapada.",
       "Transcurrido este tiempo, cubre la masa con los ingredientes deseados y hornéala durante 10 minutos a 220 °C."
     ],
-    "raciones": 4,
+    "raciones": 2,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/masa-de-pizza.jpg",
@@ -11986,6 +12678,9 @@
     "titulo": "Masa de Pizza Napolitana",
     "volumen": 13,
     "categoria": "Pizzas y focaccias",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 160.0,
@@ -12025,7 +12720,7 @@
       "Coloca la masa en una bandeja y hornea de 5 a 8 minutos en la parte inferior del horno.",
       "Retira del horno, agrega los ingredientes al gusto y vuelve a hornear de 5 a 8 minutos más en la parte superior del horno."
     ],
-    "raciones": 5,
+    "raciones": 2,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/masa-de-pizza-napolitana-65-hidr.jpg",
@@ -12037,6 +12732,11 @@
     "titulo": "Masa Quebrada Sablée",
     "volumen": 13,
     "categoria": "Masas quebradas y de hojaldre",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12064,7 +12764,7 @@
       "Una vez lograda esa consistencia, añade el huevo y mezcla hasta obtener una masa homogénea. Deja reposar la masa en la nevera durante 30 minutos.",
       "Pasado el tiempo de reposo, prepara la masa quebrada aplanándola con un rodillo. Colócala en un molde para tarta y hornea durante 10 minutos a 180 °C."
     ],
-    "raciones": 3,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/masa-quebrada-sablee.jpg",
@@ -12079,6 +12779,11 @@
     "titulo": "Masa Quebrada Sucrée",
     "volumen": 13,
     "categoria": "Masas quebradas y de hojaldre",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12111,7 +12816,7 @@
       "Cuando consiga una textura similar a la arena, añade 1 huevo y amasa hasta obtener una masa homogénea.",
       "Envuelve la masa en film transparente y déjala reposar en la nevera durante al menos 2 horas."
     ],
-    "raciones": 4,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/masa-quebrada-sucree.jpg",
@@ -12126,6 +12831,9 @@
     "titulo": "Pan Bao",
     "volumen": 13,
     "categoria": "Panes",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 150.0,
@@ -12179,39 +12887,44 @@
     "titulo": "Pan Brioche",
     "volumen": 13,
     "categoria": "Panes",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
-        "cantidad": 1.0,
-        "unidad": "kg",
+        "cantidad": 500,
+        "unidad": "g",
         "nombre": "Harina"
       },
       {
-        "cantidad": 120.0,
+        "cantidad": 60,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 20.0,
+        "cantidad": 10,
         "unidad": "g",
         "nombre": "Sal"
       },
       {
-        "cantidad": 200.0,
+        "cantidad": 100,
         "unidad": "ml",
         "nombre": "Leche"
       },
       {
-        "cantidad": 40.0,
+        "cantidad": 20,
         "unidad": "g",
         "nombre": "Levadura prensada"
       },
       {
-        "cantidad": 450.0,
+        "cantidad": 225,
         "unidad": "g",
         "nombre": "Mantequilla"
       },
       {
-        "cantidad": 6.0,
+        "cantidad": 3,
         "unidad": "ud",
         "nombre": "Huevo"
       }
@@ -12224,7 +12937,7 @@
       "Hornea los brioches a 190 °C durante unos 20 minutos.",
       "Una vez horneados, desmóldalos y separa cada brioche individualmente."
     ],
-    "raciones": 14,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-13-masas-y-panaderia/pan-brioche.jpg",
@@ -12236,6 +12949,12 @@
     "titulo": "Pan de Hamburguesa",
     "volumen": 13,
     "categoria": "Panes",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Sésamo"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12304,6 +13023,9 @@
     "titulo": "Pan Pita",
     "volumen": 13,
     "categoria": "Panes",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12354,6 +13076,9 @@
     "titulo": "Porras",
     "volumen": 13,
     "categoria": "Masas fritas",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 10.0,
@@ -12400,6 +13125,10 @@
     "titulo": "Tortillas de Trigo",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
+    "alergenos": [
+      "Gluten",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -12440,6 +13169,9 @@
     "titulo": "Totopos",
     "volumen": 13,
     "categoria": "Masas para rellenar y tortillas",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12502,6 +13234,9 @@
     "titulo": "Almendras Garrapiñadas",
     "volumen": 14,
     "categoria": "Confitería y dulces",
+    "alergenos": [
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -12536,6 +13271,11 @@
     "titulo": "Tarta Crumble de Manzana",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes del relleno"
@@ -12613,7 +13353,7 @@
       "Coloca las manzanas encima, aplana y termina con el resto de la masa por encima sin aplastar.",
       "Hornea a 180 °C durante 35 minutos."
     ],
-    "raciones": 12,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/apple-crumble.jpg",
@@ -12625,6 +13365,9 @@
     "titulo": "Arroz con Leche",
     "volumen": 14,
     "categoria": "Postres lácteos",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -12663,7 +13406,7 @@
       "Cuece removiendo frecuentemente hasta que el arroz esté al punto durante aproximadamente 25 minutos.",
       "Deja enfriar en recipientes individuales con canela espolvoreada por encima."
     ],
-    "raciones": 13,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/arroz-con-leche.jpg",
     "racionesCalculadas": true,
@@ -12675,39 +13418,42 @@
     "titulo": "Arroz con Leche de Coco",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
-        "cantidad": 4.0,
-        "unidad": "L",
+        "cantidad": 800,
+        "unidad": "ml",
         "nombre": "Leche de coco"
       },
       {
-        "cantidad": 4.0,
-        "unidad": "L",
+        "cantidad": 800,
+        "unidad": "ml",
         "nombre": "Agua"
       },
       {
-        "cantidad": 5.0,
+        "cantidad": 1,
         "unidad": "g",
         "nombre": "Sal"
       },
       {
-        "cantidad": 3.0,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Palos de citronela"
       },
       {
-        "cantidad": 10.0,
+        "cantidad": 2,
         "unidad": "hojas",
         "nombre": "Lima kéfir"
       },
       {
-        "cantidad": 900.0,
+        "cantidad": 180,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 800.0,
+        "cantidad": 160,
         "unidad": "g",
         "nombre": "Arroz"
       }
@@ -12718,7 +13464,7 @@
       "Cuece 25 minutos, removiendo.",
       "Retira la citronela y las hojas de lima kéfir antes de servir."
     ],
-    "raciones": 80,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/arroz-con-leche-de-coco.jpg",
@@ -12731,6 +13477,11 @@
     "titulo": "Babá al Ron",
     "volumen": 14,
     "categoria": "Bizcochos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 210.0,
@@ -12814,6 +13565,12 @@
     "titulo": "Baklava",
     "volumen": 14,
     "categoria": "Confitería y dulces",
+    "alergenos": [
+      "Gluten",
+      "Cacahuetes",
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 20.0,
@@ -12872,7 +13629,7 @@
       "Mete 15 minutos más al horno.",
       "Apaga y deja reposar otros 15 minutos."
     ],
-    "raciones": 51,
+    "raciones": 24,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/baklava.jpg",
@@ -12884,6 +13641,11 @@
     "titulo": "Banana Cream Pie",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes de la base de galletas"
@@ -13005,7 +13767,7 @@
       "Repite el proceso y finaliza con la nata montada, extendiéndola con una espátula.",
       "Refrigera al menos media hora."
     ],
-    "raciones": 18,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/banana-cream-pie.jpg",
@@ -13017,6 +13779,11 @@
     "titulo": "Bizcocho de Calabaza con Sopa de Chocolate Blanco",
     "volumen": 14,
     "categoria": "Bizcochos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes del bizcocho"
@@ -13088,7 +13855,7 @@
       },
       "Hierve la leche, apaga el fuego y añade el chocolate blanco, removiendo hasta que se mezcle bien."
     ],
-    "raciones": 11,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/bizcocho-de-calabaza-con-sopa-de-chocolate-blanco.jpg",
@@ -13100,6 +13867,11 @@
     "titulo": "Bizcocho de Sifón",
     "volumen": 17,
     "categoria": "Elaboraciones en sifón",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 160.0,
@@ -13145,39 +13917,44 @@
     "titulo": "Bizcocho",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
-        "cantidad": 600.0,
+        "cantidad": 160,
         "unidad": "ml",
         "nombre": "Aceite de oliva de orujo"
       },
       {
-        "cantidad": 625.0,
+        "cantidad": 165,
         "unidad": "ml",
         "nombre": "Yogurt"
       },
       {
-        "cantidad": 15.0,
+        "cantidad": 4,
         "unidad": "ud",
         "nombre": "Huevo"
       },
       {
-        "cantidad": 1.0,
-        "unidad": "kg",
+        "cantidad": 270,
+        "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 670.0,
+        "cantidad": 180,
         "unidad": "g",
         "nombre": "Harina de trigo"
       },
       {
-        "cantidad": 275.0,
+        "cantidad": 75,
         "unidad": "g",
         "nombre": "Maicena"
       },
       {
-        "cantidad": 80.0,
+        "cantidad": 20,
         "unidad": "g",
         "nombre": "Levadura royal"
       },
@@ -13188,22 +13965,22 @@
         "nota": "pizca"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 0.5,
         "unidad": "cdta",
         "nombre": "Canela"
       },
       {
-        "cantidad": 120.0,
+        "cantidad": 30,
         "unidad": "g",
         "nombre": "Pasta de naranja"
       }
     ],
     "pasos": [
       "Bate los huevos con el yogurt y el azúcar, ve añadiendo poco a poco los secos.",
-      "Emulsiona con el aceite, reparte en 2 bandejas con papel sulfurizado espolvoreando un poco de azúcar por encima.",
-      "Hornea a 175 °C, 30 minutos, aire ≡ y da un golpe de vapor al cerrar la puerta."
+      "Emulsiona con el aceite, vierte la masa en un molde de unos 22 cm forrado con papel sulfurizado y espolvorea un poco de azúcar por encima.",
+      "Hornea a 175 °C con aire durante 40-45 minutos y da un golpe de vapor al cerrar la puerta; está hecho cuando un palillo sale limpio."
     ],
-    "raciones": 34,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/bizcocho.jpg",
@@ -13216,6 +13993,11 @@
     "titulo": "Bizcocho Marmolado",
     "volumen": 14,
     "categoria": "Bizcochos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -13276,6 +14058,11 @@
     "titulo": "Bollycao",
     "volumen": 14,
     "categoria": "Bollería y galletas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -13337,7 +14124,7 @@
       "Coloca un cordón de crema de chocolate en cada una, enrolla sobre sí misma para formar un cilindro, cierra las puntas, coloca en una bandeja con papel de horno con el pliegue hacia abajo y deja reposar durante 1 hora.",
       "Pinta con huevo batido, hornea a 220 °C durante 10 minutos y deja enfriar en una rejilla."
     ],
-    "raciones": 3,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/bollycao.jpg",
     "racionesCalculadas": true,
@@ -13349,6 +14136,12 @@
     "titulo": "Briouats de Frutos Secos",
     "volumen": 14,
     "categoria": "Confitería y dulces",
+    "alergenos": [
+      "Gluten",
+      "Lácteos",
+      "Frutos de cáscara",
+      "Sésamo"
+    ],
     "ingredientes": [
       {
         "cantidad": 10.0,
@@ -13395,7 +14188,7 @@
       "Coloca una bola del relleno en un extremo y enrolla formando un triángulo.",
       "Hornea a 180 °C durante 10 minutos y, al sacar del horno, riega con miel derretida y decora con sésamo."
     ],
-    "raciones": 12,
+    "raciones": 10,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/briouats-de-frutos-secos.jpg",
     "racionesCalculadas": true,
@@ -13407,6 +14200,11 @@
     "titulo": "Brownie",
     "volumen": 14,
     "categoria": "Bizcochos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -13445,7 +14243,7 @@
       "Rellena un molde engrasado con poca altura y hornea a media - baja altura durante 20 minutos.",
       "Deja enfriar y refrigera."
     ],
-    "raciones": 9,
+    "raciones": 12,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/brownie.jpg",
     "racionesCalculadas": true,
@@ -13457,6 +14255,11 @@
     "titulo": "Buñuelos de Viento",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -13510,6 +14313,12 @@
     "titulo": "Carrot Cake",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -13695,7 +14504,7 @@
       "Machaca las nueces, aplica la capa de frosting final al bizcocho, déjalo uniforme y decora las paredes exteriores con las nueces machacadas.",
       "Termina con la salsa de caramelo por encima y déjala enfriar otros 30 minutos en nevera."
     ],
-    "raciones": 28,
+    "raciones": 12,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/carrot-cake.jpg",
@@ -13707,6 +14516,12 @@
     "titulo": "Casadiellas",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 420.0,
@@ -13794,6 +14609,9 @@
     "titulo": "Chantilly",
     "volumen": 14,
     "categoria": "Cremas dulces",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -13828,6 +14646,11 @@
     "titulo": "Cinnamon Rolls",
     "volumen": 14,
     "categoria": "Bollería y galletas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 600.0,
@@ -13923,7 +14746,7 @@
       "En un bol mezclar el queso, el azúcar glasé y bate, añade la leche, la esencia de vainilla, mezcla y reserva.",
       "Saca los rollitos del horno, deja reposar y verte el glaseado por encima."
     ],
-    "raciones": 15,
+    "raciones": 12,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/cinnamon-rolls.jpg",
     "racionesCalculadas": true,
@@ -13935,6 +14758,11 @@
     "titulo": "Cookies",
     "volumen": 14,
     "categoria": "Bollería y galletas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 340.0,
@@ -14007,6 +14835,9 @@
     "titulo": "Copa Danone",
     "volumen": 14,
     "categoria": "Postres lácteos",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -14065,6 +14896,12 @@
     "titulo": "Coulant Jordi Roca",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -14121,6 +14958,10 @@
     "titulo": "Crema Catalana",
     "volumen": 14,
     "categoria": "Cremas dulces",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -14160,7 +15001,7 @@
       "Retira los aromatizantes de la leche, añade la mezcla de yemas y lleva a ebullición a fuego medio removiendo continuamente.",
       "Vuelca en cazuelas individuales, deja enfriar, espolvorea con azúcar y carameliza con un soplete."
     ],
-    "raciones": 11,
+    "raciones": 7,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/crema-catalana.jpg",
     "racionesCalculadas": true,
@@ -14172,6 +15013,10 @@
     "titulo": "Crema Inglesa",
     "volumen": 14,
     "categoria": "Cremas dulces",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -14211,6 +15056,10 @@
     "titulo": "Crema Pastelera",
     "volumen": 14,
     "categoria": "Cremas dulces",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -14262,6 +15111,11 @@
     "titulo": "Crepes",
     "volumen": 14,
     "categoria": "Bollería y galletas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -14304,7 +15158,7 @@
       "Derrite la mantequilla en la leche caliente, añade el resto de ingredientes y mezcla todo bien.",
       "En una sartén engrasada bien caliente, echa la cantidad justa de la masa para cubrir el fondo mientras se hace un movimiento de muñeca, cuando se empiecen a tostar los bordes, dar la vuelta y terminar."
     ],
-    "raciones": 5,
+    "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/crepes.jpg",
     "racionesCalculadas": true,
@@ -14316,6 +15170,11 @@
     "titulo": "Crespillos de Borraja",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -14395,6 +15254,11 @@
     "titulo": "Dorayaki",
     "volumen": 14,
     "categoria": "Bollería y galletas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -14476,6 +15340,11 @@
     "titulo": "Dulce Real",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -14547,7 +15416,7 @@
       "Lleva al fuego hasta que espese y rellena un molde forrado con papel film para meterlo en la nevera y que enfríe durante una noche.",
       "Al día siguiente, saca de la nevera y vuelca sobre 3 o 4 hojas de pasta filo. Ve envolviendo untando con mantequilla derretida y mételo al horno a 200 °C durante 10 minutos Al sacarlo del horno, píntalo con el almíbar y decora con frutos secos tostados o sésamo y hojas de menta."
     ],
-    "raciones": 18,
+    "raciones": 10,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/dulce-real.jpg",
@@ -14559,6 +15428,11 @@
     "titulo": "Filloas",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 3.0,
@@ -14597,7 +15471,7 @@
       "Cuando comience a dorar el borde, dale la vuelta y se termia por el otro lado.",
       "El relleno puede ser de crema pastelera."
     ],
-    "raciones": 20,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/filloas.jpg",
@@ -14609,6 +15483,10 @@
     "titulo": "Flan de Huevo",
     "volumen": 14,
     "categoria": "Postres lácteos",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -14645,7 +15523,7 @@
       "Hornea al baño maría a 150 °C durante unos 40-50 minutos, hasta que el centro esté cuajado pero tiemble ligeramente.",
       "Deja enfriar, refrigera al menos 4 horas y desmolda."
     ],
-    "raciones": 13,
+    "raciones": 8,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/flan-de-huevo.jpg",
     "racionesCalculadas": true,
@@ -14657,6 +15535,10 @@
     "titulo": "Flan de Huevo y Nata",
     "volumen": 14,
     "categoria": "Postres lácteos",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -14696,7 +15578,7 @@
       "Cubre el fondo de las flaneras con caramelo, rellena con la mezcla y hornea al baño maría a 110 °C durante 50 minutos.",
       "Deja reposar en nevera durante al menos 4 horas."
     ],
-    "raciones": 11,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/flan-de-huevo-y-nata.jpg",
     "racionesCalculadas": true,
@@ -14708,6 +15590,10 @@
     "titulo": "Flan de Queso",
     "volumen": 14,
     "categoria": "Postres lácteos",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -14747,7 +15633,7 @@
       "Cubre las flaneras con caramelo, rellena con la mezcla y hornea al baño maría a 150 °C durante 1 hora.",
       "Deja enfriar en nevera hasta el día siguiente."
     ],
-    "raciones": 9,
+    "raciones": 7,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/flan-de-queso.jpg",
     "racionesCalculadas": true,
@@ -14759,6 +15645,11 @@
     "titulo": "Flaó Ibicenco",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes de la base (torta)"
@@ -14828,7 +15719,7 @@
       "Añade la menta picada o enteras si son hojas pequeñas.",
       "Estira la masa quebrada en un molde redondo y rellena con la mezcal de queso. Hornea a 180 °C durante 40 minutos decora con azúcar glas y menta fresca."
     ],
-    "raciones": 12,
+    "raciones": 10,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/flao-ibicenco.jpg",
@@ -14840,6 +15731,9 @@
     "titulo": "Hotteok",
     "volumen": 15,
     "categoria": "Cocina asiática",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 320,
@@ -14937,7 +15831,7 @@
       "Calienta una fina capa de aceite en una sartén a fuego medio-bajo. Coloca las bolas con el cierre hacia abajo y aplástalas suavemente con una espátula para formar tortitas.",
       "Cocina 3-4 minutos por cada lado, dándoles la vuelta con cuidado, hasta que estén doradas y la masa esté cocida. Sirve calientes."
     ],
-    "raciones": 12,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/hotteok.jpg",
@@ -14949,6 +15843,10 @@
     "titulo": "Intxaursaltsa",
     "volumen": 14,
     "categoria": "Confitería y dulces",
+    "alergenos": [
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -14977,7 +15875,7 @@
       "Añade la mezcla de nueces y, una vez recupere el hervor, remueve durante 10 minutos a fuego suave.",
       "Cuando la mezcla empiece a espesar, transferir a recipientes para enfriar y dejar reposar en nevera."
     ],
-    "raciones": 12,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/intxaursaltsa.jpg",
     "racionesCalculadas": true,
@@ -14989,6 +15887,11 @@
     "titulo": "Leche Frita",
     "volumen": 14,
     "categoria": "Postres lácteos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -15047,7 +15950,7 @@
       "Corta la mezcla en cuadrados, pasa por harina, huevo batido y fríe.",
       "Deja escurrir el exceso de aceite y reboza con azúcar y canela."
     ],
-    "raciones": 12,
+    "raciones": 8,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/leche-frita.jpg",
     "racionesCalculadas": true,
@@ -15059,6 +15962,10 @@
     "titulo": "Lemon Curd",
     "volumen": 14,
     "categoria": "Cremas dulces",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 80.0,
@@ -15087,7 +15994,7 @@
       "Retira del fuego y añade la mantequilla fría.",
       "Reparte en vasos o para rellenar tartaletas."
     ],
-    "raciones": 3,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/lemon-curd.jpg",
     "racionesCalculadas": true,
@@ -15099,6 +16006,10 @@
     "titulo": "Magdalenas Naturales",
     "volumen": 14,
     "categoria": "Bizcochos",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes de las magdalenas sin moño"
@@ -15169,7 +16080,7 @@
       "Hornea a 200 °C sin ventilador durante 12 a 15 minutos.",
       "Si es posible, aplica más calor desde abajo que desde arriba."
     ],
-    "raciones": 16,
+    "raciones": 12,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/magdalenas-naturales.jpg",
@@ -15181,6 +16092,9 @@
     "titulo": "Manjar Blanco",
     "volumen": 14,
     "categoria": "Cremas dulces",
+    "alergenos": [
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -15223,7 +16137,7 @@
       "Mantén al fuego hasta que empiece a hervir, apaga y remueve durante 5 minutos.",
       "Reparte en boles, decora con almendra picada, canela en polvo y deja enfriar en nevera."
     ],
-    "raciones": 10,
+    "raciones": 8,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/manjar-blanco.jpg",
     "racionesCalculadas": true,
@@ -15235,6 +16149,9 @@
     "titulo": "Merengue Francés",
     "volumen": 14,
     "categoria": "Merengues",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -15258,7 +16175,7 @@
       "Cuando empiecen a montar, añade el resto de ingredientes hasta que quede a punto de nieve.",
       "Utiliza para secar en el horno entre 80 °C y 100 °C."
     ],
-    "raciones": 3,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/merengue-frances.jpg",
     "racionesCalculadas": true,
@@ -15270,6 +16187,9 @@
     "titulo": "Merengue Italiano",
     "volumen": 14,
     "categoria": "Merengues",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 240.0,
@@ -15291,7 +16211,7 @@
       "Haz un almíbar a punto de bola blanda (118 °C).",
       "Monta las claras y añade el almíbar caliente muy despacio mientras se terminan de montar las claras, este es el merengue más brillante para hacer decoraciones."
     ],
-    "raciones": 4,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/merengue-italiano.jpg",
     "racionesCalculadas": true,
@@ -15303,6 +16223,9 @@
     "titulo": "Merengue Suizo",
     "volumen": 14,
     "categoria": "Merengues",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -15332,7 +16255,7 @@
       "Calienta ligeramente al baño maría hasta que la mezcla alcance aproximadamente los 65 °C, cuando el azúcar esté disuelto la mezcla estará a punto.",
       "Transfiere la mezcla al cuenco de la batidora y bate a velocidad alta, hasta que quede esponjosa y con cuerpo, añadiendo unas gotas de limón al final."
     ],
-    "raciones": 3,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/merengue-suizo.jpg",
     "racionesCalculadas": true,
@@ -15344,6 +16267,9 @@
     "titulo": "Mochis",
     "volumen": 14,
     "categoria": "Confitería y dulces",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 220.0,
@@ -15385,51 +16311,54 @@
     "titulo": "Mousse Limón",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
-        "cantidad": 2.0,
-        "unidad": "L",
+        "cantidad": 250,
+        "unidad": "ml",
         "nombre": "Nata vegetal azucarada"
       },
       {
-        "cantidad": 1,
-        "unidad": "kg",
+        "cantidad": 125,
+        "unidad": "g",
         "nombre": "Yogur griego"
       },
       {
-        "cantidad": 750.0,
+        "cantidad": 95,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 10.0,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Limón (ralladura)"
       },
       {
-        "cantidad": 20.0,
+        "cantidad": 2,
         "unidad": "ud",
         "nombre": "Limón (zumo)"
       },
       {
-        "cantidad": 30.0,
+        "cantidad": 4,
         "unidad": "g",
         "nombre": "Gelatina"
       },
       {
-        "cantidad": 150.0,
+        "cantidad": 20,
         "unidad": "ml",
         "nombre": "Agua"
       }
     ],
     "pasos": [
-      "Hidrata la gelatina en los 150 ml de agua fría durante unos 10 minutos.",
+      "Hidrata la gelatina en los 20 ml de agua fría durante unos 10 minutos.",
       "Calienta una parte del zumo de limón con el azúcar hasta que se disuelva, retira del fuego y disuelve en él la gelatina hidratada. Deja templar.",
       "Mezcla el resto del zumo con la ralladura y el yogur griego, e incorpora la mezcla de gelatina tibia en hilo fino, removiendo.",
       "Monta la nata muy fría hasta picos firmes. Añade primero un par de cucharadas a la mezcla de limón para evitar el choque térmico y luego el resto, con movimientos envolventes para que no pierda aire.",
       "Reparte en vasos o moldes y refrigera varias horas, hasta que cuaje."
     ],
-    "raciones": 38,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/mousse-limon.jpg",
@@ -15442,34 +16371,39 @@
     "titulo": "Mousse Tiramisú",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Huevos",
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
-        "cantidad": 2.0,
-        "unidad": "L",
+        "cantidad": 200,
+        "unidad": "ml",
         "nombre": "Nata vegetal azucarada"
       },
       {
-        "cantidad": 3.0,
-        "unidad": "kg",
+        "cantidad": 300,
+        "unidad": "g",
         "nombre": "Queso mascarpone"
       },
       {
-        "cantidad": 3.0,
-        "unidad": "kg",
+        "cantidad": 300,
+        "unidad": "g",
         "nombre": "Queso crema"
       },
       {
-        "cantidad": 1.0,
-        "unidad": "L",
+        "cantidad": 100,
+        "unidad": "ml",
         "nombre": "Yema pasteurizada"
       },
       {
-        "cantidad": 750.0,
+        "cantidad": 75,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 200.0,
+        "cantidad": 20,
         "unidad": "ml",
         "nombre": "Frangelico"
       }
@@ -15481,7 +16415,7 @@
       "Monta la nata muy fría hasta picos firmes e incorpórala con movimientos envolventes.",
       "Reparte en vasos o moldes y refrigera al menos 4 horas antes de servir."
     ],
-    "raciones": 80,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/mousse-tiramisu.jpg",
@@ -15494,6 +16428,11 @@
     "titulo": "Natillas",
     "volumen": 14,
     "categoria": "Postres lácteos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -15523,7 +16462,7 @@
       "Lleva la mezcla al fuego y, sin parar de remover, calienta hasta dar el primer hervor.",
       "Vierte la mezcla en cazuelas individuales, coloca galletas, espolvorea con canela y deja enfriar."
     ],
-    "raciones": 11,
+    "raciones": 7,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/natillas.jpg",
     "racionesCalculadas": true,
@@ -15535,6 +16474,11 @@
     "titulo": "Oreo Milk Shake",
     "volumen": 14,
     "categoria": "Batidos y smoothies",
+    "alergenos": [
+      "Gluten",
+      "Soja",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -15582,7 +16526,7 @@
       "Monta la nata.",
       "Pon el batido en vasos, decora con la nata montada y con trocitos de oreo."
     ],
-    "raciones": 10,
+    "raciones": 5,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/oreo-milk-shake.jpg",
     "racionesCalculadas": true,
@@ -15594,6 +16538,11 @@
     "titulo": "Pain Perdu",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -15637,7 +16586,7 @@
       "Calienta la nata con la vainilla, junta las dos mezclas y empapa las rebanadas.",
       "Coloca las rebanadas en una bandeja de horno, pinta el pan con la mantequilla y hornea a 200 °C de 5 a 10 minutos."
     ],
-    "raciones": 22,
+    "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/pain-perdu.jpg",
     "racionesCalculadas": true,
@@ -15649,6 +16598,11 @@
     "titulo": "Pancakes",
     "volumen": 14,
     "categoria": "Desayunos y meriendas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -15703,6 +16657,10 @@
     "titulo": "Pancakes con Sifón",
     "volumen": 17,
     "categoria": "Elaboraciones en sifón",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 240.0,
@@ -15751,6 +16709,11 @@
     "titulo": "Pasta Frola con Dulce de Leche",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -15808,6 +16771,11 @@
     "titulo": "Pavê de Cacau",
     "volumen": 14,
     "categoria": "Postres de cuchara y copas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 10.0,
@@ -15853,7 +16821,7 @@
       "Monta capas de bizcochos de soletilla y crema de chocolate en una fuente. Termina con chocolate rallado.",
       "Refrigera al menos 4 horas antes de servir."
     ],
-    "raciones": 21,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/pave-de-cacau.jpg",
@@ -15866,6 +16834,10 @@
     "titulo": "Polvorones",
     "volumen": 14,
     "categoria": "Bollería y galletas",
+    "alergenos": [
+      "Gluten",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -15930,6 +16902,11 @@
     "titulo": "Tarta de Cuajada al Horno",
     "volumen": 14,
     "categoria": "Postres lácteos",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 125.0,
@@ -15991,6 +16968,9 @@
     "titulo": "Refollaus",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -16044,34 +17024,37 @@
     "titulo": "Salsa de Chocolate",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
-        "cantidad": 1.0,
-        "unidad": "L",
+        "cantidad": 250,
+        "unidad": "ml",
         "nombre": "Nata 35% M.G"
       },
       {
-        "cantidad": 500.0,
+        "cantidad": 125,
         "unidad": "ml",
         "nombre": "Agua"
       },
       {
-        "cantidad": 300.0,
+        "cantidad": 75,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 100.0,
+        "cantidad": 25,
         "unidad": "g",
         "nombre": "Cacao"
       },
       {
-        "cantidad": 800.0,
+        "cantidad": 200,
         "unidad": "g",
         "nombre": "Chocolate 70%"
       },
       {
-        "cantidad": 250.0,
+        "cantidad": 60,
         "unidad": "g",
         "nombre": "Mantequilla"
       }
@@ -16082,7 +17065,7 @@
       "Tritura hasta que todo esté bien mezclado.",
       "Añade la mantequilla en dados y emulsiona."
     ],
-    "raciones": 24,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/salsa-de-chocolate.jpg",
@@ -16095,30 +17078,34 @@
     "titulo": "Salsa Inglesa",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
-        "cantidad": 1.35,
-        "unidad": "L",
+        "cantidad": 450,
+        "unidad": "ml",
         "nombre": "Leche"
       },
       {
-        "cantidad": 220.0,
+        "cantidad": 75,
         "unidad": "g",
         "nombre": "Yema confit"
       },
       {
-        "cantidad": 150.0,
+        "cantidad": 50,
         "unidad": "g",
         "nombre": "Crema cubana"
       },
       {
-        "cantidad": 5.0,
+        "cantidad": 1.5,
         "unidad": "g",
         "nombre": "Pasta de vainilla"
       },
       {
-        "cantidad": 1.0,
-        "unidad": "g",
+        "cantidad": 1,
+        "unidad": "pizca",
         "nombre": "Sal"
       }
     ],
@@ -16129,7 +17116,7 @@
       "Devuelve la mezcla al cazo y cocina a fuego suave, removiendo, hasta 82-84 °C: la crema debe cubrir la cuchara y deja huella al pasar el dedo. No dejes que hierva.",
       "Cuela y enfría rápidamente, por ejemplo en un baño de agua con hielo. Sirve con los crepes."
     ],
-    "raciones": 14,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/salsa-inglesa.jpg",
@@ -16142,40 +17129,43 @@
     "titulo": "Smoothie de Melocotón",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
-        "cantidad": 1.6,
-        "unidad": "kg",
+        "cantidad": 240,
+        "unidad": "g",
         "nombre": "Melocotón en almíbar escurrido"
       },
       {
-        "cantidad": 1.0,
-        "unidad": "L",
+        "cantidad": 150,
+        "unidad": "ml",
         "nombre": "Nata vegetal"
       },
       {
-        "cantidad": 1.1,
-        "unidad": "L",
+        "cantidad": 165,
+        "unidad": "ml",
         "nombre": "Almíbar del melocotón"
       },
       {
-        "cantidad": 16.0,
+        "cantidad": 2.5,
         "unidad": "g",
         "nombre": "Pasta de vainilla"
       },
       {
-        "cantidad": 400.0,
+        "cantidad": 60,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 1.2,
-        "unidad": "L",
+        "cantidad": 180,
+        "unidad": "ml",
         "nombre": "Agua"
       },
       {
-        "cantidad": 4.0,
-        "unidad": "g",
+        "cantidad": 1,
+        "unidad": "pizca",
         "nombre": "Sal"
       }
     ],
@@ -16185,7 +17175,7 @@
       "Prueba y ajusta el azúcar.",
       "Refrigera y sirve muy frío, mejor con hielo."
     ],
-    "raciones": 43,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/smoothie-de-melocoton.jpg",
@@ -16198,34 +17188,39 @@
     "titulo": "Smoothie de Oreo",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Gluten",
+      "Soja",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
-        "cantidad": 400.0,
+        "cantidad": 80,
         "unidad": "g",
         "nombre": "Oreo"
       },
       {
-        "cantidad": 480.0,
+        "cantidad": 95,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 20.0,
+        "cantidad": 4,
         "unidad": "g",
         "nombre": "Pasta de vainilla"
       },
       {
-        "cantidad": 3.0,
-        "unidad": "L",
+        "cantidad": 600,
+        "unidad": "ml",
         "nombre": "Leche"
       },
       {
-        "cantidad": 1.2,
-        "unidad": "L",
+        "cantidad": 240,
+        "unidad": "ml",
         "nombre": "Nata 35% M.G"
       },
       {
-        "cantidad": 4.0,
+        "cantidad": 1,
         "unidad": "g",
         "nombre": "Sal"
       }
@@ -16235,7 +17230,7 @@
       "Añade el resto de la leche, la nata, el azúcar, la pasta de vainilla y la sal, y tritura en tandas hasta que quede homogéneo. Cuela si quedan restos.",
       "Refrigera y sirve muy frío, mejor con hielo."
     ],
-    "raciones": 41,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/smoothie-de-oreo.jpg",
@@ -16248,6 +17243,11 @@
     "titulo": "Suspiros de Amante de Teruel",
     "volumen": 14,
     "categoria": "Confitería y dulces",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 120.0,
@@ -16310,7 +17310,7 @@
       "Cubre las tartaletas con la masa quebrada y hornea durante 10 minutos a 180 °C.",
       "Rellena con la mezcla y gratina."
     ],
-    "raciones": 11,
+    "raciones": 8,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/suspiros-de-amante-de-teruel.jpg",
     "racionesCalculadas": true,
@@ -16322,6 +17322,10 @@
     "titulo": "Tarta de 3 Chocolates",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -16376,7 +17380,7 @@
       "Vierte la mezcla de chocolate sobre la base de galleta en el molde. Lava el cazo o usa otro y repite el mismo procedimiento con los otros dos chocolates (la primera capa debe ser de chocolate negro, la siguiente con leche y la siguiente blanca).",
       "Una vez que todas las capas estén listas, se puede decorar la parte superior a gusto. Deja enfriar durante un par de horas a temperatura ambiente y coloca en la nevera durante al menos 4 horas."
     ],
-    "raciones": 17,
+    "raciones": 10,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-de-3-chocolates.jpg",
@@ -16388,6 +17392,10 @@
     "titulo": "Tarta de Queso Cremosa",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -16427,7 +17435,7 @@
       "Una vez que se saque del horno, se debe dejar atemperar durante un par de horas.",
       "Guarda en nevera hasta el día siguiente y se desmolda con cuidado."
     ],
-    "raciones": 12,
+    "raciones": 10,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-de-queso-cremosa.jpg",
@@ -16440,6 +17448,10 @@
     "titulo": "Tarta Pavlova",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -16478,7 +17490,7 @@
       "Para el merengue francés, añade la maicena tamizada y la vainilla al merengue. Mezcla con una lengua, formando una corona al levantar bien los bordes. Hornea a 130 °C durante 1 hora y deja enfriar.",
       "Una vez enfriado, rellena el interior de la corona con la nata montada fría y decora con las fresas. ¡Listo para disfrutar!"
     ],
-    "raciones": 3,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-pavlova.jpg",
@@ -16491,6 +17503,11 @@
     "titulo": "Tarta San Marcos",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "grupo": "Bizcocho"
@@ -16584,7 +17601,7 @@
       "Coloca el primer disco de bizcocho, humedécelo con almíbar y cúbrelo con nata. Añade el segundo disco, vuelve a humedecer y reparte la trufa. Coloca el tercer disco y humedécelo ligeramente.",
       "Cubre la parte superior con la yema y caramelízala con un soplete o pala caliente. Decora los laterales y la superficie con la nata reservada. Refrigera antes de servir."
     ],
-    "raciones": 3,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-san-marcos.jpg",
@@ -16597,6 +17614,10 @@
     "titulo": "Tarta Tatin",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 400.0,
@@ -16634,7 +17655,7 @@
       "Hornea a 180 °C durante 30-35 minutos, hasta que la masa esté dorada y cocida.",
       "Deja reposar 5 minutos y desmolda dando la vuelta con cuidado, para que las manzanas queden arriba."
     ],
-    "raciones": 10,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-14-postres-y-reposteria/tarta-tatin.jpg",
@@ -16646,6 +17667,12 @@
     "titulo": "Tartaletas de Almendras Garrapiñadas",
     "volumen": 14,
     "categoria": "Tartas y pasteles",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes de la masa"
@@ -16712,6 +17739,12 @@
     "titulo": "Tiramisú Jordi Roca",
     "volumen": 14,
     "categoria": "Postres de cuchara y copas",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 600.0,
@@ -16776,7 +17809,7 @@
       "Empapa las soletillas con la mezcla, pon en bandeja, cubre con la crema de mascarpone y deja reposar en nevera.",
       "Termina espolvoreando el cacao por encima."
     ],
-    "raciones": 14,
+    "raciones": 8,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/tiramisu-jordi-roca.jpg",
     "racionesCalculadas": true,
@@ -16788,6 +17821,11 @@
     "titulo": "Torrijas",
     "volumen": 14,
     "categoria": "Frituras y dulces tradicionales",
+    "alergenos": [
+      "Gluten",
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -16843,7 +17881,7 @@
       "Pasa las torrijas por el huevo, fríe hasta dorar por ambos lados y saca a un plato con papel absorbente.",
       "Pasa por una mezcla de azúcar, canela y deja enfriar."
     ],
-    "raciones": 10,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/torrijas.jpg",
     "racionesCalculadas": true,
@@ -16855,19 +17893,22 @@
     "titulo": "Yogur",
     "volumen": 14,
     "categoria": "Postres lácteos",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
-        "cantidad": 3.0,
+        "cantidad": 1,
         "unidad": "L",
         "nombre": "Leche"
       },
       {
-        "cantidad": 240.0,
+        "cantidad": 80,
         "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Yogurt natural"
       }
@@ -16878,7 +17919,7 @@
       "Reparte en recipientes limpios, tapa y mantén a 42-43 °C durante 6-10 horas, hasta que cuaje y adquiera la acidez deseada.",
       "Refrigera al menos 4 horas antes de consumir."
     ],
-    "raciones": 27,
+    "raciones": 8,
     "racionesEstimadas": false,
     "imagen": "img/volumen-14-postres-y-reposteria/yogur.jpg",
     "racionesCalculadas": true,
@@ -16890,6 +17931,10 @@
     "titulo": "Zabaione",
     "volumen": 14,
     "categoria": "Cremas dulces",
+    "alergenos": [
+      "Huevos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -16930,6 +17975,9 @@
     "titulo": "Bandeja Paisa",
     "volumen": 15,
     "categoria": "Cocina latinoamericana",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17034,7 +18082,7 @@
       "Fríe los chorizos y los huevos. Calienta los frijoles y el hogao reservado.",
       "Sirve el arroz, los frijoles, la carne, la panceta, el chorizo, el plátano y el huevo en una bandeja amplia. Acompaña con aguacate."
     ],
-    "raciones": 4,
+    "raciones": 2,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/bandeja-paisa.jpg",
@@ -17046,6 +18094,10 @@
     "titulo": "Causa Limeña",
     "volumen": 15,
     "categoria": "Cocina latinoamericana",
+    "alergenos": [
+      "Huevos",
+      "Pescado"
+    ],
     "ingredientes": [
       {
         "cantidad": 180,
@@ -17111,7 +18163,7 @@
       "Coloca en un molde una capa de causa, añade el relleno de atún y unas láminas de aguacate, y cubre con otra capa de patata. Presiona suavemente para compactar.",
       "Refrigera al menos 30 minutos, desmolda y termina con aguacate y cilantro."
     ],
-    "raciones": 3,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/causa-limena.jpg",
@@ -17123,6 +18175,10 @@
     "titulo": "Couscous de Verduras",
     "volumen": 15,
     "categoria": "Cocina árabe",
+    "alergenos": [
+      "Gluten",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17206,6 +18262,10 @@
     "titulo": "Cuscús",
     "volumen": 15,
     "categoria": "Cocina árabe",
+    "alergenos": [
+      "Gluten",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -17322,6 +18382,9 @@
     "titulo": "Duelos y Quebrantos",
     "volumen": 15,
     "categoria": "Cocina regional española",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 5.0,
@@ -17369,7 +18432,7 @@
       "Remueve y dale el punto de sal.",
       "*si le falta cuajar puedes volver a encender el fuego."
     ],
-    "raciones": 2,
+    "raciones": 3,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/duelos-y-quebrantos.jpg",
@@ -17381,6 +18444,9 @@
     "titulo": "Farinetas",
     "volumen": 15,
     "categoria": "Cocina regional española",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17420,7 +18486,7 @@
       "Fríe los ajos con el jamón, retira, fríe el pan y reserva,.",
       "Vuelca las farinetas en el aceite, remueve, añade el sofrito, rectifica de sal y decora con los picatostes."
     ],
-    "raciones": 3,
+    "raciones": 4,
     "racionesEstimadas": false,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/farinetas.jpg",
     "racionesCalculadas": true,
@@ -17432,6 +18498,10 @@
     "titulo": "Matoke",
     "volumen": 15,
     "categoria": "Cocina africana",
+    "alergenos": [
+      "Gluten",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17514,7 +18584,7 @@
       "Con la ayuda de un tenedor, chafa y aplasta los plátanos y remueve hasta conseguir un puré suave.",
       "El puré de plátano tiende a endurecerse rápidamente, por lo cual, sírvelo lo más rápido posible."
     ],
-    "raciones": 4,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/matoke.jpg",
@@ -17526,6 +18596,9 @@
     "titulo": "Migas de Pastor",
     "volumen": 15,
     "categoria": "Cocina regional española",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 600,
@@ -17594,6 +18667,9 @@
     "titulo": "Morteruelo",
     "volumen": 15,
     "categoria": "Cocina regional española",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 0.5,
@@ -17675,7 +18751,7 @@
       "Derrite la manteca con las especias. Añade la carne picada, remueve y echa el caldo justo hasta que cubra. Echa el pan rallado, remueve, dale el punto de sal y mántenlo 30 minutos a fuego flojo.",
       "Sírvelo caliente con tostadas de pan."
     ],
-    "raciones": 4,
+    "raciones": 6,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-15-cocina-tradicional-e-internacional/morteruelo.jpg",
@@ -17687,6 +18763,9 @@
     "titulo": "Shakshuka",
     "volumen": 15,
     "categoria": "Cocina árabe",
+    "alergenos": [
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -17786,6 +18865,9 @@
     "titulo": "Arroz para Sushi",
     "volumen": 15,
     "categoria": "Cocina asiática",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 250,
@@ -17833,6 +18915,9 @@
     "titulo": "Tacos",
     "volumen": 15,
     "categoria": "Cocina mexicana",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes de las tortillas"
@@ -17924,6 +19009,10 @@
     "titulo": "Chutney de Mango",
     "volumen": 16,
     "categoria": "Chutneys",
+    "alergenos": [
+      "Apio",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -18006,6 +19095,10 @@
     "titulo": "Chutney de Melocotón",
     "volumen": 16,
     "categoria": "Chutneys",
+    "alergenos": [
+      "Apio",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -18082,7 +19175,7 @@
       "Cuando empiece a hervir, añade el vinagre y cocina a fuego muy bajo durante unos 30 minutos, removiendo de vez en cuando, hasta que la fruta esté tierna y la mezcla tenga consistencia de chutney.",
       "Retira la canela y la guindilla. Deja templar y guarda en un recipiente limpio en la nevera."
     ],
-    "raciones": 29,
+    "raciones": 12,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/chutney-de-melocoton.jpg",
@@ -18094,6 +19187,9 @@
     "titulo": "Guacamole",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 1,
@@ -18145,7 +19241,7 @@
       "Incorpora el tomate, el zumo de lima y el aceite, y mezcla con suavidad. Rectifica de sal.",
       "Sirve enseguida, para que el aguacate no se oscurezca."
     ],
-    "raciones": 5,
+    "raciones": 2,
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/guacamole.jpg",
     "racionesCalculadas": true,
@@ -18157,6 +19253,10 @@
     "titulo": "Mojo Rojo",
     "volumen": 16,
     "categoria": "Mojos canarios",
+    "alergenos": [
+      "Gluten",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -18204,7 +19304,7 @@
       "Remoja las rebanadas de pan en aceite y vinagre, en un mortero, maja los ajos con el comino y la sal.",
       "Añade los pimientos, el pimentón y por último el pan haciendo una pasta espesa."
     ],
-    "raciones": 9,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/mojo-rojo.jpg",
@@ -18216,6 +19316,9 @@
     "titulo": "Mojo Verde",
     "volumen": 16,
     "categoria": "Mojos canarios",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -18258,7 +19361,7 @@
     "pasos": [
       "En un mortero, maja los ajos con el comino, el cilantro y la sal. Añade la pimienta, el aceite y el vinagre haciendo una pasta espesa."
     ],
-    "raciones": 3,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/mojo-verde.jpg",
@@ -18270,39 +19373,43 @@
     "titulo": "Pesto de Nueces",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Lácteos",
+      "Frutos de cáscara"
+    ],
     "ingredientes": [
       {
-        "cantidad": 150.0,
+        "cantidad": 50,
         "unidad": "g",
         "nombre": "Nueces"
       },
       {
-        "cantidad": 100.0,
+        "cantidad": 35,
         "unidad": "g",
         "nombre": "Albahaca"
       },
       {
-        "cantidad": 200.0,
+        "cantidad": 65,
         "unidad": "g",
         "nombre": "Queso curado"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 0.5,
         "unidad": "ud",
         "nombre": "Limón (zumo)"
       },
       {
-        "cantidad": 5,
+        "cantidad": 1.5,
         "unidad": "g",
         "nombre": "Sal"
       },
       {
-        "cantidad": 1.0,
+        "cantidad": 1,
         "unidad": "diente",
         "nombre": "Ajo"
       },
       {
-        "cantidad": 300,
+        "cantidad": 100,
         "unidad": "ml",
         "nombre": "Aceite de oliva virgen extra"
       }
@@ -18311,7 +19418,7 @@
       "Tritura todos los ingredientes con un tercio del aceite de oliva virgen extra hasta formar una pasta.",
       "Termina emulsionando con el resto del aceite de oliva virgen extra."
     ],
-    "raciones": 11,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/pesto-de-nueces.jpg",
@@ -18324,6 +19431,9 @@
     "titulo": "Pico de Gallo",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -18360,7 +19470,7 @@
     "pasos": [
       "Pica todos los ingredientes en brunoise y aliña con zumo de lima y sal."
     ],
-    "raciones": 12,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/pico-de-gallo.jpg",
@@ -18372,6 +19482,9 @@
     "titulo": "Salmorreta",
     "volumen": 16,
     "categoria": "Salsas calientes y bases",
+    "alergenos": [
+      "Ninguno"
+    ],
     "ingredientes": [
       {
         "cantidad": 6.0,
@@ -18404,7 +19517,7 @@
       "Saca la mezcla, pásala a un vaso batidor y tritura a máxima potencia hasta emulsionar.",
       "Pasa por un colador para eliminar posibles restos de piel o pepitas, trasvasa a un envase hermético y refrigera o congela."
     ],
-    "raciones": 30,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salmorreta.jpg",
     "racionesCalculadas": true,
@@ -18416,6 +19529,9 @@
     "titulo": "Salsa Agridulce",
     "volumen": 16,
     "categoria": "Salsas picantes y agridulces",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 50.0,
@@ -18475,6 +19591,9 @@
     "titulo": "Salsa Barbacoa",
     "volumen": 16,
     "categoria": "Salsas picantes y agridulces",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 0.25,
@@ -18580,6 +19699,10 @@
     "titulo": "Salsa Bechamel",
     "volumen": 16,
     "categoria": "Salsas calientes y bases",
+    "alergenos": [
+      "Gluten",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -18619,7 +19742,7 @@
       "Baja el fuego, echa la leche caliente y remueve hasta que no haya grumos.",
       "Sube el fuego a medio y hierve removiendo durante un par de minutos."
     ],
-    "raciones": 20,
+    "raciones": 10,
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-bechamel.jpg",
     "racionesCalculadas": true,
@@ -18634,6 +19757,9 @@
     "titulo": "Salsa Brava",
     "volumen": 16,
     "categoria": "Salsas picantes y agridulces",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -18687,7 +19813,7 @@
       "Incorpora el azúcar, el vinagre, el vino y la sal. Cocina a fuego medio-bajo hasta que la salsa reduzca y pierda el sabor a tomate crudo.",
       "Tritura y pasa por un colador si deseas una textura fina. Ajusta el picante y la acidez."
     ],
-    "raciones": 11,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-brava.jpg",
     "racionesCalculadas": true,
@@ -18699,6 +19825,9 @@
     "titulo": "Salsa de Yogur",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 1.0,
@@ -18748,6 +19877,11 @@
     "titulo": "Salsa de Zanahoria",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
+    "alergenos": [
+      "Gluten",
+      "Lácteos",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 250.0,
@@ -18804,6 +19938,9 @@
     "titulo": "Salsa de Mantequilla",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -18842,24 +19979,27 @@
     "titulo": "Salsa Meunière",
     "volumen": 0,
     "categoria": "Monasterio de Piedra",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
-        "cantidad": 120,
+        "cantidad": 60,
         "unidad": "g",
         "nombre": "Mantequilla"
       },
       {
-        "cantidad": 1,
+        "cantidad": 0.5,
         "unidad": "ud",
         "nombre": "Limón (zumo)"
       },
       {
-        "cantidad": 2,
+        "cantidad": 1,
         "unidad": "cda",
         "nombre": "Perejil fresco picado"
       },
       {
-        "cantidad": 20,
+        "cantidad": 10,
         "unidad": "g",
         "nombre": "Alcaparras"
       },
@@ -18881,7 +20021,7 @@
       "Retira la sartén del fuego y añade con cuidado el zumo de limón. Remueve para integrar.",
       "Incorpora el perejil picado y las alcaparras. Ajusta de sal y pimienta y sirve inmediatamente sobre pescado recién cocinado."
     ],
-    "raciones": 81,
+    "raciones": 4,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/monasterio-de-piedra/salsa-meuniere.jpg",
@@ -18894,6 +20034,11 @@
     "titulo": "Salsa Romesco",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
+    "alergenos": [
+      "Gluten",
+      "Frutos de cáscara",
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "cantidad": 2,
@@ -18949,7 +20094,7 @@
       "Tritura la pulpa de ñora con los tomates, los ajos, los frutos secos, el pan y la sal. Añade el vinagre y vierte el aceite poco a poco hasta obtener una salsa espesa y ligada.",
       "Prueba y ajusta de sal, vinagre o aceite. Deja reposar en frío para que se integren los sabores."
     ],
-    "raciones": 13,
+    "raciones": 8,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/salsa-romescu.jpg",
@@ -18961,6 +20106,11 @@
     "titulo": "Salsa Rosa",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
+    "alergenos": [
+      "Huevos",
+      "Pescado",
+      "Mostaza"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -19013,6 +20163,10 @@
     "titulo": "Salsa Tártara",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
+    "alergenos": [
+      "Huevos",
+      "Mostaza"
+    ],
     "ingredientes": [
       {
         "cantidad": 200.0,
@@ -19068,6 +20222,9 @@
     "titulo": "Tzatziki",
     "volumen": 16,
     "categoria": "Salsas frías y cremosas",
+    "alergenos": [
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 2.0,
@@ -19111,7 +20268,7 @@
       "Mezcla el ajo con el zumo de limón, el yogurt y el aceite de oliva virgen extra.",
       "Aplasta el pepino sobre el colador y añádelo a la mezcla del yogurt junto con la menta picada."
     ],
-    "raciones": 8,
+    "raciones": 6,
     "racionesEstimadas": false,
     "imagen": "img/volumen-16-salsas-generales-y-fondos/tzatziki.jpg",
     "racionesCalculadas": true,
@@ -19123,6 +20280,9 @@
     "titulo": "Coral",
     "volumen": 17,
     "categoria": "Decoraciones y crujientes",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": 90.0,
@@ -19162,6 +20322,10 @@
     "titulo": "Empanado",
     "volumen": 17,
     "categoria": "Rebozados y empanados",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": null,
@@ -19208,6 +20372,9 @@
     "titulo": "Enharinado",
     "volumen": 17,
     "categoria": "Rebozados y empanados",
+    "alergenos": [
+      "Gluten"
+    ],
     "ingredientes": [
       {
         "cantidad": null,
@@ -19233,6 +20400,10 @@
     "titulo": "Tortilla de Patata en Texturas",
     "volumen": 17,
     "categoria": "Elaboraciones en sifón",
+    "alergenos": [
+      "Huevos",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "grupo": "Cebolla caramelizada"
@@ -19347,6 +20518,10 @@
     "titulo": "Pasta Orly",
     "volumen": 17,
     "categoria": "Rebozados y empanados",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 100.0,
@@ -19403,6 +20578,10 @@
     "titulo": "Crujiente de Queso",
     "volumen": 17,
     "categoria": "Decoraciones y crujientes",
+    "alergenos": [
+      "Gluten",
+      "Lácteos"
+    ],
     "ingredientes": [
       {
         "cantidad": 500.0,
@@ -19439,6 +20618,10 @@
     "titulo": "Tempura",
     "volumen": 17,
     "categoria": "Rebozados y empanados",
+    "alergenos": [
+      "Gluten",
+      "Huevos"
+    ],
     "ingredientes": [
       {
         "cantidad": 150,
@@ -19478,23 +20661,26 @@
     "titulo": "Salsa Barbacoa",
     "categoria": "Monasterio de Piedra",
     "volumen": 0,
-    "raciones": 216,
+    "raciones": 12,
     "racionesEstimadas": false,
     "racionesCalculadas": true,
     "fecha": "2026-11-20",
     "imagen": "img/monasterio-de-piedra/salsa-barbacoa-monasterio.jpg",
     "tipo": "Salsas generales y fondos / Salsas picantes y agridulces",
+    "alergenos": [
+      "Sulfitos"
+    ],
     "ingredientes": [
       {
         "grupo": "Ingredientes del sofrito"
       },
       {
-        "cantidad": 1.5,
-        "unidad": "kg",
+        "cantidad": 150,
+        "unidad": "g",
         "nombre": "Cebolla"
       },
       {
-        "cantidad": 50,
+        "cantidad": 5,
         "unidad": "g",
         "nombre": "Ajo"
       },
@@ -19511,27 +20697,27 @@
         "gusto": true
       },
       {
-        "cantidad": 3,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Guindilla"
       },
       {
         "cantidad": 1,
-        "unidad": "cda",
+        "unidad": "cdta",
         "nombre": "Pimienta negra en grano"
       },
       {
         "cantidad": 1,
-        "unidad": "cda",
+        "unidad": "cdta",
         "nombre": "Sal"
       },
       {
-        "cantidad": 200,
+        "cantidad": 20,
         "unidad": "ml",
         "nombre": "Brandy"
       },
       {
-        "cantidad": 10,
+        "cantidad": 1,
         "unidad": "g",
         "nombre": "Aroma de humo"
       },
@@ -19539,22 +20725,22 @@
         "grupo": "Ingredientes del caramelo"
       },
       {
-        "cantidad": 1,
-        "unidad": "kg",
+        "cantidad": 100,
+        "unidad": "g",
         "nombre": "Azúcar"
       },
       {
-        "cantidad": 260,
+        "cantidad": 25,
         "unidad": "ml",
         "nombre": "Vinagre de Jerez"
       },
       {
-        "cantidad": 130,
+        "cantidad": 15,
         "unidad": "ml",
         "nombre": "Crema de Módena"
       },
       {
-        "cantidad": 25,
+        "cantidad": 2.5,
         "unidad": "g",
         "nombre": "Café soluble"
       },
@@ -19562,22 +20748,22 @@
         "grupo": "Otros ingredientes"
       },
       {
-        "cantidad": 7.5,
-        "unidad": "L",
+        "cantidad": 750,
+        "unidad": "ml",
         "nombre": "Tomate frito"
       },
       {
-        "cantidad": 500,
+        "cantidad": 50,
         "unidad": "g",
         "nombre": "Salsa BBQ de bote"
       },
       {
-        "cantidad": 1.5,
-        "unidad": "L",
+        "cantidad": 150,
+        "unidad": "ml",
         "nombre": "Agua"
       },
       {
-        "cantidad": 40,
+        "cantidad": 4,
         "unidad": "g",
         "nombre": "Sal"
       }
@@ -19589,7 +20775,7 @@
       "Une el sofrito con el caramelo, el tomate frito, la salsa BBQ, el agua y la sal.",
       "Lleva a ebullición y rectifica de sal."
     ],
-    "notas": "Es una receta de producción: usa el escalador de raciones para reducirla a la cantidad que necesites. Deja reposar la salsa un día en la nevera para que se integren los sabores.",
+    "notas": "La receta original era de producción; aquí está reducida a una cantidad doméstica y puedes usar el escalador de raciones para ajustarla. Deja reposar la salsa un día en la nevera para que se integren los sabores.",
     "descripcion": "Salsa barbacoa de producción elaborada con tomate, cebolla, ajo, hierbas, especias, vinagre y caramelo."
   },
   {
@@ -19597,20 +20783,20 @@
     "titulo": "Argentinas de Pulled Pork",
     "categoria": "Vértico",
     "volumen": 0,
-    "raciones": 20,
+    "raciones": 5,
     "racionesEstimadas": false,
     "racionesCalculadas": false,
     "fecha": "2026-11-20",
     "imagen": "img/vertico/argentinas-de-pulled-pork.jpg",
     "alergenos": [
       "Gluten",
-      "Huevos",
+      "Lácteos",
       "Mostaza",
-      "Lácteos"
+      "Sulfitos"
     ],
     "ingredientes": [
       {
-        "cantidad": 4,
+        "cantidad": 1,
         "unidad": "kg",
         "nombre": "Cabezada de cerdo"
       },
@@ -19620,37 +20806,37 @@
         "nombre": "Canela en rama"
       },
       {
-        "cantidad": 45,
+        "cantidad": 11,
         "unidad": "g",
         "nombre": "Pimiento choricero (carne)"
       },
       {
-        "cantidad": 6,
+        "cantidad": 1.5,
         "unidad": "g",
         "nombre": "Comino molido"
       },
       {
-        "cantidad": 12,
+        "cantidad": 3,
         "unidad": "g",
         "nombre": "Curry"
       },
       {
-        "cantidad": 4,
+        "cantidad": 1,
         "unidad": "g",
         "nombre": "Orégano seco"
       },
       {
-        "cantidad": 12,
+        "cantidad": 3,
         "unidad": "g",
         "nombre": "Pimentón dulce"
       },
       {
-        "cantidad": 30,
+        "cantidad": 10,
         "unidad": "ml",
         "nombre": "Aceite de oliva virgen extra"
       },
       {
-        "cantidad": 750,
+        "cantidad": 190,
         "unidad": "ml",
         "nombre": "Vino blanco seco"
       },
@@ -19670,17 +20856,17 @@
         "grupo": "Ingredientes de la vinagreta y del relleno"
       },
       {
-        "cantidad": 150,
+        "cantidad": 40,
         "unidad": "g",
         "nombre": "Pimiento tricolor"
       },
       {
-        "cantidad": 100,
+        "cantidad": 25,
         "unidad": "g",
         "nombre": "Cebolla morada"
       },
       {
-        "cantidad": 200,
+        "cantidad": 50,
         "unidad": "g",
         "nombre": "Tomate"
       },
@@ -19691,17 +20877,17 @@
         "gusto": true
       },
       {
-        "cantidad": 30,
+        "cantidad": 10,
         "unidad": "ml",
         "nombre": "Aceite de oliva virgen extra"
       },
       {
-        "cantidad": 60,
+        "cantidad": 15,
         "unidad": "ml",
         "nombre": "Zumo de lima"
       },
       {
-        "cantidad": 150,
+        "cantidad": 40,
         "unidad": "g",
         "nombre": "Queso cheddar rallado"
       },
@@ -19715,7 +20901,7 @@
         "texto": "según necesidad"
       },
       {
-        "cantidad": 100,
+        "cantidad": 25,
         "unidad": "ml",
         "nombre": "Salsa de mostaza y miel"
       },
@@ -19730,7 +20916,7 @@
       "Corta la cabezada de cerdo en trozos grandes y trocea la rama de canela.",
       "Mezcla la carne con la canela, el pimiento choricero, el comino, el curry, el orégano y el pimentón, y embadúrnala por completo. Déjala macerar en el frigorífico a 4 °C durante 12 horas.",
       "Calienta el aceite en una olla grande a fuego medio-alto, añade la carne macerada y sofríela de 10 a 12 minutos, hasta sellarla.",
-      "Vierte el vino blanco, baja a fuego medio y cuece tapado de 3,5 a 4 horas, hasta que la carne esté muy tierna. Retírala, deja que se temple y desmécala a mano o con dos tenedores.",
+      "Vierte el vino blanco, baja a fuego medio y cuece tapado de 2,5 a 3 horas, hasta que la carne esté muy tierna. Retírala, deja que se temple y desmécala a mano o con dos tenedores.",
       "Pica en brunoise fina el pimiento tricolor, la cebolla morada y el tomate. Aliña con sal, aceite y el zumo de lima, y mezcla bien.",
       "Mezcla en un bol amplio la carne desmechada con la vinagreta y el queso cheddar, hasta obtener una mezcla homogénea.",
       "Extiende la masa de hojaldre, corta círculos y marca el sello de Vértico en cada disco. Pon relleno en el centro, inserta un palito de madera tipo piruleta y cierra con el repulgue argentino.",
@@ -19752,9 +20938,8 @@
     "imagen": "img/vertico/argentinas-vegetarianas.jpg",
     "alergenos": [
       "Gluten",
-      "Huevos",
       "Lácteos",
-      "Frutos secos"
+      "Frutos de cáscara"
     ],
     "ingredientes": [
       {
@@ -19854,6 +21039,7 @@
     "fecha": "2026-11-20",
     "imagen": "img/vertico/bibimbap-con-vegetales-aragoneses.jpg",
     "alergenos": [
+      "Gluten",
       "Huevos",
       "Soja",
       "Sésamo",
@@ -19991,7 +21177,8 @@
     "imagen": "img/vertico/bombones-de-mi-cuit-de-foie-gras.jpg",
     "alergenos": [
       "Gluten",
-      "Lácteos (en la versión con pan)"
+      "Lácteos",
+      "Sulfitos"
     ],
     "ingredientes": [
       {
@@ -20087,7 +21274,7 @@
       "Gluten",
       "Huevos",
       "Lácteos",
-      "Frutos secos"
+      "Frutos de cáscara"
     ],
     "ingredientes": [
       {
@@ -20216,12 +21403,13 @@
     "fecha": "2026-11-20",
     "imagen": "img/vertico/canastas-de-cochinita-pibil.jpg",
     "alergenos": [
-      "Soja (puede contener gluten)"
+      "Soja",
+      "Sulfitos"
     ],
     "ingredientes": [
       {
-        "cantidad": 4,
-        "unidad": "kg",
+        "cantidad": 600,
+        "unidad": "g",
         "nombre": "Cabezada de cerdo"
       },
       {
@@ -20237,32 +21425,32 @@
         "gusto": true
       },
       {
-        "cantidad": 15,
+        "cantidad": 2,
         "unidad": "g",
         "nombre": "Pasta de achiote"
       },
       {
-        "cantidad": 6,
+        "cantidad": 1,
         "unidad": "g",
         "nombre": "Comino molido"
       },
       {
-        "cantidad": 5,
+        "cantidad": 1,
         "unidad": "g",
         "nombre": "Canela en polvo"
       },
       {
-        "cantidad": 2,
+        "cantidad": 0.5,
         "unidad": "g",
         "nombre": "Orégano seco"
       },
       {
-        "cantidad": 100,
+        "cantidad": 15,
         "unidad": "ml",
         "nombre": "Zumo de limón"
       },
       {
-        "cantidad": 250,
+        "cantidad": 40,
         "unidad": "ml",
         "nombre": "Vino blanco seco"
       },
@@ -20270,27 +21458,27 @@
         "grupo": "Ingredientes de la cebolla morada encurtida"
       },
       {
-        "cantidad": 5,
+        "cantidad": 1,
         "unidad": "ud",
         "nombre": "Cebolla morada"
       },
       {
-        "cantidad": 300,
+        "cantidad": 45,
         "unidad": "ml",
         "nombre": "Agua"
       },
       {
-        "cantidad": 300,
+        "cantidad": 45,
         "unidad": "ml",
         "nombre": "Vinagre de manzana"
       },
       {
-        "cantidad": 300,
+        "cantidad": 45,
         "unidad": "ml",
         "nombre": "Zumo de naranja"
       },
       {
-        "cantidad": 200,
+        "cantidad": 30,
         "unidad": "g",
         "nombre": "Azúcar moreno"
       },
@@ -20328,7 +21516,7 @@
     "pasos": [
       "Corta la cebolla morada en juliana fina. Pon en un frasco hermético el agua, el vinagre, el zumo de naranja y el azúcar moreno, sumerge la cebolla y déjala 48 horas en el frigorífico.",
       "Salpimienta la cabezada y macérala 2 horas con el achiote, el orégano, el comino, la canela y el zumo de limón.",
-      "Colócala en una olla, riégala con el vino blanco y cuece a fuego lento de 3,5 a 4 horas. Desmécala y resérvala en su propio jugo.",
+      "Colócala en una olla, riégala con el vino blanco y cuece a fuego lento de 2,5 a 3 horas. Desmécala y resérvala en su propio jugo.",
       "Corta el plátano macho en rodajas gruesas y fríelo una primera vez a 150 °C durante 4 minutos. Escúrrelo y moldéalo enseguida dentro de un exprimidor de limones envuelto en film, para formar cazoletas.",
       "Fríe de nuevo a 180 °C durante 2 minutos, hasta que doren, y sala.",
       "Fríe las hojas de borraja limpias y secas en aceite a 180 °C de 20 a 30 segundos, hasta que queden crujientes y traslúcidas. Escúrrelas sobre papel absorbente.",
@@ -20349,7 +21537,7 @@
     "imagen": "img/vertico/ceviche-de-altura.jpg",
     "alergenos": [
       "Soja",
-      "Sésamo (apto para celíacos)"
+      "Sésamo"
     ],
     "ingredientes": [
       {
@@ -20470,7 +21658,7 @@
     "fecha": "2026-11-20",
     "imagen": "img/vertico/chuleton-vertico.jpg",
     "alergenos": [
-      "Ninguno (apto para celíacos)"
+      "Sulfitos"
     ],
     "ingredientes": [
       {
@@ -20566,9 +21754,8 @@
     "imagen": "img/vertico/chupa-chups-de-pollo-en-crema-de-borraja.jpg",
     "alergenos": [
       "Gluten",
-      "Frutos secos",
       "Lácteos",
-      "Sulfitos"
+      "Frutos de cáscara"
     ],
     "ingredientes": [
       {
@@ -20732,7 +21919,7 @@
     "imagen": "img/vertico/churro-gosi-a-3-chocolates.jpg",
     "alergenos": [
       "Gluten",
-      "Huevo",
+      "Huevos",
       "Lácteos"
     ],
     "ingredientes": [
@@ -20807,8 +21994,8 @@
     "imagen": "img/vertico/el-origen.jpg",
     "alergenos": [
       "Gluten",
-      "Lácteos",
       "Huevos",
+      "Lácteos",
       "Sésamo",
       "Sulfitos"
     ],
@@ -20915,8 +22102,8 @@
     "imagen": "img/vertico/el-secreto-de-teruel.jpg",
     "alergenos": [
       "Lácteos",
-      "Mostaza",
-      "Frutos secos (apto para celíacos)"
+      "Frutos de cáscara",
+      "Mostaza"
     ],
     "ingredientes": [
       {
@@ -21010,9 +22197,10 @@
     "fecha": "2026-11-20",
     "imagen": "img/vertico/fantasia-de-atun-rojo.jpg",
     "alergenos": [
+      "Gluten",
       "Pescado",
       "Soja",
-      "Lácteos (apto para celíacos)"
+      "Lácteos"
     ],
     "ingredientes": [
       {
@@ -21081,8 +22269,7 @@
     "imagen": "img/vertico/lasana-trufada-anjali-mudra.jpg",
     "alergenos": [
       "Gluten",
-      "Lácteos",
-      "Sulfitos"
+      "Lácteos"
     ],
     "ingredientes": [
       {
@@ -21248,8 +22435,8 @@
     "alergenos": [
       "Gluten",
       "Huevos",
-      "Frutos secos",
-      "Lácteos"
+      "Lácteos",
+      "Frutos de cáscara"
     ],
     "ingredientes": [
       {
@@ -21476,8 +22663,9 @@
     "alergenos": [
       "Gluten",
       "Huevos",
+      "Pescado",
       "Lácteos",
-      "Pescado"
+      "Sulfitos"
     ],
     "ingredientes": [
       {
@@ -21617,10 +22805,9 @@
     "imagen": "img/vertico/perla-de-tiramisu.jpg",
     "alergenos": [
       "Gluten",
+      "Soja",
       "Lácteos",
-      "Huevos",
-      "Frutos secos",
-      "Soja"
+      "Frutos de cáscara"
     ],
     "ingredientes": [
       {
@@ -21693,9 +22880,10 @@
     "fecha": "2026-11-20",
     "imagen": "img/vertico/saam-de-panceta-iberica.jpg",
     "alergenos": [
-      "Lácteos",
-      "Huevo",
+      "Huevos",
       "Soja",
+      "Lácteos",
+      "Mostaza",
       "Sésamo"
     ],
     "ingredientes": [
@@ -21878,7 +23066,7 @@
     "fecha": "2026-11-20",
     "imagen": "img/vertico/ternasco-en-llamas.jpg",
     "alergenos": [
-      "Ninguno (apto para celíacos)"
+      "Sulfitos"
     ],
     "ingredientes": [
       {
@@ -21982,8 +23170,8 @@
     "imagen": "img/vertico/tesoros-de-graus.jpg",
     "alergenos": [
       "Gluten",
-      "Frutos secos",
-      "Huevo"
+      "Huevos",
+      "Frutos de cáscara"
     ],
     "ingredientes": [
       {
@@ -22151,7 +23339,8 @@
     "imagen": "img/vertico/tortillitas-de-camaron-y-gamba-roja.jpg",
     "alergenos": [
       "Gluten",
-      "Mariscos",
+      "Crustáceos",
+      "Pescado",
       "Sulfitos"
     ],
     "ingredientes": [
@@ -22493,8 +23682,8 @@
     "racionesEstimadas": false,
     "notas": "No hiervas los mejillones en exceso. La xantana es opcional: sin ella, reduce el escabeche hasta obtener un jarabe ligero.",
     "alergenos": [
-      "Moluscos",
-      "Sulfitos"
+      "Sulfitos",
+      "Moluscos"
     ],
     "imagen": "img/camposanto/guacamole-el-aguacate-la-piparra-y-el-mejillon-escabechado.jpg",
     "fechaActualizacion": "2026-12-14T18:56:25.248Z"
@@ -22584,7 +23773,7 @@
     "racionesEstimadas": false,
     "notas": "Mantén el chicharrón separado hasta justo antes de servir. Para una piel aún más crujiente, dale un golpe de horno a 210 °C durante 5 minutos.",
     "alergenos": [
-      "Sin alérgenos declarables según receta base"
+      "Ninguno"
     ],
     "imagen": "img/camposanto/camposanto-guacamole-chicharron-soriano.jpg",
     "fechaActualizacion": "2026-12-14T18:59:26.069Z"
@@ -22750,7 +23939,7 @@
     "racionesEstimadas": false,
     "notas": "Sírvelas inmediatamente para que no pierdan el crujiente y fríelas en tandas pequeñas para no bajar la temperatura del aceite.",
     "alergenos": [
-      "Verificar adobo comercial; sin alérgenos directos declarables"
+      "Ninguno"
     ],
     "imagen": "img/camposanto/camposanto-alitas-adobo-secreto.jpg"
   },
@@ -22826,7 +24015,7 @@
     "notas": "Deja el relleno completamente frío antes de montar para no humedecer la masa. Adapta el relleno a la oferta semanal.",
     "alergenos": [
       "Gluten",
-      "Huevo"
+      "Huevos"
     ],
     "imagen": "img/camposanto/camposanto-empanadillas-caseras.jpg"
   },
@@ -23142,8 +24331,9 @@
     "racionesEstimadas": false,
     "notas": "Coloca el helado en el último instante para conservar el contraste entre frío y caliente.",
     "alergenos": [
+      "Huevos",
       "Lácteos",
-      "Huevo (yemas opcionales)"
+      "Sulfitos"
     ],
     "imagen": "img/camposanto/nachos-multiquesos-y-polen-de-abejas.jpg",
     "imagenPosicion": "center 82%",
@@ -23228,8 +24418,8 @@
     "notas": "Respeta el carácter del queso Patamulo de oveja: fúndelo con calor suave o bajo el grill, sin sustituirlo por queso de pasta hilada.",
     "alergenos": [
       "Gluten",
-      "Lácteos",
-      "Huevo"
+      "Huevos",
+      "Lácteos"
     ],
     "imagen": "img/camposanto/quesabirrias-de-churrasco-de-res-gallega.jpg",
     "fechaActualizacion": "2026-12-15T08:06:39.998Z"
@@ -23692,8 +24882,9 @@
     "notas": "La carrillera debe deshacerse al presionarla con el tenedor. Equilibra el mole con fondo de cocción para que quede untuoso y no pesado.",
     "alergenos": [
       "Gluten",
-      "Frutos de cáscara",
       "Cacahuetes",
+      "Lácteos",
+      "Frutos de cáscara",
       "Sésamo",
       "Sulfitos"
     ],
@@ -23795,6 +24986,7 @@
     "alergenos": [
       "Gluten",
       "Lácteos",
+      "Apio",
       "Sulfitos"
     ],
     "imagen": "img/camposanto/tacos-de-longaniza-fresca.jpg",
@@ -23908,7 +25100,8 @@
     "racionesEstimadas": false,
     "notas": "La tortilla de maíz azul es parte esencial de la receta, por su aspecto y su sabor.",
     "alergenos": [
-      "Huevo"
+      "Huevos",
+      "Sulfitos"
     ],
     "imagen": "img/camposanto/tacos-al-pastor.jpg",
     "fechaActualizacion": "2026-12-14T19:11:18.507Z"
@@ -24232,10 +25425,10 @@
     "racionesEstimadas": false,
     "notas": "Usa atún apto para consumo en crudo y, salvo que el proveedor garantice que no lo necesita, congélalo antes a -20 °C durante al menos 24 horas (5 días en un congelador doméstico) para prevenir el anisakis. Aliña el pescado justo antes de servir.",
     "alergenos": [
+      "Gluten",
       "Pescado",
       "Soja",
-      "Sésamo",
-      "Gluten"
+      "Sésamo"
     ],
     "imagen": "img/camposanto/tacos-crujientes-de-atun.jpg",
     "fechaActualizacion": "2026-12-14T21:22:42.288Z"
@@ -24321,11 +25514,11 @@
     "racionesEstimadas": false,
     "notas": "Cocina las vieiras y el calamar a fuego vivo y muy poco tiempo para que queden tiernos.",
     "alergenos": [
-      "Crustáceos",
-      "Moluscos",
       "Gluten",
+      "Crustáceos",
+      "Huevos",
       "Lácteos",
-      "Huevo"
+      "Moluscos"
     ],
     "imagen": "img/camposanto/camposanto-tacos-gobernador.jpg",
     "fechaActualizacion": "2026-12-14T19:13:11.009Z"
@@ -24473,7 +25666,8 @@
     "notas": "No sobrecargues el interior de salsa para que la tortilla no se rompa al cerrar. La cochinita pibil se prepara en su receta enlazada y puede cocinarse con antelación.",
     "alergenos": [
       "Gluten",
-      "Lácteos"
+      "Lácteos",
+      "Sulfitos"
     ],
     "imagen": "img/camposanto/camposanto-burrito-quebradora.jpg"
   },
@@ -24679,7 +25873,8 @@
     "notas": "Escurre el exceso de jugo del rabo antes de montar para que el burrito quede firme. El guiso puede prepararse el día anterior: guarda la carne en la nevera, en su salsa, y caliéntala bien antes de servir.",
     "alergenos": [
       "Gluten",
-      "Lácteos"
+      "Lácteos",
+      "Sulfitos"
     ],
     "imagen": "img/camposanto/camposanto-burrito-camposanto.jpg"
   },
@@ -24774,10 +25969,9 @@
     "racionesEstimadas": false,
     "notas": "Fríe los rejos justo al servir para que no pierdan el crujiente con el vapor del arroz meloso. Si sobra arroz, enfríalo rápido y consúmelo en 24 horas.",
     "alergenos": [
-      "Moluscos",
       "Pescado",
       "Lácteos",
-      "Gluten (verificar fritura compartida)"
+      "Moluscos"
     ],
     "imagen": "img/camposanto/cazuela-de-arroz-meloso-de-pulpo.jpg",
     "fechaActualizacion": "2026-12-14T20:51:55.798Z"
@@ -24868,7 +26062,6 @@
     "racionesEstimadas": false,
     "notas": "Retira el exceso de grasa fundida del magret para que el arroz mantenga la melosidad sin resultar pesado. Si sobra arroz, enfríalo rápido y consúmelo en 24 horas.",
     "alergenos": [
-      "Pato/Ave",
       "Sulfitos"
     ],
     "imagen": "img/camposanto/cazuela-de-arroz-meloso-de-pato.jpg",
@@ -24984,8 +26177,8 @@
     "racionesEstimadas": false,
     "notas": "En el formato «de suiza», baña las enchiladas con salsa cremosa y gratina el queso. Coloca el helado al servir, sin que toque el gratinado caliente.",
     "alergenos": [
-      "Lácteos",
-      "Huevo"
+      "Huevos",
+      "Lácteos"
     ],
     "imagen": "img/camposanto/enchiladas-rojas.jpg",
     "fechaActualizacion": "2026-12-15T08:19:18.715Z"
@@ -25158,11 +26351,9 @@
     "racionesEstimadas": false,
     "notas": "Deja reposar el mole 24 horas en la nevera: gana madurez y redondez de sabor.",
     "alergenos": [
-      "Frutos de cáscara",
       "Cacahuetes",
-      "Sésamo",
-      "Soja",
-      "Gluten"
+      "Frutos de cáscara",
+      "Sésamo"
     ],
     "imagen": "img/camposanto/camposanto-enchiladas-enmoladas.jpg",
     "fechaActualizacion": "2026-12-14T20:42:51.153Z"
@@ -25314,9 +26505,8 @@
     "notas": "Añade las petazetas en el último segundo y lejos de la humedad para que mantengan la efervescencia.",
     "alergenos": [
       "Gluten",
-      "Lácteos",
-      "Huevo",
-      "Soja (posible en petazetas/chocolate)"
+      "Huevos",
+      "Lácteos"
     ],
     "imagen": "img/camposanto/torrija-de-croissant.jpg",
     "fechaActualizacion": "2026-12-14T21:10:56.426Z"
@@ -25409,8 +26599,8 @@
     "notas": "No batas en exceso el relleno de queso para evitar que se agriete al hornear.",
     "alergenos": [
       "Gluten",
-      "Lácteos",
-      "Huevo"
+      "Huevos",
+      "Lácteos"
     ],
     "imagen": "img/camposanto/tarta-de-queso.jpg",
     "fechaActualizacion": "2026-12-14T21:15:47.694Z"
