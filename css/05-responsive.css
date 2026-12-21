@@ -258,3 +258,20 @@ main:has(#nav:not([hidden])) #abrir-ingredientes{display:none}
 .compra-fila{grid-template-columns:1.6rem minmax(0,1fr) auto}
 .compra-fila input.compra-editar-nombre,.compra-cantidades input{min-height:2.75rem}
 @media(max-width:560px){.compra-fila{grid-template-columns:1.6rem minmax(0,1fr)}}
+
+/* ===== Móvil: categorías y recetas en 3 columnas ===== */
+@media(max-width:639px){
+  .rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  /* Categorías y subcategorías: fotos cuadradas con el nombre y el número de recetas encima */
+  .tarjeta-filtro{aspect-ratio:1/1}
+  .tarjeta-filtro>.tf-texto{padding:.4rem .45rem .5rem;gap:.1rem}
+  .tf-titulo{font-size:.76rem;line-height:1.16;letter-spacing:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow-wrap:break-word;hyphens:manual}
+  .tf-meta{font-size:.68rem}
+  /* Recetas: foto + título en tarjetas estrechas (la etiqueta de categoría no cabe y se oculta; sigue en la ficha) */
+  .rejilla .tarjeta .sello{display:none}
+  .tc-texto{padding:.55rem 0 .55rem}
+  .tarjeta h2,.tc-texto h2{margin:.1rem .4rem 0;font-size:.78rem;line-height:1.2;letter-spacing:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow-wrap:break-word;hyphens:manual}
+  .tarjeta .meta,.tc-texto .meta{margin:.2rem .4rem 0;font-size:.66rem}
+  .tarjeta>:last-child{margin-bottom:.55rem}
+  .ph{padding:.5rem;font-size:.7rem}
+}
