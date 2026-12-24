@@ -863,8 +863,15 @@ $('#detalle').addEventListener('click', e => {
 // «Volver» regresa a la receta desde la que se llegó (con su posición); si no hay ninguna, cierra la ficha.
 let pilaFichas = [];
 function volverDeFicha() { if (pilaFichas.length) history.back(); else location.hash = ''; }
+// Enlace para compartir. En la web publicada es la página share/<id>.html (tiene la foto de la receta como vista previa en
+// WhatsApp y similares y redirige a la receta); en local o desde un archivo esas páginas no existen y se usa el enlace con «#».
+function urlCompartir(r){
+  const base=location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');
+  const publicada=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  return publicada?`${base}share/${encodeURIComponent(r.id)}.html`:`${base}#${encodeURIComponent(r.id)}`;
+}
 async function compartirReceta(r){
-  const url=location.href.split('#')[0]+'#'+encodeURIComponent(r.id);
+  const url=urlCompartir(r);
   const texto=`${r.titulo}\n${url}`;
   try{if(navigator.share){await navigator.share({title:r.titulo,text:r.descripcion||r.titulo,url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(texto);alert('Enlace copiado.');}else prompt('Copia el enlace de la receta:',url);}catch(e){if(e.name!=='AbortError')prompt('Copia el enlace de la receta:',url);}
 }
