@@ -1,9 +1,4 @@
-// Evita el zoom accidental por doble toque o gesto de pellizco en dispositivos táctiles.
-document.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
-document.addEventListener('gesturechange', event => event.preventDefault(), { passive: false });
-document.addEventListener('gestureend', event => event.preventDefault(), { passive: false });
-document.documentElement.style.touchAction = 'pan-x pan-y';
-
+// Se conserva el zoom nativo: es importante para accesibilidad y para usuarios Android.
 import { $, esc, rutaWebP, rutaMiniatura, fuentesFoto, norm, cap, es, leer, guardar } from './app-utils.js';
 import { abrirDB, ejecutarTransaccion, dbAll, dbPut, dbDelete, configurarAlCambiarCompra } from '../data/database.js';
 import { normalizarIngrediente, compararDisponibilidad, catalogoIngredientes, buscarIngredientes } from '../recipes/ingredient-search.js';
@@ -243,7 +238,7 @@ function alternarTema() {
 /* ---------- Navegación principal: título «Recueil» y barra inferior ---------- */
 // Vuelve a la portada de tarjetas: cierra la ficha si estuviera abierta y limpia búsqueda y filtros.
 function irAlInicio() {
-  if (!$('#detalle').hidden) location.hash = '';
+  if (!$('#detalle').hidden) cerrarRutaReceta();
   selVol.clear(); selCat.clear(); selEtq.clear(); nivel = 'volumenes';
   $('#buscar').value = ''; busqueda = '';
   refrescar();
@@ -573,7 +568,7 @@ function abrirBuscadorIngredientes() {
   results.addEventListener('click', e => {
     if (e.target.closest('[data-mas]')) { mostrar += PASO; renderResultados(); return; }
     const b = e.target.closest('[data-open]');
-    if (b) { const id = b.dataset.open; close(); location.hash = encodeURIComponent(id); }
+    if (b) { const id = b.dataset.open; close(); navegarAReceta(id); }
   });
   // En el móvil el teclado tapa la parte baja: la hoja se ajusta a la zona visible para que el campo y las opciones queden a la vista.
   const vv = window.visualViewport;
@@ -857,12 +852,12 @@ $('#detalle').addEventListener('click', e => {
   if (enlace && actual) {
     e.preventDefault();
     pilaFichas.push({ id: String(actual.id), y: $('#detalle').scrollTop });
-    location.hash = encodeURIComponent(enlace.dataset.enlace);
+    navegarAReceta(enlace.dataset.enlace);
   }
 });
 // «Volver» regresa a la receta desde la que se llegó (con su posición); si no hay ninguna, cierra la ficha.
 let pilaFichas = [];
-function volverDeFicha() { if (pilaFichas.length) history.back(); else location.hash = ''; }
+function volverDeFicha() { if (history.state?.recueilView === 'recipe') history.back(); else cerrarRutaReceta(); }
 // Enlace para compartir. En la web publicada es la página share/<id>.html (tiene la foto de la receta como vista previa en
 // WhatsApp y similares y redirige a la receta); en local o desde un archivo esas páginas no existen y se usa el enlace con «#».
 function urlCompartir(r){
@@ -888,11 +883,71 @@ function ruta() {
   const r = recetas.find(x => String(x.id) === id);
   if (!r) { pilaFichas = []; cerrar(); return; }
   const tope = pilaFichas.at(-1), vuelve = !!tope && tope.id === String(r.id);
-  if (vuelve) pilaFichas.pop();   // se ha vuelto a la receta anterior (botón «Volver» o gesto atrás del navegador)
+  if (vuelve) pilaFichas.pop();
   abrir(r);
   if (vuelve && tope.y) $('#detalle').scrollTop = tope.y;
 }
+
+// Historial explícito para que el botón/gesto Atrás de Android funcione también en la PWA instalada.
+// La portada es la entrada raíz; cada receta añade una entrada real del historial.
+function prepararHistorialAndroid() {
+  const hash = location.hash;
+  const base = location.pathname + location.search;
+  try {
+    if (hash) {
+      const id = idDesdeHash();
+      history.replaceState({ recueilRoot: true }, '', base);
+      history.pushState({ recueilView: 'recipe', id }, '', base + hash);
+    } else if (!history.state?.recueilRoot) {
+      history.replaceState({ recueilRoot: true }, '', location.href);
+    }
+  } catch (error) { console.warn('Recueil: no se pudo preparar el historial de navegación.', error); }
+}
+function navegarAReceta(id) {
+  const clave = String(id), hash = '#' + encodeURIComponent(clave);
+  if (location.hash === hash) { ruta(); return; }
+  try { history.pushState({ recueilView: 'recipe', id: clave }, '', location.pathname + location.search + hash); }
+  catch (_) { location.hash = encodeURIComponent(clave); return; }
+  ruta();
+}
+function cerrarRutaReceta() {
+  if (history.state?.recueilView === 'recipe') { history.back(); return; }
+  try { history.replaceState({ recueilRoot: true }, '', location.pathname + location.search); }
+  catch (_) { location.hash = ''; }
+  ruta();
+}
+prepararHistorialAndroid();
 addEventListener('hashchange', ruta);
+
+// Los diálogos también consumen Atrás antes de abandonar la pantalla que hay debajo.
+const SELECTOR_CAPA_ATRAS = '.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay,.github-overlay,.ajustes-overlay,.cocinar-overlay,#panel:not([hidden])';
+let modalEnHistorial = false, modalCerradoPorUI = false, sincronizandoModal = false;
+const hayCapaAtras = () => !!document.querySelector(SELECTOR_CAPA_ATRAS);
+const observarCapas = new MutationObserver(() => {
+  if (sincronizandoModal) return;
+  const abierta = hayCapaAtras();
+  if (abierta && !modalEnHistorial) {
+    try { history.pushState({ ...(history.state || {}), recueilModal: true }, '', location.href); modalEnHistorial = true; }
+    catch (_) {}
+  } else if (!abierta && modalEnHistorial) {
+    modalEnHistorial = false;
+    if (history.state?.recueilModal) { modalCerradoPorUI = true; history.back(); }
+  }
+});
+observarCapas.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+addEventListener('popstate', event => {
+  if (modalEnHistorial || (event.state && !event.state.recueilModal && hayCapaAtras())) {
+    modalEnHistorial = false;
+    sincronizandoModal = true;
+    // Reutiliza los cierres accesibles ya implementados por cada diálogo.
+    const capa = document.querySelector(SELECTOR_CAPA_ATRAS);
+    capa?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    sincronizandoModal = false;
+    return;
+  }
+  if (modalCerradoPorUI) { modalCerradoPorUI = false; return; }
+  ruta();
+});
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (document.querySelector('.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay,.github-overlay,.ajustes-overlay,.cocinar-overlay')) return;
@@ -1019,7 +1074,7 @@ function refrescarTrasGuardar(id) {
   const nueva = recetas.find(x => String(x.id) === String(id));
   if (!nueva) return;
   // Si la ficha ya está abierta no habrá 'hashchange': se vuelve a pintar con los datos guardados.
-  if (idDesdeHash() === String(id)) abrir(nueva); else location.hash = encodeURIComponent(id);
+  if (idDesdeHash() === String(id)) abrir(nueva); else navegarAReceta(id);
 }
 
 function editarReceta(r) {
@@ -1252,7 +1307,7 @@ function editarReceta(r) {
         l.push('GitHub Pages puede tardar uno o dos minutos en mostrarlo a todos.' + (cambioId ? ' Los enlaces antiguos a esta receta (#' + original.id + ') dejarán de funcionar.' : ''));
         avisos.unshift(l.join('\n'), ...(publicado.advertencias || []));
         editorModificado = false; close(true);
-        if (cambioId) { try { history.replaceState(null, '', '#' + encodeURIComponent(publicado.id)); } catch (_) {} }
+        if (cambioId) { try { history.replaceState({ ...(history.state || {}), recueilView: 'recipe', id: String(publicado.id) }, '', location.pathname + location.search + '#' + encodeURIComponent(publicado.id)); } catch (_) {} }
         refrescarTrasGuardar(publicado.id);
       } else {
         await guardarRecetaLocal(nuevo, original);
@@ -2317,7 +2372,7 @@ async function limpiarLocalTrasEliminar(r, res) {
     }
   } catch (_) {}
   // 5. Interfaz.
-  if (location.hash) location.hash = ''; else cerrar();
+  if (location.hash) cerrarRutaReceta(); else cerrar();
   refrescar();
   return avisos;
 }
