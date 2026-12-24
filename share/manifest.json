@@ -1,0 +1,1363 @@
+{
+ "base": "https://getsxnt9.github.io/Recueil/",
+ "og": "1",
+ "paginas": {
+  "ajoblanco": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/ajoblanco.jpg",
+   "sha1": "a84ed87c93246985a2acc34565d7fcef8abf69d2"
+  },
+  "ajoblanco-suave-de-coco": {
+   "foto": "img/monasterio-de-piedra/ajoblanco-suave-de-coco.jpg",
+   "sha1": "7e5c78bbdce6b6908d70835c70f8f19643c6dbd8"
+  },
+  "albondigas-almondigas": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/albondigas-almondigas.jpg",
+   "sha1": "3c7934e7321ed45e7c297120f9adfdb5ecaa0e2a"
+  },
+  "albondigas-de-bacalao": {
+   "foto": "img/volumen-08-pescados-y-mariscos/albondigas-de-bacalao.jpg",
+   "sha1": "ce0a75140d7dc9c5eae1589c2436d1c0a0b09f3d"
+  },
+  "albondigas-en-salsa-de-almendras": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/albondigas-en-salsa-de-almendras.jpg",
+   "sha1": "ce30da2e08ea46bdc2af4a5a0bcb45e221f2d51f"
+  },
+  "alitas-de-pollo-a-la-coca-cola": {
+   "foto": "img/volumen-07-aves-y-caza/alitas-de-pollo-a-la-coca-cola.jpg",
+   "sha1": "89501df33a1d560782af45c77a096b192512323e"
+  },
+  "almendras-garrapinadas": {
+   "foto": "img/volumen-14-postres-y-reposteria/almendras-garrapinadas.jpg",
+   "sha1": "50baf292a043d6d76638993988b12a0b6101763a"
+  },
+  "alubias-estofadas-en-blanco": {
+   "foto": "img/volumen-02-legumbres/alubias-estofadas-en-blanco.jpg",
+   "sha1": "6ce94e311db4d20bea4dff0bbcfb8ab830d0ddc5"
+  },
+  "apple-crumble": {
+   "foto": "img/volumen-14-postres-y-reposteria/apple-crumble.jpg",
+   "sha1": "09dc0454addccc31ab2f5d85f1f1e194ecb317f8"
+  },
+  "arepas": {
+   "foto": "img/volumen-13-masas-y-panaderia/arepas.jpg",
+   "sha1": "69a1f530423eb1c3397018d7168fc799280b1b95"
+  },
+  "argentinas-de-pulled-pork": {
+   "foto": "img/vertico/argentinas-de-pulled-pork.jpg",
+   "sha1": "4c46d642084d43e33acf040d80e110945a4a193f"
+  },
+  "argentinas-vegetarianas": {
+   "foto": "img/vertico/argentinas-vegetarianas.jpg",
+   "sha1": "123a77c28c45605f3e36ad37af2f17e8880710cc"
+  },
+  "arroz-a-la-zamorana": {
+   "foto": "img/volumen-03-arroces-y-paellas/arroz-a-la-zamorana.jpg",
+   "sha1": "ba9f36160943b0b7e1c6b99282fb1f13a003cabe"
+  },
+  "arroz-con-leche": {
+   "foto": "img/volumen-14-postres-y-reposteria/arroz-con-leche.jpg",
+   "sha1": "ff09b1cf1e6dc162360e09feecf25b9cd4e223ab"
+  },
+  "arroz-con-leche-de-coco": {
+   "foto": "img/monasterio-de-piedra/arroz-con-leche-de-coco.jpg",
+   "sha1": "def842ec9bb6eb329b21421b9ec81ec7ed1a2b1d"
+  },
+  "baba-al-ron": {
+   "foto": "img/volumen-14-postres-y-reposteria/baba-al-ron.jpg",
+   "sha1": "ae3723123a6c95472f8a3d8f1a557a17e895ff05"
+  },
+  "bacalao-al-pil-pil": {
+   "foto": "img/volumen-08-pescados-y-mariscos/bacalao-al-pil-pil.jpg",
+   "sha1": "64b316f03443fbdc55bd8c07c7fb1198d6399b63"
+  },
+  "bacalao-benedictina": {
+   "foto": "img/volumen-08-pescados-y-mariscos/bacalao-benedictina.jpg",
+   "sha1": "4bc906afc6d0639a160b25c3b3770bb9adf0347d"
+  },
+  "bacalao-orly-en-salsa-de-pimientos-gratinado-con-alioli": {
+   "foto": "img/volumen-08-pescados-y-mariscos/bacalao-orly-en-salsa-de-pimientos-gratinado-con-alioli.jpg",
+   "sha1": "b17a602f7f204a2144a17a1b36e9c9d7d6402b60"
+  },
+  "baguette": {
+   "foto": "img/volumen-13-masas-y-panaderia/baguette.jpg",
+   "sha1": "f9b1dd1fa101aa5eb7bb2d523517a351d0eeae30"
+  },
+  "baklava": {
+   "foto": "img/volumen-14-postres-y-reposteria/baklava.jpg",
+   "sha1": "4168a9e01b9f58a48c30c66e4e0bb66c20e07e13"
+  },
+  "banana-cream-pie": {
+   "foto": "img/volumen-14-postres-y-reposteria/banana-cream-pie.jpg",
+   "sha1": "fbb2fb5ee08b507c8b5d750880fa3bfe2bca7988"
+  },
+  "bandeja-paisa": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/bandeja-paisa.jpg",
+   "sha1": "3abc44e5f4cadbf3f1a6f7f21ff10a7d93ba2932"
+  },
+  "bibimbap-con-vegetales-aragoneses": {
+   "foto": "img/vertico/bibimbap-con-vegetales-aragoneses.jpg",
+   "sha1": "b8f55cebe0f76e421220c72938d23a72a26a6502"
+  },
+  "bizcocho": {
+   "foto": "img/monasterio-de-piedra/bizcocho.jpg",
+   "sha1": "c54b198886ddd6dc73be30a1b04e9c89aeceab55"
+  },
+  "bizcocho-base": {
+   "foto": "img/volumen-13-masas-y-panaderia/bizcocho-base.jpg",
+   "sha1": "66c2678513ff85fc0c142649172b7b9718f341db"
+  },
+  "bizcocho-de-calabaza-con-sopa-de-chocolate-blanco": {
+   "foto": "img/volumen-14-postres-y-reposteria/bizcocho-de-calabaza-con-sopa-de-chocolate-blanco.jpg",
+   "sha1": "86e8bfd13242823416a46b4c97ae66f94010b2b4"
+  },
+  "bizcocho-de-sifon": {
+   "foto": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/bizcocho-de-sifon.jpg",
+   "sha1": "f9f066188dcf26e2d445542abd81df8313c40fb4"
+  },
+  "bizcocho-marmolado": {
+   "foto": "img/volumen-14-postres-y-reposteria/bizcocho-marmolado.jpg",
+   "sha1": "98fb44caf57891fb67d59ba62c7daf83617e9c6f"
+  },
+  "bizcocho-soletilla": {
+   "foto": "img/volumen-13-masas-y-panaderia/bizcocho-soletilla.jpg",
+   "sha1": "0a48a014d0cad058168c47fe147d9273d0c46c5f"
+  },
+  "blefl-sk": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/blefl-sk.jpg",
+   "sha1": "c5625c5d8caea10e70487143091c14f82071feb9"
+  },
+  "bobotie": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/bobotie.jpg",
+   "sha1": "6099a217824430247feda41197d5aed1385dbbec"
+  },
+  "bollo-berlin": {
+   "foto": "img/volumen-13-masas-y-panaderia/bollo-berlin.jpg",
+   "sha1": "9ca99a72223632cdabd45e67a47351a6803f8caa"
+  },
+  "bollycao": {
+   "foto": "img/volumen-14-postres-y-reposteria/bollycao.jpg",
+   "sha1": "d36c1847ee4ccea4c49aaeb6f3202110f7230388"
+  },
+  "bomba-de-patata": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/bomba-de-patata.jpg",
+   "sha1": "8198bc5085e9797b43926ae34f883affa6545539"
+  },
+  "bombones-de-mi-cuit-de-foie-gras": {
+   "foto": "img/vertico/bombones-de-mi-cuit-de-foie-gras.jpg",
+   "sha1": "58fd1c29cb07d2190ed257e03f0bb8c853dc6f51"
+  },
+  "bonito-encebollado": {
+   "foto": "img/volumen-08-pescados-y-mariscos/bonito-encebollado.jpg",
+   "sha1": "e7bb67edb989820bbea274ff234aed7f57c07bfb"
+  },
+  "brandada-de-bacalao": {
+   "foto": "img/volumen-08-pescados-y-mariscos/brandada-de-bacalao.jpg",
+   "sha1": "d797cd5b0bcc0ee1323fc88cc0a909a29436d140"
+  },
+  "briouats-de-frutos-secos": {
+   "foto": "img/volumen-14-postres-y-reposteria/briouats-de-frutos-secos.jpg",
+   "sha1": "87a5ac8cb75cea05f282a021812e104824d6487d"
+  },
+  "brownie": {
+   "foto": "img/volumen-14-postres-y-reposteria/brownie.jpg",
+   "sha1": "1ad368b4367c487e591366ec6cf36dc11aedad61"
+  },
+  "brownie-sorpresa": {
+   "foto": "img/vertico/brownie-sorpresa.jpg",
+   "sha1": "e2f0d8065db2fc1c8a819630b2b6abee1111014d"
+  },
+  "bunuelos-de-viento": {
+   "foto": "img/volumen-14-postres-y-reposteria/bunuelos-de-viento.jpg",
+   "sha1": "ce19aaef2fc926b2b40ec94db7005f1de19c6882"
+  },
+  "cachopo-asturiano": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/cachopo-asturiano.jpg",
+   "sha1": "6fc21412e4c11e55563c4d99f7adeb28ec9aa6d6"
+  },
+  "camposanto-alitas-adobo-secreto": {
+   "foto": "img/camposanto/camposanto-alitas-adobo-secreto.jpg",
+   "sha1": "0a417b07ff0820e089da156ec37c412069b9b579"
+  },
+  "camposanto-burrito-camposanto": {
+   "foto": "img/camposanto/camposanto-burrito-camposanto.jpg",
+   "sha1": "fcb8624d4b5f8a43749543b77ebd933dcee1ddf7"
+  },
+  "camposanto-burrito-quebradora": {
+   "foto": "img/camposanto/camposanto-burrito-quebradora.jpg",
+   "sha1": "48cc5293cb3f0e3b3320cd1762175459249c56c6"
+  },
+  "camposanto-empanadillas-caseras": {
+   "foto": "img/camposanto/camposanto-empanadillas-caseras.jpg",
+   "sha1": "def22a3430cbd787b8401f3785413a5c9698311a"
+  },
+  "camposanto-enchiladas-enchiladas-vegetales": {
+   "foto": "img/camposanto/camposanto-enchiladas-enchiladas-vegetales.jpg",
+   "sha1": "b721cc18c25156c5801a105cd542749afabba232"
+  },
+  "camposanto-enchiladas-enmoladas": {
+   "foto": "img/camposanto/camposanto-enchiladas-enmoladas.jpg",
+   "sha1": "e6ae8a83f94220723c28d611a763c393875e064a"
+  },
+  "camposanto-guacamole-chicharron-soriano": {
+   "foto": "img/camposanto/camposanto-guacamole-chicharron-soriano.jpg",
+   "sha1": "ff3ee31a4d24ef2433f73bafd10bee970780d237"
+  },
+  "camposanto-guacamole-somos-bien-tradicionales": {
+   "foto": "img/camposanto/camposanto-guacamole-somos-bien-tradicionales.jpg",
+   "sha1": "d1b2c2b351d14cfbff287fe98208ae9b61de15b2"
+  },
+  "camposanto-molcajete-choriqueso": {
+   "foto": "img/camposanto/camposanto-molcajete-choriqueso.jpg",
+   "sha1": "d6a51dfbd09dea8de10b215367f251e0b73c84d2"
+  },
+  "camposanto-nachos-nostalgia-quebradora": {
+   "foto": "img/camposanto/camposanto-nachos-nostalgia-quebradora.jpg",
+   "sha1": "1118a8b5a0079a2ea411626bae91ec610f730dd1"
+  },
+  "camposanto-nachos-sonora-pulled-pork": {
+   "foto": "img/camposanto/camposanto-nachos-sonora-pulled-pork.jpg",
+   "sha1": "d2e700305e689108e1278e62c192dcc181c775d0"
+  },
+  "camposanto-quesabirrias-de-pollo-tikka-masala": {
+   "foto": "img/camposanto/camposanto-quesabirrias-de-pollo-tikka-masala.jpg",
+   "sha1": "9902b1a35c36a1b0c27de1c01c13a085b79b4223"
+  },
+  "camposanto-tacos-de-cochinita-pibil": {
+   "foto": "img/camposanto/camposanto-tacos-de-cochinita-pibil.jpg",
+   "sha1": "24fa3a8d399fac532f966a319365ea89b08229c7"
+  },
+  "camposanto-tacos-gobernador": {
+   "foto": "img/camposanto/camposanto-tacos-gobernador.jpg",
+   "sha1": "9f82c277a440e71099b20d6bccd79a38ed47aec5"
+  },
+  "canastas-de-cochinita-pibil": {
+   "foto": "img/vertico/canastas-de-cochinita-pibil.jpg",
+   "sha1": "c2b7de02529e34d7c563446ae5578699e80d96fe"
+  },
+  "canelones-de-panceta-asada-y-setas": {
+   "foto": "img/volumen-04-pastas/canelones-de-panceta-asada-y-setas.jpg",
+   "sha1": "8d531137c592e4a818e667a421bfdd92e4f196e3"
+  },
+  "carbonada-flamenca": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/carbonada-flamenca.jpg",
+   "sha1": "7725170a87a8c030d347e8656a7154362f4e3f51"
+  },
+  "carrot-cake": {
+   "foto": "img/volumen-14-postres-y-reposteria/carrot-cake.jpg",
+   "sha1": "a241fb660dbbda7c30847578c0d74388a9ee6614"
+  },
+  "casadiellas": {
+   "foto": "img/volumen-14-postres-y-reposteria/casadiellas.jpg",
+   "sha1": "6f0bdf5a59564e7f10222aec7bc5602ac21229f8"
+  },
+  "causa-limena": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/causa-limena.jpg",
+   "sha1": "6ff9d73c8402bdc7140ca255d3bceea186bc37c2"
+  },
+  "cazon-en-adobo": {
+   "foto": "img/volumen-08-pescados-y-mariscos/cazon-en-adobo.jpg",
+   "sha1": "f7fee68ca5ca5d982ca8199e607eab01a076e99d"
+  },
+  "cazuela-de-arroz-meloso-de-pato": {
+   "foto": null,
+   "sha1": null
+  },
+  "cazuela-de-arroz-meloso-de-pulpo": {
+   "foto": "img/camposanto/cazuela-de-arroz-meloso-de-pulpo.jpg",
+   "sha1": "a05825aefb1486bc5bdfab76221ae4c02de13662"
+  },
+  "ceviche-de-altura": {
+   "foto": "img/vertico/ceviche-de-altura.jpg",
+   "sha1": "d78218b7fa16af80ea4ff4c6c1c562731ad78276"
+  },
+  "chantilly": {
+   "foto": "img/volumen-14-postres-y-reposteria/chantilly.jpg",
+   "sha1": "9522d5d25b3a3a6b5846dba0e6c7dad3e2a0087e"
+  },
+  "chapata": {
+   "foto": "img/volumen-13-masas-y-panaderia/chapata.jpg",
+   "sha1": "4690e418cde9967584859a16e1ceabd73fe56270"
+  },
+  "chuleton-vertico": {
+   "foto": "img/vertico/chuleton-vertico.jpg",
+   "sha1": "2f48cca25e5546265a4afcccac90bf651ab728d8"
+  },
+  "chupa-chups-de-pollo-en-crema-de-borraja": {
+   "foto": "img/vertico/chupa-chups-de-pollo-en-crema-de-borraja.jpg",
+   "sha1": "add0cfbed687865516bee8c073db133282bec063"
+  },
+  "churrasco": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/churrasco.jpg",
+   "sha1": "373494739358e00f227a61b16785aad3356f4ee7"
+  },
+  "churro-gosi-a-3-chocolates": {
+   "foto": "img/vertico/churro-gosi-a-3-chocolates.jpg",
+   "sha1": "77ff3c66bc42511c1d79382e866cdcd0120d6593"
+  },
+  "chutney-de-mango": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/chutney-de-mango.jpg",
+   "sha1": "18f7eb9dce888366b0b9d61eb8bb6f762abeba66"
+  },
+  "chutney-de-melocoton": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/chutney-de-melocoton.jpg",
+   "sha1": "fd6e32c410d527e13df4c080ea064a10fb70103e"
+  },
+  "cinnamon-rolls": {
+   "foto": "img/volumen-14-postres-y-reposteria/cinnamon-rolls.jpg",
+   "sha1": "3093c0807dcf76a3c24fa9dcf2e174567a6dc38e"
+  },
+  "coca": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/coca.jpg",
+   "sha1": "7ddee796332a6c73bd021c7c249a26ff92998391"
+  },
+  "cocido": {
+   "foto": "img/volumen-02-legumbres/cocido.jpg",
+   "sha1": "f2d8969175523a819c5c69f0a1f04103f5bfbde4"
+  },
+  "codorniz-a-la-naranja": {
+   "foto": "img/volumen-07-aves-y-caza/codorniz-a-la-naranja.jpg",
+   "sha1": "8f3555749d3045b879772ebf615d20cf25da4e4c"
+  },
+  "conejo-escabechado": {
+   "foto": "img/volumen-07-aves-y-caza/conejo-escabechado.jpg",
+   "sha1": "d11d9907983dc25b711406cd7a30c91252ecd886"
+  },
+  "cookies": {
+   "foto": "img/volumen-14-postres-y-reposteria/cookies.jpg",
+   "sha1": "f50731ca33f8f27658c5e51dd1f25ef970b668f2"
+  },
+  "copa-danone": {
+   "foto": "img/volumen-14-postres-y-reposteria/copa-danone.jpg",
+   "sha1": "25001e43c9d9b3f5e12b875c7c3736b51de329f8"
+  },
+  "coral": {
+   "foto": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/coral.jpg",
+   "sha1": "e4f4e58d15080491c6d4b969ca55bd95c3592748"
+  },
+  "costilla-carnosa-con-miel-y-mostaza": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/costilla-carnosa-con-miel-y-mostaza.jpg",
+   "sha1": "06f094e93267884f31f56d692d3e245a49e804ad"
+  },
+  "coulant-jordi-roca": {
+   "foto": "img/volumen-14-postres-y-reposteria/coulant-jordi-roca.jpg",
+   "sha1": "187c939a3dc79ee77e353e5993851bdaa1822e69"
+  },
+  "couscous-de-verduras": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/couscous-de-verduras.jpg",
+   "sha1": "5d5542c2c50f0ed586cbcda9d0398633f260b80e"
+  },
+  "crema-catalana": {
+   "foto": "img/volumen-14-postres-y-reposteria/crema-catalana.jpg",
+   "sha1": "a00dc7ccac1cf145e440e047cefb15734e6963c5"
+  },
+  "crema-conde": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/crema-conde.jpg",
+   "sha1": "44d870fc6eba86fba1f8eab4a46047cac5f9bc63"
+  },
+  "crema-de-curry-con-shiitake-y-gambas": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-curry-con-shiitake-y-gambas.jpg",
+   "sha1": "06408a7970afba174f7f95811592505f6d4e6a34"
+  },
+  "crema-de-esparragos-trigueros": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-esparragos-trigueros.jpg",
+   "sha1": "ffd4433ecad24e8b120a5bf131f9e503343fbd72"
+  },
+  "crema-de-pollo": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/crema-de-pollo.jpg",
+   "sha1": "c97e22b7d8e5f79c883ced0689c1e934822066b2"
+  },
+  "crema-de-zanahoria-y-naranja": {
+   "foto": "img/monasterio-de-piedra/crema-de-zanahoria-y-naranja.jpg",
+   "sha1": "a4146b28adfeb735d44feaf34b42285908081a9a"
+  },
+  "crema-esau": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/crema-esau.jpg",
+   "sha1": "b2072cbf0c6efffbd48ef0b3e4ae038365f70cdc"
+  },
+  "crema-inglesa": {
+   "foto": "img/volumen-14-postres-y-reposteria/crema-inglesa.jpg",
+   "sha1": "158d1177a997d58308c1afb4887f49340c5c5c18"
+  },
+  "crema-pastelera": {
+   "foto": "img/volumen-14-postres-y-reposteria/crema-pastelera.jpg",
+   "sha1": "f9ec67943280157ea80d1aef532c8d76925e2462"
+  },
+  "crema-reina": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/crema-reina.jpg",
+   "sha1": "aa2303e6c466d501a21cf064b443d7ad866a4aa0"
+  },
+  "crepes": {
+   "foto": "img/volumen-14-postres-y-reposteria/crepes.jpg",
+   "sha1": "32e62dff444e33bad1c33ff9389060cf94ed0044"
+  },
+  "crepes-de-trigueros-con-jamon": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/crepes-de-trigueros-con-jamon.jpg",
+   "sha1": "ff3dc62b9b7f77a89ad69c15a767aa3e8c0631c9"
+  },
+  "crespillos-de-borraja": {
+   "foto": "img/volumen-14-postres-y-reposteria/crespillos-de-borraja.jpg",
+   "sha1": "22da7a935d21654aad82591415c61a9b74a4c26a"
+  },
+  "croquetas-de-jamon": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/croquetas-de-jamon.jpg",
+   "sha1": "076b696b8dfa82d3dd18b1e3d546a64369e1f74f"
+  },
+  "croquetas-de-pollo": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/croquetas-de-pollo.jpg",
+   "sha1": "eae0f2bfbac52c85f51711003f2ed6ac4ac1548c"
+  },
+  "cuscus": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/cuscus.jpg",
+   "sha1": "9c60ec6844e1ed701188047bc62269221a07540a"
+  },
+  "dados-de-lomo-en-salsa-de-lima-y-nata": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/dados-de-lomo-en-salsa-de-lima-y-nata.jpg",
+   "sha1": "86342fb95f935b5bcc501e615cec4ae96d753d34"
+  },
+  "dhal-curri-de-lentejas-y-coco": {
+   "foto": "img/volumen-02-legumbres/dhal-curri-de-lentejas-y-coco.jpg",
+   "sha1": "b0f6a9baafa002cc7ffd17e7de994dd7bafbe4f8"
+  },
+  "dorayaki": {
+   "foto": "img/volumen-14-postres-y-reposteria/dorayaki.jpg",
+   "sha1": "c9bcd10ff7ffb1de48dbef10a89bc889dcefdcc6"
+  },
+  "duelos-y-quebrantos": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/duelos-y-quebrantos.jpg",
+   "sha1": "b846d8a058d78c93be3169435f1fd5a9242a7651"
+  },
+  "dulce-real": {
+   "foto": "img/volumen-14-postres-y-reposteria/dulce-real.jpg",
+   "sha1": "b2bc5fac2bf41edf5d663fb91c2e4cc93cdfd726"
+  },
+  "el-origen": {
+   "foto": "img/vertico/el-origen.jpg",
+   "sha1": "defcc868555c318e7bc41d703468f6e092a24e01"
+  },
+  "el-secreto-de-teruel": {
+   "foto": "img/vertico/el-secreto-de-teruel.jpg",
+   "sha1": "311e10163b908d811c01e5d8a5d03fb06baabfb2"
+  },
+  "empanada-de-bonito": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada-de-bonito.jpg",
+   "sha1": "e3382cf5505870fe24ad818f747c965852e4d3ae"
+  },
+  "empanada-de-verduras": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanada-de-verduras.jpg",
+   "sha1": "e1a551a3d38fdbedbdfabb6faca130d38e6a38c1"
+  },
+  "empanadillas-de-atun": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/empanadillas-de-atun.jpg",
+   "sha1": "11e5823e013656670f3c6d4b0a2f75ef9da20156"
+  },
+  "empanado": {
+   "foto": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/empanado.jpg",
+   "sha1": "72101ea3882b4ad53846b88891c1b7530c58b2e0"
+  },
+  "enchiladas-rojas": {
+   "foto": "img/camposanto/enchiladas-rojas.jpg",
+   "sha1": "27f9d1aaacf1281ce96310f04b5f9571fedf4cb3"
+  },
+  "enharinado": {
+   "foto": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/enharinado.jpg",
+   "sha1": "a9614f462c1d799b4ef9c4e2d19297fb3d7e3b42"
+  },
+  "ensalada-de-alubias-y-atun": {
+   "foto": "img/volumen-10-ensaladas/ensalada-de-alubias-y-atun.jpg",
+   "sha1": "c06548069a73fc19456fc6ee29c06d9c69ddb198"
+  },
+  "ensalada-de-coliflor-y-naranja": {
+   "foto": "img/volumen-10-ensaladas/ensalada-de-coliflor-y-naranja.jpg",
+   "sha1": "8c9c97b9a96aaa8924d0c003316dcf34f63658b4"
+  },
+  "ensalada-de-garbanzos-y-morcilla": {
+   "foto": "img/volumen-10-ensaladas/ensalada-de-garbanzos-y-morcilla.jpg",
+   "sha1": "d3eee66df779691b721436616eb20d7d92524162"
+  },
+  "ensalada-nicoise": {
+   "foto": "img/volumen-10-ensaladas/ensalada-nicoise.jpg",
+   "sha1": "f7b836c9317ca26f119076db46a73939fb824bf8"
+  },
+  "ensaladilla-rusa": {
+   "foto": "img/volumen-10-ensaladas/ensaladilla-rusa.jpg",
+   "sha1": "d3497f1c253f27203994ebdd2f6f2dc1872596ce"
+  },
+  "escabeche-suave-de-pollo-y-seta-de-chopo": {
+   "foto": "img/volumen-07-aves-y-caza/escabeche-suave-de-pollo-y-seta-de-chopo.jpg",
+   "sha1": "6bb81e7aae288bfdd1319a796e5ca7eec8c5ba36"
+  },
+  "escalivada": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/escalivada.jpg",
+   "sha1": "f9c0dee9029b75a5b25791ed4ffad7074d2a86f8"
+  },
+  "esferas-de-parmesano": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/esferas-de-parmesano.jpg",
+   "sha1": "4f0fedc3fcb56e6eea4e98c686d1bf30f2ed370c"
+  },
+  "espuma-de-pure-de-patatas-con-sifon": {
+   "foto": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/espuma-de-pure-de-patatas-con-sifon.jpg",
+   "sha1": "c0673a4896f15e225bdcef10b5b7c239d09340ac"
+  },
+  "fabada-asturiana": {
+   "foto": "img/volumen-02-legumbres/fabada-asturiana.jpg",
+   "sha1": "cddee7e06ddd45af0f32ec7d4811665e3bcb15e3"
+  },
+  "falafel": {
+   "foto": "img/volumen-02-legumbres/falafel.jpg",
+   "sha1": "d48e6bf967e9d2a229a026326c7a4eefbd189dc0"
+  },
+  "falda-de-ternera-a-baja-temperatura": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/falda-de-ternera-a-baja-temperatura.jpg",
+   "sha1": "1acdb2e92b93c224748c24088efcdbb4430af746"
+  },
+  "fantasia-de-atun-rojo": {
+   "foto": "img/vertico/fantasia-de-atun-rojo.jpg",
+   "sha1": "144994b38dce43b871f17657116728b99635be3f"
+  },
+  "farinetas": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/farinetas.jpg",
+   "sha1": "b85af5ba964fa1361f80c079f0c279f3412006ac"
+  },
+  "fideua-de-sepia-y-gambas": {
+   "foto": "img/volumen-04-pastas/fideua-de-sepia-y-gambas.jpg",
+   "sha1": "2a4d3cc0a49d7bf4b079e016efafc2ce9de8d2e9"
+  },
+  "filloas": {
+   "foto": "img/volumen-14-postres-y-reposteria/filloas.jpg",
+   "sha1": "15f147fa7a0b9c41f6c20c104abe33f8aee5120d"
+  },
+  "flamenquines": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/flamenquines.jpg",
+   "sha1": "7c175efccb8cbb252e230b7d68cc35254da274da"
+  },
+  "flan-de-huevo": {
+   "foto": "img/volumen-14-postres-y-reposteria/flan-de-huevo.jpg",
+   "sha1": "7c5bfd6e55656e12c4ecefccba448cdb673f8a81"
+  },
+  "flan-de-huevo-y-nata": {
+   "foto": "img/volumen-14-postres-y-reposteria/flan-de-huevo-y-nata.jpg",
+   "sha1": "33250627e7e297493a868d76675ab70adfcf80fe"
+  },
+  "flan-de-queso": {
+   "foto": "img/volumen-14-postres-y-reposteria/flan-de-queso.jpg",
+   "sha1": "a9c8b550364d96d8c468ea317ffee2bffdfb441f"
+  },
+  "flao-ibicenco": {
+   "foto": "img/volumen-14-postres-y-reposteria/flao-ibicenco.jpg",
+   "sha1": "9c78cd8f9b088956accf911e935125a6bdedc95b"
+  },
+  "focaccia": {
+   "foto": "img/volumen-13-masas-y-panaderia/focaccia.jpg",
+   "sha1": "c563c9e2d7814de910890730c4bd7f4a9c26138f"
+  },
+  "fritada-aragonesa": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/fritada-aragonesa.jpg",
+   "sha1": "dd3b84f2c586e79113b014b770dc4414d07fc9ee"
+  },
+  "garbanzos-al-curry": {
+   "foto": "img/volumen-02-legumbres/garbanzos-al-curry.jpg",
+   "sha1": "ec280ec786ec0df499cda668beed19001fd58593"
+  },
+  "garbanzos-provenzales": {
+   "foto": "img/volumen-02-legumbres/garbanzos-provenzales.jpg",
+   "sha1": "3e28ac22bb82cdd33e1a668e47e2318cff2ba827"
+  },
+  "gazpacho": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/gazpacho.jpg",
+   "sha1": "c2d50cd3cc37056cac4465b8ddcf6d9c4e341a52"
+  },
+  "gnocchi": {
+   "foto": "img/volumen-04-pastas/gnocchi.jpg",
+   "sha1": "69ec504430512f32b1fbf1c84ed23fa1eb3b5726"
+  },
+  "goulash": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/goulash.jpg",
+   "sha1": "54e54cb3bf44e2d32b3236de83296ffa8e26a50f"
+  },
+  "guacamole": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/guacamole.jpg",
+   "sha1": "3d1bde7c079c2966a6e8c0ea2782229409e00d74"
+  },
+  "guacamole-el-aguacate-la-piparra-y-el-mejillon-escabechado": {
+   "foto": null,
+   "sha1": null
+  },
+  "guiso-de-lomo-con-patatas": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/guiso-de-lomo-con-patatas.jpg",
+   "sha1": "53d42c62955064545458990ebc1ee712663a9361"
+  },
+  "hamburguesa-de-soja-texturizada": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/hamburguesa-de-soja-texturizada.jpg",
+   "sha1": "2fa2222a12847746f488e91085dc837726c17880"
+  },
+  "hogaza-de-masa-madre": {
+   "foto": "img/volumen-13-masas-y-panaderia/hogaza-de-masa-madre.jpg",
+   "sha1": "120abfb95dab285a3aab8eded37ec5a0c72fc4f3"
+  },
+  "hojaldre": {
+   "foto": "img/volumen-13-masas-y-panaderia/hojaldre.jpg",
+   "sha1": "8be23fc102569a46e80d2480c7e757ddc0a6bc04"
+  },
+  "hotteok": {
+   "foto": "img/volumen-14-postres-y-reposteria/hotteok.jpg",
+   "sha1": "9f9627406fec4895f1f2471c7474b984841afa8a"
+  },
+  "hummus": {
+   "foto": "img/volumen-02-legumbres/hummus.jpg",
+   "sha1": "b7c43b590c3039a56d6d6004fbc2ab146c86905f"
+  },
+  "intxaursaltsa": {
+   "foto": "img/volumen-14-postres-y-reposteria/intxaursaltsa.jpg",
+   "sha1": "0023660c4870e3e2787615f8f7f62dcbefbde22c"
+  },
+  "judias-verdes-con-kimchi": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/judias-verdes-con-kimchi.jpg",
+   "sha1": "68aafdac108ed86dc3cbf021a427b4be43457861"
+  },
+  "kartoffelsalat": {
+   "foto": "img/volumen-10-ensaladas/kartoffelsalat.jpg",
+   "sha1": "9d5116eeae8cc9a61a0bb9b3555d9bec61c6393f"
+  },
+  "kimchi": {
+   "foto": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/kimchi.jpg",
+   "sha1": "7cb8119e3a4da4731e9d179dea569c1b2a38abe3"
+  },
+  "lasana-trufada-anjali-mudra": {
+   "foto": "img/vertico/lasana-trufada-anjali-mudra.jpg",
+   "sha1": "1e87f019b03b3d68f24fea4895089287179dcb2c"
+  },
+  "latkes-con-creme-fraiche-y-salsa-de-manzana": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/latkes-con-creme-fraiche-y-salsa-de-manzana.jpg",
+   "sha1": "910c971aefd46f32316a0379e59b58249f295f17"
+  },
+  "leche-frita": {
+   "foto": "img/volumen-14-postres-y-reposteria/leche-frita.jpg",
+   "sha1": "41530bfd0c6a331c34f19699c017b3267439877a"
+  },
+  "lemon-curd": {
+   "foto": "img/volumen-14-postres-y-reposteria/lemon-curd.jpg",
+   "sha1": "6122bc153a806a069cea1d69e308260298f4478b"
+  },
+  "lentejas": {
+   "foto": "img/volumen-02-legumbres/lentejas.jpg",
+   "sha1": "74d9e4b9797c4df35ac52bbf7b1d2f551da68f79"
+  },
+  "lentejas-con-chipirones": {
+   "foto": "img/volumen-02-legumbres/lentejas-con-chipirones.jpg",
+   "sha1": "9fbf49892442fec340c7f5c8bbc34e9e65dad72a"
+  },
+  "lentejas-con-chorizo": {
+   "foto": "img/volumen-02-legumbres/lentejas-con-chorizo.jpg",
+   "sha1": "792cd1dd6ea9f38b748cb53a1752f300b6f1e282"
+  },
+  "lentejas-lionesas": {
+   "foto": "img/volumen-02-legumbres/lentejas-lionesas.jpg",
+   "sha1": "1a4ae49ce50f190030edb3b576bcbf2d82ff828a"
+  },
+  "lomo-al-pedro-ximenez": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/lomo-al-pedro-ximenez.jpg",
+   "sha1": "058f1a4ed2bb00533da5c5ec5acb90a5a8b8314d"
+  },
+  "lomo-de-cerdo-con-melocoton-asado": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/lomo-de-cerdo-con-melocoton-asado.jpg",
+   "sha1": "d321442b2071284640fea8bff5369f97c5c2ba15"
+  },
+  "lubina-en-salsa-verde-de-borraja": {
+   "foto": "img/volumen-08-pescados-y-mariscos/lubina-en-salsa-verde-de-borraja.jpg",
+   "sha1": "f663a24af2c3f5107b8ba1c5ab39496df759f712"
+  },
+  "magdalenas-naturales": {
+   "foto": "img/volumen-14-postres-y-reposteria/magdalenas-naturales.jpg",
+   "sha1": "b994a4ae88cca18dabd9726d87b3f63ed5572622"
+  },
+  "magras-con-tomate": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/magras-con-tomate.jpg",
+   "sha1": "412c4e7ad85ff75283bd4a48052cce8e66456629"
+  },
+  "manitas-de-cerdo-a-la-charcutera": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/manitas-de-cerdo-a-la-charcutera.jpg",
+   "sha1": "d6ef781a0ee2923742645a0a19800da1ccb8cac9"
+  },
+  "manitas-viajeras": {
+   "foto": "img/vertico/manitas-viajeras.jpg",
+   "sha1": "9fb5b46c5671e32e3891015b65ff18c8a9a74c88"
+  },
+  "manjar-blanco": {
+   "foto": "img/volumen-14-postres-y-reposteria/manjar-blanco.jpg",
+   "sha1": "8b70c8479a54d11eda03498d9999b5191f384431"
+  },
+  "marmitako": {
+   "foto": "img/volumen-08-pescados-y-mariscos/marmitako.jpg",
+   "sha1": "5e058002fa520ffebf49ce08000d05ad7dd4ed90"
+  },
+  "masa-de-empanada": {
+   "foto": "img/volumen-13-masas-y-panaderia/masa-de-empanada.jpg",
+   "sha1": "d06f1d247afa46d7a44f09f8bdbac3dd2be459d7"
+  },
+  "masa-de-gyoza": {
+   "foto": "img/volumen-13-masas-y-panaderia/masa-de-gyoza.jpg",
+   "sha1": "e48164f78df133c5cfa5a6808a92fcd50372f533"
+  },
+  "masa-de-pizza": {
+   "foto": "img/volumen-13-masas-y-panaderia/masa-de-pizza.jpg",
+   "sha1": "c6a5b60c24f03ee9c11ac5535917570cf47906be"
+  },
+  "masa-de-pizza-napolitana-65-hidr": {
+   "foto": "img/volumen-13-masas-y-panaderia/masa-de-pizza-napolitana-65-hidr.jpg",
+   "sha1": "6d43e914dae4b281308b5c0732dfa43bbe7ad1e6"
+  },
+  "masa-quebrada-sablee": {
+   "foto": "img/volumen-13-masas-y-panaderia/masa-quebrada-sablee.jpg",
+   "sha1": "a2fb52ade6286b6aa9a2dd776e69e36f99bf37a6"
+  },
+  "masa-quebrada-sucree": {
+   "foto": "img/volumen-13-masas-y-panaderia/masa-quebrada-sucree.jpg",
+   "sha1": "947ec70d61056b14d73b051d750f806c5a3d8f33"
+  },
+  "matoke": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/matoke.jpg",
+   "sha1": "089782d8be5691cf03b47afc82ba0d457a4615dd"
+  },
+  "menestra-de-verduras": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/menestra-de-verduras.jpg",
+   "sha1": "4fde2521d3f1ae70b4402d33ce8d06c6729ae293"
+  },
+  "merengue-frances": {
+   "foto": "img/volumen-14-postres-y-reposteria/merengue-frances.jpg",
+   "sha1": "ebe37515fd58f61c6d4414af92cbb8332cab5c8a"
+  },
+  "merengue-italiano": {
+   "foto": "img/volumen-14-postres-y-reposteria/merengue-italiano.jpg",
+   "sha1": "ed0d033159c967f6f46d430807276707e4afcba7"
+  },
+  "merengue-suizo": {
+   "foto": "img/volumen-14-postres-y-reposteria/merengue-suizo.jpg",
+   "sha1": "6c876c125db24523661b7d18f68ef5c9efaed862"
+  },
+  "merluza-a-la-vasca-o-koskera": {
+   "foto": "img/volumen-08-pescados-y-mariscos/merluza-a-la-vasca-o-koskera.jpg",
+   "sha1": "c4627e6676488695706658f95e52a22896750824"
+  },
+  "merluza-gratinada-con-alioli-en-salsa-de-piquillos": {
+   "foto": "img/volumen-08-pescados-y-mariscos/merluza-gratinada-con-alioli-en-salsa-de-piquillos.jpg",
+   "sha1": "451198a5b78ed1ae213a8ee3840b032381b47611"
+  },
+  "migas-al-pastor": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/migas-al-pastor.jpg",
+   "sha1": "4d95718f42a2e47d9469c8c97217bd6e60a75895"
+  },
+  "mochis": {
+   "foto": "img/volumen-14-postres-y-reposteria/mochis.jpg",
+   "sha1": "29c05d5bf9d80614a5a738bec9aa5e8c7cf6912c"
+  },
+  "mojo-rojo": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/mojo-rojo.jpg",
+   "sha1": "0b3585e0ad02358451213c3a2d2669e8d72867d9"
+  },
+  "mojo-verde": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/mojo-verde.jpg",
+   "sha1": "f0ddd8870b91fe9342510bdcc5e02ceac9cf8fc2"
+  },
+  "montadito-de-bonito-y-anchoa": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/montadito-de-bonito-y-anchoa.jpg",
+   "sha1": "7eb9f085017b5748ebe7dc26d06f47a58cc9afd7"
+  },
+  "montadito-de-huevo": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/montadito-de-huevo.jpg",
+   "sha1": "409aabc51abf57022635e5c73525d4b8fa106830"
+  },
+  "montadito-de-morcilla-manzana-queso-de-cabra-y-membrillo": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/montadito-de-morcilla-manzana-queso-de-cabra-y-membrillo.jpg",
+   "sha1": "05aee000fa6a3bf80c632b556e44e10aacc4efe3"
+  },
+  "montaditos-de-croissant-mixto": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/montaditos-de-croissant-mixto.jpg",
+   "sha1": "ba81552b52220aa7a9483de4d2a532f72bee64f9"
+  },
+  "morteruelo": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/morteruelo.jpg",
+   "sha1": "c0a4d4075973dfa07e792140be112636668cc1fe"
+  },
+  "mousse-limon": {
+   "foto": "img/monasterio-de-piedra/mousse-limon.jpg",
+   "sha1": "e18c878a8dacbd69b19ad21b64a6ce11707a6294"
+  },
+  "mousse-tiramisu": {
+   "foto": "img/monasterio-de-piedra/mousse-tiramisu.jpg",
+   "sha1": "9324d5c96057086eacfa031ad75d5b854274d440"
+  },
+  "nachos-mexicanos": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/nachos-mexicanos.jpg",
+   "sha1": "34997bf405eefae4b5055f29df0e35f7cacf77cc"
+  },
+  "nachos-multiquesos-y-polen-de-abejas": {
+   "foto": "img/camposanto/nachos-multiquesos-y-polen-de-abejas.jpg",
+   "sha1": "ea095198eace91257c372a45bfb07bd4ecc4be7d"
+  },
+  "natillas": {
+   "foto": "img/volumen-14-postres-y-reposteria/natillas.jpg",
+   "sha1": "1ddaf69d10496cdff8dca4cc55c14f81c5cf4619"
+  },
+  "nigiri-de-kimchi": {
+   "foto": "img/vertico/nigiri-de-kimchi.jpg",
+   "sha1": "be07bf4d5b125caa452e9e23c0fcd6da28b333f4"
+  },
+  "oreo-milk-shake": {
+   "foto": "img/volumen-14-postres-y-reposteria/oreo-milk-shake.jpg",
+   "sha1": "14bad9a71ee5ff2b065383b4fd398491688b357a"
+  },
+  "padthai": {
+   "foto": "img/volumen-04-pastas/padthai.jpg",
+   "sha1": "5bbe04d94aad367238a39decf4266772c88f7ee3"
+  },
+  "paella-valenciana": {
+   "foto": "img/volumen-03-arroces-y-paellas/paella-valenciana.jpg",
+   "sha1": "dde0cd497a4dff2fdcc16ceb6c281c686a43da4a"
+  },
+  "pain-perdu": {
+   "foto": "img/volumen-14-postres-y-reposteria/pain-perdu.jpg",
+   "sha1": "b2d0895bd80661d4fe1a508dc4bdf4a57fe0d714"
+  },
+  "palitos-de-pizza": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/palitos-de-pizza.jpg",
+   "sha1": "497a9774e66791def33a63afb174cb8dd86cff02"
+  },
+  "palomitas-de-pollo": {
+   "foto": "img/volumen-07-aves-y-caza/palomitas-de-pollo.jpg",
+   "sha1": "017e42b7bcf7dee9c2bdb95b698efd96c39b75b6"
+  },
+  "pan-bao": {
+   "foto": "img/volumen-13-masas-y-panaderia/pan-bao.jpg",
+   "sha1": "6544d04c92f53a0bb00c7d3173a12b81cea40445"
+  },
+  "pan-brioche": {
+   "foto": "img/volumen-13-masas-y-panaderia/pan-brioche.jpg",
+   "sha1": "3fdce3263b83e844784cb168a7287fd453ed21a6"
+  },
+  "pan-de-hamburguesa": {
+   "foto": "img/volumen-13-masas-y-panaderia/pan-de-hamburguesa.jpg",
+   "sha1": "8a55e16a0303b5dad9709dc805dd71b9c518ddd0"
+  },
+  "pan-pita": {
+   "foto": "img/volumen-13-masas-y-panaderia/pan-pita.jpg",
+   "sha1": "ffa86a2c8354a00cf1f2afb992c18ac7c2096917"
+  },
+  "pan-prenao": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/pan-prenao.jpg",
+   "sha1": "83ab5799c30884ed0f539438e7c3798842a47673"
+  },
+  "panache": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/panache.jpg",
+   "sha1": "dba504ad38b63b54122c2fc248ef095f41886dec"
+  },
+  "pancakes": {
+   "foto": "img/volumen-14-postres-y-reposteria/pancakes.jpg",
+   "sha1": "f0daf4e20022b340d60b35b6748122206d2c7065"
+  },
+  "pancakes-con-sifon": {
+   "foto": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/pancakes-con-sifon.jpg",
+   "sha1": "64c3ac700cb50c7d6e557732c6eb8a4c184e737b"
+  },
+  "papada-de-cerdo-a-baja-temperatura": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/papada-de-cerdo-a-baja-temperatura.jpg",
+   "sha1": "9985cb514f5cfd516f20fd66265bad74cfa9af67"
+  },
+  "papada-en-dos-cocciones": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/papada-en-dos-cocciones.jpg",
+   "sha1": "5a0262d6998142473a93535a2efbc2865f04b48a"
+  },
+  "papas-arrugas-con-mojo-verde-y-mojo-picon": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/papas-arrugas-con-mojo-verde-y-mojo-picon.jpg",
+   "sha1": "ac05e902ea8c0fbb340abf5d64868f97b1afa7c2"
+  },
+  "parmentier-de-carrillera-de-ternera-con-pina-caramelizada": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/parmentier-de-carrillera-de-ternera-con-pina-caramelizada.jpg",
+   "sha1": "d5f4a2d7a0396dd863004a8cb02bf5a7b89bfc15"
+  },
+  "pasta-casera": {
+   "foto": "img/volumen-04-pastas/pasta-casera.jpg",
+   "sha1": "aa0701bca5b4a54602c26f71c6800d42fa91aad3"
+  },
+  "pasta-frola-con-dulce-de-leche": {
+   "foto": "img/volumen-14-postres-y-reposteria/pasta-frola-con-dulce-de-leche.jpg",
+   "sha1": "4609496d74c382f1e50e2ceace6edfc4ecfdb420"
+  },
+  "pasta-orly": {
+   "foto": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/pasta-orly.jpg",
+   "sha1": "7a8b12ed28277e1fc16c1860def141ec97dee3e3"
+  },
+  "pastela": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/pastela.jpg",
+   "sha1": "4acddd4338b602effc43ef0a7cba05eca25b2141"
+  },
+  "pastelillo-de-pollo-a-la-aragonesa": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/pastelillo-de-pollo-a-la-aragonesa.jpg",
+   "sha1": "a2d4648481f7c406fad8d1dafca93aac5235a681"
+  },
+  "patatas-a-la-importancia": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/patatas-a-la-importancia.jpg",
+   "sha1": "ad932078b65cf78894eb682eca7b1ca8efde48b4"
+  },
+  "patatas-a-la-riojana": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/patatas-a-la-riojana.jpg",
+   "sha1": "c2cc927b800e04abcd79a61ebbb02a1b78313530"
+  },
+  "patatas-a-lo-pobre": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/patatas-a-lo-pobre.jpg",
+   "sha1": "45ef7afc1070e0cd5883284664ed79827ca63b09"
+  },
+  "patatas-hasselback-con-creme-fraiche-sazonada": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/patatas-hasselback-con-creme-fraiche-sazonada.jpg",
+   "sha1": "ae46823bb1ae2809734136e1cd684ef3253d52b6"
+  },
+  "patatas-revolconas": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/patatas-revolconas.jpg",
+   "sha1": "bb421c2317837c97060f6974d236707b5df639e1"
+  },
+  "pate-de-sardinas": {
+   "foto": "img/monasterio-de-piedra/pate-de-sardinas.jpg",
+   "sha1": "71861cfc886b75d0d506260fa8cf13f1aa025dde"
+  },
+  "pave-de-cacau": {
+   "foto": "img/volumen-14-postres-y-reposteria/pave-de-cacau.jpg",
+   "sha1": "7d66b28b5444f0615d9e791cac9593bfc3812c24"
+  },
+  "pechugas-villaroy": {
+   "foto": "img/volumen-07-aves-y-caza/pechugas-villaroy.jpg",
+   "sha1": "bda5dde5b16c1a1a15eb216794b71c01db2ce618"
+  },
+  "perla-de-tiramisu": {
+   "foto": "img/vertico/perla-de-tiramisu.jpg",
+   "sha1": "7cbfd27a85848b08b2a30f0f1f5c6af0be498701"
+  },
+  "pescadilla-a-la-sal": {
+   "foto": "img/volumen-08-pescados-y-mariscos/pescadilla-a-la-sal.jpg",
+   "sha1": "80813a1606e55755177e5a45a25f1c96006cd4e4"
+  },
+  "pesto": {
+   "foto": "img/volumen-05-salsas-para-pasta/pesto.jpg",
+   "sha1": "0cea9437abe90487edf7604623355d67691736a7"
+  },
+  "pesto-de-nueces": {
+   "foto": "img/monasterio-de-piedra/pesto-de-nueces.jpg",
+   "sha1": "bc727e94356bc820168020011ec1788f9e507ec7"
+  },
+  "pico-de-gallo": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/pico-de-gallo.jpg",
+   "sha1": "06e6af13a31bca666a288bb08bb5a6fd06f33ee0"
+  },
+  "pigs-in-a-blanket": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/pigs-in-a-blanket.jpg",
+   "sha1": "eed6d8081ccaf3b73b86a0497ec8ff357beb4050"
+  },
+  "pimientos-rellenos-de-tortilla-de-patata": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/pimientos-rellenos-de-tortilla-de-patata.jpg",
+   "sha1": "b64052b8a84c592be0f35763b8d4ae327809ee87"
+  },
+  "pincho-de-pollo-bacon-y-queso": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/pincho-de-pollo-bacon-y-queso.jpg",
+   "sha1": "9d1b85478f4f49e52336ddfd0a1200d017bbe94a"
+  },
+  "pipirana": {
+   "foto": "img/volumen-10-ensaladas/pipirana.jpg",
+   "sha1": "45b5f1135e52bf67f1227d8bd3cb9d0b0baf1315"
+  },
+  "piruleta-galleta-crujiente-de-queso": {
+   "foto": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/piruleta-galleta-crujiente-de-queso.jpg",
+   "sha1": "89cd21d989b416129fdc30b2ae9022a881447901"
+  },
+  "pisto-manchego": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/pisto-manchego.jpg",
+   "sha1": "2d2700a12420425dcad2ea0cc2b670402fab35e6"
+  },
+  "pollo-a-la-naranja": {
+   "foto": "img/volumen-07-aves-y-caza/pollo-a-la-naranja.jpg",
+   "sha1": "0af2476074e8f12d2c3eafb5eb5f86a539c368e3"
+  },
+  "pollo-al-chilindron": {
+   "foto": "img/volumen-07-aves-y-caza/pollo-al-chilindron.jpg",
+   "sha1": "7974713abfd484a7f3a8e6c7c9518a41607c5283"
+  },
+  "pollo-al-limon": {
+   "foto": "img/volumen-07-aves-y-caza/pollo-al-limon.jpg",
+   "sha1": "faead182178f999279e2657c2c4d92635ecca1f5"
+  },
+  "pollo-en-pepitoria": {
+   "foto": "img/volumen-07-aves-y-caza/pollo-en-pepitoria.jpg",
+   "sha1": "3291a81fb211640e68ca66f26cca888ea2bd243c"
+  },
+  "pollo-korma": {
+   "foto": "img/volumen-07-aves-y-caza/pollo-korma.jpg",
+   "sha1": "fd5b5ed09d504174037557859e1b876d0e590f91"
+  },
+  "polvorones": {
+   "foto": "img/volumen-14-postres-y-reposteria/polvorones.jpg",
+   "sha1": "6e53e2e9e11d66a14c090c6e59c19e74a0cc2a4b"
+  },
+  "porras": {
+   "foto": "img/volumen-13-masas-y-panaderia/porras.jpg",
+   "sha1": "e71ab614e12277bbb000d1c89d543e61e4320af5"
+  },
+  "pure-de-patata": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/pure-de-patata.jpg",
+   "sha1": "bdd50f44477aa08d4ea22f974f0e4e3056b4a986"
+  },
+  "purrusalda-o-porrusalda-vizcaina": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/purrusalda-o-porrusalda-vizcaina.jpg",
+   "sha1": "899c388f95f0cda9f1c08e07bb0d80adc40b8c3a"
+  },
+  "quesabirrias-de-bistec-al-chipotle": {
+   "foto": "img/camposanto/quesabirrias-de-bistec-al-chipotle.jpg",
+   "sha1": "7ba0ea86e90dbc73eda5274d232aba615fd247a8"
+  },
+  "quesabirrias-de-churrasco-de-res-gallega": {
+   "foto": "img/camposanto/quesabirrias-de-churrasco-de-res-gallega.jpg",
+   "sha1": "e8420eba4d64fd5a055fce2a8a071d583562499a"
+  },
+  "quesada-pasiega": {
+   "foto": "img/volumen-14-postres-y-reposteria/quesada-pasiega.jpg",
+   "sha1": "40b17dfd0858352fec985ad9513c207bb28c45dd"
+  },
+  "quiche-lorraine": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/quiche-lorraine.jpg",
+   "sha1": "7d98f8d1c53b2285fc6292ec8e43006d6ab18a04"
+  },
+  "ramen": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/ramen.jpg",
+   "sha1": "e281b8c98956c55ea0a9bd2c32deef13ef42e59e"
+  },
+  "rancho-de-ternasco": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/rancho-de-ternasco.jpg",
+   "sha1": "7a2cb55b11b53e7866f1e6d2c01bc3e09fd52b3d"
+  },
+  "refollaus": {
+   "foto": "img/volumen-14-postres-y-reposteria/refollaus.jpg",
+   "sha1": "24de32a4fc7be5b1f0265b5f74b3236b321a8339"
+  },
+  "revuelto-de-judias-verdes-con-jamon": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/revuelto-de-judias-verdes-con-jamon.jpg",
+   "sha1": "ed1b4563a014eca90bc166d185f60eccbd174cd8"
+  },
+  "rin-ran-de-bacalao": {
+   "foto": "img/volumen-10-ensaladas/rin-ran-de-bacalao.jpg",
+   "sha1": "ee3c8f3ce2678a785d95cfe76631829e4d5903e4"
+  },
+  "risotto": {
+   "foto": "img/volumen-03-arroces-y-paellas/risotto.jpg",
+   "sha1": "f9450f0deb96228c60c5a6180f9947ff6d349579"
+  },
+  "risotto-de-pera-y-gorgonzola": {
+   "foto": "img/volumen-03-arroces-y-paellas/risotto-de-pera-y-gorgonzola.jpg",
+   "sha1": "27e24bd9aaf4dbce3a8d0e6f4ac6a9e7398609d2"
+  },
+  "rollitos-de-primavera": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/rollitos-de-primavera.jpg",
+   "sha1": "2fcc98f06a6b08321fcbe9f0f60e96aa146cc037"
+  },
+  "rollitos-vietnamitas": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/rollitos-vietnamitas.jpg",
+   "sha1": "0e93fcbea576a6b06db444b849a24e057fc01f03"
+  },
+  "rulos-de-pollo-y-bacon": {
+   "foto": "img/volumen-07-aves-y-caza/rulos-de-pollo-y-bacon.jpg",
+   "sha1": "82bdffa83be6557aece81f6498fc9d571e110162"
+  },
+  "saam-de-panceta-iberica": {
+   "foto": "img/vertico/saam-de-panceta-iberica.jpg",
+   "sha1": "9ff67ca38da59e060e94dbeaf763bdcf2a3b9bb8"
+  },
+  "salmorejo": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/salmorejo.jpg",
+   "sha1": "1f000ce8e6a06ffc3b41627167f097bcabdd1fe6"
+  },
+  "salmorreta": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/salmorreta.jpg",
+   "sha1": "392e4665a67e72d7c73ae3412d5a92d51a611f34"
+  },
+  "salsa-agridulce": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/salsa-agridulce.jpg",
+   "sha1": "40b4c9933a6d8d945c5970d35e6a388dbd2e3503"
+  },
+  "salsa-arrabbiata": {
+   "foto": "img/volumen-05-salsas-para-pasta/salsa-arrabbiata.jpg",
+   "sha1": "3a59aca25cfe4e2f201a226329fac2454cce95f3"
+  },
+  "salsa-barbacoa": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/salsa-barbacoa.jpg",
+   "sha1": "bd1d0a296f5a06f10562a4f65748cbdfb1b7b29a"
+  },
+  "salsa-barbacoa-monasterio": {
+   "foto": "img/monasterio-de-piedra/salsa-barbacoa-monasterio.jpg",
+   "sha1": "6fa05ba6ed60e37ff25b81b27fefd9d76279b5ce"
+  },
+  "salsa-bechamel": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/salsa-bechamel.jpg",
+   "sha1": "823512351f746830a1147dc77b964a78a702d90a"
+  },
+  "salsa-bolonesa": {
+   "foto": "img/volumen-05-salsas-para-pasta/salsa-bolonesa.jpg",
+   "sha1": "e0ae13bfce33e938ca4ffc7e979d61679b1c179d"
+  },
+  "salsa-brava": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/salsa-brava.jpg",
+   "sha1": "7d5ed1bbf1cff8293fcc799f19e21916a6ab9f49"
+  },
+  "salsa-carbonara": {
+   "foto": "img/volumen-05-salsas-para-pasta/salsa-carbonara.jpg",
+   "sha1": "dfafc9a846c2660a9ceed00cf664cec7352166fc"
+  },
+  "salsa-de-chocolate": {
+   "foto": "img/monasterio-de-piedra/salsa-de-chocolate.jpg",
+   "sha1": "4f17795cd59c415ab9642077f411e55ef71def16"
+  },
+  "salsa-de-yogur": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/salsa-de-yogur.jpg",
+   "sha1": "7aded4496546654144fd02edb139fcd6ec874c8e"
+  },
+  "salsa-de-zanahoria": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/salsa-de-zanahoria.jpg",
+   "sha1": "9efb61f2b58ad0844254e270de951cc79534aad7"
+  },
+  "salsa-inglesa": {
+   "foto": "img/monasterio-de-piedra/salsa-inglesa.jpg",
+   "sha1": "92648590352064c5f6ed57d308fdc0a508160aae"
+  },
+  "salsa-mantequilla": {
+   "foto": "img/monasterio-de-piedra/salsa-mantequilla.jpg",
+   "sha1": "8488e5c6c1f78090e35c0c1d6a2a7995e9643070"
+  },
+  "salsa-meuniere": {
+   "foto": "img/monasterio-de-piedra/salsa-meuniere.jpg",
+   "sha1": "a56c7f662a88eb96493293333dd163952fa8a818"
+  },
+  "salsa-romescu": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/salsa-romescu.jpg",
+   "sha1": "632779e8c7341d866e67962ddb10ae27681b2376"
+  },
+  "salsa-rosa": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/salsa-rosa.jpg",
+   "sha1": "54fd2c5f86fb0143f9c5b7370ea75333ea62c602"
+  },
+  "salsa-tartara": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/salsa-tartara.jpg",
+   "sha1": "fa53ea36c66c2da307486493fc5f58e936f16dba"
+  },
+  "shakshuka": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/shakshuka.jpg",
+   "sha1": "d033348d8b14893e9792d2d1e61ef241c3fde5a5"
+  },
+  "smoothie-de-melocoton": {
+   "foto": "img/monasterio-de-piedra/smoothie-de-melocoton.jpg",
+   "sha1": "ad4bef9f420df6383f0603f6c2ebc5aef2b0ccf8"
+  },
+  "smoothie-de-oreo": {
+   "foto": "img/monasterio-de-piedra/smoothie-de-oreo.jpg",
+   "sha1": "a66356f364e481ef025ea06b609c04f8dd3de31d"
+  },
+  "sopa-de-cebolla": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/sopa-de-cebolla.jpg",
+   "sha1": "641df92f1cade9ed0cd0e6d450758c0a9484dc9c"
+  },
+  "sopa-de-patata-y-comino": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/sopa-de-patata-y-comino.jpg",
+   "sha1": "c412b993b17b8799ddd70f79568b320605506d60"
+  },
+  "sopa-de-patata-y-salmon": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/sopa-de-patata-y-salmon.jpg",
+   "sha1": "a7e4189bd7a275610917ed24d464c0b4ec5007e7"
+  },
+  "spanakopita": {
+   "foto": "img/volumen-12-empanadas-y-elaboraciones-saladas/spanakopita.jpg",
+   "sha1": "28dd75b4bc1c491d9d7680690f18782bf002a51e"
+  },
+  "steak-tartar": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/steak-tartar.jpg",
+   "sha1": "d1e04f182270deed3cab5a349920c8037033094e"
+  },
+  "sushi": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/sushi.jpg",
+   "sha1": "cac83213648d09a4a2abfd82b61432edbb215790"
+  },
+  "suspiros-de-amante-de-teruel": {
+   "foto": "img/volumen-14-postres-y-reposteria/suspiros-de-amante-de-teruel.jpg",
+   "sha1": "6e50de00d0060f2ec8cbda15dab4f1f6b66abaef"
+  },
+  "tabule": {
+   "foto": "img/volumen-10-ensaladas/tabule.jpg",
+   "sha1": "a5ae560e7eab4308d18019a072827e5b562c65ba"
+  },
+  "tacos": {
+   "foto": "img/volumen-15-cocina-tradicional-e-internacional/tacos.jpg",
+   "sha1": "de0811fae13795e4bce43d904969b1c9f5b34a15"
+  },
+  "tacos-al-pastor": {
+   "foto": "img/camposanto/tacos-al-pastor.jpg",
+   "sha1": "4daf5fa0c9a2975d4b3ff96181afe0f1e7fe9979"
+  },
+  "tacos-crujientes-de-atun": {
+   "foto": "img/camposanto/tacos-crujientes-de-atun.jpg",
+   "sha1": "af34603be42609d4cd64bea10623c3d6a63f0429"
+  },
+  "tacos-de-carrillera": {
+   "foto": "img/camposanto/tacos-de-carrillera.jpg",
+   "sha1": "12d806068f4f70a25d716f2b7cdccf5df991f453"
+  },
+  "tacos-de-lomo-de-vaca-rustido": {
+   "foto": "img/camposanto/tacos-de-lomo-de-vaca-rustido.jpg",
+   "sha1": "812e935ba324b06e405cd25147b54bfe97872d2d"
+  },
+  "tacos-de-longaniza-fresca": {
+   "foto": "img/camposanto/tacos-de-longaniza-fresca.jpg",
+   "sha1": "574dc897c583db3e48c34a878cf6ba210bbfd2ed"
+  },
+  "tacos-de-rabo-de-toro": {
+   "foto": "img/camposanto/tacos-de-rabo-de-toro.jpg",
+   "sha1": "12d806068f4f70a25d716f2b7cdccf5df991f453"
+  },
+  "tacos-de-secreto": {
+   "foto": "img/camposanto/tacos-de-secreto.jpg",
+   "sha1": "5bbab2b3453211e8179a7de01987ec99f834f556"
+  },
+  "tajine-de-sepia": {
+   "foto": "img/volumen-08-pescados-y-mariscos/tajine-de-sepia.jpg",
+   "sha1": "39dc97e5d45b5bd4224033f42cf49378827cc9de"
+  },
+  "tarta-de-3-chocolates": {
+   "foto": "img/volumen-14-postres-y-reposteria/tarta-de-3-chocolates.jpg",
+   "sha1": "c40e7e28aca032664236f2c8ee321eb6279c7ec1"
+  },
+  "tarta-de-queso": {
+   "foto": "img/camposanto/tarta-de-queso.jpg",
+   "sha1": "e196680bbee25c8731fe6de440b1177a1e0b7e1a"
+  },
+  "tarta-de-queso-cremosa": {
+   "foto": "img/volumen-14-postres-y-reposteria/tarta-de-queso-cremosa.jpg",
+   "sha1": "e4d681f19e7606c5df1c1f9a65f9eb37e57c1f86"
+  },
+  "tarta-pavlova": {
+   "foto": "img/volumen-14-postres-y-reposteria/tarta-pavlova.jpg",
+   "sha1": "eb3796e82e9485fdcd165adec1f94db4dc73d992"
+  },
+  "tarta-san-marcos": {
+   "foto": "img/volumen-14-postres-y-reposteria/tarta-san-marcos.jpg",
+   "sha1": "773cc13c277f3ab1232a7db8aff9a93a0839297f"
+  },
+  "tarta-tatin": {
+   "foto": "img/volumen-14-postres-y-reposteria/tarta-tatin.jpg",
+   "sha1": "7680f533baca2f1c48afe91398eedb79c07aa9ea"
+  },
+  "tartaletas-de-almendras-garrapinadas": {
+   "foto": "img/volumen-14-postres-y-reposteria/tartaletas-de-almendras-garrapinadas.jpg",
+   "sha1": "0f84c03a648c298307ef9e7e97cd43962d5feae9"
+  },
+  "tartiflette-o-tartifflette": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/tartiflette-o-tartifflette.jpg",
+   "sha1": "39db2ccea577070d27d658b4f0a633d7f8b75011"
+  },
+  "tempura": {
+   "foto": "img/volumen-17-tecnicas-decoraciones-y-preparaciones-auxiliares/tempura.jpg",
+   "sha1": "a1e56540e1064466c512f2a731f6c6c92970d31e"
+  },
+  "ternasco-asado": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/ternasco-asado.jpg",
+   "sha1": "bfd842e0bab11225c0a9432b01ae9c4bcbc20aac"
+  },
+  "ternasco-en-llamas": {
+   "foto": "img/vertico/ternasco-en-llamas.jpg",
+   "sha1": "b3d0b92350df5b01873d71c34b2e0467c9f5e62d"
+  },
+  "tesoros-de-graus": {
+   "foto": "img/vertico/tesoros-de-graus.jpg",
+   "sha1": "71138b263b8ba956e566212fd53b3a9e0d70e42d"
+  },
+  "tiramisu-jordi-roca": {
+   "foto": "img/volumen-14-postres-y-reposteria/tiramisu-jordi-roca.jpg",
+   "sha1": "c2e7352cd062a4424c20a8c5779c159be5b32dab"
+  },
+  "tofu-marinado-con-tallarines": {
+   "foto": "img/volumen-04-pastas/tofu-marinado-con-tallarines.jpg",
+   "sha1": "78bafe41be55a902c049c2e83161580c9f33a98e"
+  },
+  "torrija-de-croissant": {
+   "foto": "img/camposanto/torrija-de-croissant.jpg",
+   "sha1": "462be9ee545ecf04a3f7d0e2be34c914383304f6"
+  },
+  "torrijas": {
+   "foto": "img/volumen-14-postres-y-reposteria/torrijas.jpg",
+   "sha1": "afcc6a3c1133a18c50c083fae07b71e209441c52"
+  },
+  "tortilla-espanola": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/tortilla-espanola.jpg",
+   "sha1": "ec5c337e46d26e53466ac9e7cade6935ea553cb0"
+  },
+  "tortillas-de-trigo": {
+   "foto": "img/volumen-13-masas-y-panaderia/tortillas-de-trigo.jpg",
+   "sha1": "5467a5ade56ec8e8d7190155b6dda19fab1edee5"
+  },
+  "tortillitas-de-camaron-y-gamba-roja": {
+   "foto": "img/vertico/tortillitas-de-camaron-y-gamba-roja.jpg",
+   "sha1": "0131fae1f31d3234054375a788a93adc946a39cb"
+  },
+  "tostada-canibal": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/tostada-canibal.jpg",
+   "sha1": "b4cd176a6c4705e233992c68a4eae0298d3540f4"
+  },
+  "tostadas-coronation-chicken": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/tostadas-coronation-chicken.jpg",
+   "sha1": "5789197f0ffa1729f4be60ae9fa0b75b425c21ce"
+  },
+  "tostadas-de-ricotta": {
+   "foto": "img/volumen-11-entrantes-y-aperitivos/tostadas-de-ricotta.jpg",
+   "sha1": "d05a94aaa98b05bc9e32d29c40720668adaeb1a4"
+  },
+  "totopos": {
+   "foto": "img/volumen-13-masas-y-panaderia/totopos.jpg",
+   "sha1": "5e3e31c957df0a57d36f74f4935b17f56088314e"
+  },
+  "tres-delicias": {
+   "foto": "img/volumen-03-arroces-y-paellas/tres-delicias.jpg",
+   "sha1": "39111bc70815cd31e6c3efa4d5da2939fbc42642"
+  },
+  "trucha-en-escabeche-de-citricos": {
+   "foto": "img/volumen-08-pescados-y-mariscos/trucha-en-escabeche-de-citricos.jpg",
+   "sha1": "be902ae7fbb33118e20deda8a254619df916e73b"
+  },
+  "tumbet": {
+   "foto": "img/volumen-01-verduras-y-hortalizas/tumbet.jpg",
+   "sha1": "1d6395ec564f2e5cce9be26f35c8b1c620bf139c"
+  },
+  "tzatziki": {
+   "foto": "img/volumen-16-salsas-generales-y-fondos/tzatziki.jpg",
+   "sha1": "6b74d802c59c53e51995e9abc15ea69cd8ce4eff"
+  },
+  "vasito-de-pulpo-a-feira": {
+   "foto": "img/volumen-08-pescados-y-mariscos/vasito-de-pulpo-a-feira.jpg",
+   "sha1": "5216c69a4cd627dad845794289452a85ebe40c69"
+  },
+  "vichysoisse": {
+   "foto": "img/volumen-09-sopas-cremas-y-pures-salados/vichysoisse.jpg",
+   "sha1": "17dd79b04e4efa13c7638ee02a1a276c6d52c6a4"
+  },
+  "vitello-tonnato": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/vitello-tonnato.jpg",
+   "sha1": "1f33ffafd70e363035f1c062159bbe6dc05604a8"
+  },
+  "yogur": {
+   "foto": "img/volumen-14-postres-y-reposteria/yogur.jpg",
+   "sha1": "6d5da8b3e803d7f209e070b0e8b9ec87168d6306"
+  },
+  "zabaione": {
+   "foto": "img/volumen-14-postres-y-reposteria/zabaione.jpg",
+   "sha1": "776acb24646aee844e5d29102669307e1a6bca91"
+  },
+  "zorongollo": {
+   "foto": "img/volumen-10-ensaladas/zorongollo.jpg",
+   "sha1": "8c5b782097a72c4a54a247bb6320d52e7ab70af0"
+  },
+  "zurrapa-con-manteca-colorada": {
+   "foto": "img/volumen-06-carnes-rojas-y-asados/zurrapa-con-manteca-colorada.jpg",
+   "sha1": "b58f7ec9452d73596b38eb7055578eefa963af28"
+  }
+ },
+ "version": 1
+}
