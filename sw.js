@@ -1,4 +1,4 @@
-const CACHE = 'recueil-shell-v31';
+const CACHE = 'recueil-shell-v33';
 const IMAGE_CACHE = 'recueil-images-v3';
 // Fotografías guardadas a propósito desde «Datos → Guardar fotografías para uso sin conexión». La aplicación escribe aquí y este service worker
 // las lee; no se recorta ni se borra al actualizar (solo la persona puede vaciarla borrando los datos del sitio).
@@ -93,6 +93,13 @@ self.addEventListener('fetch', event => {
   const esImagen = request.destination === 'image' || /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(pathname);
 
   if (esShell || esDatos) { event.respondWith(redPrimero(request)); return; }
+  // Páginas para compartir (/share/<id>.html): se piden a la red tal cual (llevan la vista previa y redirigen a la receta).
+  // Sin conexión se abre directamente la receta. Si se devolviera index.html aquí, sus rutas relativas se romperían.
+  const compartida = request.mode === 'navigate' && /\/share\/([^/]+)\.html$/.exec(pathname);
+  if (compartida) {
+    event.respondWith(fetch(request).catch(() => Response.redirect(new URL('./#' + compartida[1], self.registration.scope).href, 302)));
+    return;
+  }
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const r = await redPrimero(new Request('./index.html'));

@@ -246,3 +246,9 @@ Tras el commit se vuelve a leer GitHub y se comprueba que las rutas antiguas han
 Las fotos que ninguna receta usa se conservan en `img/_archivo_sin_referencia/` (ver `INFORME.md` y `manifest.json` de esa carpeta); `scripts/archive_unreferenced_images.py` las analiza/archiva/restaura sin borrar nada.
 
 Pruebas: `node --test "tests/js/*.test.js"` y `python -m unittest discover -s tests/python`.
+
+## Compartir una receta con su foto
+
+El botón «Compartir» de una receta usa el enlace `share/<id>.html`. Esa página lleva las etiquetas de vista previa (título, descripción y la foto de la receta) que leen WhatsApp, Telegram o iMessage, y redirige enseguida a la receta dentro de la app. Las páginas y sus imágenes de vista previa (`share/`) las genera solas el flujo «Optimizar fotografias» con `scripts/build_share_pages.py` cada vez que cambian las recetas o las fotos; no hay que tocarlas a mano. Si una receta no tiene foto, la vista previa usa el logo.
+
+En la ficha de cada receta todas las fotos se muestran en un marco cuadrado del mismo tamaño, recortando por el centro o por el enfoque que tenga la receta (campo `imagenPosicion` de `recipes.json`, por ejemplo `"center 68%"`).
