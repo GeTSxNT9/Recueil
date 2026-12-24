@@ -1,0 +1,107 @@
+name: Optimizar fotografias
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "img/**"
+      - "recipes.json"
+      - "volumes.json"
+      - "scripts/**"
+      - ".github/workflows/image-optimization.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: image-optimization-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  optimizar:
+    # Evita una segunda ejecución cuando este propio flujo guarda los WebP.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar optimizador reproducible
+        run: python -m pip install --disable-pip-version-check Pillow==12.3.0
+      # La validación y la conversión no se bloquean entre sí: generar un WebP nunca borra nada, así que una foto nueva
+      # no debe quedarse sin su WebP porque haya un error en otra parte. Si algo falla, el último paso marca la ejecución en rojo.
+      - name: Validar catalogo
+        id: validar
+        continue-on-error: true
+        run: python scripts/validate_catalog.py
+      - name: Convertir imagenes (nunca borra originales)
+        id: convertir
+        continue-on-error: true
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: python scripts/image_optimizer.py
+      # Todo lo generado se publica en UN solo commit. Si la rama avanzó mientras tanto (p. ej. una receta renombrada desde la aplicación),
+      # se rebasa y se retiran del commit los WebP/miniaturas cuyo original ya no exista, para no dejar derivados huérfanos.
+      # Genera páginas HTML individuales con Open Graph y una imagen JPG ligera por receta.
+      # Las apps como WhatsApp leen estas etiquetas del servidor; no pueden leer el hash de la SPA.
+      - name: Generar vistas previas para compartir
+        id: compartir
+        continue-on-error: true
+        run: python scripts/build_share_pages.py
+      - name: Guardar WebP, miniaturas y vistas previas
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- img
+          git add -A -- share
+          if git diff --cached --quiet; then
+            echo "No hay cambios de imagenes que guardar."
+            exit 0
+          fi
+          git commit -m "Optimizar fotografias nuevas"
+          for intento in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "Cambios publicados correctamente."
+              exit 0
+            fi
+            echo "Push fallido (intento ${intento}/3). Se intentara actualizar la rama."
+            if [ "$intento" -lt 3 ]; then
+              git fetch origin "${GITHUB_REF_NAME}"
+              if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+                git rebase --abort || true
+                echo "Conflicto al rebasar. No se fuerza el push; requiere revision manual."
+                exit 1
+              fi
+              python scripts/image_optimizer.py --prune-added-orphans "origin/${GITHUB_REF_NAME}"
+              if [ -z "$(git diff "origin/${GITHUB_REF_NAME}" HEAD --name-only)" ]; then
+                echo "Tras actualizar la rama ya no queda nada que publicar."
+                exit 0
+              fi
+              sleep $((intento * 2))
+            fi
+          done
+          echo "No se pudo publicar tras 3 intentos. Revisa permisos o proteccion de rama."
+          exit 1
+      - name: Comprobar coherencia final de las imagenes
+        id: comprobar
+        if: ${{ always() }}
+        continue-on-error: true
+        run: python scripts/image_optimizer.py --check
+      - name: Avisar si hubo errores
+        if: ${{ always() && (steps.validar.outcome == 'failure' || steps.convertir.outcome == 'failure' || steps.compartir.outcome == 'failure' || steps.comprobar.outcome == 'failure') }}
+        shell: bash
+        run: |
+          echo "Validacion del catalogo: ${{ steps.validar.outcome }}. Conversion de imagenes: ${{ steps.convertir.outcome }}. Vistas previas: ${{ steps.compartir.outcome }}. Comprobacion final: ${{ steps.comprobar.outcome }}."
+          echo "Revisa los pasos anteriores. Los WebP que si se generaron correctamente se han guardado."
+          exit 1
