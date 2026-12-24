@@ -38,3 +38,28 @@ class NotasYPies(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConsejosNoRepitenPasos(unittest.TestCase):
+    """Un consejo debe aportar algo que no esté ya dicho en los pasos de la receta."""
+    STOP = set("de la el los las un una unos unas y o u en con sin por para que se su sus al del lo le les es son ser esta este esto como mas menos muy ya no si a e".split())
+
+    @staticmethod
+    def _n(s):
+        import unicodedata
+        return "".join(c for c in unicodedata.normalize("NFD", str(s).lower()) if unicodedata.category(c) != "Mn")
+
+    def _stems(self, t):
+        return {w[:5] for w in re.findall(r"[a-z0-9]+", self._n(t)) if w not in self.STOP and len(w) > 2}
+
+    def test_ninguna_frase_del_consejo_copia_un_paso(self):
+        recetas = json.loads((ROOT / "recipes.json").read_text(encoding="utf-8"))
+        copias = []
+        for r in recetas:
+            pasos = [p if isinstance(p, str) else " ".join(str(v) for v in p.values()) for p in r["pasos"]]
+            pst = [self._stems(p) for p in pasos]
+            for frase in re.split(r"(?<=[.;:])\s+(?=[A-ZÁÉÍÓÚ¿¡«])", r["notas"]):
+                s = self._stems(frase)
+                if len(s) >= 4 and max((len(s & p) / len(s) for p in pst), default=0) > 0.8:
+                    copias.append((r["id"], frase[:80]))
+        self.assertEqual(copias, [])

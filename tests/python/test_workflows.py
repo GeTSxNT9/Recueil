@@ -18,7 +18,8 @@ class Workflows(unittest.TestCase):
     def test_optimizacion_estructura_segura(self):
         t = (ROOT / ".github/workflows/image-optimization.yml").read_text(encoding="utf-8")
         d = self.cargar("image-optimization.yml"); pasos = d["jobs"]["optimizar"]["steps"]; ids = [p.get("id") for p in pasos]
-        for i in ("validar", "convertir", "comprobar"): self.assertIn(i, ids)
+        for i in ("validar", "convertir", "compartir", "comprobar"): self.assertIn(i, ids)
+        self.assertIn("git add -A -- share", t); self.assertIn("build_share_pages.py", t)
         self.assertNotRegex(t, r"push[^\n]*(--force|-f\b)")           # nunca se fuerza el push
         self.assertIn("--prune-added-orphans", t); self.assertIn("git rebase --abort", t); self.assertIn("timeout-minutes", t)
         self.assertEqual(d["concurrency"]["cancel-in-progress"], False)
