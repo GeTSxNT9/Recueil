@@ -83,3 +83,7 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.top,.barra,.escalador,.zona-borrar,.tabbar,.acciones-receta,body.bloqueado main{display:none}.detalle{position:static;overflow:visible;animation:none}body.bloqueado{overflow:visible}}
 
+
+/* Android/Chrome: adapta las hojas al espacio realmente visible cuando aparece el teclado. */
+@supports (height: 100dvh) { .hoja-filtros { max-height: 86dvh; } .grande .foto { max-height: 78dvh; } }
+@media (pointer: coarse) { .tabbar button { min-height: 44px; } .btn-circ { min-width: 44px; min-height: 44px; } }
