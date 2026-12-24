@@ -873,7 +873,7 @@ function urlCompartir(r){
 async function compartirReceta(r){
   const url=urlCompartir(r);
   const texto=`${r.titulo}\n${url}`;
-  try{if(navigator.share){await navigator.share({title:r.titulo,text:r.descripcion||r.titulo,url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(texto);alert('Enlace copiado.');}else prompt('Copia el enlace de la receta:',url);}catch(e){if(e.name!=='AbortError')prompt('Copia el enlace de la receta:',url);}
+  try{if(navigator.share){await navigator.share({title:r.titulo,text:r.titulo,url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(texto);alert('Enlace copiado.');}else prompt('Copia el enlace de la receta:',url);}catch(e){if(e.name!=='AbortError')prompt('Copia el enlace de la receta:',url);}
 }
 function cerrar() {
   $('#detalle').hidden = true;
