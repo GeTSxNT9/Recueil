@@ -7,6 +7,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#F7F6FB",
   "theme_color": "#F7F6FB",
@@ -40,5 +41,5 @@
       "purpose": "any"
     }
   ],
-  "version": "2.0.0"
+  "version": "2.0.1"
 }
