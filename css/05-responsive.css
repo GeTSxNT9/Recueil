@@ -264,14 +264,22 @@ main:has(#nav:not([hidden])) #abrir-ingredientes{display:none}
   .rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
   /* Categorías y subcategorías: fotos cuadradas con el nombre y el número de recetas encima */
   .tarjeta-filtro{aspect-ratio:1/1}
-  .tarjeta-filtro>.tf-texto{padding:.4rem .45rem .5rem;gap:.1rem}
-  .tf-titulo{font-size:.76rem;line-height:1.16;letter-spacing:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow-wrap:break-word;hyphens:manual}
-  .tf-meta{font-size:.68rem}
+  .tarjeta-filtro>.tf-texto{padding:.4rem .35rem .5rem;gap:.1rem}
+  .tf-titulo{font-size:clamp(.74rem,3.3vw,.9rem);line-height:1.16;letter-spacing:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow-wrap:break-word;hyphens:manual}
+  .tf-meta{font-size:clamp(.7rem,3vw,.8rem)}
   /* Recetas: foto + título en tarjetas estrechas (la etiqueta de categoría no cabe y se oculta; sigue en la ficha) */
   .rejilla .tarjeta .sello{display:none}
   .tc-texto{padding:.55rem 0 .55rem}
-  .tarjeta h2,.tc-texto h2{margin:.1rem .4rem 0;font-size:.78rem;line-height:1.2;letter-spacing:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow-wrap:break-word;hyphens:manual}
-  .tarjeta .meta,.tc-texto .meta{margin:.2rem .4rem 0;font-size:.66rem}
+  .tarjeta h2,.tc-texto h2{margin:.1rem .3rem 0;font-size:clamp(.78rem,3.5vw,.95rem);line-height:1.2;letter-spacing:-.005em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow-wrap:break-word;hyphens:manual}
+  .tarjeta .meta,.tc-texto .meta{margin:.2rem .4rem 0;font-size:clamp(.7rem,3vw,.8rem)}
   .tarjeta>:last-child{margin-bottom:.55rem}
   .ph{padding:.5rem;font-size:.7rem}
+}
+
+/* ===== Ficha de receta: todas las fotos ocupan el mismo marco cuadrado ===== */
+/* Se recorta con el enfoque de cada receta (object-position: campo imagenPosicion); por defecto, centrado. */
+.detalle .grande .foto,.detalle .grande .ph{aspect-ratio:1/1;width:100%;height:auto;max-height:none;object-fit:cover}
+.detalle .grande .ph{display:grid;place-items:center;text-align:center}
+@media(min-width:900px){
+  .detalle .grande,.detalle .galeria{max-width:min(100%,34rem);margin-left:auto;margin-right:auto}
 }
