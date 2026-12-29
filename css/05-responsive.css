@@ -283,3 +283,9 @@ main:has(#nav:not([hidden])) #abrir-ingredientes{display:none}
 @media(min-width:900px){
   .detalle .grande,.detalle .galeria{max-width:min(100%,34rem);margin-left:auto;margin-right:auto}
 }
+
+/* ===== Android (Chrome) ===== */
+/* Sin recarga al arrastrar hacia abajo en lo alto de la página (en la app instalada recargaba todo), sin destello gris al tocar
+   y sin el retardo del doble toque. El zoom con dos dedos se mantiene. */
+html,body{overscroll-behavior-y:none}
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}

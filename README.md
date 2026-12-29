@@ -252,3 +252,11 @@ Pruebas: `node --test "tests/js/*.test.js"` y `python -m unittest discover -s te
 El botón «Compartir» de una receta usa el enlace `share/<id>.html`. Esa página lleva las etiquetas de vista previa (título, descripción y la foto de la receta) que leen WhatsApp, Telegram o iMessage, y redirige enseguida a la receta dentro de la app. Las páginas y sus imágenes de vista previa (`share/`) las genera solas el flujo «Optimizar fotografias» con `scripts/build_share_pages.py` cada vez que cambian las recetas o las fotos; no hay que tocarlas a mano. Si una receta no tiene foto, la vista previa usa el logo.
 
 En la ficha de cada receta todas las fotos se muestran en un marco cuadrado del mismo tamaño, recortando por el centro o por el enfoque que tenga la receta (campo `imagenPosicion` de `recipes.json`, por ejemplo `"center 68%"`).
+
+## Botón Atrás de Android y navegación
+
+La aplicación usa el historial del navegador (`js/core/navigation-history.js`), así que el botón o gesto «Atrás» del móvil recorre la app paso a paso en lugar de sacarte de ella: receta → lista → categoría → volumen → portada. También cierra, antes que nada, lo que esté abierto encima (compra, ajustes, filtros, menú de la receta). Solo en la portada «Atrás» sale de la app, como en cualquier aplicación de Android.
+
+- Un enlace compartido que se abre directamente en una receta crea la portada por debajo al primer toque, para que «Atrás» lleve a la lista.
+- Al recargar se recupera la posición dentro de la lista.
+- Pruebas: `node --test "tests/js/*.test.js"` (simulación del historial) y `python -m unittest discover -s tests/python` (incluye pruebas en un Chromium real con Playwright si está instalado: `pip install playwright && playwright install chromium`).

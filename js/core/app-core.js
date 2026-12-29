@@ -5,10 +5,12 @@ import { normalizarIngrediente, compararDisponibilidad, catalogoIngredientes, bu
 import { escalarCantidad, formatearCantidad } from '../recipes/quantities.js';
 import { construirIndiceEnlaces, recetaEnlazada, desgloseSubreceta, gramosIngrediente } from '../recipes/recipe-links.js';
 import { claveIngredienteCompra, fuentesCompra } from '../shopping/shopping-engine.js';
+import { crearNavegacion } from './navigation-history.js';
 configurarAlCambiarCompra(programarBadgeCompra);
 
 let recetas = [], selVol = new Set(), selCat = new Set(), selEtq = new Set(), busqueda = '', actual = null, raciones = 0;
 let vista = leer('vista', 'rejilla');
+let hnav = null;   // historial de navegación (botón Atrás de Android, gesto de retroceso…): se crea más abajo
 let nivel = 'volumenes';   // pantalla de tarjetas de filtros: 'volumenes' → 'categorias' → 'recetas'
 // IDs permitidos: únicamente los que llegan en el catálogo oficial.
 const idsCatalogoBase = new Set();
@@ -238,6 +240,7 @@ function alternarTema() {
 /* ---------- Navegación principal: título «Recueil» y barra inferior ---------- */
 // Vuelve a la portada de tarjetas: cierra la ficha si estuviera abierta y limpia búsqueda y filtros.
 function irAlInicio() {
+  if (hnav && hnav.volverAlInicio()) return;      // un solo salto del historial por encima de todo lo abierto
   if (!$('#detalle').hidden) cerrarRutaReceta();
   selVol.clear(); selCat.clear(); selEtq.clear(); nivel = 'volumenes';
   $('#buscar').value = ''; busqueda = '';
@@ -471,7 +474,7 @@ function pintarFiltros() {
   $('#chips').innerHTML = verChips ? [...[...selVol].map(v => chip('v', v)), ...[...selCat].map(c => chip('c', c)), ...[...selEtq].map(t => chip('e', t))].join('') : '';
   document.querySelector('.filtros').hidden = !(verBoton || verChips);
 }
-$('#buscar').oninput = e => { busqueda = e.target.value; pintarFiltros(); pintarRejilla(); };
+$('#buscar').oninput = e => { busqueda = e.target.value; pintarFiltros(); pintarRejilla(); hnav.busqueda(busqueda); };
 
 // Buscador culinario local: escribes lo que tienes, eliges las variantes del catálogo (pollo → pechuga de pollo, caldo de pollo…)
 // y se comparan con los ingredientes estructurados de las recetas, sin enviar datos fuera del dispositivo.
@@ -612,10 +615,12 @@ $('#rejilla').addEventListener('click', e => {
   else if (k === 'vol-todas') { selCat.clear(); nivel = 'recetas'; }
   else if (k === 'cat') { selCat.clear(); selCat.add(v); nivel = 'recetas'; }
   else return;
+  hnav.empujarNivel();            // una entrada del historial por nivel: Atrás vuelve al nivel anterior
   refrescar(); irArriba();
 });
 $('#nav').addEventListener('click', e => {
   if (!e.target.closest('[data-nav="atras"]')) return;
+  if (hnav.atrasNivel()) return;  // lo resuelve el historial (popstate restaura el nivel anterior)
   atras(); refrescar(); irArriba();
 });
 function pintarVista() {
@@ -640,7 +645,7 @@ function pintarPanel() {
   const n = filtradas().length;
   $('#aplicar').textContent = `Ver ${n} ${n === 1 ? 'receta' : 'recetas'}`;
 }
-const refrescar = () => { pintarPanel(); pintarFiltros(); pintarRejilla(); };
+const refrescar = () => { pintarPanel(); pintarFiltros(); pintarRejilla(); hnav?.sincronizar(); };
 function abrirPanel() { pintarPanel(); $('#panel').hidden = false; document.body.classList.add('bloqueado'); }
 function cerrarPanel() { $('#panel').hidden = true; document.body.classList.remove('bloqueado'); }
 $('#abrir-filtros').onclick = abrirPanel;
@@ -857,7 +862,7 @@ $('#detalle').addEventListener('click', e => {
 });
 // «Volver» regresa a la receta desde la que se llegó (con su posición); si no hay ninguna, cierra la ficha.
 let pilaFichas = [];
-function volverDeFicha() { if (history.state?.recueilView === 'recipe') history.back(); else cerrarRutaReceta(); }
+function volverDeFicha() { hnav.cerrarReceta(); }
 // Enlace para compartir. En la web publicada es la página share/<id>.html (tiene la foto de la receta como vista previa en
 // WhatsApp y similares y redirige a la receta); en local o desde un archivo esas páginas no existen y se usa el enlace con «#».
 function urlCompartir(r){
@@ -888,65 +893,37 @@ function ruta() {
   if (vuelve && tope.y) $('#detalle').scrollTop = tope.y;
 }
 
-// Historial explícito para que el botón/gesto Atrás de Android funcione también en la PWA instalada.
-// La portada es la entrada raíz; cada receta añade una entrada real del historial.
-function prepararHistorialAndroid() {
-  const hash = location.hash;
-  const base = location.pathname + location.search;
-  try {
-    if (hash) {
-      const id = idDesdeHash();
-      history.replaceState({ recueilRoot: true }, '', base);
-      history.pushState({ recueilView: 'recipe', id }, '', base + hash);
-    } else if (!history.state?.recueilRoot) {
-      history.replaceState({ recueilRoot: true }, '', location.href);
-    }
-  } catch (error) { console.warn('Recueil: no se pudo preparar el historial de navegación.', error); }
-}
-function navegarAReceta(id) {
-  const clave = String(id), hash = '#' + encodeURIComponent(clave);
-  if (location.hash === hash) { ruta(); return; }
-  try { history.pushState({ recueilView: 'recipe', id: clave }, '', location.pathname + location.search + hash); }
-  catch (_) { location.hash = encodeURIComponent(clave); return; }
-  ruta();
-}
-function cerrarRutaReceta() {
-  if (history.state?.recueilView === 'recipe') { history.back(); return; }
-  try { history.replaceState({ recueilRoot: true }, '', location.pathname + location.search); }
-  catch (_) { location.hash = ''; }
-  ruta();
-}
-prepararHistorialAndroid();
+// Historial de navegación: el botón/gesto Atrás (Android, Safari, escritorio) recorre la aplicación paso a paso:
+// portada → volumen → categoría → ficha de receta → receta enlazada, y encima las capas (compra, ajustes, filtros…).
+// La lógica está en navigation-history.js; aquí solo se le dice cómo leer, restaurar y cerrar cada cosa.
+function navegarAReceta(id) { hnav.abrirReceta(id); }
+function cerrarRutaReceta() { hnav.cerrarTodasLasRecetas(); }
 addEventListener('hashchange', ruta);
 
-// Los diálogos también consumen Atrás antes de abandonar la pantalla que hay debajo.
-const SELECTOR_CAPA_ATRAS = '.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay,.github-overlay,.ajustes-overlay,.cocinar-overlay,#panel:not([hidden])';
-let modalEnHistorial = false, modalCerradoPorUI = false, sincronizandoModal = false;
-const hayCapaAtras = () => !!document.querySelector(SELECTOR_CAPA_ATRAS);
-const observarCapas = new MutationObserver(() => {
-  if (sincronizandoModal) return;
-  const abierta = hayCapaAtras();
-  if (abierta && !modalEnHistorial) {
-    try { history.pushState({ ...(history.state || {}), recueilModal: true }, '', location.href); modalEnHistorial = true; }
-    catch (_) {}
-  } else if (!abierta && modalEnHistorial) {
-    modalEnHistorial = false;
-    if (history.state?.recueilModal) { modalCerradoPorUI = true; history.back(); }
-  }
-});
-observarCapas.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
-addEventListener('popstate', event => {
-  if (modalEnHistorial || (event.state && !event.state.recueilModal && hayCapaAtras())) {
-    modalEnHistorial = false;
-    sincronizandoModal = true;
-    // Reutiliza los cierres accesibles ya implementados por cada diálogo.
-    const capa = document.querySelector(SELECTOR_CAPA_ATRAS);
-    capa?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    sincronizandoModal = false;
-    return;
-  }
-  if (modalCerradoPorUI) { modalCerradoPorUI = false; return; }
-  ruta();
+const SELECTOR_CAPAS = '.editor-overlay,.compra-overlay,.historial-overlay,.datos-overlay,.github-overlay,.ajustes-overlay,.cocinar-overlay,#panel:not([hidden]),#menu-receta:not([hidden])';
+const capasAbiertas = () => [...document.querySelectorAll(SELECTOR_CAPAS)];
+function cerrarCapaSuperior() {
+  const capas = capasAbiertas(); if (!capas.length) return;
+  const z = e => parseInt(getComputedStyle(e).zIndex, 10) || 0;
+  const arriba = capas.map((e, i) => ({ e, z: z(e), i })).sort((a, b) => a.z - b.z || a.i - b.i).pop().e;
+  // Reutiliza el cierre accesible que ya tiene cada diálogo (Escape).
+  arriba.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+}
+const instantaneaLista = () => ({ nivel, vol: [...selVol], cat: [...selCat], etq: [...selEtq], q: busqueda });
+const instantaneaVacia = () => ({ nivel: 'volumenes', vol: [], cat: [], etq: [], q: '' });
+function restaurarLista(snap) {
+  nivel = snap.nivel || 'volumenes';
+  selVol.clear(); (snap.vol || []).forEach(v => selVol.add(v));
+  selCat.clear(); (snap.cat || []).forEach(v => selCat.add(v));
+  selEtq.clear(); (snap.etq || []).forEach(v => selEtq.add(v));
+  busqueda = snap.q || ''; $('#buscar').value = busqueda;
+  refrescar(); window.scrollTo(0, 0);
+}
+hnav = crearNavegacion({
+  win: window,
+  instantanea: instantaneaLista, instantaneaVacia, aplicar: restaurarLista,
+  repintarReceta: ruta, idDeHash: idDesdeHash,
+  contarCapas: () => capasAbiertas().length, cerrarCapaSuperior,
 });
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
@@ -1027,6 +1004,7 @@ cargaCatalogoCompleta = Promise.all([
   pintarFiltros();
   pintarPanel();
   pintarRejilla();
+  hnav.iniciar();
   ruta();
   // El historial de versiones ya no se usa: se elimina lo que pudiera quedar de versiones anteriores de la aplicación.
   ejecutarTransaccion('historial', 'readwrite', tx => tx.objectStore('historial').clear()).catch(() => {});
@@ -1307,7 +1285,7 @@ function editarReceta(r) {
         l.push('GitHub Pages puede tardar uno o dos minutos en mostrarlo a todos.' + (cambioId ? ' Los enlaces antiguos a esta receta (#' + original.id + ') dejarán de funcionar.' : ''));
         avisos.unshift(l.join('\n'), ...(publicado.advertencias || []));
         editorModificado = false; close(true);
-        if (cambioId) { try { history.replaceState({ ...(history.state || {}), recueilView: 'recipe', id: String(publicado.id) }, '', location.pathname + location.search + '#' + encodeURIComponent(publicado.id)); } catch (_) {} }
+        if (cambioId) hnav.reemplazarReceta(publicado.id);
         refrescarTrasGuardar(publicado.id);
       } else {
         await guardarRecetaLocal(nuevo, original);
